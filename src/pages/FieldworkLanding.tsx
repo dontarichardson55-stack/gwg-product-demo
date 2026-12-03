@@ -148,7 +148,7 @@ export function LandingStudy({ onScreen }: { onScreen: (next: Screen) => void })
                   <b>01</b> learner record
                 </span>
                 <span>
-                  <b>90</b> day pilot
+                  <b>4–6</b> week pilot
                 </span>
                 <span>Measure · Prove · Improve</span>
               </div>
@@ -513,9 +513,9 @@ export function LandingStudy({ onScreen }: { onScreen: (next: Screen) => void })
             </div>
             <div className="fw-close__side">
               <p>
-                Three role families. Ninety days. One manager cohort. A proof that can
-                survive your next audit conversation — before you move the whole
-                organisation.
+                Three role families. Four to six weeks — about two months. One
+                manager cohort. A proof that can survive your next audit
+                conversation — before you move the whole organisation.
               </p>
               <button
                 className="fw-button"

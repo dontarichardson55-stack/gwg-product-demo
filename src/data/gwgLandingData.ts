@@ -310,6 +310,11 @@ export const faqs: Faq[] = [
       "A sealed record can carry a Verification ID. A third party can confirm that the record is valid and current without seeing the learner's private evidence. The public result confirms validity, standard, issue date and current status, not the underlying evidence.",
   },
   {
+    question: "How long is a pilot?",
+    answer:
+      "A pilot runs for four to six weeks — about two months — from the recorded baseline through practice and manager review to the sealed scorecard. The scope is one role family, not a full catalog rollout.",
+  },
+  {
     question: "How do you know capability changed?",
     answer:
       "The record compares measured capability with the baseline recorded before the route began. It keeps the practice evidence and the manager's decision, so the change can be examined rather than inferred from attendance or a satisfaction score.",

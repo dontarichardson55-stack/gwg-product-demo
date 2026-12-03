@@ -736,9 +736,11 @@ export default function GwgLanding() {
                 Start with one role. <em>Prove the change.</em>
               </h2>
               <p>
-                A first cohort is scoped around one role family, not a
-                catalog. The route is built from the work, the standard and
-                the evidence the manager needs to make a decision.
+                A first cohort is scoped around one role family, not a catalog.
+                The pilot runs for <strong>4–6 weeks — about two months</strong> —
+                from baseline to sealed record. The route is built from the work,
+                the standard and the evidence the manager needs to make a
+                decision.
               </p>
               <ul className="gwl-pilot__points">
                 <li>Baseline the role.</li>
@@ -750,7 +752,7 @@ export default function GwgLanding() {
 
             <div className="gwl-pilot__card">
               <div className="gwl-pilot__card-head">
-                <span className="gwl-label">The first record</span>
+                <span className="gwl-label">First record · 4–6 weeks</span>
                 <span>Product model</span>
               </div>
               <h3>Four artifacts. One record.</h3>

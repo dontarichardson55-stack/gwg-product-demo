@@ -4,7 +4,8 @@ Public, static demo of the GWG workforce-development platform. The landing page
 uses a factual capability-record direction: cool paper, ink, deep-sea blue,
 royal blue and signal yellow, with an interactive evidence chain, three record
 views, scorecard anatomy, public-verification boundaries, scope, a cited market
-comparison, a first-cohort section and questions. The landing contains no
+comparison, a 4–6-week (about two months) first-cohort pilot section and
+questions. The landing contains no
 customer logos, customer names, invented learners, scores, dates, counts or
 verification IDs. The interactive classroom and studio retain the logistics
 sample workspace, where every record is explicitly illustrative.
@@ -19,7 +20,7 @@ system of record.
 
 | Route | Surface | What it shows |
 |---|---|---|
-| `/` | Landing | The factual GWG product-model landing page: the problem, the evidence chain, one record in three views, scorecard anatomy, verification boundaries, scope, market context, a first-cohort section and questions. No customer proof or invented records. |
+| `/` | Landing | The factual GWG product-model landing page: the problem, the evidence chain, one record in three views, scorecard anatomy, verification boundaries, scope, market context, a 4–6-week (about two months) first-cohort pilot section and questions. No customer proof or invented records. |
 | `/guest` | Classroom | The illustrative logistics classroom: the four-stage DG acceptance route — briefing, practice drill, manager checkpoint and sealed evidence, with Ori's cited demo chat. |
 | `/walkthrough` | Studio | The illustrative logistics workspace: overview, people, programs, learning, evidence, classroom studio, learning coach, documents, workforce and administration. Includes a working local search and session publish flow. |
 | `/dashboard` | Studio | Alias of `/walkthrough` for links that use the dashboard path. |
