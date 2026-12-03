@@ -22,6 +22,8 @@ export type Person = {
   measured: number;
   standard: string;
   issued: string;
+  baselineDate: string;
+  practiceDate: string;
   competencies: { name: string; baseline: number; measured: number }[];
   practice: { title: string; meta: string; state: PracticeState }[];
   review: {
@@ -46,6 +48,8 @@ export const samplePeople: Person[] = [
     measured: 76,
     standard: "Customer operations · v2.3",
     issued: "18 Nov 2026",
+    baselineDate: "04 Nov",
+    practiceDate: "12 Nov",
     competencies: [
       { name: "Customer handover", baseline: 1, measured: 3 },
       { name: "Policy and risk", baseline: 2, measured: 4 },
@@ -77,6 +81,8 @@ export const samplePeople: Person[] = [
     measured: 88,
     standard: "Field operations · v4.1",
     issued: "21 Nov 2026",
+    baselineDate: "04 Nov",
+    practiceDate: "19 Nov",
     competencies: [
       { name: "Site safety", baseline: 3, measured: 4 },
       { name: "Incident triage", baseline: 3, measured: 4 },
@@ -108,6 +114,8 @@ export const samplePeople: Person[] = [
     measured: 92,
     standard: "Regulated work · v3.0",
     issued: "24 Nov 2026",
+    baselineDate: "08 Nov",
+    practiceDate: "22 Nov",
     competencies: [
       { name: "Decision quality", baseline: 3, measured: 4 },
       { name: "Coaching", baseline: 2, measured: 4 },
@@ -231,7 +239,7 @@ export const faqs: Faq[] = [
   {
     question: "How is a scorecard verified?",
     answer:
-      "Each sealed record carries a Verification ID. A third party can confirm that the record is valid and current without seeing the learner's private evidence. The sample ID on this page is GWG-MC-2026-041.",
+      "Each sealed record carries a Verification ID. A third party can confirm that the record is valid and current without seeing the learner's private evidence. The sample ID on this page is GWG-VC-8F2A.",
   },
   {
     question: "How do you know behavior changed?",

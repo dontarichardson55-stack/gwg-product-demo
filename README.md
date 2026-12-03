@@ -68,6 +68,31 @@ deployment are separate steps and should be checked separately.
 directory, and SPA fallback. The CSP allows framing only from `self` and
 Freebuff-owned origins so the demo can render in Freebuff's preview panel.
 
+## Research trail
+
+The landing was designed after reviewing the public pages of 360Learning, Axonify,
+Multiverse, Intrepid, Docebo, Enboarder, Cornerstone, Degreed, Sana, Guild,
+Workday, SAP SuccessFactors, TalentLMS and Litmos. The common pattern was a dark
+gradient hero, a logo wall, a badge row, three feature cards and a product
+screenshot. Those patterns were deliberately rejected. The page instead leads
+with a record artifact, a route explorer and public verification.
+
+GitHub repositories reviewed for interface, type and motion patterns included
+[shadcn-ui/ui](https://github.com/shadcn-ui/ui),
+[radix-ui/primitives](https://github.com/radix-ui/primitives),
+[motiondivision/motion](https://github.com/motiondivision/motion),
+[nolly-studio/cult-ui](https://github.com/nolly-studio/cult-ui),
+[ubuwaits/beautiful-web-type](https://github.com/ubuwaits/beautiful-web-type),
+[cruip/open-react-template](https://github.com/cruip/open-react-template) and
+[ant-design/ant-design-landing](https://github.com/ant-design/ant-design-landing).
+No template was copied and no new UI framework was added; the landing uses the
+repository's existing React/Vite setup.
+
+Market claims on the page are linked to their sources: the
+[ATD 2026 State of the Industry](https://s3.us-east-1.amazonaws.com/files.astd.org/ProductFiles/53645545/192605+SOIR+2026-Whitepaper-v3.pdf),
+the [TalentLMS 2026 L&D Report](https://www.talentlms.com/research/learning-development-report-2026)
+and the [Perceptyx 2026 State of Learning & Development](https://go.perceptyx.com/state-of-learning-and-development-2026-web-report).
+
 ## Brand
 
 The landing page uses a flat editorial system: warm paper `#F3F0E8`, ink

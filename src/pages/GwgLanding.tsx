@@ -144,6 +144,9 @@ function RecordCard() {
   const [phase, setPhase] = useState<Phase>("baseline");
   const person = samplePeople.find((item) => item.id === personId) ?? samplePeople[0];
   const delta = person.measured - person.baseline;
+  const practiceDone = person.practice.filter((task) => task.state === "done").length;
+  const practiceTotal = person.practice.length;
+  const practicePercent = Math.round((practiceDone / practiceTotal) * 100);
 
   function choosePerson(id: string) {
     setPersonId(id);
@@ -189,7 +192,7 @@ function RecordCard() {
       <div className="gwl-record__identity">
         <div>
           <span className="gwl-label">{person.recordId}</span>
-          <h3>{person.name}</h3>
+          <p className="gwl-record__name">{person.name}</p>
           <p>{person.role}</p>
         </div>
         <span className="gwl-record__context">{person.context}</span>
@@ -229,14 +232,14 @@ function RecordCard() {
         ))}
       </div>
 
-      <div className="gwl-record__panel">
+      <div className="gwl-record__panel" aria-live="polite">
         {phase === "baseline" && (
           <>
             <div className="gwl-record__panel-head">
-              <span className="gwl-label">Starting point / 04 Nov</span>
+              <span className="gwl-label">Starting point / {person.baselineDate}</span>
               <span className="gwl-record__tag">Baseline</span>
             </div>
-            <h4>What the work showed.</h4>
+            <p className="gwl-record__panel-title">What the work showed.</p>
             <div className="gwl-levels">
               {person.competencies.map((item) => (
                 <div className="gwl-level" key={item.name}>
@@ -265,10 +268,12 @@ function RecordCard() {
         {phase === "practice" && (
           <>
             <div className="gwl-record__panel-head">
-              <span className="gwl-label">Practice / 12 Nov</span>
-              <span className="gwl-record__tag">6 of 8 complete</span>
+              <span className="gwl-label">Practice / {person.practiceDate}</span>
+              <span className="gwl-record__tag">
+                {practiceDone} of {practiceTotal} complete
+              </span>
             </div>
-            <h4>The difficult part, recorded.</h4>
+            <p className="gwl-record__panel-title">The difficult part, recorded.</p>
             <div className="gwl-tasks">
               {person.practice.map((task) => (
                 <div className="gwl-task" key={task.title}>
@@ -292,9 +297,9 @@ function RecordCard() {
             <div
               className="gwl-meter"
               role="img"
-              aria-label="Six of eight practice tasks complete"
+              aria-label={`${practiceDone} of ${practiceTotal} practice tasks complete`}
             >
-              <i style={{ width: "75%" }} />
+              <i style={{ width: `${practicePercent}%` }} />
             </div>
             <p className="gwl-record__note">
               Mistakes stay in the practice record. A retry is scheduled, not
@@ -531,7 +536,7 @@ function ViewPanel() {
                 <b>Handover practice</b>
                 <small>15 min · due today</small>
               </span>
-              <span className="gwl-view__action">Start</span>
+              <span className="gwl-view__action">Due</span>
             </li>
             <li>
               <span className="gwl-view__mark is-done" aria-hidden="true">
@@ -541,7 +546,7 @@ function ViewPanel() {
                 <b>Escalation call</b>
                 <small>18 min · complete</small>
               </span>
-              <span className="gwl-view__action">Review</span>
+              <span className="gwl-view__action">Done</span>
             </li>
             <li>
               <span className="gwl-view__mark" aria-hidden="true">
@@ -551,12 +556,12 @@ function ViewPanel() {
                 <b>Manager review</b>
                 <small>R. Patel · Thursday 10:00</small>
               </span>
-              <span className="gwl-view__action">Prepare</span>
+              <span className="gwl-view__action">Prep</span>
             </li>
           </ul>
 
           <Link to="/walkthrough" className="gwl-view__link">
-            Open the sample workspace
+            Open the Fracht sample workspace
             <ArrowUpRight size={13} strokeWidth={1.8} aria-hidden="true" />
           </Link>
         </div>
@@ -580,7 +585,7 @@ function ViewPanel() {
             </div>
             <div>
               <span>Watch</span>
-              <b>1</b>
+              <b>2</b>
             </div>
             <div>
               <span>Evidence</span>
@@ -588,7 +593,12 @@ function ViewPanel() {
             </div>
           </div>
 
-          <div className="gwl-table-wrap">
+          <div
+            className="gwl-table-wrap"
+            tabIndex={0}
+            role="region"
+            aria-label="Manager review table"
+          >
             <table className="gwl-mini-table">
               <thead>
                 <tr>
@@ -631,12 +641,28 @@ function ViewPanel() {
                     <span className="gwl-state is-ready">Ready</span>
                   </td>
                 </tr>
+                <tr>
+                  <td>Lena Fischer</td>
+                  <td>3/3 tasks</td>
+                  <td>Review Mon</td>
+                  <td>
+                    <span className="gwl-state is-ready">Ready</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Noah Brandt</td>
+                  <td>Baseline due</td>
+                  <td>Coach Tue</td>
+                  <td>
+                    <span className="gwl-state is-watch">Watch</span>
+                  </td>
+                </tr>
               </tbody>
             </table>
           </div>
 
           <Link to="/walkthrough" className="gwl-view__link">
-            Open the sample workspace
+            Open the Fracht sample workspace
             <ArrowUpRight size={13} strokeWidth={1.8} aria-hidden="true" />
           </Link>
         </div>
@@ -668,7 +694,12 @@ function ViewPanel() {
             </div>
           </div>
 
-          <div className="gwl-table-wrap">
+          <div
+            className="gwl-table-wrap"
+            tabIndex={0}
+            role="region"
+            aria-label="Capability by team table"
+          >
             <table className="gwl-mini-table">
               <thead>
                 <tr>
@@ -706,7 +737,7 @@ function ViewPanel() {
           </div>
 
           <Link to="/walkthrough" className="gwl-view__link">
-            Open the sample workspace
+            Open the Fracht sample workspace
             <ArrowUpRight size={13} strokeWidth={1.8} aria-hidden="true" />
           </Link>
         </div>
@@ -719,7 +750,7 @@ function ViewPanel() {
 /* Evidence                                                                   */
 /* -------------------------------------------------------------------------- */
 
-const SAMPLE_VERIFY_ID = "GWG-MC-2026-041";
+const SAMPLE_VERIFY_ID = samplePeople[0].verificationId;
 
 function Scorecard() {
   const person = samplePeople[0];
@@ -733,7 +764,7 @@ function Scorecard() {
         </span>
       </div>
       <div className="gwl-scorecard__body">
-        <span className="gwl-label">Customer operations · v2.3</span>
+        <span className="gwl-label">{person.standard}</span>
         <h3>{person.name}</h3>
         <p>{person.role}</p>
 
@@ -789,11 +820,14 @@ function Scorecard() {
 
 function VerifyRecord() {
   const [verifyId, setVerifyId] = useState(SAMPLE_VERIFY_ID);
-  const [result, setResult] = useState<"idle" | "valid" | "missing">("idle");
+  const [result, setResult] = useState<Person | "missing" | null>(null);
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setResult(verifyId.trim().toUpperCase() === SAMPLE_VERIFY_ID ? "valid" : "missing");
+    const normalized = verifyId.trim().toUpperCase();
+    setResult(
+      samplePeople.find((person) => person.verificationId === normalized) ?? "missing",
+    );
   }
 
   return (
@@ -813,9 +847,9 @@ function VerifyRecord() {
             value={verifyId}
             onChange={(event) => {
               setVerifyId(event.target.value);
-              setResult("idle");
+              setResult(null);
             }}
-            placeholder="GWG-XX-0000-000"
+            placeholder="GWG-VC-XXXX"
             autoComplete="off"
             spellCheck={false}
           />
@@ -831,13 +865,13 @@ function VerifyRecord() {
         className="gwl-verify__sample"
         onClick={() => {
           setVerifyId(SAMPLE_VERIFY_ID);
-          setResult("idle");
+          setResult(null);
         }}
       >
         Use the sample ID: {SAMPLE_VERIFY_ID}
       </button>
 
-      {result === "valid" && (
+      {result && result !== "missing" && (
         <div className="gwl-verify__result is-valid" role="status">
           <span className="gwl-verify__result-icon">
             <Check size={16} strokeWidth={2.2} aria-hidden="true" />
@@ -845,7 +879,7 @@ function VerifyRecord() {
           <div>
             <b>Valid record</b>
             <p>
-              Issued 18 Nov 2026 · Customer operations v2.3 · Method
+              Issued {result.issued} · {result.standard} · Method
               GWG-SCORE-1.0 · Name withheld
             </p>
           </div>
@@ -858,8 +892,8 @@ function VerifyRecord() {
           <div>
             <b>No record matches that ID in this demo.</b>
             <p>
-              The sample record is {SAMPLE_VERIFY_ID}. Nothing was queried
-              beyond this page.
+              The sample verification ID is {SAMPLE_VERIFY_ID}. Nothing was
+              queried beyond this page.
             </p>
           </div>
         </div>
@@ -924,7 +958,7 @@ function CoachChat() {
       <div className="gwl-chat__foot">
         <span>A scripted sample of the classroom coach.</span>
         <Link to="/guest">
-          Open the classroom
+          Open the Fracht classroom
           <ArrowUpRight size={12} strokeWidth={1.8} aria-hidden="true" />
         </Link>
       </div>
@@ -957,7 +991,7 @@ function PilotPlanner() {
       `Live sessions: ${sessions}`,
       `Manager reviews: ${includeReviews ? `${reviews} (included)` : "Not included"}`,
       `Sealed evidence packs: ${packs}`,
-      "Duration: 12 weeks",
+      "Duration: 90 days (12 weeks)",
       "",
       "The shape of the pilot",
       "1. Baseline the first cohort against the role standard.",
@@ -1055,7 +1089,7 @@ function PilotPlanner() {
           <Download size={14} strokeWidth={1.8} aria-hidden="true" />
         </button>
         <Link to="/walkthrough" className="gwl-btn gwl-btn--ghost">
-          Open the sample workspace
+          Open the Fracht sample workspace
           <ArrowUpRight size={14} strokeWidth={1.8} aria-hidden="true" />
         </Link>
       </div>
@@ -1115,12 +1149,12 @@ export default function GwgLanding() {
 
           <div className="gwl-header__actions">
             <Link to="/walkthrough" className="gwl-textlink">
-              Full walkthrough
+              Sample walkthrough
             </Link>
-            <Link to="/guest" className="gwl-btn gwl-btn--small">
-              Open the demo
-              <ArrowUpRight size={14} strokeWidth={1.8} aria-hidden="true" />
-            </Link>
+            <a href="#record" className="gwl-btn gwl-btn--small">
+              Explore the record
+              <ArrowRight size={14} strokeWidth={1.8} aria-hidden="true" />
+            </a>
             <button
               type="button"
               className="gwl-menu"
@@ -1161,12 +1195,12 @@ export default function GwgLanding() {
               </a>
             </nav>
             <div className="gwl-mobile__actions">
-              <Link to="/guest" className="gwl-btn gwl-btn--signal" onClick={closeMenu}>
-                Open the demo
-                <ArrowUpRight size={14} strokeWidth={1.8} aria-hidden="true" />
-              </Link>
+              <a href="#record" className="gwl-btn gwl-btn--signal" onClick={closeMenu}>
+                Explore the record
+                <ArrowRight size={14} strokeWidth={1.8} aria-hidden="true" />
+              </a>
               <Link to="/walkthrough" className="gwl-textlink" onClick={closeMenu}>
-                Full walkthrough
+                Sample walkthrough
               </Link>
             </div>
           </div>
@@ -1194,10 +1228,10 @@ export default function GwgLanding() {
                 leadership a dated record they can defend.
               </p>
               <div className="gwl-hero__actions">
-                <Link to="/guest" className="gwl-btn">
-                  Open the live demo
+                <a href="#record" className="gwl-btn">
+                  Explore the live record
                   <ArrowRight size={15} strokeWidth={1.8} aria-hidden="true" />
-                </Link>
+                </a>
                 <a href="#route" className="gwl-btn gwl-btn--ghost">
                   See the evidence model
                   <ArrowRight size={15} strokeWidth={1.8} aria-hidden="true" />
@@ -1205,7 +1239,8 @@ export default function GwgLanding() {
               </div>
               <p className="gwl-hero__fine">
                 Built for onboarding, role-based training, continuous learning
-                and the proof that follows.
+                and the proof that follows. The full sample walkthrough opens an
+                illustrative logistics workspace with sample data.
               </p>
             </div>
 
@@ -1374,7 +1409,7 @@ export default function GwgLanding() {
                 be checked instead of taken on trust.
               </p>
               <Link to="/guest" className="gwl-btn gwl-btn--signal">
-                Open the classroom
+                Open the Fracht classroom
                 <ArrowUpRight size={14} strokeWidth={1.8} aria-hidden="true" />
               </Link>
             </div>
@@ -1399,7 +1434,12 @@ export default function GwgLanding() {
               </div>
             </div>
 
-            <div className="gwl-compare-wrap">
+            <div
+              className="gwl-compare-wrap"
+              tabIndex={0}
+              role="region"
+              aria-label="Comparison of completion-only reporting and GWG"
+            >
               <table className="gwl-compare">
                 <caption className="gwl-sr">
                   How GWG differs from completion-only reporting
@@ -1431,7 +1471,7 @@ export default function GwgLanding() {
                 proof that follows. One system, one record.
               </p>
               <Link to="/walkthrough" className="gwl-btn">
-                See the full workspace
+                Open the Fracht sample workspace
                 <ArrowRight size={15} strokeWidth={1.8} aria-hidden="true" />
               </Link>
             </div>
@@ -1447,15 +1487,20 @@ export default function GwgLanding() {
                 Start with one team. <em>Prove the rest.</em>
               </h2>
               <p>
-                Ninety days. One role family. A manager cohort. A proof that can
-                survive your next audit conversation before you move the whole
-                organization.
+                Ninety days. Start with one role family; add up to three after
+                proof. A manager cohort. Evidence that can survive your next
+                audit conversation before you move the whole organization.
               </p>
               <ul className="gwl-pilot__points">
                 <li>Baseline the first cohort.</li>
-                <li>Practise the work, not the slides.</li>
+                <li>Practice the work, not the slides.</li>
                 <li>Review the evidence with managers.</li>
                 <li>Seal the record and decide what is next.</li>
+              </ul>
+              <ul className="gwl-pilot__assurances">
+                <li>No LMS migration</li>
+                <li>Manager-led</li>
+                <li>Browser-based</li>
               </ul>
             </div>
             <PilotPlanner />
@@ -1519,8 +1564,8 @@ export default function GwgLanding() {
 
             <div className="gwl-footer__col">
               <span className="gwl-label">Demo</span>
-              <Link to="/guest">Guest walkthrough</Link>
-              <Link to="/walkthrough">Full workspace</Link>
+              <Link to="/guest">Fracht classroom</Link>
+              <Link to="/walkthrough">Fracht workspace</Link>
               <a href="#questions">Questions</a>
               <a href="#pilot">Design a pilot</a>
               <a href="#top">Back to top</a>
