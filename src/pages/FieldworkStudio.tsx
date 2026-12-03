@@ -455,9 +455,9 @@ function StudioComposer({
         <section className="fw-stage">
           <div className="fw-stage__top">
             <span>{tab === "run" ? `Scene / ${current.n} · live` : "Build / source to scene"}</span>
-            <span className="fw-state-pill">
-              {tab === "build" ? "SOP linked" : sealed ? "Sealed" : "On air"}
-            </span>
+                          <span className="fw-state-pill">
+                {sealed ? "Sealed" : tab === "build" ? "SOP linked" : "On air"}
+              </span>
           </div>
           <div className="fw-stage__count">
             <b>{tab === "run" ? current.n : "03"}</b>
