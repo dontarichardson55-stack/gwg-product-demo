@@ -1,29 +1,93 @@
-# GWG Product Demo
+# GWG Product Demo — Fieldwork
 
-Standalone public demo of the GWG workforce-development platform, framed around
-Fracht Group's air, ocean, road and rail operations. It is built from the
-platform's real landing page and guest walkthrough, with auth and Convex stubbed
-out.
+Public, static demo of the GWG workforce-development platform, built in the
+Fieldwork visual direction and framed around Fracht Group's air, ocean, road and
+rail operations.
 
-- Illustrative data only. The Fracht Group company profile is public; every
-  learner, score, date and record is illustrative.
-- No backend, no database, no auth, no private platform source.
-- Not connected to the private platform or to Fracht systems of record.
+This is an evaluation demo, not a production workspace. It has no accounts, no
+backend, no database and no customer data. Every learner, score, date and record
+is illustrative. The Fracht Group company profile comes from public material;
+nothing here was supplied by Fracht or connected to a Fracht system of record.
 
-## Build
+## Routes
+
+| Route | Surface | What it shows |
+|---|---|---|
+| `/` | Landing | The Fieldwork landing page: the route, who it serves, the room, the evidence, and the pilot CTA. |
+| `/guest` | Classroom | The DG acceptance classroom, session two, with an illustrative learner and evidence trail. |
+| `/walkthrough` | Studio | The session studio: room preview, session composition, and publish flow. |
+| `/dashboard` | Studio | Alias of `/walkthrough` for links that use the dashboard path. |
+| `/design` | Design study | Internal switcher for the landing, classroom and studio studies. Not linked from public navigation. |
+| `/auth` | Notice | Explains why sign-in is not part of the public demo. |
+| `/content` | Notice | Explains that the catalog belongs to a signed-in workspace. |
+| `/verify` | Notice | Explains that credential verification needs a live record. |
+| `*` | Notice | Not-found page for anything outside the public demo. |
+
+The app uses `BrowserRouter`. `deploy.json` sets `spa: true`, so direct links to
+any of these routes fall back to `index.html` on the static host.
+
+## Run and build
+
+```bash
+npm ci
+npm run dev
+```
+
+Create the production build with:
 
 ```bash
 npm ci
 npm run build
 ```
 
-The static build is written to `dist/`. `deploy.json` serves it through the
-Worker in `worker.js`.
+`npm run build` runs `tsc --noEmit` and Vite, and writes the static site to
+`dist/`. `npm run typecheck` runs the type check on its own.
+
+## Deploy — separate from GitHub
+
+The public demo is served by **Freebuff Sites** at:
+
+**https://site-8e6560c9dfa4461580555dfe3175d3d0.freebuff.page/**
+
+**GitHub and Freebuff Sites are separate release surfaces.** Pushing to `main`
+does not publish the demo. This repository has no GitHub Actions deployment.
+The live site is updated from the built `dist/` through the Freebuff Sites
+project, using `deploy.json` and `worker.js`. A GitHub commit and a Sites
+deployment are separate steps and should be checked separately.
+
+`worker.js` adds the baseline security headers and the public-demo CSP.
+`deploy.json` defines the Worker entry point, compatibility date, asset
+directory, and SPA fallback. The CSP allows framing only from `self` and
+Freebuff-owned origins so the demo can render in Freebuff's preview panel.
+
+## Brand
+
+The Fieldwork palette is paper, ink, navy, blue, and brass. The logo keeps the
+GWG concentric-ring mark and uses:
+
+- navy tile `#12224A` — the Fieldwork navy token
+- blue rings `#2E9BF0` — the Fieldwork blue token
+- lighter blue ring tints `#5CB6F5`, `#8CCBF8`, `#BFE0FC`
+- brass arc `#CFA445` — the Fieldwork brass-bright token
+
+Use `src/assets/logo.svg` for the app mark and `public/logo.svg` for the favicon.
+Keep the two files identical.
 
 ## Source layout
 
-- `src/pages/Landing.tsx` — public landing page.
-- `src/pages/Guest.tsx` — view-only guest walkthrough.
-- `src/data/guestSample.ts` — illustrative Fracht Group program, learner and
-  classroom data.
-- `src/components/guest/` — classroom and learner-path interactions.
+- `src/main.tsx` — public router and route surfaces.
+- `src/pages/DesignStudy.tsx` — Fieldwork landing, classroom and studio screens, plus the shared brand.
+- `src/design-study.css` — Fieldwork layout, type and palette.
+- `src/pages/DemoNotice.tsx` — notice pages for signed-in and backend-backed routes.
+- `src/lib/connections.tsx` — local connection-demo state used by the public shell.
+- `src/components/gwg/bits.tsx` — the shared `GwgLogo` and other GWG UI primitives.
+- `src/assets/logo.svg`, `public/logo.svg` — the app mark and favicon.
+- `worker.js`, `deploy.json` — static hosting, security headers and SPA fallback.
+- `src/pages/Landing.tsx`, `src/pages/Guest.tsx` — legacy screens retained for reference; they are not routed by the current demo.
+
+## Data boundary
+
+All names, desks, programs, scores, dates and records are illustrative. The demo
+does not read from or write to Fracht, CargoWise, Workday, SharePoint, or any
+other system of record. Do not add customer data, credentials, or private
+platform source to this repository.

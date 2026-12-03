@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Standalone public demo of the GWG landing page, built from the platform's real Landing.tsx and index.css with auth and Convex stubbed out.",
+  "description": "Public Fieldwork demo of the GWG platform — landing, Fracht classroom, studio and notice routes. Static and illustrative; no auth, backend or customer data.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
