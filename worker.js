@@ -1,6 +1,8 @@
 // Static site Worker for the public GWG product demo: every request is served
 // from the uploaded build output (SPA fallback is configured by the manifest),
-// with a self-only Content-Security-Policy and the baseline hardening headers.
+// with the baseline hardening headers. The public demo contains no accounts or
+// customer records; it is intentionally embeddable in Freebuff's preview panel,
+// so framing is limited to Freebuff-owned origins rather than denied outright.
 const SECURITY_HEADERS = {
   "content-security-policy": [
     "default-src 'self'",
@@ -9,7 +11,7 @@ const SECURITY_HEADERS = {
     "img-src 'self' data:",
     "font-src 'self'",
     "connect-src 'self'",
-    "frame-ancestors 'none'",
+    "frame-ancestors 'self' https://freebuff.com https://*.freebuff.com",
     "base-uri 'self'",
     "form-action 'self'",
     "object-src 'none'",
