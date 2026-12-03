@@ -1,8 +1,10 @@
 # GWG Product Demo — Fieldwork
 
 Public, static demo of the GWG workforce-development platform, built in the
-Fieldwork visual direction and framed around Fracht Group's air, ocean, road and
-rail operations.
+Fieldwork visual direction. The landing page is generic GWG positioning for any
+organisation that needs to onboard, train, keep learning and prove capability.
+The interactive classroom and studio use Fracht Group as an illustrative sample
+workspace, so the demo can show multi-site, regulated work with realistic data.
 
 This is an evaluation demo, not a production workspace. It has no accounts, no
 backend, no database and no customer data. Every learner, score, date and record
@@ -13,9 +15,9 @@ nothing here was supplied by Fracht or connected to a Fracht system of record.
 
 | Route | Surface | What it shows |
 |---|---|---|
-| `/` | Landing | The Fieldwork landing page: the route, who it serves, the room, the evidence, and the pilot CTA. |
-| `/guest` | Classroom | The four-stage DG acceptance route: briefing, practice drill, manager checkpoint and sealed evidence, with Ori's cited demo chat. |
-| `/walkthrough` | Studio | The ten-section workspace: overview, people, programs, learning, evidence, classroom studio, learning coach, documents, workforce and administration. Includes a working local search and session publish flow. |
+| `/` | Landing | The generic GWG Fieldwork landing page: the lifecycle, the route, who it serves, why GWG, the room, the evidence, and the pilot CTA. |
+| `/guest` | Classroom | The Fracht sample classroom: the four-stage DG acceptance route — briefing, practice drill, manager checkpoint and sealed evidence, with Ori's cited demo chat. |
+| `/walkthrough` | Studio | The Fracht sample workspace: overview (including the Fracht fit case), people, programs, learning, evidence, classroom studio, learning coach, documents, workforce and administration. Includes a working local search and session publish flow. |
 | `/dashboard` | Studio | Alias of `/walkthrough` for links that use the dashboard path. |
 | `/design` | Design study | Internal switcher for the landing, classroom and studio studies. Not linked from public navigation. |
 | `/auth` | Notice | Explains why sign-in is not part of the public demo. |

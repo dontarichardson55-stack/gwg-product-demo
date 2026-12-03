@@ -166,6 +166,23 @@ const studioPanels: Record<Exclude<StudioSection, "studio">, StudioPanel> = {
         ["Project rail · Houston", "M. Keller", "Sealed", "18 Nov"],
       ],
     },
+    cards: [
+      {
+        title: "One evidence model.",
+        body: "Air, ocean, road and rail share the same baseline, manager review and sealed record.",
+        meta: "Fit / four service lines",
+      },
+      {
+        title: "The 24-month clock.",
+        body: "DG recurrent training and the 36-month retention window stay visible by desk.",
+        meta: "Fit / regulated recurrence",
+      },
+      {
+        title: "150+ offices.",
+        body: "One standard travels across countries without flattening local desk practice.",
+        meta: "Fit / multi-site scale",
+      },
+    ],
     note: "Overview is a demo view. No live Fracht record is connected.",
   },
   people: {
@@ -722,7 +739,7 @@ function StudioPanelView({
 }
 
 export function StudioStudy({ onScreen }: { onScreen: (next: "classroom" | "landing") => void }) {
-  const [section, setSection] = useState<StudioSection>("studio");
+  const [section, setSection] = useState<StudioSection>("overview");
   const [tab, setTab] = useState<"run" | "build">("run");
   const [activePlan, setActivePlan] = useState(0);
   const [mode, setMode] = useState<"socratic" | "direct">("socratic");

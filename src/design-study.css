@@ -884,7 +884,9 @@
 
 .fw-route-step {
   position: relative;
+  display: flex;
   min-height: 260px;
+  flex-direction: column;
   padding: 26px 24px 30px;
   border-left: 1px solid var(--fw-line);
 }
@@ -926,11 +928,8 @@
 }
 
 .fw-route-step__artifact {
-  position: absolute;
-  right: 24px;
-  bottom: 26px;
-  left: 24px;
-  padding-top: 10px;
+  margin-top: auto;
+  padding-top: 14px;
   border-top: 1px solid var(--fw-line);
   color: var(--fw-muted-light);
   font-family: var(--fw-mono);
@@ -3567,9 +3566,7 @@
   }
 
   .fw-route-step__artifact {
-    right: 0;
-    bottom: 22px;
-    left: 0;
+    margin-top: 22px;
   }
 
   .fw-route-step::before {
@@ -3593,8 +3590,30 @@
     padding: 20px 18px;
   }
 
+  .fw-room-frame__bar,
+  .fw-room-frame__kicker {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+
   .fw-room-frame__body h3 {
     font-size: 32px;
+  }
+
+  .fw-room-frame__lanes {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    row-gap: 7px;
+  }
+
+  .fw-room-frame__lanes i {
+    display: none;
+  }
+
+  .fw-room-frame__lanes b {
+    flex-basis: 100%;
+    order: 3;
   }
 
   .fw-room-frame__checks {

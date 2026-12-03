@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { GwgLogo } from "@/components/gwg/bits";
 import { ClassroomStudy } from "./FieldworkClassroom";
+import { LandingStudy } from "./FieldworkLanding";
 import { StudioStudy } from "./FieldworkStudio";
 import "@fontsource-variable/instrument-sans";
 import "@fontsource-variable/newsreader";
@@ -20,7 +21,7 @@ import "@fontsource/ibm-plex-mono/400.css";
 import "@fontsource/ibm-plex-mono/500.css";
 import "../design-study.css";
 
-export { ClassroomStudy, StudioStudy };
+export { ClassroomStudy, LandingStudy, StudioStudy };
 
 type Screen = "landing" | "classroom" | "studio";
 
@@ -137,7 +138,7 @@ const routeSteps = [
   },
 ];
 
-export function LandingStudy({ onScreen }: { onScreen: (next: Screen) => void }) {
+export function LegacyLandingStudy({ onScreen }: { onScreen: (next: Screen) => void }) {
   return (
     <div className="fw-landing">
       <header className="fw-shell fw-nav">
