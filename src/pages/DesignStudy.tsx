@@ -11,12 +11,16 @@ import {
   X,
 } from "lucide-react";
 import { GwgLogo } from "@/components/gwg/bits";
+import { ClassroomStudy } from "./FieldworkClassroom";
+import { StudioStudy } from "./FieldworkStudio";
 import "@fontsource-variable/instrument-sans";
 import "@fontsource-variable/newsreader";
 import "@fontsource-variable/newsreader/wght-italic.css";
 import "@fontsource/ibm-plex-mono/400.css";
 import "@fontsource/ibm-plex-mono/500.css";
 import "../design-study.css";
+
+export { ClassroomStudy, StudioStudy };
 
 type Screen = "landing" | "classroom" | "studio";
 
@@ -670,7 +674,7 @@ const oriAnswers: Record<
   },
 };
 
-export function ClassroomStudy() {
+export function LegacyClassroomStudy() {
   const [marked, setMarked] = useState<Set<string>>(new Set(["un", "decl"]));
   const [answer, setAnswer] = useState<AnswerId | null>(null);
   const [traceOpen, setTraceOpen] = useState(false);
@@ -1062,7 +1066,7 @@ const studioTeam = [
   { initials: "OR", name: "Ori", role: "Learning coach", cue: "Cites" },
 ];
 
-export function StudioStudy({ onScreen }: { onScreen: (next: Screen) => void }) {
+export function LegacyStudioStudy({ onScreen }: { onScreen: (next: Screen) => void }) {
   const [tab, setTab] = useState<"run" | "build">("run");
   const [activePlan, setActivePlan] = useState(0);
   const [mode, setMode] = useState<"socratic" | "direct">("socratic");

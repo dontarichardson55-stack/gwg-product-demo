@@ -14,8 +14,8 @@ nothing here was supplied by Fracht or connected to a Fracht system of record.
 | Route | Surface | What it shows |
 |---|---|---|
 | `/` | Landing | The Fieldwork landing page: the route, who it serves, the room, the evidence, and the pilot CTA. |
-| `/guest` | Classroom | The DG acceptance classroom, session two, with an illustrative learner and evidence trail. |
-| `/walkthrough` | Studio | The session studio: room preview, session composition, and publish flow. |
+| `/guest` | Classroom | The four-stage DG acceptance route: briefing, practice drill, manager checkpoint and sealed evidence, with Ori's cited demo chat. |
+| `/walkthrough` | Studio | The ten-section workspace: overview, people, programs, learning, evidence, classroom studio, learning coach, documents, workforce and administration. Includes a working local search and session publish flow. |
 | `/dashboard` | Studio | Alias of `/walkthrough` for links that use the dashboard path. |
 | `/design` | Design study | Internal switcher for the landing, classroom and studio studies. Not linked from public navigation. |
 | `/auth` | Notice | Explains why sign-in is not part of the public demo. |
@@ -25,6 +25,11 @@ nothing here was supplied by Fracht or connected to a Fracht system of record.
 
 The app uses `BrowserRouter`. `deploy.json` sets `spa: true`, so direct links to
 any of these routes fall back to `index.html` on the static host.
+
+Every classroom stage and studio section is clickable and populated with
+illustrative data. Ori's chat uses a small local intent script with cited sample
+sources so it answers immediately during a demo; it is not a live model and does
+not read or write any record.
 
 ## Run and build
 
@@ -76,8 +81,12 @@ Keep the two files identical.
 ## Source layout
 
 - `src/main.tsx` — public router and route surfaces.
-- `src/pages/DesignStudy.tsx` — Fieldwork landing, classroom and studio screens, plus the shared brand.
-- `src/design-study.css` — Fieldwork layout, type and palette.
+- `src/pages/DesignStudy.tsx` — Fieldwork landing, shared brand, design-study switcher and retained legacy studies.
+- `src/pages/FieldworkClassroom.tsx` — four-stage classroom, drill, checkpoint, seal and record download.
+- `src/pages/FieldworkStudio.tsx` — ten-section studio, session composer, mode/evidence state and local command search.
+- `src/pages/FieldworkOri.tsx` — scripted, cited Ori chat used in the classroom and studio coach.
+- `src/pages/FieldworkBrand.tsx` — shared Fieldwork brand lockup for the classroom and studio.
+- `src/design-study.css` — Fieldwork layout, type, palette and responsive rules.
 - `src/pages/DemoNotice.tsx` — notice pages for signed-in and backend-backed routes.
 - `src/lib/connections.tsx` — local connection-demo state used by the public shell.
 - `src/components/gwg/bits.tsx` — the shared `GwgLogo` and other GWG UI primitives.
