@@ -49,7 +49,7 @@ export default function DemoNotice({
             Back to the overview
           </Link>
           <Link className="gwl-textlink" to="/guest">
-            Open the Fracht classroom
+            Open the logistics classroom
             <ArrowUpRight size={13} strokeWidth={1.8} aria-hidden="true" />
           </Link>
         </div>

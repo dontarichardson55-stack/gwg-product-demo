@@ -561,7 +561,7 @@ function ViewPanel() {
           </ul>
 
           <Link to="/walkthrough" className="gwl-view__link">
-            Open the Fracht sample workspace
+            Open the logistics sample
             <ArrowUpRight size={13} strokeWidth={1.8} aria-hidden="true" />
           </Link>
         </div>
@@ -662,7 +662,7 @@ function ViewPanel() {
           </div>
 
           <Link to="/walkthrough" className="gwl-view__link">
-            Open the Fracht sample workspace
+            Open the logistics sample
             <ArrowUpRight size={13} strokeWidth={1.8} aria-hidden="true" />
           </Link>
         </div>
@@ -737,7 +737,7 @@ function ViewPanel() {
           </div>
 
           <Link to="/walkthrough" className="gwl-view__link">
-            Open the Fracht sample workspace
+            Open the logistics sample
             <ArrowUpRight size={13} strokeWidth={1.8} aria-hidden="true" />
           </Link>
         </div>
@@ -958,7 +958,7 @@ function CoachChat() {
       <div className="gwl-chat__foot">
         <span>A scripted sample of the classroom coach.</span>
         <Link to="/guest">
-          Open the Fracht classroom
+          Open the logistics classroom
           <ArrowUpRight size={12} strokeWidth={1.8} aria-hidden="true" />
         </Link>
       </div>
@@ -1089,7 +1089,7 @@ function PilotPlanner() {
           <Download size={14} strokeWidth={1.8} aria-hidden="true" />
         </button>
         <Link to="/walkthrough" className="gwl-btn gwl-btn--ghost">
-          Open the Fracht sample workspace
+          Open the logistics sample
           <ArrowUpRight size={14} strokeWidth={1.8} aria-hidden="true" />
         </Link>
       </div>
@@ -1411,7 +1411,7 @@ export default function GwgLanding() {
                 be checked instead of taken on trust.
               </p>
               <Link to="/guest" className="gwl-btn gwl-btn--signal">
-                Open the Fracht classroom
+                Open the logistics classroom
                 <ArrowUpRight size={14} strokeWidth={1.8} aria-hidden="true" />
               </Link>
             </div>
@@ -1473,7 +1473,7 @@ export default function GwgLanding() {
                 proof that follows. One system, one record.
               </p>
               <Link to="/walkthrough" className="gwl-btn">
-                Open the Fracht sample workspace
+                Open the logistics sample
                 <ArrowRight size={15} strokeWidth={1.8} aria-hidden="true" />
               </Link>
             </div>
@@ -1566,8 +1566,8 @@ export default function GwgLanding() {
 
             <div className="gwl-footer__col">
               <span className="gwl-label">Demo</span>
-              <Link to="/guest">Fracht classroom</Link>
-              <Link to="/walkthrough">Fracht workspace</Link>
+              <Link to="/guest">Sample classroom</Link>
+              <Link to="/walkthrough">Sample workspace</Link>
               <a href="#questions">Questions</a>
               <a href="#pilot">Design a pilot</a>
               <a href="#top">Back to top</a>
