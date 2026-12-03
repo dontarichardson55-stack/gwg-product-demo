@@ -1,10 +1,11 @@
-# GWG Product Demo — Fieldwork
+# GWG Product Demo
 
-Public, static demo of the GWG workforce-development platform, built in the
-Fieldwork visual direction. The landing page is generic GWG positioning for any
-organisation that needs to onboard, train, keep learning and prove capability.
-The interactive classroom and studio use Fracht Group as an illustrative sample
-workspace, so the demo can show multi-site, regulated work with realistic data.
+Public, static demo of the GWG workforce-development platform. The landing page
+uses a new capability-record direction: warm paper, ink, cobalt and signal
+orange, with an interactive sample record, a route explorer, three record views,
+public verification, a cited coach sample and a 90-day pilot planner. The
+interactive classroom and studio retain the Fracht Group sample workspace, so the
+demo can show multi-site, regulated work with realistic data.
 
 This is an evaluation demo, not a production workspace. It has no accounts, no
 backend, no database and no customer data. Every learner, score, date and record
@@ -15,11 +16,11 @@ nothing here was supplied by Fracht or connected to a Fracht system of record.
 
 | Route | Surface | What it shows |
 |---|---|---|
-| `/` | Landing | The generic GWG Fieldwork landing page: the lifecycle, the route, who it serves, why GWG, the room, the evidence, and the pilot CTA. |
+| `/` | Landing | The GWG capability-record landing page: the gap, the route, one record in three views, evidence and verification, the classroom coach, why GWG, a 90-day pilot planner and questions. |
 | `/guest` | Classroom | The Fracht sample classroom: the four-stage DG acceptance route — briefing, practice drill, manager checkpoint and sealed evidence, with Ori's cited demo chat. |
 | `/walkthrough` | Studio | The Fracht sample workspace: overview (including the Fracht fit case), people, programs, learning, evidence, classroom studio, learning coach, documents, workforce and administration. Includes a working local search and session publish flow. |
 | `/dashboard` | Studio | Alias of `/walkthrough` for links that use the dashboard path. |
-| `/design` | Design study | Internal switcher for the landing, classroom and studio studies. Not linked from public navigation. |
+| `/design` | Design study | Internal switcher for the retained Fieldwork landing, classroom and studio studies. Not linked from public navigation. |
 | `/auth` | Notice | Explains why sign-in is not part of the public demo. |
 | `/content` | Notice | Explains that the catalog belongs to a signed-in workspace. |
 | `/verify` | Notice | Explains that credential verification needs a live record. |
@@ -69,20 +70,23 @@ Freebuff-owned origins so the demo can render in Freebuff's preview panel.
 
 ## Brand
 
-The Fieldwork palette is paper, ink, navy, blue, and brass. The logo keeps the
-GWG concentric-ring mark and uses:
+The landing page uses a flat editorial system: warm paper `#F3F0E8`, ink
+`#121410`, cobalt `#1F4BFF`, signal orange `#FF5A2B`, and a Fraunces / Archivo /
+IBM Plex Mono type pairing. There are no gradients or decorative glass surfaces.
+The interactive record is the central product artifact. The classroom and studio
+retain the earlier Fieldwork palette (paper, ink, navy, blue and brass).
 
-- navy tile `#12224A` — the Fieldwork navy token
-- blue rings `#2E9BF0` — the Fieldwork blue token
-- lighter blue ring tints `#5CB6F5`, `#8CCBF8`, `#BFE0FC`
-- brass arc `#CFA445` — the Fieldwork brass-bright token
-
-Use `src/assets/logo.svg` for the app mark and `public/logo.svg` for the favicon.
+The logo keeps the GWG concentric-ring mark and uses navy `#12224A`, blues
+`#2E9BF0`, `#5CB6F5`, `#8CCBF8`, `#BFE0FC`, and brass `#CFA445`. Use
+`src/assets/logo.svg` for the app mark and `public/logo.svg` for the favicon.
 Keep the two files identical.
 
 ## Source layout
 
 - `src/main.tsx` — public router and route surfaces.
+- `src/pages/GwgLanding.tsx` — the public capability-record landing page and its interactive modules.
+- `src/gwg-landing.css` — landing-only design system and responsive rules, scoped to `.gwg26`.
+- `src/data/gwgLandingData.ts` — illustrative sample records, route content, coach answers, FAQs and research sources.
 - `src/pages/DesignStudy.tsx` — Fieldwork landing, shared brand, design-study switcher and retained legacy studies.
 - `src/pages/FieldworkClassroom.tsx` — four-stage classroom, drill, checkpoint, seal and record download.
 - `src/pages/FieldworkStudio.tsx` — ten-section studio, session composer, mode/evidence state and local command search.

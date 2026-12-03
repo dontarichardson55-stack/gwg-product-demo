@@ -3,23 +3,9 @@ import { createRoot } from "react-dom/client";
 import { BrowserRouter, Route, Routes, useNavigate } from "react-router";
 import { ConnectionsProvider } from "./lib/connections";
 import DemoNotice from "./pages/DemoNotice";
-import DesignStudy, {
-  ClassroomStudy,
-  LandingStudy,
-  StudioStudy,
-} from "./pages/DesignStudy";
+import DesignStudy, { ClassroomStudy, StudioStudy } from "./pages/DesignStudy";
+import GwgLanding from "./pages/GwgLanding";
 import "./demo.css";
-
-function PublicLanding() {
-  const navigate = useNavigate();
-  return (
-    <div className="fieldwork">
-      <LandingStudy
-        onScreen={(next) => navigate(next === "studio" ? "/walkthrough" : "/guest")}
-      />
-    </div>
-  );
-}
 
 function PublicClassroom() {
   return (
@@ -57,7 +43,7 @@ function DemoApp() {
     <ConnectionsProvider>
       <BrowserRouter basename={base || "/"}>
         <Routes>
-          <Route path="/" element={<PublicLanding />} />
+          <Route path="/" element={<GwgLanding />} />
           <Route path="/design" element={<DesignStudy />} />
           <Route path="/guest" element={<PublicClassroom />} />
           <Route path="/walkthrough" element={<PublicStudio />} />
