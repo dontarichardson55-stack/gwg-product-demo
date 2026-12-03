@@ -1,225 +1,283 @@
-/**
- * Illustrative data for the public GWG landing page.
- *
- * Every person, score, date and record below is fictional. Nothing here comes
- * from a customer system. Market figures in `sources` link to their published
- * research so a reader can check them.
- */
+export type EvidenceStageId = "baseline" | "practice" | "review" | "proof";
 
-export type Phase = "baseline" | "practice" | "review" | "proof";
-
-export type PracticeState = "done" | "review" | "due";
-
-export type Person = {
-  id: string;
-  initials: string;
-  name: string;
-  role: string;
-  context: string;
-  recordId: string;
-  verificationId: string;
-  baseline: number;
-  measured: number;
-  standard: string;
-  issued: string;
-  baselineDate: string;
-  practiceDate: string;
-  competencies: { name: string; baseline: number; measured: number }[];
-  practice: { title: string; meta: string; state: PracticeState }[];
-  review: {
-    quote: string;
-    reviewer: string;
-    reviewerRole: string;
-    date: string;
-    decision: string;
-  };
-};
-
-export const samplePeople: Person[] = [
-  {
-    id: "maya",
-    initials: "MC",
-    name: "Maya Chen",
-    role: "New hire · Customer operations",
-    context: "Basel · 28 learners",
-    recordId: "GWG-MC-2026-041",
-    verificationId: "GWG-VC-8F2A",
-    baseline: 38,
-    measured: 76,
-    standard: "Customer operations · v2.3",
-    issued: "18 Nov 2026",
-    baselineDate: "04 Nov",
-    practiceDate: "12 Nov",
-    competencies: [
-      { name: "Customer handover", baseline: 1, measured: 3 },
-      { name: "Policy and risk", baseline: 2, measured: 4 },
-      { name: "Systems", baseline: 2, measured: 3 },
-      { name: "Judgment", baseline: 1, measured: 3 },
-    ],
-    practice: [
-      { title: "Handover brief", meta: "04 Nov · 12 min", state: "done" },
-      { title: "Escalation call", meta: "11 Nov · 18 min", state: "done" },
-      { title: "Refund decision", meta: "12 Nov · 15 min", state: "review" },
-    ],
-    review: {
-      quote: "Maya can run the handover without me now. The record shows why.",
-      reviewer: "R. Patel",
-      reviewerRole: "Team lead",
-      date: "18 Nov 2026",
-      decision: "Approved · one condition",
-    },
-  },
-  {
-    id: "daniel",
-    initials: "DO",
-    name: "Daniel Okafor",
-    role: "Experienced hire · Field operations",
-    context: "Hamburg · 18 learners",
-    recordId: "GWG-DO-2026-044",
-    verificationId: "GWG-VC-2C71",
-    baseline: 62,
-    measured: 88,
-    standard: "Field operations · v4.1",
-    issued: "21 Nov 2026",
-    baselineDate: "04 Nov",
-    practiceDate: "19 Nov",
-    competencies: [
-      { name: "Site safety", baseline: 3, measured: 4 },
-      { name: "Incident triage", baseline: 3, measured: 4 },
-      { name: "Crew briefing", baseline: 2, measured: 4 },
-      { name: "Documentation", baseline: 2, measured: 3 },
-    ],
-    practice: [
-      { title: "Site walk", meta: "08 Nov · 20 min", state: "done" },
-      { title: "Incident scenario", meta: "14 Nov · 25 min", state: "done" },
-      { title: "Handover audit", meta: "19 Nov · 15 min", state: "due" },
-    ],
-    review: {
-      quote: "The gap was documentation, not competence. We could see it by week three.",
-      reviewer: "A. Silva",
-      reviewerRole: "Operations manager",
-      date: "21 Nov 2026",
-      decision: "Approved · follow-up in 30 days",
-    },
-  },
-  {
-    id: "priya",
-    initials: "PR",
-    name: "Priya Raman",
-    role: "Team lead · Regulated work",
-    context: "Singapore · 12 learners",
-    recordId: "GWG-PR-2026-047",
-    verificationId: "GWG-VC-5B19",
-    baseline: 71,
-    measured: 92,
-    standard: "Regulated work · v3.0",
-    issued: "24 Nov 2026",
-    baselineDate: "08 Nov",
-    practiceDate: "22 Nov",
-    competencies: [
-      { name: "Decision quality", baseline: 3, measured: 4 },
-      { name: "Coaching", baseline: 2, measured: 4 },
-      { name: "Audit readiness", baseline: 3, measured: 4 },
-      { name: "Escalation", baseline: 3, measured: 4 },
-    ],
-    practice: [
-      { title: "Calibration review", meta: "12 Nov · 30 min", state: "done" },
-      { title: "Coaching observation", meta: "18 Nov · 20 min", state: "done" },
-      { title: "Audit walkthrough", meta: "22 Nov · 20 min", state: "review" },
-    ],
-    review: {
-      quote: "Priya's evidence pack cut the audit conversation in half.",
-      reviewer: "M. Weber",
-      reviewerRole: "Quality lead",
-      date: "24 Nov 2026",
-      decision: "Approved · audit ready",
-    },
-  },
-];
-
-export type RouteStep = {
-  id: Phase;
+export type EvidenceStage = {
+  id: EvidenceStageId;
   n: string;
   label: string;
   title: string;
   copy: string;
-  learner: string;
-  manager: string;
-  record: string;
   artifact: string;
+  handoff: string;
 };
 
-export const routeSteps: RouteStep[] = [
+/**
+ * These stages describe the GWG product model. They are not a customer record.
+ * Keep the language tied to the supplied GWG definition: baseline, private
+ * learner profile, personalized path, reinforcement, measured change, dated
+ * scorecard, customer ownership and verification.
+ */
+export const evidenceStages: EvidenceStage[] = [
   {
     id: "baseline",
     n: "01",
     label: "Baseline",
-    title: "Start where the person is.",
-    copy: "A short, work-shaped check. Not a personality quiz, and not a course catalogue.",
-    learner: "Completes a 15-minute work sample in the role.",
-    manager: "Sees the starting point, the gap and the evidence behind it.",
-    record: "A dated baseline, captured before training begins.",
-    artifact: "Artifact / a personal baseline",
+    title: "Record the starting point.",
+    copy:
+      "A work-shaped check captures what the person can do before the route begins. The result becomes the recorded starting point.",
+    artifact: "A recorded baseline",
+    handoff: "The route starts from evidence, not a job title.",
   },
   {
     id: "practice",
     n: "02",
     label: "Practice",
-    title: "Do the difficult part.",
-    copy: "Scenarios, documents and decisions from the actual role. Mistakes stay in the practice record.",
-    learner: "Works through three role tasks, with feedback and a retry.",
-    manager: "Sees where the work breaks down, and what has already been corrected.",
-    record: "Attempts, feedback and a retry history.",
-    artifact: "Artifact / a marked attempt",
+    title: "Build the private profile.",
+    copy:
+      "Role-shaped practice personalizes the path and reinforces recall in the flow of work. The learner profile stays private.",
+    artifact: "Practice evidence and a private profile",
+    handoff: "The manager receives what was attempted, corrected and repeated.",
   },
   {
     id: "review",
     n: "03",
     label: "Review",
     title: "Put a manager in the loop.",
-    copy: "A structured conversation about the evidence. The manager sees a decision, not a completion badge.",
-    learner: "Defends the call and explains the reasoning.",
-    manager: "Signs the review and names the one condition that matters.",
-    record: "A signed review with a named reviewer and date.",
-    artifact: "Artifact / a signed review",
+    copy:
+      "A structured review tests the evidence against a written standard. The reviewer signs a decision, not a completion badge.",
+    artifact: "A signed review",
+    handoff: "The scorecard receives a named reviewer, a standard and a date.",
   },
   {
     id: "proof",
     n: "04",
     label: "Proof",
     title: "Seal what changed.",
-    copy: "A dated scorecard: what was measured, by whom, against which standard. Read-only when it matters.",
-    learner: "Exports the record or shares a verification ID.",
-    manager: "Uses the record in the next capability conversation.",
-    record: "A sealed, verifiable scorecard with provenance.",
-    artifact: "Artifact / a sealed record",
+    copy:
+      "A dated, exportable scorecard records the baseline, the evidence, the standard and the decision. The customer owns the record.",
+    artifact: "A verifiable scorecard",
+    handoff: "A third party can verify validity without seeing private evidence.",
   },
 ];
 
-export type CoachAnswer = {
-  question: string;
-  answer: string;
-  sources: string[];
+export type RoleViewId = "learner" | "manager" | "organization";
+
+export type RoleView = {
+  id: RoleViewId;
+  label: string;
+  title: string;
+  copy: string;
+  sees: string;
+  can: string;
+  owns: string;
 };
 
-export const coachAnswers: CoachAnswer[] = [
+/**
+ * Role descriptions are product design, not customer examples. No names,
+ * scores, counts or dates are attached to them.
+ */
+export const roleViews: RoleView[] = [
   {
-    question: "What counts as evidence?",
-    answer:
-      "Three things: the task, the standard, and the person who saw it. In this sample, that is the handover brief, the escalation call, and R. Patel's review.",
-    sources: ["Sample SOP §4.2", "Practice record / 12 Nov", "Review / 18 Nov"],
+    id: "learner",
+    label: "Learner",
+    title: "A private route, not a public ranking.",
+    copy:
+      "The learner sees the starting point, the next capability and the evidence behind the decision. The route is personal; the record is theirs to share.",
+    sees: "Their baseline, practice evidence and next capability.",
+    can: "Practice, retry, export the record and share a verification ID.",
+    owns: "The record and the choice to share it.",
   },
   {
-    question: "Who signs it off?",
-    answer:
-      "The team lead signs the review. The record is sealed only after the evidence is complete. The learner can export it; a correction creates a new revision.",
-    sources: ["Role policy §2.1", "Manager review / 18 Nov"],
+    id: "manager",
+    label: "Manager",
+    title: "Evidence, not another dashboard.",
+    copy:
+      "The manager sees what the person actually did, where the work broke and what has already been corrected. The decision is tied to a written standard.",
+    sees: "The baseline, practice evidence and the signed standard.",
+    can: "Review, decide and plan the next capability conversation.",
+    owns: "The review decision and the condition that follows it.",
   },
   {
-    question: "What happens after the review?",
-    answer:
-      "The record stays read-only. The next step is a new capability decision, not another completion badge. Maya's next review is in 90 days.",
-    sources: ["Scorecard GWG-MC-2026-041", "Review cycle / 90 days"],
+    id: "organization",
+    label: "Organization",
+    title: "Patterns, not individual exposure.",
+    copy:
+      "Leadership sees aggregate capability and where work is still breaking. Individual evidence stays private; the organization gets the pattern it needs to prioritize.",
+    sees: "Aggregate capability and the roles where work is breaking.",
+    can: "Prioritize roles, investment and the next capability decision.",
+    owns: "The workforce-development decision; not the learner's private evidence.",
+  },
+];
+
+export type ScorecardField = {
+  label: string;
+  detail: string;
+};
+
+/**
+ * Field definitions only. The landing deliberately contains no sample values,
+ * customer names or invented scores.
+ */
+export const scorecardFields: ScorecardField[] = [
+  {
+    label: "Record ID",
+    detail: "A unique identifier for this sealed record.",
+  },
+  {
+    label: "Baseline",
+    detail: "The recorded starting capability, captured before the route.",
+  },
+  {
+    label: "Evidence",
+    detail: "The work samples, attempts and reviews the decision rests on.",
+  },
+  {
+    label: "Standard",
+    detail: "The written role standard the evidence was tested against.",
+  },
+  {
+    label: "Reviewer",
+    detail: "The named manager or assessor who signed the decision.",
+  },
+  {
+    label: "Decision",
+    detail: "The outcome, including any condition that follows it.",
+  },
+  {
+    label: "Issued",
+    detail: "The date the record was sealed and became read-only.",
+  },
+  {
+    label: "Verification ID",
+    detail: "The public reference a third party can check without seeing the evidence.",
+  },
+];
+
+export const buyerQuestions: string[] = [
+  "Did capability change, or did people simply attend?",
+  "Did the change persist after the course ended?",
+  "Can we prove it to someone outside the vendor's dashboard?",
+  "Where is work still breaking, and which capability gap is causing it?",
+];
+
+export type ScopeGroup = {
+  label: string;
+  note: string;
+  items: string[];
+};
+
+export const scopeGroups: ScopeGroup[] = [
+  {
+    label: "Keep your system of record",
+    note: "GWG is not payroll, recruiting or HR.",
+    items: [
+      "Payroll",
+      "Recruiting",
+      "Core HR and benefits administration",
+      "Employee records and lifecycle events",
+      "Organization, position and compensation data",
+    ],
+  },
+  {
+    label: "GWG covers the workforce-development layer",
+    note: "Everything a comprehensive suite does, except payroll, recruiting and HR. It adds the capability record.",
+    items: [
+      "Structured learning, content and role-shaped practice",
+      "Skills and role frameworks",
+      "Compliance and regulated training",
+      "Private learner profile and personalized path",
+      "Reinforcement and recall in the flow of work",
+      "Manager review and capability decisions",
+      "Measurement against the recorded starting point",
+      "Dated, exportable, verifiable scorecards",
+      "Organization-level capability patterns",
+    ],
+  },
+];
+
+export type ComparisonRow = {
+  dimension: string;
+  learning: string;
+  suite: string;
+  gwg: string;
+};
+
+/**
+ * Category-level comparison. Vendor capabilities vary by module, contract and
+ * packaging; this is not a feature audit and does not imply a partnership.
+ */
+export const comparisonRows: ComparisonRow[] = [
+  {
+    dimension: "Breadth of the layer",
+    learning: "Typically content, delivery, compliance and a skills profile.",
+    suite: "Typically learning, skills, compliance, HR, payroll, talent and workflow modules across the employee lifecycle.",
+    gwg: "Everything a comprehensive suite does, except payroll, recruiting and HR; adds the capability record.",
+  },
+  {
+    dimension: "Primary unit",
+    learning: "Typically a course, a content item or a skills profile.",
+    suite: "Typically an employee, an HR transaction or a workflow.",
+    gwg: "A demonstrated capability, tied to a person and a role.",
+  },
+  {
+    dimension: "Starting point",
+    learning: "Typically an assignment, an enrolment or an inferred skills profile.",
+    suite: "Typically job, role and employee data already held by HR.",
+    gwg: "A recorded baseline of what the person can do today.",
+  },
+  {
+    dimension: "What is measured",
+    learning: "Typically completion, engagement, skills and increasingly reported capability impact.",
+    suite: "Typically HR, talent and workflow metrics across the employee lifecycle.",
+    gwg: "Change against the baseline, with the evidence behind it.",
+  },
+  {
+    dimension: "What remains",
+    learning: "Typically a completion record, certificate, skills view or platform-reported impact.",
+    suite: "Typically the employee record and the suite's reporting.",
+    gwg: "A customer-owned, exportable, verifiable scorecard tied to the recorded starting point and the evidence behind the decision.",
+  },
+  {
+    dimension: "Where it fits",
+    learning: "The learning stack.",
+    suite: "The HR and enterprise workflow stack.",
+    gwg: "The workforce-development layer; payroll, recruiting and HR stay put.",
+  },
+];
+
+export type MarketNote = {
+  name: string;
+  what: string;
+  href: string;
+};
+
+/**
+ * Publicly stated vendor capabilities, used only for market context. No logos,
+ * no customer relationship and no endorsement are implied.
+ */
+export const marketNotes: MarketNote[] = [
+  {
+    name: "KnowledgeCity",
+    what:
+      "A learning platform with a 60,000+ video library, LMS, compliance, skills, performance and hiring modules.",
+    href: "https://www.knowledgecity.com/",
+  },
+  {
+    name: "Docebo",
+    what:
+      "A workforce-readiness platform connecting learning, skills intelligence, knowledge and AI agents.",
+    href: "https://www.docebo.com/platform",
+  },
+  {
+    name: "Workday",
+    what:
+      "An HCM suite spanning core HR, payroll, recruiting, learning and Skills Cloud.",
+    href: "https://www.workday.com/en-us/products/human-capital-management/overview.html",
+  },
+  {
+    name: "ServiceNow",
+    what:
+      "Talent Development and HR service delivery, with skills intelligence and manager workflows.",
+    href: "https://www.servicenow.com/products/talent-development.html",
   },
 ];
 
@@ -227,45 +285,46 @@ export type Faq = { question: string; answer: string };
 
 export const faqs: Faq[] = [
   {
+    question: "What is GWG?",
+    answer:
+      "GWG is workforce development infrastructure. It measures a person's starting capability, builds a private learner profile, personalizes the path, reinforces recall in the flow of work, measures the change against the recorded starting point, and produces a dated scorecard the customer owns and can verify.",
+  },
+  {
     question: "Is GWG an LMS?",
     answer:
-      "GWG is a workforce development platform. It can hold structured learning, but the unit of record is demonstrated capability: a baseline, practice, a manager review and dated evidence. A course completion is one input, not the outcome.",
+      "GWG is workforce development infrastructure. It can hold structured learning, but a course completion is an input, not the outcome. The unit of record is demonstrated capability: a baseline, practice evidence, a manager review and a dated scorecard.",
+  },
+  {
+    question: "Does GWG replace Workday, ServiceNow, Docebo or KnowledgeCity?",
+    answer:
+      "No. GWG does everything a comprehensive suite does, except payroll, recruiting and HR. It adds the capability record. Payroll, recruiting and HR remain the customer's system of record. Learning platforms and enterprise suites can sit alongside GWG; the capability record is the differentiator.",
   },
   {
     question: "Can we use our existing content?",
     answer:
-      "Yes. Existing material can sit inside a route. The route adds the starting check, the role-shaped practice, the manager conversation and the record that follows. You do not have to rebuild a catalogue to start.",
+      "Yes. Existing material can sit inside a route. The route adds the starting check, the role-shaped practice, the manager conversation and the record that follows. You do not have to rebuild a catalog to start.",
   },
   {
     question: "How is a scorecard verified?",
     answer:
-      "Each sealed record carries a Verification ID. A third party can confirm that the record is valid and current without seeing the learner's private evidence. The sample ID on this page is GWG-VC-8F2A.",
+      "A sealed record can carry a Verification ID. A third party can confirm that the record is valid and current without seeing the learner's private evidence. The public result confirms validity, standard, issue date and current status, not the underlying evidence.",
   },
   {
-    question: "How do you know behavior changed?",
+    question: "How do you know capability changed?",
     answer:
-      "A survey can tell you whether people believe it changed. A record can show what changed. GWG combines a baseline, practice evidence, a manager review and a sealed scorecard. Perceptyx's 2026 report found 73% of employees say learning leads to lasting behavior change (74% in North America, 71% in Europe). That is a useful signal; it is not the same as evidence.",
+      "The record compares measured capability with the baseline recorded before the route began. It keeps the practice evidence and the manager's decision, so the change can be examined rather than inferred from attendance or a satisfaction score.",
   },
   {
-    question: "What does a pilot include?",
+    question: "Are the companies named on this page customers?",
     answer:
-      "One team, one role family, ninety days, a manager cohort and sealed evidence at the end. The planner on this page gives an illustrative shape; the actual scope is agreed with your team.",
+      "No. Docebo, Workday, ServiceNow and KnowledgeCity are named only for market context. GWG does not claim them as customers or partners. The capabilities described here are publicly stated by each vendor and vary by module and contract. No vendor logos are displayed.",
   },
   {
-    question: "Is the demo using real data?",
+    question: "What is the sample workspace?",
     answer:
-      "No. Every person, score, date and record on this page is illustrative. The public demo does not connect to a customer system, and it does not contain customer data.",
+      "The interactive sample is an illustrative logistics walkthrough with invented records. It is clearly labelled, is not a customer system and does not contain customer data. It exists to show the interaction model, not to prove an outcome.",
   },
 ];
-
-export const pilotRoles = [
-  "Customer operations",
-  "Field operations",
-  "Regulated work",
-  "Leadership",
-] as const;
-
-export type PilotRole = (typeof pilotRoles)[number];
 
 export const sources = [
   {
@@ -280,6 +339,20 @@ export const sources = [
     label: "Perceptyx, 2026 State of Learning & Development",
     href: "https://go.perceptyx.com/state-of-learning-and-development-2026-web-report",
   },
+  {
+    label: "KnowledgeCity, platform overview",
+    href: "https://www.knowledgecity.com/",
+  },
+  {
+    label: "Docebo, platform overview",
+    href: "https://www.docebo.com/platform",
+  },
+  {
+    label: "Workday, HCM overview",
+    href: "https://www.workday.com/en-us/products/human-capital-management/overview.html",
+  },
+  {
+    label: "ServiceNow, Talent Development",
+    href: "https://www.servicenow.com/products/talent-development.html",
+  },
 ];
-
-export const levelLabels: string[] = ["", "Aware", "Assisted", "Applied", "Independent"];

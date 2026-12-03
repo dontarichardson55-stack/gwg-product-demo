@@ -93,7 +93,7 @@ function DemoApp() {
                 <DemoNotice
                   eyebrow="Catalog"
                   title="The program catalog is part of a signed-in workspace."
-                  body="Onboarding, training and continuous-learning programs are scoped to an organization. The demo cannot show a real catalog, but the guest walkthrough includes illustrative air, ocean, road and rail programs framed around Fracht Group."
+                  body="Onboarding, training and continuous-learning programs are scoped to an organization. The demo cannot show a real catalog, but the guest walkthrough includes an illustrative logistics sample. It is not a customer catalog or a customer relationship."
                 />
               }
             />

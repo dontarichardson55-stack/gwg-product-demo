@@ -10,7 +10,7 @@ import "../gwg-landing.css";
  * the landing page (which made the buttons look broken), each one lands here:
  * a real page that says what the surface is and where the visitor can go
  * instead. The page uses the public capability-record system rather than the
- * Fracht sample shell, so following a notice CTA does not leave the new design.
+ * logistics sample shell, so following a notice CTA does not leave the new design.
  */
 export default function DemoNotice({
   eyebrow,
