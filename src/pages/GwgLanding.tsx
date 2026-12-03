@@ -270,7 +270,7 @@ function RecordCard() {
             <div className="gwl-record__panel-head">
               <span className="gwl-label">Practice / {person.practiceDate}</span>
               <span className="gwl-record__tag">
-                {practiceDone} of {practiceTotal} complete
+                {practiceDone}/{practiceTotal} practice complete
               </span>
             </div>
             <p className="gwl-record__panel-title">The difficult part, recorded.</p>
@@ -509,7 +509,7 @@ function ViewPanel() {
               <h3>Maya Chen</h3>
               <p>Customer operations · Basel</p>
             </div>
-            <span className="gwl-view__chip">6 of 8 tasks</span>
+            <span className="gwl-view__chip">6 of 8 weekly tasks</span>
           </div>
 
           <div className="gwl-view__stats">
@@ -611,7 +611,7 @@ function ViewPanel() {
               <tbody>
                 <tr className="is-focus">
                   <td>Maya Chen</td>
-                  <td>6/8 tasks</td>
+                  <td>6/8 weekly tasks</td>
                   <td>Review Thu</td>
                   <td>
                     <span className="gwl-state is-ready">Ready</span>
@@ -1345,8 +1345,10 @@ export default function GwgLanding() {
                 One record. Three useful views.
               </h2>
               <p>
-                A record is only useful if the people around it can act. GWG
-                keeps one source of truth and changes the view, not the truth.
+                A record is only useful if the people around it can act. This is
+                Maya Chen&apos;s record, seen by the learner, her manager and
+                leadership. GWG keeps one source of truth and changes the view,
+                not the truth.
               </p>
               <ul className="gwl-views__list">
                 <li>
