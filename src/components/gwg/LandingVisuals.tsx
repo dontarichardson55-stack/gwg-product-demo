@@ -1989,6 +1989,7 @@ function FormatPreview({ id }: { id: CurriculumFormat["id"] }) {
 
 /** The Classroom: turn a company source into video, text, audio, drills and projects. */
 export function CurriculumVisual({ formats, compact = false }: { formats: CurriculumFormat[]; compact?: boolean }) {
+  const [active, setActive] = useState<CurriculumFormat["id"]>("video");
   if (compact)
     return (
       <MiniFlow
@@ -1996,7 +1997,6 @@ export function CurriculumVisual({ formats, compact = false }: { formats: Curric
         items={["Drop your procedure", "Draft lesson", "Expert review", "Publish"]}
       />
     );
-  const [active, setActive] = useState<CurriculumFormat["id"]>("video");
   const current = formats.find((format) => format.id === active) ?? formats[0];
   if (!current) return null;
 
