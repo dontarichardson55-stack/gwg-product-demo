@@ -6,14 +6,11 @@ import GwgLanding from "./pages/GwgLanding";
 import "./demo.css";
 
 const DemoNotice = lazy(() => import("./pages/DemoNotice"));
-const DesignStudy = lazy(() =>
-  import("./pages/DesignStudy").then((module) => ({ default: module.default })),
-);
 const ClassroomStudy = lazy(() =>
-  import("./pages/DesignStudy").then((module) => ({ default: module.ClassroomStudy })),
+  import("./pages/Studies").then((module) => ({ default: module.ClassroomStudy })),
 );
 const StudioStudy = lazy(() =>
-  import("./pages/DesignStudy").then((module) => ({ default: module.StudioStudy })),
+  import("./pages/Studies").then((module) => ({ default: module.StudioStudy })),
 );
 
 function DemoLoading() {
@@ -58,7 +55,7 @@ function PublicStudio() {
  * Public demo shell.
  *
  * The landing page's links go to real destinations instead of looping back to
- * itself: the guest walkthrough is fully built here, and the surfaces that need
+ * itself: the sample workspace is fully built here, and the surfaces that need
  * a signed-in workspace land on a page that explains why they are not part of
  * the static demo.
  */
@@ -73,7 +70,6 @@ function DemoApp() {
         <Suspense fallback={<DemoLoading />}>
           <Routes>
             <Route path="/" element={<GwgLanding />} />
-            <Route path="/design" element={<DesignStudy />} />
             <Route path="/guest" element={<PublicClassroom />} />
             <Route path="/walkthrough" element={<PublicStudio />} />
             <Route
@@ -82,7 +78,7 @@ function DemoApp() {
                 <DemoNotice
                   eyebrow="Sign in"
                   title="Sign-in is not available in this demo."
-                  body="This public demo does not include accounts or sign-in, and it never shows customer records. The guest walkthrough is the interactive part of the demo. A guided walkthrough with our team covers setup, the learner experience, and the evidence your organization needs."
+                  body="This public demo does not include accounts or sign-in, and it never shows customer records. The sample workspace is the interactive part of the demo, including the learning engine and the work tools. A guided walkthrough with our team covers setup, the learner experience, approved automation and the records your organization needs."
                 />
               }
             />
@@ -92,8 +88,8 @@ function DemoApp() {
               element={
                 <DemoNotice
                   eyebrow="Catalog"
-                  title="The program catalog is part of a signed-in workspace."
-                  body="Onboarding, training and continuous-learning programs are scoped to an organization. The demo cannot show a real catalog, but the guest walkthrough includes an illustrative logistics sample. It is not a customer catalog or a customer relationship."
+                  title="The catalog and work tools live in a signed-in workspace."
+                  body="Fixed-start paths, authors, written-standard drafts and approved helpers belong to each company. The demo cannot show a real catalog or live connection, but the sample workspace includes an illustrative Fracht Group view with invented records. It is not a customer catalog or a customer relationship."
                 />
               }
             />
@@ -103,7 +99,7 @@ function DemoApp() {
                 <DemoNotice
                   eyebrow="Credentials"
                   title="Credential verification needs a live record."
-                  body="Verifying a credential means checking a sealed scorecard against a live workspace. The demo carries sample scorecards only, so there is nothing here to verify."
+                  body="Verifying a credential means checking a signed scorecard from a named reviewer against a live workspace. The demo carries sample scorecards only, so there is nothing here to verify."
                 />
               }
             />
@@ -113,7 +109,7 @@ function DemoApp() {
                 <DemoNotice
                   eyebrow="Page not found"
                   title="That page is not part of this demo."
-                  body="This public demo includes the landing page and the guest walkthrough. Anything else belongs to the signed-in platform."
+                  body="This public demo includes the landing page and the sample Fracht Group workspace, with its learning engine and work tools. Anything else belongs to the signed-in platform."
                 />
               }
             />

@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Public GWG demo — capability-record landing page, Fracht classroom, studio and notice routes. Static and illustrative; no auth, backend or customer data.",
+  "description": "Public GWG demo — shortened capability landing page, D1 demo request, Fracht classroom, studio and notice routes. Illustrative; no accounts or customer data.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

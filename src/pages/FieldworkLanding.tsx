@@ -66,9 +66,9 @@ const routeSteps = [
 const valueCards = [
   {
     num: "01 / Fit",
-    title: "Built for your workforce",
-    body: "Connect development to the responsibilities, standards and performance your organisation is accountable for.",
-    artifact: "Outcome / role-based paths",
+    title: "Built around the learner",
+    body: "Start from what each person can do and how they learn best — not from a fixed sequence of modules.",
+    artifact: "Outcome / a personal route",
   },
   {
     num: "02 / Transfer",
@@ -107,8 +107,8 @@ export function LandingStudy({ onScreen }: { onScreen: (next: Screen) => void })
           <Link to="/guest" className="fw-textlink">
             See the demo <ArrowUpRight />
           </Link>
-          <a href="#pilot" className="fw-button">
-            Start a pilot <ArrowRight />
+          <a href="#deployment" className="fw-button">
+            Start a deployment <ArrowRight />
           </a>
         </div>
       </header>
@@ -117,16 +117,17 @@ export function LandingStudy({ onScreen }: { onScreen: (next: Screen) => void })
         <section className="fw-shell fw-hero">
           <div className="fw-hero__grid">
             <div className="fw-hero__copy">
-              <p className="fw-kicker">Workforce development infrastructure / for every organisation</p>
+              <p className="fw-kicker">Workforce development infrastructure / for every organization</p>
               <h1>
                 Learning that fits.
                 <br />
                 <em>Progress</em> you can prove.
               </h1>
               <p className="fw-hero__lead">
-                GWG gives every person a <strong>path that fits their role</strong>, their
-                starting point and the way they work — from onboarding through role-based
-                training and continuous learning, with dated evidence of what changed.
+                GWG starts with the learner: a <strong>path that fits their role</strong>,
+                their starting point and the way they learn best — from onboarding through
+                role-based training and continuous learning, with dated evidence of what
+                changed.
               </p>
               <div className="fw-hero__actions">
                 <button
@@ -148,7 +149,7 @@ export function LandingStudy({ onScreen }: { onScreen: (next: Screen) => void })
                   <b>01</b> learner record
                 </span>
                 <span>
-                  <b>4–6</b> week pilot
+                  <b>01</b> role family
                 </span>
                 <span>Measure · Prove · Improve</span>
               </div>
@@ -158,14 +159,14 @@ export function LandingStudy({ onScreen }: { onScreen: (next: Screen) => void })
               <article className="fw-docket" aria-label="Illustrative learner record">
                 <div className="fw-docket__head">
                   <div>
-                    <span className="fw-mono">Learner record / GWG-2041</span>
+                    <span className="fw-mono">Learner record / DEMO-2041</span>
                     <b>Operations · multi-site team</b>
                   </div>
                   <div className="fw-seal">
                     <span>
                       GWG
                       <br />
-                      verified
+                      record
                     </span>
                     <b>82</b>
                   </div>
@@ -218,7 +219,7 @@ export function LandingStudy({ onScreen }: { onScreen: (next: Screen) => void })
 
                 <div className="fw-docket__foot">
                   <span>
-                    GWG-SC-001
+                    DEMO-SC-001
                     <br />
                     18 Nov 2026
                   </span>
@@ -343,8 +344,9 @@ export function LandingStudy({ onScreen }: { onScreen: (next: Screen) => void })
                 <em>Focused on progress.</em>
               </h2>
               <p className="fw-section__note">
-                For any organisation that needs to onboard, train, keep learning and prove
-                it — without another disconnected reporting process.
+                Most platforms break the SOP into tools and walk every learner down one
+                linear path. GWG starts with the person, uses today's technology to
+                expand what they can do, and shapes the route around how they learn.
               </p>
             </div>
             <div className="fw-route-grid">
@@ -369,8 +371,9 @@ export function LandingStudy({ onScreen }: { onScreen: (next: Screen) => void })
               </h2>
               <p className="fw-room__copy">
                 The classroom is a working room, not a video call with slides. A route
-                holds the session. A briefing sets the decision. Ori sits beside the
-                learner with the source open.
+                holds the session. A briefing sets the decision. Four cases — air, ocean,
+                road and rail — each run end to end. Ori sits beside the learner with the
+                source open.
               </p>
               <button
                 className="fw-room__cta"
@@ -389,7 +392,7 @@ export function LandingStudy({ onScreen }: { onScreen: (next: Screen) => void })
               <div className="fw-room-frame__body">
                 <div className="fw-room-frame__kicker">
                   <span>Worked example / customer escalation</span>
-                  <span>Briefing · 5 min</span>
+                  <span>Session · 5 min</span>
                 </div>
                 <h3>
                   The judgement
@@ -443,15 +446,15 @@ export function LandingStudy({ onScreen }: { onScreen: (next: Screen) => void })
                 only if someone can defend it, so GWG records the standard, the task and
                 the person who signed it off — then seals it, ready to review and export.
               </p>
-              <a href="#pilot" className="fw-proof__link">
-                See how a pilot starts <ArrowUpRight />
+              <a href="#deployment" className="fw-proof__link">
+                See how a deployment starts <ArrowUpRight />
               </a>
             </div>
 
             <div className="fw-score">
               <div className="fw-score__head">
                 <div>
-                  <span className="fw-mono">Sealed scorecard / GWG-SC-001</span>
+                  <span className="fw-mono">Sealed scorecard / DEMO-SC-001</span>
                   <h3>
                     Role readiness
                     <br />
@@ -462,7 +465,7 @@ export function LandingStudy({ onScreen }: { onScreen: (next: Screen) => void })
                   <span>
                     GWG
                     <br />
-                    verified
+                    record
                   </span>
                   <b>82</b>
                 </div>
@@ -501,7 +504,7 @@ export function LandingStudy({ onScreen }: { onScreen: (next: Screen) => void })
           </div>
         </section>
 
-        <section className="fw-close" id="pilot">
+        <section className="fw-close" id="deployment">
           <div className="fw-shell fw-close__inner">
             <div>
               <p className="fw-section__label">07 / Start small</p>
@@ -513,9 +516,8 @@ export function LandingStudy({ onScreen }: { onScreen: (next: Screen) => void })
             </div>
             <div className="fw-close__side">
               <p>
-                Three role families. Four to six weeks — about two months. One
-                manager cohort. A proof that can survive your next audit
-                conversation — before you move the whole organisation.
+                One role family. One manager cohort. One standard the record
+                can prove — before you move the whole organization.
               </p>
               <button
                 className="fw-button"
@@ -548,9 +550,9 @@ export function LandingStudy({ onScreen }: { onScreen: (next: Screen) => void })
             </div>
             <div className="fw-footer__col">
               <span className="fw-mono">See it</span>
-              <Link to="/guest">Guest walkthrough</Link>
+              <Link to="/guest">Sample classroom</Link>
               <Link to="/walkthrough">Full walkthrough</Link>
-              <a href="#pilot">Start a pilot</a>
+              <a href="#deployment">Start a deployment</a>
             </div>
             <div className="fw-footer__col">
               <span className="fw-mono">For every workforce</span>

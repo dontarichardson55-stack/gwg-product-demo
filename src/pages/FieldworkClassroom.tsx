@@ -1,32 +1,231 @@
-import { useState } from "react";
-import { Link } from "react-router";
+import { useEffect, useRef, useState } from "react";
+import { Link, useSearchParams } from "react-router";
 import { ArrowRight, Check, Download, X } from "lucide-react";
 import { Brand } from "./FieldworkBrand";
-import { OriChat } from "./FieldworkOri";
+import { ClassroomMedia } from "./FieldworkMedia";
+import { OriChat, type LearningStyle } from "./FieldworkOri";
+import {
+  FIELDWORK_CASES,
+  findFieldworkCase,
+  type FieldworkCase,
+} from "../data/fieldworkCases";
 
 type Stage = "briefing" | "drill" | "checkpoint" | "seal";
 
 const stages: { id: Stage; n: string; label: string; meta: string }[] = [
-  { id: "briefing", n: "01", label: "Briefing", meta: "5 min" },
-  { id: "drill", n: "02", label: "Drill", meta: "15 min" },
-  { id: "checkpoint", n: "03", label: "Checkpoint", meta: "10 min" },
-  { id: "seal", n: "04", label: "Seal", meta: "5 min" },
+  { id: "briefing", n: "01", label: "Briefing", meta: "1 min" },
+  { id: "drill", n: "02", label: "Drill", meta: "2 min" },
+  { id: "checkpoint", n: "03", label: "Review", meta: "1 min" },
+  { id: "seal", n: "04", label: "Sign", meta: "1 min" },
 ];
 
-const practiceItems = [
-  { id: "un", title: "UN number verified", meta: "Shipper declaration · line 04" },
-  { id: "sds", title: "Safety data sheet on file", meta: "Current revision · 2026" },
-  { id: "pack", title: "Packing instruction matched", meta: "PI 965 · lithium ion" },
-  { id: "weight", title: "Gross weight within limit", meta: "100 kg – 100 t · charter" },
-  { id: "accept", title: "Acceptance checklist signed", meta: "DG desk · two-person rule" },
-  { id: "decl", title: "Shipper declaration complete", meta: "Signature and date present" },
+type CaseProgress = { approved: boolean; result: number | null; style: LearningStyle };
+const EMPTY_PROGRESS: CaseProgress = { approved: false, result: null, style: "example" };
+
+const styleOptions: { id: LearningStyle; label: string }[] = [
+  { id: "example", label: "Worked example" },
+  { id: "short", label: "Short answer" },
+  { id: "source", label: "Full source" },
 ];
 
-const stopConditions = new Set(["un", "decl"]);
+function firstNameInitial(name: string) {
+  const parts = name.trim().split(/\s+/);
+  if (parts.length < 2) return name;
+  return `${parts[0][0]}. ${parts.slice(1).join(" ")}`;
+}
 
-function BriefingPanel({ onDrill }: { onDrill: () => void }) {
+function CaseLibrary({
+  activeId,
+  onSelect,
+  caseProgress,
+}: {
+  activeId: string;
+  onSelect: (id: string) => void;
+  caseProgress: Record<string, CaseProgress>;
+}) {
+  const active = findFieldworkCase(activeId);
+  const stripRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const strip = stripRef.current;
+    if (!strip) return;
+    const selected = strip.querySelector<HTMLElement>(".fw-library__card--on");
+    if (!selected || strip.scrollWidth <= strip.clientWidth) return;
+    const stripBox = strip.getBoundingClientRect();
+    const selectedBox = selected.getBoundingClientRect();
+    strip.scrollTo({
+      left:
+        strip.scrollLeft +
+        selectedBox.left -
+        stripBox.left -
+        (stripBox.width - selectedBox.width) / 2,
+      behavior: "smooth",
+    });
+  }, [activeId]);
+  return (
+    <section className="fw-library" id="cases" aria-labelledby="fw-library-title">
+      <div className="fw-library__head">
+        <span className="fw-mono" id="fw-library-title">
+          Case library / {String(FIELDWORK_CASES.length).padStart(2, "0")} ·{" "}
+          {FIELDWORK_CASES.reduce((count, entry) => count + entry.decisions.length, 0)}{" "}
+          decisions
+        </span>
+        <p>
+          <b>Presenter cue</b> {active.cue}
+        </p>
+      </div>
+      <div
+        className="fw-library__grid"
+        role="group"
+        aria-label="Choose a classroom case"
+        ref={stripRef}
+      >
+        {FIELDWORK_CASES.map((entry) => {
+          const saved = caseProgress[entry.id];
+          const state = saved?.approved
+            ? "sealed"
+            : saved?.result === entry.decisions.length
+              ? "ready"
+              : saved?.result != null
+                ? "retry"
+                : "open";
+          const stateLabel =
+            state === "sealed"
+              ? "Signed"
+              : state === "ready"
+                ? "Drill 2/2"
+                : state === "retry"
+                  ? `Retry ${saved?.result}/2`
+                  : "Open";
+          return (
+          <button
+            className={`fw-library__card${
+              entry.id === activeId ? " fw-library__card--on" : ""
+            }`}
+            key={entry.id}
+            type="button"
+            aria-pressed={entry.id === activeId}
+            onClick={() => onSelect(entry.id)}
+          >
+            <span className="fw-library__top">
+              <span className="fw-library__mode">
+                {entry.n} / {entry.mode}
+              </span>
+              <span className={`fw-library__state fw-library__state--${state}`}>
+                {stateLabel}
+              </span>
+            </span>
+            <b>{entry.title}</b>
+            <span className="fw-library__desk">{entry.desk}</span>
+            <small>{entry.tagline}</small>
+            <em>
+              {entry.decisions.length} decisions · {entry.standard}
+            </em>
+          </button>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+function LearnerRoute({
+  style,
+  onStyle,
+  next,
+  caseFile,
+  onNextCase,
+}: {
+  style: LearningStyle;
+  onStyle: (next: LearningStyle) => void;
+  next: string;
+  caseFile: FieldworkCase;
+  onNextCase?: () => void;
+}) {
+  return (
+    <div className="fw-routecard">
+      <span className="fw-mono">Your plan / personal</span>
+      <div className="fw-routecard__who">
+        <b>{caseFile.learner.name}</b>
+        <span>{caseFile.learner.route}</span>
+      </div>
+      <span className="fw-routecard__style-label">Preferred format</span>
+      <div
+        className="fw-routecard__style"
+        role="group"
+        aria-label="How the learner prefers to learn"
+      >
+        {styleOptions.map((option) => (
+          <button
+            key={option.id}
+            type="button"
+            aria-pressed={style === option.id}
+            onClick={() => onStyle(option.id)}
+          >
+            {option.label}
+          </button>
+        ))}
+      </div>
+      <dl>
+        <div>
+          <dt>Baseline</dt>
+          <dd>{caseFile.seal.baseline} / aware</dd>
+        </div>
+        <div>
+          <dt>Next step</dt>
+          <dd>
+            {onNextCase ? (
+              <button className="fw-routecard__next" type="button" onClick={onNextCase}>
+                {next} <ArrowRight />
+              </button>
+            ) : (
+              next
+            )}
+          </dd>
+        </div>
+      </dl>
+      <p>The start is fixed. Ori answers in the form you chose, and private practice shapes the plan; the evidence does not change. A named reviewer signs.</p>
+    </div>
+  );
+}
+
+function CasePacket({ caseFile }: { caseFile: FieldworkCase }) {
+  return (
+    <section className="fw-media fw-packet" aria-labelledby="fw-packet-title">
+      <div className="fw-media__head">
+        <span className="fw-mono">
+          Document packet / {String(caseFile.packet.length).padStart(2, "0")}
+        </span>
+        <h3 id="fw-packet-title">The paper in front of you.</h3>
+        <p>{caseFile.packetNote}</p>
+      </div>
+      {caseFile.packet.map((doc) => (
+        <div
+          className={`fw-media__card fw-packet__doc${
+            doc.tone ? ` fw-packet__doc--${doc.tone}` : ""
+          }`}
+          key={doc.label}
+        >
+          <div className="fw-media__label">{doc.kind}</div>
+          <b>{doc.label}</b>
+          <span>{doc.meta}</span>
+          <em>{doc.state}</em>
+        </div>
+      ))}
+    </section>
+  );
+}
+
+function BriefingPanel({
+  caseFile,
+  onDrill,
+}: {
+  caseFile: FieldworkCase;
+  onDrill: () => void;
+}) {
   const [marked, setMarked] = useState<Set<string>>(new Set());
   const [checked, setChecked] = useState(false);
+  const { practice } = caseFile;
 
   const toggleMark = (id: string) => {
     setMarked((previous) => {
@@ -39,13 +238,15 @@ function BriefingPanel({ onDrill }: { onDrill: () => void }) {
   };
 
   const correct =
-    marked.size === stopConditions.size &&
-    [...marked].every((id) => stopConditions.has(id));
+    marked.size === practice.keys.length &&
+    [...marked].every((id) => practice.keys.includes(id));
 
   return (
     <>
       <div className="fw-briefing__top">
-        <span className="fw-mono">FRA / IAH · FRT-AIR-DG-014</span>
+        <span className="fw-mono">
+          {caseFile.route.from} / {caseFile.route.to} · {caseFile.code}
+        </span>
         <div className="fw-slide-count">
           <b>05</b>
           <span>min briefing</span>
@@ -54,51 +255,81 @@ function BriefingPanel({ onDrill }: { onDrill: () => void }) {
 
       <div className="fw-briefing__title">
         <h2>
-          The 24-month
+          {caseFile.headline[0]}
           <br />
-          <em>clock.</em>
+          <em>{caseFile.headline[1]}</em>
         </h2>
-        <p>
-          Recurrent training is due within 24 months. Records are kept for 36. The
-          difference is where most desks lose the thread.
-        </p>
+        <p>{caseFile.summary}</p>
       </div>
+
+      <p className="fw-briefing__note">
+        Illustrative example · invented records · not a Fracht-controlled
+        procedure.
+      </p>
 
       <div className="fw-route-visual">
         <div className="fw-route-visual__top">
-          <span>Worked example / air export</span>
-          <b>DG acceptance</b>
+          <span>{caseFile.routeMode}</span>
+          <b>{caseFile.title}</b>
         </div>
         <div className="fw-route-diagram">
-          <span className="fw-route-point">FRA</span>
+          <span className="fw-route-point">{caseFile.route.from}</span>
           <span className="fw-route-track" />
-          <span className="fw-route-point fw-route-point--empty">IAH</span>
+          <span className="fw-route-point fw-route-point--empty">{caseFile.route.to}</span>
         </div>
         <div className="fw-route-names">
-          <span>Frankfurt / origin</span>
-          <span>Houston / destination</span>
+          <span>{caseFile.route.fromLabel}</span>
+          <span>{caseFile.route.toLabel}</span>
         </div>
         <div className="fw-route-visual__foot">
-          <span>
-            Charter <b>100 kg – 100 t</b>
-          </span>
-          <span>
-            UN <b>3480</b>
-          </span>
-          <span>
-            Class <b>9</b>
-          </span>
-          <span>
-            Packing <b>PI 965</b>
-          </span>
+          {caseFile.route.facts.map((fact) => (
+            <span key={fact.label}>
+              {fact.label} <b>{fact.value}</b>
+            </span>
+          ))}
         </div>
       </div>
 
+      <div className="fw-casefile" aria-label="Four pressures">
+        <div className="fw-casefile__head">
+          <span className="fw-mono">
+            Four pressures / {String(caseFile.exception.length).padStart(2, "0")}
+          </span>
+          <b>One decision, four pressures</b>
+        </div>
+        <div className="fw-casefile__grid">
+          {caseFile.exception.map((flag, index) => (
+            <div
+              className={`fw-casefile__item${
+                flag.tone ? ` fw-casefile__item--${flag.tone}` : ""
+              }`}
+              key={flag.label}
+            >
+              <b>
+                <span className="fw-casefile__n">
+                  {String(index + 1).padStart(2, "0")}
+                </span>{" "}
+                {flag.label}
+              </b>
+              <span className="fw-casefile__state">{flag.state}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {caseFile.media === "audio" ? (
+        <ClassroomMedia />
+      ) : (
+        <CasePacket caseFile={caseFile} />
+      )}
+
       <div className="fw-practice">
         <div className="fw-practice__head">
-          <h3>Mark the two stop conditions.</h3>
+          <h3>{practice.prompt}</h3>
           <div className="fw-practice__count">
-            <b>{marked.size} / 6</b>
+            <b>
+              {marked.size} / {practice.items.length}
+            </b>
             <span>marked</span>
             <button
               className="fw-practice__clear"
@@ -114,11 +345,13 @@ function BriefingPanel({ onDrill }: { onDrill: () => void }) {
           </div>
         </div>
         <div className="fw-practice__grid">
-          {practiceItems.map((item) => {
+          {practice.items.map((item) => {
             const isMarked = marked.has(item.id);
             return (
               <button
-                className={`fw-practice__item${isMarked ? " fw-practice__item--on" : ""}`}
+                className={`fw-practice__item${
+                  isMarked ? " fw-practice__item--on" : ""
+                }`}
                 key={item.id}
                 type="button"
                 aria-pressed={isMarked}
@@ -151,12 +384,10 @@ function BriefingPanel({ onDrill }: { onDrill: () => void }) {
               }`}
               role="status"
             >
-              {correct
-                ? "Correct. An unverified UN number and an incomplete declaration both stop the acceptance."
-                : "Not quite. The two stop conditions are the unverified UN number and the incomplete shipper declaration."}
+              {correct ? practice.ok : practice.review}
             </span>
           ) : (
-            <span className="fw-practice__note">Click to mark / quick check, not the drill</span>
+            <span className="fw-practice__note">{practice.note}</span>
           )}
         </div>
         <div className="fw-practice__actions">
@@ -170,89 +401,41 @@ function BriefingPanel({ onDrill }: { onDrill: () => void }) {
   );
 }
 
-const drillScenarios = [
-  {
-    id: "declaration",
-    tag: "Decision 01 / declaration",
-    title: "The declaration is unsigned.",
-    detail:
-      "UN 3480 is verified. The SDS is current. The shipper declaration has no signature. The flight is in two hours.",
-    options: [
-      {
-        id: "accept",
-        label: "Accept and note the omission",
-        detail: "The desk can chase the signature after uplift.",
-        correct: false,
-      },
-      {
-        id: "stop",
-        label: "Stop the acceptance",
-        detail: "Return the declaration to the shipper.",
-        correct: true,
-      },
-      {
-        id: "verify",
-        label: "Accept if the UN number is verified",
-        detail: "A second check covers the missing signature.",
-        correct: false,
-      },
-    ],
-    explanation:
-      "An incomplete shipper declaration is a stop condition. A note does not make an unsigned declaration acceptable.",
-    source: "SOP §4.2 · IATA DGR 1.5",
-  },
-  {
-    id: "mismatch",
-    tag: "Decision 02 / packing",
-    title: "The SDS does not match the declaration.",
-    detail:
-      "The declaration lists UN 3480, Class 9, PI 965. The SDS lists UN 3481. The packing instruction otherwise matches.",
-    options: [
-      {
-        id: "accept",
-        label: "Accept — both are Class 9",
-        detail: "The difference is only the UN number.",
-        correct: false,
-      },
-      {
-        id: "stop",
-        label: "Stop and query the shipper",
-        detail: "The declaration and SDS must describe the same goods.",
-        correct: true,
-      },
-      {
-        id: "change",
-        label: "Change the SDS to UN 3480",
-        detail: "The desk can align the records itself.",
-        correct: false,
-      },
-    ],
-    explanation:
-      "The declaration and SDS must agree. A mismatch is a stop condition, not a desk correction. Return it to the shipper for a corrected declaration and SDS.",
-    source: "SOP §4.2 · IATA DGR 1.5 · PI 965",
-  },
-];
-
-function DrillPanel({ onCheckpoint }: { onCheckpoint: () => void }) {
+function DrillPanel({
+  caseFile,
+  onResult,
+  onCheckpoint,
+  sealed,
+}: {
+  caseFile: FieldworkCase;
+  onResult: (result: number | null) => void;
+  onCheckpoint: () => void;
+  sealed: boolean;
+}) {
+  const scenarios = caseFile.decisions;
   const [step, setStep] = useState(0);
   const [pick, setPick] = useState<string | null>(null);
   const [score, setScore] = useState(0);
   const [done, setDone] = useState(false);
-  const scenario = drillScenarios[step];
+  const scenario = scenarios[step];
   const selected = scenario.options.find((option) => option.id === pick);
 
   const choose = (option: (typeof scenario.options)[number]) => {
-    if (pick) return;
+    if (pick !== null) return;
+    // A first pick starts a new attempt and clears any earlier unapproved drill
+    // result, so the checkpoint cannot stay open on a stale 2/2.
+    if (step === 0) onResult(null);
     setPick(option.id);
     if (option.correct) setScore((value) => value + 1);
   };
 
   const next = () => {
-    if (step + 1 < drillScenarios.length) {
+    if (step + 1 < scenarios.length) {
       setStep((value) => value + 1);
       setPick(null);
     } else {
       setDone(true);
+      onResult(score);
     }
   };
 
@@ -261,27 +444,55 @@ function DrillPanel({ onCheckpoint }: { onCheckpoint: () => void }) {
     setPick(null);
     setScore(0);
     setDone(false);
+    onResult(null);
   };
 
   if (done) {
     return (
-      <div className="fw-drill fw-drill--done">
-        <span className="fw-kicker">Drill complete / 02 decisions</span>
+      <div className={`fw-drill fw-drill--done${sealed ? " fw-drill--replay" : ""}`}>
+        <span className="fw-kicker">
+          {sealed
+            ? "Practice replay / record unchanged"
+            : `Drill complete / ${String(scenarios.length).padStart(2, "0")} decisions`}
+        </span>
         <h2>
-          {score} of {drillScenarios.length} <em>clean decisions.</em>
+          {score} of {scenarios.length} <em>clean decisions.</em>
         </h2>
         <p>
-          {score === drillScenarios.length
-            ? "The stop conditions held. The evidence is ready for the checkpoint."
-            : "Review the stop conditions before the checkpoint. A note cannot replace a missing declaration."}
+          {sealed
+            ? "This replay does not touch the signed record. The 2/2, the review approval and the signature still stand."
+            : score === scenarios.length
+              ? "Both decisions held. The evidence is ready for the review."
+              : "Review both decisions. A correction still has to be made before the record can be signed."}
         </p>
         <div className="fw-drill__actions">
-          <button className="fw-button" type="button" onClick={onCheckpoint}>
-            Go to checkpoint <ArrowRight />
-          </button>
-          <button className="fw-textlink" type="button" onClick={restart}>
-            Restart drill <ArrowRight />
-          </button>
+          {sealed ? (
+            <>
+              <button className="fw-button" type="button" onClick={onCheckpoint}>
+                View the review <ArrowRight />
+              </button>
+              <button className="fw-textlink" type="button" onClick={restart}>
+                Replay again <ArrowRight />
+              </button>
+              <span className="fw-mono">Signed record / read-only</span>
+            </>
+          ) : score === scenarios.length ? (
+            <>
+              <button className="fw-button" type="button" onClick={onCheckpoint}>
+                Go to review <ArrowRight />
+              </button>
+              <button className="fw-textlink" type="button" onClick={restart}>
+                Restart drill <ArrowRight />
+              </button>
+            </>
+          ) : (
+            <>
+              <button className="fw-button" type="button" onClick={restart}>
+                Retry the drill <ArrowRight />
+              </button>
+              <span className="fw-mono">A clean 2/2 is required for the review.</span>
+            </>
+          )}
         </div>
       </div>
     );
@@ -293,12 +504,18 @@ function DrillPanel({ onCheckpoint }: { onCheckpoint: () => void }) {
         <span className="fw-mono">{scenario.tag}</span>
         <div className="fw-slide-count">
           <b>{String(step + 1).padStart(2, "0")}</b>
-          <span>of 02</span>
+          <span>of {String(scenarios.length).padStart(2, "0")}</span>
         </div>
       </div>
 
+      {sealed ? (
+        <div className="fw-drill__replay">
+          <b>Practice replay.</b> The record is signed; this run does not change it.
+        </div>
+      ) : null}
+
       <div className="fw-drill__case">
-        <span className="fw-mono">Case / FRT-AIR-DG-014</span>
+        <span className="fw-mono">Case / {caseFile.code}</span>
         <h2>{scenario.title}</h2>
         <p>{scenario.detail}</p>
       </div>
@@ -319,6 +536,7 @@ function DrillPanel({ onCheckpoint }: { onCheckpoint: () => void }) {
               key={option.id}
               type="button"
               aria-pressed={pick === option.id}
+              disabled={pick !== null}
               onClick={() => choose(option)}
             >
               <span className="fw-drill__mark" aria-hidden="true">
@@ -350,36 +568,34 @@ function DrillPanel({ onCheckpoint }: { onCheckpoint: () => void }) {
 
       <div className="fw-drill__actions">
         <button className="fw-button" type="button" disabled={!pick} onClick={next}>
-          {step + 1 === drillScenarios.length ? "Finish drill" : "Next decision"} <ArrowRight />
+          {step + 1 === scenarios.length ? "Finish drill" : "Next decision"} <ArrowRight />
         </button>
         <span className="fw-mono">
-          Score / {score} of {drillScenarios.length}
+          Score / {score} of {scenarios.length}
         </span>
       </div>
     </div>
   );
 }
 
-const checkpointItems = [
-  { label: "Shipper declaration", meta: "Signed · 18 Nov", ready: true },
-  { label: "UN number verified", meta: "UN 3480 · declaration + SDS", ready: true },
-  { label: "Packing instruction", meta: "PI 965 · matched", ready: true },
-  { label: "Manager sign-off", meta: "M. Keller", ready: false },
-];
-
 function CheckpointPanel({
+  caseFile,
   ready,
+  canApprove,
   onApprove,
   onSeal,
 }: {
+  caseFile: FieldworkCase;
   ready: boolean;
+  canApprove: boolean;
   onApprove: () => void;
   onSeal: () => void;
 }) {
+  const reviewer = caseFile.reviewer;
   return (
     <div className="fw-checkpoint">
       <div className="fw-briefing__top">
-        <span className="fw-mono">Checkpoint / manager review</span>
+        <span className="fw-mono">Review / manager sign-off</span>
         <div className="fw-slide-count">
           <b>10</b>
           <span>min review</span>
@@ -394,88 +610,125 @@ function CheckpointPanel({
         </h2>
         <p>
           The manager sees the decision, the source and the open question. The review is
-          a conversation about the work, not a completion badge.
+          a conversation about the work, not a completion badge; it is evidence for a named
+          reviewer, not a verdict from an automated helper.
         </p>
       </div>
 
       <div className="fw-checkpoint__grid">
         <article className="fw-checkpoint__reviewer">
-          <span className="fw-mono">Reviewer / learning director</span>
+          <span className="fw-mono">{reviewer.role}</span>
           <div className="fw-checkpoint__person">
-            <span>MK</span>
+            <span>{reviewer.initials}</span>
             <div>
-              <b>Mira Keller</b>
-              <small>Fracht Group · Basel</small>
+              <b>{reviewer.name}</b>
+              <small>{reviewer.office}</small>
             </div>
           </div>
-          <blockquote>
-            “Show me the declaration and the packing instruction. I do not need the
-            completion badge.”
-          </blockquote>
-          <span className="fw-mono">Review / 18 Nov 2026</span>
+          <blockquote>{reviewer.quote}</blockquote>
+          <span className="fw-mono">Review / {reviewer.date}</span>
         </article>
 
         <div className="fw-checkpoint__evidence">
           <div className="fw-checkpoint__evidence-head">
             <span>Evidence / 03 items</span>
-            <b>{ready ? "Ready to seal" : "1 open"}</b>
+            <b>{ready ? "Ready to sign" : "1 open"}</b>
           </div>
-          {checkpointItems.map((item) => {
-            const isReady = item.ready || (item.label === "Manager sign-off" && ready);
-            return (
-              <div className="fw-checkpoint__item" key={item.label}>
-                <span className={isReady ? "is-ready" : "is-open"} aria-hidden="true">
-                  {isReady ? <Check /> : ""}
-                </span>
-                <div>
-                  <b>{item.label}</b>
-                  <small>{isReady ? item.meta : "Pending manager sign-off"}</small>
-                </div>
-                <em>{isReady ? "ready" : "open"}</em>
+          {caseFile.checkpoint.map((item) => (
+            <div className="fw-checkpoint__item" key={item.label}>
+              <span className="is-ready" aria-hidden="true">
+                <Check />
+              </span>
+              <div>
+                <b>{item.label}</b>
+                <small>{item.meta}</small>
               </div>
-            );
-          })}
+              <em>ready</em>
+            </div>
+          ))}
+          <div className="fw-checkpoint__item">
+            <span className={ready ? "is-ready" : "is-open"} aria-hidden="true">
+              {ready ? <Check /> : ""}
+            </span>
+            <div>
+              <b>Manager sign-off</b>
+              <small>
+                {ready
+                  ? `${firstNameInitial(reviewer.name)} · ${reviewer.date}`
+                  : "Pending manager sign-off"}
+              </small>
+            </div>
+            <em>{ready ? "ready" : "open"}</em>
+          </div>
         </div>
       </div>
 
       <div className="fw-checkpoint__actions">
-        <button className="fw-button" type="button" disabled={ready} onClick={onApprove}>
-          {ready ? "Checkpoint approved" : "Approve checkpoint"} <Check />
+        <button
+          className="fw-button"
+          type="button"
+          disabled={ready || !canApprove}
+          onClick={onApprove}
+        >
+          {ready
+            ? "Review approved"
+            : canApprove
+              ? "Approve review"
+              : "Complete the drill first"}{" "}
+          <Check />
         </button>
         <button className="fw-textlink" type="button" onClick={onSeal}>
-          Open the seal <ArrowRight />
+          Open the sign-off <ArrowRight />
         </button>
+        {!ready && !canApprove ? (
+          <span className="fw-mono fw-checkpoint__note">
+            A clean 2/2 drill is required for sign-off.
+          </span>
+        ) : null}
       </div>
     </div>
   );
 }
 
-function SealPanel({ ready, onReplay }: { ready: boolean; onReplay: () => void }) {
-  const status = ready ? "Sealed" : "Draft";
+function SealPanel({
+  caseFile,
+  ready,
+  onReplay,
+}: {
+  caseFile: FieldworkCase;
+  ready: boolean;
+  onReplay: () => void;
+}) {
+  const status = ready ? "Signed" : "In review";
+  const { seal, reviewer, learner } = caseFile;
+  const delta = seal.measured - seal.baseline;
+  const shortManager = firstNameInitial(reviewer.name);
+
   const download = () => {
     const record = [
       "GWG / FIELDWORK — EVIDENCE RECORD",
       "",
-      "Record: FRT-SC-001",
-      "Learner: M. Brunner",
-      "Desk: Air export · Basel DG",
-      "Standard: IATA DGR 1.5 / FRT-AIR-DG-014",
-      "Baseline: 46",
-      "Measured: 82",
-      "Delta: +36",
+      `Record: ${seal.record}`,
+      `Learner: ${learner.name}`,
+      `Desk: ${seal.desk}`,
+      `Case: ${caseFile.title} / ${caseFile.code}`,
+      `Standard: ${seal.standard}`,
+      `Baseline: ${seal.baseline}`,
+      `Measured: ${seal.measured}`,
+      `Delta: +${delta}`,
       "Evidence: 03 items",
-      "Manager: M. Keller",
-      "Review: 18 Nov 2026",
+      `Manager: ${shortManager}`,
+      `Review: ${seal.review}`,
       `Status: ${status.toUpperCase()}`,
       "",
-      "This is an illustrative demo record. It is not a Fracht controlled document",
+      "This is an illustrative demo record. It is not a Fracht-controlled document",
       "and not a compliance certification.",
     ].join("\n");
     const blob = new Blob([record], { type: "text/plain;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = "FRT-SC-001-evidence-record.txt";
+    link.download = `${seal.record}-evidence-record.txt`;
     link.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 0);
   };
@@ -483,53 +736,56 @@ function SealPanel({ ready, onReplay }: { ready: boolean; onReplay: () => void }
   return (
     <div className="fw-sealpanel">
       <div className="fw-briefing__top">
-        <span className="fw-mono">Seal / evidence record</span>
+        <span className="fw-mono">Signature / evidence record</span>
         <div className={`fw-state-pill${ready ? "" : " fw-state-pill--draft"}`}>{status}</div>
       </div>
 
       <div className="fw-briefing__title">
         <h2>
-          Seal what
+          Sign what
           <br />
           <em>changed.</em>
         </h2>
         <p>
           A dated scorecard that names the standard, the task and the person accountable.
-          The public demo can download the illustrative record.
+          A named reviewer signs; an automated helper cannot. The public demo can download the
+          illustrative record.
         </p>
       </div>
 
       <article className="fw-sealcard">
         <div className="fw-sealcard__head">
           <div>
-            <span className="fw-mono">FRT-SC-001 · 18 Nov 2026</span>
+            <span className="fw-mono">
+              {seal.record} · {seal.review}
+            </span>
             <h3>
-              DG acceptance
+              {seal.title}
               <br />
-              <em>Basel DG desk</em>
+              <em>{seal.desk}</em>
             </h3>
           </div>
           <div className="fw-seal">
             <span>
               GWG
               <br />
-              verified
+              record
             </span>
-            <b>82</b>
+            <b>{seal.measured}</b>
           </div>
         </div>
         <div className="fw-sealcard__rows">
           <div>
             <span>Baseline</span>
-            <b>46 / aware</b>
+            <b>{seal.baseline} / aware</b>
           </div>
           <div>
             <span>Measured</span>
-            <b>82 / applied</b>
+            <b>{seal.measured} / applied</b>
           </div>
           <div>
             <span>Delta</span>
-            <b>+36</b>
+            <b>+{delta}</b>
           </div>
           <div>
             <span>Evidence</span>
@@ -537,16 +793,16 @@ function SealPanel({ ready, onReplay }: { ready: boolean; onReplay: () => void }
           </div>
           <div>
             <span>Standard</span>
-            <b>IATA DGR 1.5</b>
+            <b>{seal.standard}</b>
           </div>
           <div>
             <span>Manager</span>
-            <b>M. Keller</b>
+            <b>{shortManager}</b>
           </div>
         </div>
         <div className="fw-sealcard__foot">
-          <span>Read-only after sealing</span>
-          <b>{ready ? "Signed and sealed" : "Draft · checkpoint open"}</b>
+          <span>Read-only after signing</span>
+          <b>{ready ? "Signed and dated" : "In review · awaiting signature"}</b>
         </div>
       </article>
 
@@ -559,7 +815,7 @@ function SealPanel({ ready, onReplay }: { ready: boolean; onReplay: () => void }
         </button>
         {!ready ? (
           <span className="fw-mono fw-sealpanel__note">
-            Draft only — approve the checkpoint to seal.
+            In review — approve the review, then sign.
           </span>
         ) : null}
       </div>
@@ -568,10 +824,69 @@ function SealPanel({ ready, onReplay }: { ready: boolean; onReplay: () => void }
 }
 
 export function ClassroomStudy() {
+  const [params, setParams] = useSearchParams();
+  const [caseId, setCaseId] = useState(
+    () => findFieldworkCase(params.get("case") ?? "").id,
+  );
+  const caseFile = findFieldworkCase(caseId);
+  const caseIndex = FIELDWORK_CASES.findIndex((entry) => entry.id === caseFile.id);
+  const nextCase = FIELDWORK_CASES[(caseIndex + 1) % FIELDWORK_CASES.length];
+  const [caseProgress, setCaseProgress] = useState<Record<string, CaseProgress>>({});
+  const current = caseProgress[caseFile.id] ?? EMPTY_PROGRESS;
+  const checkpointReady = current.approved;
+  const drillResult = current.result;
+  const style = current.style;
+  const drillDone = drillResult === caseFile.decisions.length;
   const [stage, setStage] = useState<Stage>("briefing");
-  const [checkpointReady, setCheckpointReady] = useState(false);
   const [traceOpen, setTraceOpen] = useState(false);
   const stageIndex = stages.findIndex((item) => item.id === stage);
+
+  const updateProgress = (patch: Partial<CaseProgress>) => {
+    setCaseProgress((previous) => ({
+      ...previous,
+      [caseFile.id]: { ...(previous[caseFile.id] ?? EMPTY_PROGRESS), ...patch },
+    }));
+  };
+
+  const selectCase = (next: string) => {
+    if (next === caseFile.id) return;
+    setCaseId(next);
+    setStage("briefing");
+    setTraceOpen(false);
+    setParams((previous) => {
+      const nextParams = new URLSearchParams(previous);
+      nextParams.set("case", next);
+      return nextParams;
+    });
+  };
+
+  useEffect(() => {
+    const fromUrl = findFieldworkCase(params.get("case") ?? "").id;
+    if (fromUrl === caseId) return;
+    setCaseId(fromUrl);
+    setStage("briefing");
+    setTraceOpen(false);
+  }, [params, caseId]);
+
+  const statusFor = (item: (typeof stages)[number], index: number) => {
+    if (index === stageIndex) return "current";
+    if (checkpointReady) return "done";
+    if (item.id === "drill" && drillDone) return "done";
+    if (index > stageIndex) return "ready";
+    if (item.id === "checkpoint" && !checkpointReady) return "open";
+    return "done";
+  };
+  const stageProgress = Math.round((stageIndex / stages.length) * 100);
+  const progress = checkpointReady
+    ? 100
+    : Math.max(drillDone ? 50 : 0, stageProgress);
+  const nextStep = checkpointReady
+    ? stage === "seal"
+      ? `Next case · ${nextCase.title}`
+      : "Sign · download the record"
+    : drillDone
+      ? "Review · defend the decision"
+      : `Drill · ${caseFile.decisions.length} decisions`;
 
   return (
     <div className="fw-app fw-classroom">
@@ -583,7 +898,7 @@ export function ClassroomStudy() {
           <div className="fw-appbar__context">
             <b>Fracht Group</b>
             <i />
-            <span>Guest workspace</span>
+            <span>Workspace · demo data</span>
           </div>
           <nav className="fw-appbar__nav" aria-label="Workspace">
             <a
@@ -610,7 +925,21 @@ export function ClassroomStudy() {
           </nav>
         </div>
         <div className="fw-appbar__right">
-          <span className="fw-appbar__session">Session 02 / 03</span>
+          <a
+            className="fw-appbar__cases"
+            href="#cases"
+            onClick={(event) => {
+              event.preventDefault();
+              document
+                .getElementById("cases")
+                ?.scrollIntoView({ behavior: "smooth", block: "start" });
+            }}
+          >
+            Cases
+          </a>
+          <span className="fw-appbar__session">
+            Case {caseFile.n} / {String(FIELDWORK_CASES.length).padStart(2, "0")}
+          </span>
           <Link className="fw-appbar__exit" to="/">
             Exit <X />
           </Link>
@@ -619,34 +948,44 @@ export function ClassroomStudy() {
 
       <div className="fw-classroom__head">
         <div className="fw-classroom__title">
-          <p className="fw-kicker">Virtual classroom / 04</p>
+          <p className="fw-kicker">Fracht Group · demo data · virtual classroom / 04</p>
           <h1>
-            DG acceptance <em>— session two</em>
+            {caseFile.title} <em>— case {caseFile.n}</em>
           </h1>
         </div>
         <div className="fw-classroom__meta">
           <div>
             <span>Desk</span>
-            <b>Air export · Basel</b>
+            <b>{caseFile.desk}</b>
           </div>
           <div>
             <span>Format</span>
-            <b>Briefing · 5 min</b>
+            <b>
+              {stages[stageIndex].label} · {stages[stageIndex].meta}
+            </b>
           </div>
           <div>
             <span>Cohort</span>
-            <b>28 learners</b>
+            <b>{caseFile.cohort} learners</b>
           </div>
         </div>
       </div>
 
+      <CaseLibrary
+        activeId={caseFile.id}
+        onSelect={selectCase}
+        caseProgress={caseProgress}
+      />
+
       <div className="fw-classroom__layout">
-        <aside className="fw-spine" aria-label="Session route">
-          <div className="fw-spine__label">Session route / 04</div>
+        <aside className="fw-spine" aria-label="Case steps">
+          <div className="fw-spine__label">Case steps / 04</div>
           <ol className="fw-spine__list">
             {stages.map((item, index) => (
               <li
-                className={`fw-spine__item${stage === item.id ? " fw-spine__item--active" : ""}`}
+                className={`fw-spine__item${
+                  stage === item.id ? " fw-spine__item--active" : ""
+                }`}
                 key={item.id}
               >
                 <button
@@ -659,8 +998,7 @@ export function ClassroomStudy() {
                   <div>
                     <span>{item.label}</span>
                     <small>
-                      {item.meta} ·{" "}
-                      {index < stageIndex ? "done" : index === stageIndex ? "current" : "ready"}
+                      {item.meta} · {statusFor(item, index)}
                     </small>
                   </div>
                 </button>
@@ -669,31 +1007,61 @@ export function ClassroomStudy() {
           </ol>
           <div className="fw-spine__progress">
             <span>
-              <span>Session progress</span>
-              <span>{Math.round(((stageIndex + 1) / stages.length) * 100)}%</span>
+              <span>Case progress</span>
+              <span>{progress}%</span>
             </span>
             <div className="fw-spine__bar">
-              <i style={{ width: `${((stageIndex + 1) / stages.length) * 100}%` }} />
+              <i style={{ width: `${progress}%` }} />
             </div>
           </div>
+
+          <LearnerRoute
+            style={style}
+            onStyle={(next) => updateProgress({ style: next })}
+            next={nextStep}
+            caseFile={caseFile}
+            onNextCase={
+              checkpointReady && stage === "seal"
+                ? () => selectCase(nextCase.id)
+                : undefined
+            }
+          />
         </aside>
 
         <section className="fw-briefing" id="stage" aria-live="polite">
           {stage === "briefing" ? (
-            <BriefingPanel onDrill={() => setStage("drill")} />
+            <BriefingPanel
+              key={caseFile.id}
+              caseFile={caseFile}
+              onDrill={() => setStage("drill")}
+            />
           ) : null}
           {stage === "drill" ? (
-            <DrillPanel onCheckpoint={() => setStage("checkpoint")} />
+            <DrillPanel
+              key={caseFile.id}
+              caseFile={caseFile}
+              onResult={(result) => {
+                if (!checkpointReady) updateProgress({ result });
+              }}
+              onCheckpoint={() => setStage("checkpoint")}
+              sealed={checkpointReady}
+            />
           ) : null}
           {stage === "checkpoint" ? (
             <CheckpointPanel
+              caseFile={caseFile}
               ready={checkpointReady}
-              onApprove={() => setCheckpointReady(true)}
+              canApprove={drillDone}
+              onApprove={() => updateProgress({ approved: true })}
               onSeal={() => setStage("seal")}
             />
           ) : null}
           {stage === "seal" ? (
-            <SealPanel ready={checkpointReady} onReplay={() => setStage("briefing")} />
+            <SealPanel
+              caseFile={caseFile}
+              ready={checkpointReady}
+              onReplay={() => setStage("briefing")}
+            />
           ) : null}
         </section>
 
@@ -702,7 +1070,7 @@ export function ClassroomStudy() {
             <div className="fw-ori__name">Ori</div>
             <div className="fw-ori__status">
               <i />
-              Live demo · 4 sources
+              Demo response · cited
             </div>
           </div>
           <div className="fw-ori__body">
@@ -714,12 +1082,12 @@ export function ClassroomStudy() {
                 <em>Keep the source.</em>
               </h3>
               <p>
-                Ask the SOP, the clock, the worked example or the sealed record. Ori
-                answers immediately in this demo and names what it used.
+                Ask the case: the rule, the document, the record or the sign-off. Ori
+                answers immediately and follows the style you chose in your plan.
               </p>
             </div>
 
-            <OriChat />
+            <OriChat key={caseFile.id} style={style} topics={caseFile.ori} caseCode={caseFile.code} />
 
             <div className="fw-trace">
               <button
@@ -728,32 +1096,23 @@ export function ClassroomStudy() {
                 aria-expanded={traceOpen}
                 onClick={() => setTraceOpen((value) => !value)}
               >
-                <span>Show the trace</span>
+                <span>Show the sources</span>
                 <span aria-hidden="true">{traceOpen ? "−" : "+"}</span>
               </button>
               {traceOpen ? (
                 <div className="fw-trace__list">
-                  <div className="fw-trace__row">
-                    <div>
-                      <b>Retrieve / DG acceptance</b>
-                      <span>SOP §4.2 · IATA 1.5</span>
+                  {caseFile.trace.map((row) => (
+                    <div className="fw-trace__row" key={row.title}>
+                      <div>
+                        <b>{row.title}</b>
+                        <span>{row.meta}</span>
+                      </div>
+                      <i>{row.tag}</i>
                     </div>
-                    <i>42 ms</i>
-                  </div>
-                  <div className="fw-trace__row">
-                    <div>
-                      <b>Check / training record</b>
-                      <span>FRT-AIR-DG-014 · read-only</span>
-                    </div>
-                    <i>18 ms</i>
-                  </div>
-                  <div className="fw-trace__row">
-                    <div>
-                      <b>Compose / cited answer</b>
-                      <span>3 sources ranked</span>
-                    </div>
-                    <i>ready</i>
-                  </div>
+                  ))}
+                  <p className="fw-trace__note">
+                    Illustrative source view. No live search or customer data.
+                  </p>
                 </div>
               ) : null}
             </div>

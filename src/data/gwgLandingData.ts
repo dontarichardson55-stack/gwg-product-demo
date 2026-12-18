@@ -1,363 +1,1008 @@
-export type EvidenceStageId = "baseline" | "practice" | "review" | "proof";
+export type NavLink = {
+  label: string;
+  note?: string;
+  href: string;
+  external?: boolean;
+};
 
-export type EvidenceStage = {
-  id: EvidenceStageId;
+export type NavGroup = {
+  id: string;
+  label: string;
+  links: NavLink[];
+  featured: { kicker: string; title: string; body: string; href: string; cta: string };
+};
+
+/** The fixed public promise. Both landing pages lead with this sentence. */
+export const heroPromise = "GWG turns real work into proof of what people can do.";
+
+export const navGroups: NavGroup[] = [
+  {
+    id: "platform",
+    label: "Platform",
+    links: [
+      { label: "The GWG suite", note: "One standard, two engines", href: "#suite" },
+      { label: "The Classroom and Private Studio", note: "From a written standard to practice", href: "#studio" },
+      { label: "Connections", note: "Built on APIs and open standards", href: "#integrations" },
+      { label: "Build on GWG", note: "Personalize the platform with your tools", href: "#build" },
+      { label: "Personalized at scale", note: "Practice that fits each person", href: "#learner" },
+      { label: "Controls and evidence", note: "Access, privacy and signed records", href: "#governance" },
+    ],
+    featured: {
+      kicker: "The platform",
+      title: "Use the platform. Build on it.",
+      body: "Two connected engines, your own Classroom, APIs and open connections, and a dated record your company owns, all in one place.",
+      href: "#suite",
+      cta: "See the platform",
+    },
+  },
+  {
+    id: "company",
+    label: "Company",
+    links: [
+      { label: "Build on GWG", note: "Personalize the platform with your tools and AI helpers", href: "#build" },
+      { label: "Connections", note: "Built on APIs and open standards", href: "#integrations" },
+      { label: "Why GWG", note: "Two engines. One record.", href: "#why" },
+      { label: "Request a demo", note: "Bring one role family", href: "#demo" },
+    ],
+    featured: {
+      kicker: "For companies",
+      title: "Start with one team. Add what you need.",
+      body: "You get tools your team can use from the start, plus a foundation you can add to as the work changes.",
+      href: "#why",
+      cta: "Why GWG",
+    },
+  },
+  {
+    id: "resources",
+    label: "Resources",
+    links: [
+      { label: "Questions", note: "The platform, the parts and building on GWG", href: "#questions" },
+      { label: "Request a demo", note: "Bring one role family", href: "#demo" },
+    ],
+    featured: {
+      kicker: "Start",
+      title: "Bring one role.",
+      body: "Tell us where training and proof come apart at your company. We will reply to set up a working session around one role family and the real work behind it.",
+      href: "#demo",
+      cta: "Request a demo",
+    },
+  },
+];
+
+export type WhoPoint = { n: string; title: string; body: string };
+
+export const whoWeAre: {
+  eyebrow: string;
+  title: string;
+  titleAccent: string;
+  lead: string;
+  points: WhoPoint[];
+  facts: { label: string; value: string }[];
+} = {
+  eyebrow: "Who we are",
+  title: "A proof layer for the work your people do.",
+  titleAccent: "Yours to build on.",
+  lead:
+    "Most learning systems stop at a completion report. GWG ties learning to real work and produces dated, signed evidence that a person can perform a critical task to your standard.",
+  points: [
+    {
+      n: "01",
+      title: "Workforce development infrastructure",
+      body: "A fixed start, practice that fits the person and a named reviewer's signature.",
+    },
+    {
+      n: "02",
+      title: "A comprehensive suite",
+      body: "Two engines, Private Studio, the Classroom, work tools, controls and connections.",
+    },
+    {
+      n: "03",
+      title: "A foundation to build on",
+      body: "Your systems stay where they are. GWG adds the proof layer they never had.",
+    },
+  ],
+  facts: [
+    { label: "Engines", value: "Two connected" },
+    { label: "Record", value: "Company-owned" },
+    { label: "Approval", value: "Every change" },
+  ],
+};
+
+export type BaselineStep = { n: string; title: string; body: string };
+
+/** How each personalized path starts: a baseline check on real work. */
+export const baseline: {
+  eyebrow: string;
+  title: string;
+  titleAccent: string;
+  lead: string;
+  leadTwo: string;
+  steps: BaselineStep[];
+  facts: { label: string; value: string }[];
+} = {
+  eyebrow: "How GWG starts",
+  title: "Every path starts with a baseline.",
+  titleAccent: "Then it fits the person.",
+  lead:
+    "GWG does not drop people into a fixed course. Each person starts with a short baseline check built from your written standard and real tasks. It shows what they know, where the gaps are and how they learn best.",
+  leadTwo:
+    "Both are measured against the same standard and work toward the same signed record.",
+  steps: [
+    {
+      n: "01",
+      title: "What someone knows",
+      body: "Short applied tasks set the fixed start.",
+    },
+    {
+      n: "02",
+      title: "How they learn best",
+      body: "It notes how the person learns best.",
+    },
+    {
+      n: "03",
+      title: "A personal path",
+      body: "The next task follows from the gap.",
+    },
+    {
+      n: "04",
+      title: "A record of progress",
+      body: "Progress is measured from the fixed start.",
+    },
+  ],
+  facts: [
+    { label: "Starting point", value: "Fixed before practice" },
+    { label: "Path", value: "Built for each person" },
+    { label: "Result", value: "Signed against one standard" },
+  ],
+};
+
+export type Problem = {
   n: string;
-  label: string;
+  tag: string;
   title: string;
-  copy: string;
-  artifact: string;
-  handoff: string;
+  body: string;
 };
 
-/**
- * These stages describe the GWG product model. They are not a customer record.
- * Keep the language tied to the supplied GWG definition: baseline, private
- * learner profile, personalized path, reinforcement, measured change, dated
- * scorecard, customer ownership and verification.
- */
-export const evidenceStages: EvidenceStage[] = [
+/** The practical problems companies use GWG to solve. */
+export const problems: Problem[] = [
   {
-    id: "baseline",
     n: "01",
-    label: "Baseline",
-    title: "Record the starting point.",
-    copy:
-      "A work-shaped check captures what the person can do before the route begins. The result becomes the recorded starting point.",
-    artifact: "A recorded baseline",
-    handoff: "The route starts from evidence, not a job title.",
+    tag: "Consistency",
+    title: "Every site rebuilds the same training.",
+    body: "When each site writes its own path, quality drifts and time is wasted. GWG gives every team the same standard, the same tools and one shared record from day one.",
   },
   {
-    id: "practice",
     n: "02",
-    label: "Practice",
-    title: "Build the private profile.",
-    copy:
-      "Role-shaped practice personalizes the path and reinforces recall in the flow of work. The learner profile stays private.",
-    artifact: "Practice evidence and a private profile",
-    handoff: "The manager receives what was attempted, corrected and repeated.",
+    tag: "Relevance",
+    title: "Generic content sits far from the work.",
+    body: "Off-the-shelf courses rarely match the work your company runs. GWG builds practice from your written standards, real tasks and approved building blocks, so people practice the work they will actually do.",
   },
   {
-    id: "review",
     n: "03",
-    label: "Review",
-    title: "Put a manager in the loop.",
-    copy:
-      "A structured review tests the evidence against a written standard. The reviewer signs a decision, not a completion badge.",
-    artifact: "A signed review",
-    handoff: "The scorecard receives a named reviewer, a standard and a date.",
+    tag: "Proof",
+    title: "Evidence hides in spreadsheets and folders.",
+    body: "Certificates and spreadsheets are hard to combine, and harder to trust. GWG keeps the standard, the evidence, the decision and the signature in one dated record your company owns and can export.",
   },
   {
-    id: "proof",
     n: "04",
-    label: "Proof",
-    title: "Seal what changed.",
-    copy:
-      "A dated, exportable scorecard records the baseline, the evidence, the standard and the decision. The customer owns the record.",
-    artifact: "A verifiable scorecard",
-    handoff: "A third party can verify validity without seeing private evidence.",
+    tag: "Visibility",
+    title: "Managers cannot see who is ready.",
+    body: "When readiness lives in one manager's head, work goes to the wrong person or waits too long. GWG shows who can perform a task to your standard, with the evidence attached, so managers can assign work with confidence.",
+  },
+  {
+    n: "05",
+    tag: "Reuse",
+    title: "Good practice stays locked in one team.",
+    body: "A good path built for one department should help the next one. Your teams can reuse practice paths, building blocks and tools across sites and roles. A second person approves each one before it is shared.",
+  },
+  {
+    n: "06",
+    tag: "Connect",
+    title: "Critical systems do not share a record.",
+    body: "GWG connects to the systems you already run: identity, collaboration, work management, service management, HR and data. Approved tasks come in, and approved records go back out to your tools.",
+  },
+  {
+    n: "07",
+    tag: "Build",
+    title: "Building from zero adds cost and risk.",
+    body: "You do not have to start from zero. GWG supplies the engines, the record and the controls, and your team adds the tools, AI helpers and connections your business needs.",
+  },
+  {
+    n: "08",
+    tag: "Control",
+    title: "Automation needs limits a company can explain.",
+    body: "GWG keeps automation inside clear limits. Automations can look up approved information or draft, but they cannot publish or sign. A second administrator approves each change, and a named reviewer signs every record.",
   },
 ];
 
-export type RoleViewId = "learner" | "manager" | "organization";
-
-export type RoleView = {
-  id: RoleViewId;
-  label: string;
+export type SolutionStep = { n: string; title: string; body: string };
+export type SolutionStat = { label: string; value: string; note?: string };
+export type SolutionExample = {
+  id: string;
+  n: string;
+  sector: string;
+  company: string;
+  size: string;
   title: string;
-  copy: string;
-  sees: string;
-  can: string;
-  owns: string;
+  problem: string;
+  built: SolutionStep[];
+  stats: SolutionStat[];
+  outcome: string;
+  tags: string[];
+  visual: "classroom" | "paths" | "stack";
 };
 
 /**
- * Role descriptions are product design, not customer examples. No names,
- * scores, counts or dates are attached to them.
+ * Three illustrative examples of how companies solve a real problem and build
+ * in-house on GWG. Invented records only; these are not customer case studies.
  */
-export const roleViews: RoleView[] = [
+export const solutions: SolutionExample[] = [
   {
-    id: "learner",
-    label: "Learner",
-    title: "A private route, not a public ranking.",
-    copy:
-      "The learner sees the starting point, the next capability and the evidence behind the decision. The route is personal; the record is theirs to share.",
-    sees: "Their baseline, practice evidence and next capability.",
-    can: "Practice, retry, export the record and share a verification ID.",
-    owns: "The record and the choice to share it.",
+    id: "logistics",
+    n: "01",
+    company: "Global freight forwarder",
+    sector: "Logistics",
+    size: "1,200 people · 6 sites",
+    title: "From a 42-page standard to a working classroom.",
+    problem:
+      "Dangerous goods acceptance lived in a long written standard on a 24-month recertification cycle. Every site taught it differently, and no manager could show who was ready to accept a consignment.",
+    built: [
+      {
+        n: "01",
+        title: "Own the curriculum",
+        body: "The dangerous goods team loaded its own written standard and approved decisions into Classroom Studio. From those sources, the team built a briefing video, a short text lesson, a narrated audio rule and an applied drill.",
+      },
+      {
+        n: "02",
+        title: "Practice the decision",
+        body: "Learners work with the same consignment pack they see at the desk. The session moves from briefing to drill to review, and the source stays attached to every line.",
+      },
+      {
+        n: "03",
+        title: "Sign the record",
+        body: "A named reviewer signs off on the evidence. The fixed start, the signed result and the verification ID all stay in the company's record.",
+      },
+    ],
+    stats: [
+      { label: "Fixed start", value: "42", note: "before practice" },
+      { label: "Signed measure", value: "96", note: "named reviewer" },
+      { label: "Criteria met", value: "12 / 12", note: "standard v4.2" },
+    ],
+    outcome:
+      "One classroom, built in-house from the company's own standard, and a dated record the company owns, exports and can verify.",
+    tags: ["Classroom Studio", "Video · text · audio · drill", "Signed record"],
+    visual: "classroom",
   },
   {
-    id: "manager",
-    label: "Manager",
-    title: "Evidence, not another dashboard.",
-    copy:
-      "The manager sees what the person actually did, where the work broke and what has already been corrected. The decision is tied to a written standard.",
-    sees: "The baseline, practice evidence and the signed standard.",
-    can: "Review, decide and plan the next capability conversation.",
-    owns: "The review decision and the condition that follows it.",
+    id: "manufacturing",
+    n: "02",
+    company: "Regional manufacturer",
+    sector: "Manufacturing",
+    size: "800 people · 4 plants",
+    title: "One standard, four plants, every shift.",
+    problem:
+      "Each plant wrote its own onboarding for line leaders. Good practice never crossed a site boundary, readiness sat in local spreadsheets, and a shift change could reset the standard.",
+    built: [
+      {
+        n: "01",
+        title: "One shared library",
+        body: "The operations team built a small set of role paths from the written standard and approved building blocks, then shared them with all four plants.",
+      },
+      {
+        n: "02",
+        title: "Practice fitted to each person",
+        body: "Every line leader starts from a documented baseline. The next task depends on the role, the standard and the evidence that person has produced, not on a fixed module order.",
+      },
+      {
+        n: "03",
+        title: "Reviewers approve every change",
+        body: "A second administrator approves each new path or edit before it reaches a shift, and a named reviewer signs each learner's record.",
+      },
+    ],
+    stats: [
+      { label: "Plants on one standard", value: "4", note: "one shared library" },
+      { label: "Shared paths", value: "01", note: "reused across sites" },
+      { label: "Approved by a person", value: "100%", note: "no automatic publish" },
+    ],
+    outcome:
+      "A line leader in any plant gets the same standard, a path that fits the person and a manager review that takes minutes instead of a spreadsheet hunt.",
+    tags: ["Shared practice library", "Role paths", "Manager review"],
+    visual: "paths",
   },
   {
-    id: "organization",
-    label: "Organization",
-    title: "Patterns, not individual exposure.",
-    copy:
-      "Leadership sees aggregate capability and where work is still breaking. Individual evidence stays private; the organization gets the pattern it needs to prioritize.",
-    sees: "Aggregate capability and the roles where work is breaking.",
-    can: "Prioritize roles, investment and the next capability decision.",
-    owns: "The workforce-development decision; not the learner's private evidence.",
+    id: "services",
+    n: "03",
+    company: "Shared-services operations group",
+    sector: "Financial services",
+    size: "2,400 people · 3 regions",
+    title: "A proof layer on top of the systems they already run.",
+    problem:
+      "The learning platform tracked assignments and completion. HR held the roles. The work itself ran in service tools. None of them produced a signed record of who could perform a high-risk control, and no one wanted another system to replace them.",
+    built: [
+      {
+        n: "01",
+        title: "Keep the stack",
+        body: "The existing learning platform, HR system and service tools stayed in place. GWG connected alongside them and used the company's own identity and credentials.",
+      },
+      {
+        n: "02",
+        title: "Turn real work into practice",
+        body: "Approved work tasks and written standards became practice drafts with their source attached. A person reviewed and approved every draft before it reached a learner.",
+      },
+      {
+        n: "03",
+        title: "Build in-house on GWG",
+        body: "The company's engineers connected their own tools and AI helpers, brought approved GWG records into their systems and built two internal review screens on the same proof rules.",
+      },
+    ],
+    stats: [
+      { label: "Existing systems", value: "Kept", note: "learning · HR · service" },
+      { label: "Company-owned record", value: "01", note: "exportable, verifiable" },
+      { label: "Automation limits", value: "Set", note: "draft or look up only" },
+    ],
+    outcome:
+      "A proof layer that sits alongside sophisticated workforce software instead of replacing it, with room for the company's own teams to build on top.",
+    tags: ["Build layer", "Connections", "Enterprise controls"],
+    visual: "stack",
   },
 ];
 
-export type ScorecardField = {
+export const solutionsNote =
+  "These examples are illustrative and use invented records. They show what a company can build in-house on GWG. They are not customer case studies.";
+
+export type PlatformComponent = { n: string; name: string; body: string };
+
+/** The connected parts a company can use, add as it grows, or build on. */
+export const platformComponents: PlatformComponent[] = [
+  {
+    n: "01",
+    name: "Learning engine",
+    body: "A fixed starting point, practice that fits the person, help at the hard step, a short review and signed proof.",
+  },
+  {
+    n: "02",
+    name: "Work engine",
+    body: "Turns real tasks, written standards and approved automation into the next practice. A person approves every step.",
+  },
+  {
+    n: "03",
+    name: "Studio and Classroom",
+    body: "Build practice paths from your written standards and full classrooms from your own documents: video, text, audio, drills and projects.",
+  },
+  {
+    n: "04",
+    name: "Work tools",
+    body: "Pattern review, approved automations, the path builder, the improvement loop and a coach that cannot sign off.",
+  },
+  {
+    n: "05",
+    name: "Controls",
+    body: "Isolated company spaces, role-based access, limits on automation and dated activity records.",
+  },
+  {
+    n: "06",
+    name: "Connections",
+    body: "Links to the identity, collaboration, work and data systems you already run.",
+  },
+  {
+    n: "07",
+    name: "Build layer",
+    body: "Your own tools and AI helpers, approved building blocks, a reviewed directory, your records in your own systems and GWG inside your network.",
+  },
+];
+
+export type CurriculumFormat = {
+  id: "video" | "text" | "audio" | "drill" | "project";
   label: string;
-  detail: string;
+  minutes: string;
+  kicker: string;
+  title: string;
+  body: string;
+  source: string;
+  details: string[];
 };
 
-/**
- * Field definitions only. The landing deliberately contains no sample values,
- * customer names or invented scores.
- */
-export const scorecardFields: ScorecardField[] = [
+/** Formats a company can create in the GWG Classroom from its own sources. */
+export const curriculumFormats: CurriculumFormat[] = [
   {
-    label: "Record ID",
-    detail: "A unique identifier for this sealed record.",
+    id: "video",
+    label: "Video lesson",
+    minutes: "3 min",
+    kicker: "Scene 01 · Briefing video",
+    title: "What this session covers",
+    body: "A three-scene storyboard with captions and narration, drafted from your own written standard. Your team checks the script and publishes it to the cohort.",
+    source: "DG acceptance standard · §4.2",
+    details: ["Storyboard · 3 scenes", "Captions and narration", "Source attached to every scene"],
   },
   {
-    label: "Baseline",
-    detail: "The recorded starting capability, captured before the route.",
+    id: "text",
+    label: "Text lesson",
+    minutes: "4 min",
+    kicker: "Reading · Applied summary",
+    title: "When a consignment stops",
+    body: "A short lesson with the key points, exact excerpts and a source link for every claim. Learners can read it on any device and open the full standard beside it.",
+    source: "DG acceptance standard · §4.2",
+    details: ["Key points and excerpts", "Linked source for every claim", "Readable on any device"],
   },
   {
-    label: "Evidence",
-    detail: "The work samples, attempts and reviews the decision rests on.",
+    id: "audio",
+    label: "Audio lesson",
+    minutes: "2 min",
+    kicker: "Listen · Rule in brief",
+    title: "The two stop conditions",
+    body: "A narrated rule for people who learn by listening. The full transcript is attached, so the source stays visible and every word can be checked.",
+    source: "DG acceptance standard · §4.2",
+    details: ["Narration and transcript", "Play on any device", "Same source and version"],
   },
   {
-    label: "Standard",
-    detail: "The written role standard the evidence was tested against.",
+    id: "drill",
+    label: "Applied drill",
+    minutes: "6 min",
+    kicker: "Practice · GO / STOP",
+    title: "Accept or stop the consignment",
+    body: "The learner makes a decision against the real document pack and gets specific feedback, with the source opened after the choice. Practice is scored against your standard.",
+    source: "IATA 1.5 · approved decision",
+    details: ["Real document pack", "Specific feedback", "Source shown after the choice"],
   },
   {
-    label: "Reviewer",
-    detail: "The named manager or assessor who signed the decision.",
-  },
-  {
-    label: "Decision",
-    detail: "The outcome, including any condition that follows it.",
-  },
-  {
-    label: "Issued",
-    detail: "The date the record was sealed and became read-only.",
-  },
-  {
-    label: "Verification ID",
-    detail: "The public reference a third party can check without seeing the evidence.",
+    id: "project",
+    label: "Team project",
+    minutes: "10 min",
+    kicker: "Create · Handoff to the desk",
+    title: "Handoff to the DG desk",
+    body: "A practical deliverable with milestones and a role to play. A manager reviews the work against your written standard before a named reviewer signs.",
+    source: "DG acceptance standard · §4.4",
+    details: ["Role and three milestones", "One assessable deliverable", "Manager reviews the work"],
   },
 ];
 
-export const buyerQuestions: string[] = [
-  "Did capability change, or did people simply attend?",
-  "Did the change persist after the course ended?",
-  "Can we prove it to someone outside the vendor's dashboard?",
-  "Where is work still breaking, and which capability gap is causing it?",
+export const classroomHighlights = [
+  { title: "Drop in your procedure", body: "Drag a written procedure or guide into Classroom Studio. GWG drafts the lesson; your experts shape it." },
+  { title: "Every claim keeps its source", body: "Video, text, audio, drills and projects link back to the standard they came from." },
+  { title: "Approved by people", body: "A second person reviews the draft and a team lead publishes it. Automation cannot publish or sign." },
+  { title: "Run it live or in replay", body: "Open the room live with your learners, or export the outline and an offline pack." },
 ];
 
-export type ScopeGroup = {
+export type Pillar = {
+  n: string;
+  id: string;
+  title: string;
+  body: string;
+};
+
+export const pillars: Pillar[] = [
+  {
+    n: "01",
+    id: "measure",
+    title: "Fixed start",
+    body: "A documented baseline, agreed before practice, so progress is measured against something real.",
+  },
+  {
+    n: "02",
+    id: "personalize",
+    title: "Practice that fits",
+    body: "The next task matches the role, your standard and the evidence produced.",
+  },
+  {
+    n: "03",
+    id: "reinforce",
+    title: "Help and review",
+    body: "Help comes from approved sources when needed, and a short review fits the working day.",
+  },
+  {
+    n: "04",
+    id: "prove",
+    title: "Signed proof",
+    body: "A named reviewer measures the work against your standard and signs. Your company owns the record.",
+  },
+];
+
+export type PersonalizedLearner = {
+  initials: string;
+  name: string;
+  role: string;
+  start: string;
+  next: string;
+  state: "signed" | "practice" | "review";
+  stateLabel: string;
+  progress: number;
+};
+
+export const personalized: {
+  eyebrow: string;
+  title: string;
+  titleAccent: string;
+  lead: string;
+  linear: { label: string; title: string; points: string[] };
+  fitted: { label: string; title: string; points: string[] };
+  learners: PersonalizedLearner[];
+  note: string;
+} = {
+  eyebrow: "Personalized learning at scale",
+  title: "Personalized at scale.",
+  titleAccent: "Not linear learning.",
+  lead:
+    "A linear course gives everyone the same sequence and calls completion a success. GWG starts with a baseline check, then fits the next task to the role, your standard and the evidence.",
+  linear: {
+    label: "Linear course",
+    title: "One sequence for everyone.",
+    points: [
+      "The same modules in the same order for every learner",
+      "Completion is the finish line, not proof of the work",
+      "Managers see a progress bar, not who is ready",
+    ],
+  },
+  fitted: {
+    label: "GWG personalized path",
+    title: "The next right task for each person.",
+    points: [
+      "A fixed start agreed before practice",
+      "The next task follows the role, the standard and the evidence",
+      "Help arrives at the hard step, not before it",
+      "A named reviewer signs the record; private notes stay private",
+    ],
+  },
+  learners: [
+    {
+      initials: "AM",
+      name: "A. Mensah",
+      role: "Air export agent · Basel",
+      start: "Fixed start 42",
+      next: "Signed · 96 · next case ready",
+      state: "signed",
+      stateLabel: "Signed",
+      progress: 100,
+    },
+    {
+      initials: "RK",
+      name: "R. Keller",
+      role: "Ocean import agent · Hamburg",
+      start: "Fixed start 58",
+      next: "Segregation drill · 8 min",
+      state: "practice",
+      stateLabel: "In practice",
+      progress: 62,
+    },
+    {
+      initials: "LS",
+      name: "L. Santos",
+      role: "Road desk lead · Basel",
+      start: "Fixed start 71",
+      next: "Review and sign the record",
+      state: "review",
+      stateLabel: "In review",
+      progress: 84,
+    },
+  ],
+  note: "Illustrative view · invented records · one standard, different routes",
+};
+
+export type NewsItem = {
+  tag: string;
+  meta: string;
+  title: string;
+  body: string;
+  span?: "wide";
+};
+
+export const whatsNew: NewsItem[] = [
+  {
+    tag: "New",
+    meta: "Curriculum builder",
+    title: "Classroom Studio",
+    body: "Build a classroom from your own guide, then run the room live or in replay. Every scene keeps its source attached, and you can export the outline or an offline pack for a shift.",
+    span: "wide",
+  },
+  {
+    tag: "New",
+    meta: "Video · Text · Audio · Practice",
+    title: "Your curriculum, every format",
+    body: "Turn one written standard into captioned video lessons, short text lessons, narrated audio, applied drills and team projects. Check the draft, get a second person to approve it, then publish it to a cohort.",
+  },
+  {
+    tag: "New",
+    meta: "Written standard to practice",
+    title: "Source-linked Private Studio",
+    body: "Draft a practice path from a written standard: fixed start, task practice, help at the hard step and signed proof, with every element traced to its source.",
+  },
+  {
+    tag: "New",
+    meta: "Practice that stays current",
+    title: "Work engine and pattern review",
+    body: "Real tasks and repeated errors become proposed updates to practice or to the written standard. Nothing reaches a learner until a person approves it.",
+  },
+  {
+    tag: "Available",
+    meta: "Built to extend",
+    title: "The build layer",
+    body: "Connect your own tools and AI helpers, bring approved records into your systems, build with approved blocks or run GWG inside your own environment.",
+  },
+  {
+    tag: "Available",
+    meta: "Ready for security review",
+    title: "Enterprise controls",
+    body: "Isolated company spaces, role-based access, clear automation limits, a dated activity record and exports with a verification ID.",
+  },
+];
+
+export const newsNote =
+  "All of these are available now in the GWG platform. Every feature follows the same rule: automation may draft, people approve and a named reviewer signs.";
+
+export type GovernanceItem = { title: string; body: string };
+export const governance: GovernanceItem[] = [
+  {
+    title: "Isolated company spaces",
+    body: "Each company gets its own space. Boundaries cover work signals and records, so one company's data never informs another's.",
+  },
+  {
+    title: "Access limited by role",
+    body: "Rights stay inside the company and department they serve. A named reviewer signs every record.",
+  },
+  {
+    title: "Automation with explicit limits",
+    body: "Automation can retrieve or draft only. A second administrator approves every change, and each action is recorded.",
+  },
+  {
+    title: "Portable, verifiable records",
+    body: "Export records as JSON, CSV or PDF with a verification ID. Your company owns the record and the proof.",
+  },
+];
+
+export type CompliancePoint = { tag: string; title: string; body: string };
+
+/** Compliance evidence: the part GWG plays in regulated and high-risk work. */
+export const compliance: {
+  eyebrow: string;
+  title: string;
+  titleAccent: string;
+  lead: string;
+  points: CompliancePoint[];
+  pack: string[];
+  note: string;
+} = {
+  eyebrow: "Compliance",
+  title: "Compliance is more than a certificate.",
+  titleAccent: "It is evidence you can show.",
+  lead:
+    "Regulated and high-risk work needs proof that people are trained, assessed and signed off against the standard. GWG keeps that proof in one dated, company-owned record: the standard and its version, the fixed start, the work evidence, the reviewer's decision and the signature.",
+  points: [
+    {
+      tag: "Traceable",
+      title: "Standard and version linked",
+      body: "Every record points to the standard it was measured against.",
+    },
+    {
+      tag: "Signed",
+      title: "Evidence reviewed by name",
+      body: "A named reviewer checks the work and signs. Automation cannot sign.",
+    },
+    {
+      tag: "Portable",
+      title: "Exports made for review",
+      body: "Export records as JSON, CSV or PDF. A third party can verify one without private answers.",
+    },
+    {
+      tag: "Controlled",
+      title: "Controls you can explain",
+      body: "Isolated spaces, role-based access and a dated activity record for your risk teams.",
+    },
+  ],
+  pack: [
+    "Written standard and version",
+    "Fixed starting point",
+    "Work evidence and criteria",
+    "Reviewer decision and signature",
+    "Date and verification ID",
+  ],
+  note: "GWG supports your evidence process. It does not replace your compliance obligations or certify your organization.",
+};
+
+export type Integration = {
+  name: string;
+  category: string;
+  short: string;
+  tone: string;
+};
+
+export const integrations: Integration[] = [
+  { name: "Slack", category: "Collaboration", short: "SL", tone: "#d95f8d" },
+  { name: "Microsoft Teams", category: "Collaboration", short: "MT", tone: "#5b8def" },
+  { name: "Workday", category: "Human capital", short: "WD", tone: "#d99a35" },
+  { name: "Okta", category: "Identity", short: "OK", tone: "#2fa8a4" },
+  { name: "Jira", category: "Work management", short: "JR", tone: "#4d7cff" },
+  { name: "ServiceNow", category: "Service management", short: "SN", tone: "#3ba676" },
+  { name: "Single sign-on", category: "Identity and access", short: "ID", tone: "#8778e8" },
+  { name: "Data import", category: "Data", short: "DI", tone: "#c79a2e" },
+  { name: "Reporting export", category: "Reporting", short: "RE", tone: "#6e8da3" },
+];
+
+export type InteropChannel = { tag: string; name: string; body: string };
+
+/** APIs and interoperability: a core part of the GWG build. */
+export const interoperability: {
+  eyebrow: string;
+  title: string;
+  titleAccent: string;
+  lead: string;
+  channels: InteropChannel[];
+  note: string;
+} = {
+  eyebrow: "APIs and interoperability",
+  title: "Interoperable by design.",
+  titleAccent: "Built on APIs from the start.",
+  lead:
+    "GWG was built to work with the systems you already run. Learning, practice, records and controls move through documented APIs and open standards, so GWG sits beside your learning platform, HR system and service tools, and your engineers can build on the same connections.",
+  channels: [
+    {
+      tag: "Connect",
+      name: "Documented APIs",
+      body: "Send tasks, learners and standards in; pull approved records out.",
+    },
+    {
+      tag: "Identity",
+      name: "Single sign-on and roles",
+      body: "Use your identity provider for access. Roles stay inside the platform.",
+    },
+    {
+      tag: "Two-way",
+      name: "Systems that stay in step",
+      body: "Approved tasks come in, approved records go out. Live connections use your own credentials.",
+    },
+    {
+      tag: "Extend",
+      name: "Build on the same interfaces",
+      body: "Add review screens, reports and AI agents on the same APIs, under the same rules.",
+    },
+  ],
+  note: "Illustrative view. The connection types shown are examples, not a list of live integrations.",
+};
+
+export const suiteNote =
+  "GWG is a comprehensive suite that turns real work into proof of what people can do, and gives your company a foundation to build on. It works alongside the systems you already run.";
+
+export type Principle = { n: string; title: string; body: string };
+export const principles: Principle[] = [
+  {
+    n: "01",
+    title: "Start with the work your company runs.",
+    body: "GWG starts with your written standards and real tasks, then turns them into practice.",
+  },
+  {
+    n: "02",
+    title: "One platform, many components.",
+    body: "Use the parts together, or start with what one team needs.",
+  },
+  {
+    n: "03",
+    title: "The learner stays private.",
+    body: "The notes that shape practice never become the record. It shows what was demonstrated, not private answers.",
+  },
+  {
+    n: "04",
+    title: "People approve. The platform records.",
+    body: "Automation may draft. A named reviewer signs, and a second administrator approves each change.",
+  },
+  {
+    n: "05",
+    title: "Build on the platform.",
+    body: "Connect your own systems and AI helpers under the same proof rules.",
+  },
+];
+
+export type MomentumItem = { n: string; title: string; body: string };
+export const momentumItems: MomentumItem[] = [
+  {
+    n: "01",
+    title: "Practice sized to the working day.",
+    body: "The next task fits the role, what the person has shown and the time they have.",
+  },
+  {
+    n: "02",
+    title: "Help at the hard step.",
+    body: "The coach reads the attempt and adds more help from approved company sources. It cannot sign off, approve or publish. The record waits for a named reviewer.",
+  },
+  {
+    n: "03",
+    title: "Your work improves the platform.",
+    body: "A wrong turn or a stalled step becomes a proposed update to practice or to the written standard.",
+  },
+];
+
+export type ProcessTool = {
+  n: string;
+  title: string;
+  body: string;
+  tag: string;
+};
+
+export const processTools: ProcessTool[] = [
+  {
+    n: "01",
+    title: "Pattern review",
+    body: "The platform looks at approved work activity for repeated tasks, recurring errors and stalled steps, then proposes a change to practice or to a written standard. Nothing goes live on its own.",
+    tag: "Detect",
+  },
+  {
+    n: "02",
+    title: "Approved automations",
+    body: "You approve each automation before it runs. It can retrieve approved information or draft only, and every action leaves a dated record.",
+    tag: "Approve",
+  },
+  {
+    n: "03",
+    title: "Written standard to practice",
+    body: "Add a written standard and the studio drafts a practice path: fixed start, task practice, help at the hard step and signed proof. The source stays attached, and your team approves and publishes it.",
+    tag: "Draft",
+  },
+  {
+    n: "04",
+    title: "Path builder",
+    body: "Build practice paths from an approved library of building blocks. Add your own blocks, reuse them across teams, and keep every proof step with a named reviewer.",
+    tag: "Build",
+  },
+  {
+    n: "05",
+    title: "Improvement loop",
+    body: "A proposed change is tested and approved by a second person before it reaches practice. If the work itself changes, the proposal is marked out of date.",
+    tag: "Refine",
+  },
+  {
+    n: "06",
+    title: "Coach and reviewer limits",
+    body: "The coach gives hints and cannot sign, approve or publish. Reviewers see the standard and the work. Only a named reviewer signs the record.",
+    tag: "Verify",
+  },
+];
+
+export type BuildDoor = { n: string; title: string; body: string; tag: string };
+
+/** The foundation companies can build on without changing the core purpose. */
+export const buildOnGwg: {
+  eyebrow: string;
+  title: string;
+  titleAccent: string;
+  lead: string;
+  doors: BuildDoor[];
+  boundary: string;
+} = {
+  eyebrow: "Build on GWG",
+  title: "A comprehensive suite.",
+  titleAccent: "A foundation to build on.",
+  lead:
+    "GWG keeps its original purpose: real work turned into proof of what people can do. Personalize the platform with your own tools and AI helpers. Skip the cost of building the base.",
+  doors: [
+    {
+      n: "01",
+      title: "Connect your own tools and helpers",
+      body: "Connect systems and AI helpers; a person approves every change.",
+      tag: "Connect",
+    },
+    {
+      n: "02",
+      title: "Use GWG records in your systems",
+      body: "Bring approved records into your own tools.",
+      tag: "Use",
+    },
+    {
+      n: "03",
+      title: "Build with approved blocks",
+      body: "Build from approved blocks; proof needs a named reviewer.",
+      tag: "Build",
+    },
+    {
+      n: "04",
+      title: "Share in a reviewed directory",
+      body: "Share templates, paths and helpers in a reviewed directory.",
+      tag: "Share",
+    },
+    {
+      n: "05",
+      title: "Run GWG in your own environment",
+      body: "Run GWG in your own network under the same rules.",
+      tag: "Own",
+    },
+  ],
+  boundary:
+    "Automation may draft; people approve and a named reviewer signs. The fixed start and the portable record stay intact.",
+};
+
+export type BuildStack = {
+  layers: { tone: "base" | "core" | "build"; label: string; note: string; items: string[] }[];
+  guarantee: string;
+};
+
+export const buildStack: BuildStack = {
+  layers: [
+    {
+      tone: "build",
+      label: "What your teams build in-house",
+      note: "On top of the same proof rules",
+      items: ["Your tools", "AI helpers", "Approved blocks", "Records in your systems", "Your own network"],
+    },
+    {
+      tone: "core",
+      label: "The GWG proof layer",
+      note: "One standard · two engines · one record",
+      items: ["Learning engine", "Work engine", "Classroom & Studio", "Work tools", "Controls & connections"],
+    },
+    {
+      tone: "base",
+      label: "The systems you already run",
+      note: "Your existing software stays in place",
+      items: ["Learning platform", "HR & human capital", "Operations & service", "Identity", "Data & reporting"],
+    },
+  ],
+  guarantee:
+    "Nothing built on top can bypass the fixed start, private practice or the named reviewer's signature.",
+};
+
+export type AgentBuildLayer = {
+  tone: "agents" | "tools" | "base";
   label: string;
   note: string;
   items: string[];
 };
 
-export const scopeGroups: ScopeGroup[] = [
-  {
-    label: "Keep your system of record",
-    note: "GWG is not payroll, recruiting or HR.",
-    items: [
-      "Payroll",
-      "Recruiting",
-      "Core HR and benefits administration",
-      "Employee records and lifecycle events",
-      "Organization, position and compensation data",
-    ],
-  },
-  {
-    label: "GWG covers the workforce-development layer",
-    note: "Everything a comprehensive suite does, except payroll, recruiting and HR. It adds the capability record.",
-    items: [
-      "Structured learning, content and role-shaped practice",
-      "Skills and role frameworks",
-      "Compliance and regulated training",
-      "Private learner profile and personalized path",
-      "Reinforcement and recall in the flow of work",
-      "Manager review and capability decisions",
-      "Measurement against the recorded starting point",
-      "Dated, exportable, verifiable scorecards",
-      "Organization-level capability patterns",
-    ],
-  },
-];
-
-export type ComparisonRow = {
-  dimension: string;
-  learning: string;
-  suite: string;
-  gwg: string;
+export type AgentBuild = {
+  eyebrow: string;
+  title: string;
+  titleAccent: string;
+  lead: string;
+  layers: AgentBuildLayer[];
+  keep: { label: string; items: string[] };
+  rule: string;
 };
 
-/**
- * Category-level comparison. Vendor capabilities vary by module, contract and
- * packaging; this is not a feature audit and does not imply a partnership.
- */
-export const comparisonRows: ComparisonRow[] = [
-  {
-    dimension: "Breadth of the layer",
-    learning: "Typically content, delivery, compliance and a skills profile.",
-    suite: "Typically learning, skills, compliance, HR, payroll, talent and workflow modules across the employee lifecycle.",
-    gwg: "Everything a comprehensive suite does, except payroll, recruiting and HR; adds the capability record.",
+/** Building agents, assistants and tools on the trusted GWG platform. */
+export const agentBuild: AgentBuild = {
+  eyebrow: "Agents, tools and a trusted base",
+  title: "Personalize the platform with your own agents.",
+  titleAccent: "Skip the cost of building the base.",
+  lead:
+    "You do not have to build a workforce platform from zero. GWG already provides the learning engine, the work engine, the Classroom, the controls, the connections and the dated proof record. Your team adds its own AI agents, assistants and tools on top to shape the platform around your organization. Underneath, GWG keeps state-of-the-art technology, a teaching method built for real work and isolated company hosting running, maintained and up to date.",
+  layers: [
+    {
+      tone: "agents",
+      label: "Your agents and AI helpers",
+      note: "Shaped around your organization",
+      items: ["Draft practice", "Answer from approved sources", "Suggest updates", "Prepare reviews"],
+    },
+    {
+      tone: "tools",
+      label: "Your own tools and screens",
+      note: "Built by your team on GWG",
+      items: ["Review screens", "Team reports", "Internal apps", "Role-based views"],
+    },
+    {
+      tone: "base",
+      label: "The GWG foundation",
+      note: "A trusted workforce development platform",
+      items: ["Learning engine", "Work engine", "Classroom and Studio", "Controls and connections"],
+    },
+  ],
+  keep: {
+    label: "Already built and proven",
+    items: [
+      "Learning engine and practice paths",
+      "Teaching method built for real work",
+      "Dated, signed proof records",
+      "Access, isolation and approval rules",
+    ],
   },
-  {
-    dimension: "Primary unit",
-    learning: "Typically a course, a content item or a skills profile.",
-    suite: "Typically an employee, an HR transaction or a workflow.",
-    gwg: "A demonstrated capability, tied to a person and a role.",
-  },
-  {
-    dimension: "Starting point",
-    learning: "Typically an assignment, an enrolment or an inferred skills profile.",
-    suite: "Typically job, role and employee data already held by HR.",
-    gwg: "A recorded baseline of what the person can do today.",
-  },
-  {
-    dimension: "What is measured",
-    learning: "Typically completion, engagement, skills and increasingly reported capability impact.",
-    suite: "Typically HR, talent and workflow metrics across the employee lifecycle.",
-    gwg: "Change against the baseline, with the evidence behind it.",
-  },
-  {
-    dimension: "What remains",
-    learning: "Typically a completion record, certificate, skills view or platform-reported impact.",
-    suite: "Typically the employee record and the suite's reporting.",
-    gwg: "A customer-owned, exportable, verifiable scorecard tied to the recorded starting point and the evidence behind the decision.",
-  },
-  {
-    dimension: "Where it fits",
-    learning: "The learning stack.",
-    suite: "The HR and enterprise workflow stack.",
-    gwg: "The workforce-development layer; payroll, recruiting and HR stay put.",
-  },
-];
-
-export type MarketNote = {
-  name: string;
-  what: string;
-  href: string;
+  rule:
+    "AI agents and helpers can retrieve approved information or draft. They cannot sign, approve or publish. A person approves every change, and a named reviewer signs the record.",
 };
-
-/**
- * Publicly stated vendor capabilities, used only for market context. No logos,
- * no customer relationship and no endorsement are implied.
- */
-export const marketNotes: MarketNote[] = [
-  {
-    name: "KnowledgeCity",
-    what:
-      "A learning platform with a 60,000+ video library, LMS, compliance, skills, performance and hiring modules.",
-    href: "https://www.knowledgecity.com/",
-  },
-  {
-    name: "Docebo",
-    what:
-      "A workforce-readiness platform connecting learning, skills intelligence, knowledge and AI agents.",
-    href: "https://www.docebo.com/platform",
-  },
-  {
-    name: "Workday",
-    what:
-      "An HCM suite spanning core HR, payroll, recruiting, learning and Skills Cloud.",
-    href: "https://www.workday.com/en-us/products/human-capital-management/overview.html",
-  },
-  {
-    name: "ServiceNow",
-    what:
-      "Talent Development and HR service delivery, with skills intelligence and manager workflows.",
-    href: "https://www.servicenow.com/products/talent-development.html",
-  },
-];
 
 export type Faq = { question: string; answer: string };
-
 export const faqs: Faq[] = [
   {
-    question: "What is GWG?",
+    question: "Why does proficiency need a fixed starting point?",
     answer:
-      "GWG is workforce development infrastructure. It measures a person's starting capability, builds a private learner profile, personalizes the path, reinforces recall in the flow of work, measures the change against the recorded starting point, and produces a dated scorecard the customer owns and can verify.",
+      "Progress needs a known start. GWG fixes it before practice.",
   },
   {
-    question: "Is GWG an LMS?",
+    question: "Can companies build on top of GWG?",
     answer:
-      "GWG is workforce development infrastructure. It can hold structured learning, but a course completion is an input, not the outcome. The unit of record is demonstrated capability: a baseline, practice evidence, a manager review and a dated scorecard.",
-  },
-  {
-    question: "Does GWG replace Workday, ServiceNow, Docebo or KnowledgeCity?",
-    answer:
-      "No. GWG does everything a comprehensive suite does, except payroll, recruiting and HR. It adds the capability record. Payroll, recruiting and HR remain the customer's system of record. Learning platforms and enterprise suites can sit alongside GWG; the capability record is the differentiator.",
-  },
-  {
-    question: "Can we use our existing content?",
-    answer:
-      "Yes. Existing material can sit inside a route. The route adds the starting check, the role-shaped practice, the manager conversation and the record that follows. You do not have to rebuild a catalog to start.",
-  },
-  {
-    question: "How is a scorecard verified?",
-    answer:
-      "A sealed record can carry a Verification ID. A third party can confirm that the record is valid and current without seeing the learner's private evidence. The public result confirms validity, standard, issue date and current status, not the underlying evidence.",
-  },
-  {
-    question: "How long is a pilot?",
-    answer:
-      "A pilot runs for four to six weeks — about two months — from the recorded baseline through practice and manager review to the sealed scorecard. The scope is one role family, not a full catalog rollout.",
-  },
-  {
-    question: "How do you know capability changed?",
-    answer:
-      "The record compares measured capability with the baseline recorded before the route began. It keeps the practice evidence and the manager's decision, so the change can be examined rather than inferred from attendance or a satisfaction score.",
-  },
-  {
-    question: "Are the companies named on this page customers?",
-    answer:
-      "No. Docebo, Workday, ServiceNow and KnowledgeCity are named only for market context. GWG does not claim them as customers or partners. The capabilities described here are publicly stated by each vendor and vary by module and contract. No vendor logos are displayed.",
-  },
-  {
-    question: "What is the sample workspace?",
-    answer:
-      "The interactive sample is an illustrative logistics walkthrough with invented records. It is clearly labelled, is not a customer system and does not contain customer data. It exists to show the interaction model, not to prove an outcome.",
-  },
-];
-
-export const sources = [
-  {
-    label: "ATD, 2026 State of the Industry",
-    href: "https://s3.us-east-1.amazonaws.com/files.astd.org/ProductFiles/53645545/192605+SOIR+2026-Whitepaper-v3.pdf",
-  },
-  {
-    label: "TalentLMS, 2026 L&D Report",
-    href: "https://www.talentlms.com/research/learning-development-report-2026",
-  },
-  {
-    label: "Perceptyx, 2026 State of Learning & Development",
-    href: "https://go.perceptyx.com/state-of-learning-and-development-2026-web-report",
-  },
-  {
-    label: "KnowledgeCity, platform overview",
-    href: "https://www.knowledgecity.com/",
-  },
-  {
-    label: "Docebo, platform overview",
-    href: "https://www.docebo.com/platform",
-  },
-  {
-    label: "Workday, HCM overview",
-    href: "https://www.workday.com/en-us/products/human-capital-management/overview.html",
-  },
-  {
-    label: "ServiceNow, Talent Development",
-    href: "https://www.servicenow.com/products/talent-development.html",
+      "Add your own tools and AI helpers, or run GWG in your network.",
   },
 ];

@@ -7,7 +7,7 @@ import { createContext, useContext, useState, type ReactNode } from "react";
  * switchboard, so disconnecting a tool in one place is visible everywhere.
  * The state is intentionally in memory: the public demo resets on refresh.
  */
-export type ConnectionKey = "hris" | "sso" | "tms" | "documents" | "webhook";
+export type ConnectionKey = "hris" | "sso" | "tms" | "documents";
 
 export type ConnectionMeta = {
   name: string;
@@ -23,59 +23,48 @@ export type ConnectionMeta = {
 
 export const CONNECTION_META: Record<ConnectionKey, ConnectionMeta> = {
   hris: {
-    name: "Workday",
+    name: "HR system",
     category: "HRIS",
     detail: "People, roles, learning record",
     scopes: "worker.read · learning.read",
     access: "Read",
     tone: "bg-sky-500",
-    adminLabel: "HRIS · Workday",
+    adminLabel: "HRIS · HR system",
     adminDetail: "People and role sync",
     inCopilot: true,
   },
   sso: {
-    name: "Entra ID",
+    name: "identity provider",
     category: "Identity",
     detail: "SSO and group membership",
     scopes: "openid · groups.read",
     access: "Read",
     tone: "bg-amber-500",
-    adminLabel: "SSO · Entra ID",
+    adminLabel: "SSO · identity provider",
     adminDetail: "SAML sign-in",
     inCopilot: true,
   },
   tms: {
-    name: "CargoWise",
+    name: "Forwarding system",
     category: "TMS",
     detail: "Shipments and DG holds",
     scopes: "shipments.read · holds.write",
     access: "Read + write",
     tone: "bg-emerald-500",
-    adminLabel: "TMS · CargoWise",
-    adminDetail: "Shipments and DG holds · scoped write",
+    adminLabel: "TMS · Forwarding system",
+    adminDetail: "Shipments and DG holds · approved changes",
     inCopilot: true,
   },
   documents: {
-    name: "SharePoint",
-    category: "SOP library",
+    name: "document system",
+    category: "Guide library",
     detail: "Controlled documents",
     scopes: "documents.read",
     access: "Read",
     tone: "bg-primary",
-    adminLabel: "SOP library · SharePoint",
+    adminLabel: "Guide library · document system",
     adminDetail: "Controlled documents and revisions",
     inCopilot: true,
-  },
-  webhook: {
-    name: "Webhook",
-    category: "Event stream",
-    detail: "Scorecard and review events",
-    scopes: "events.read",
-    access: "Read",
-    tone: "bg-slate-400",
-    adminLabel: "Webhook · event stream",
-    adminDetail: "Scorecard and review events",
-    inCopilot: false,
   },
 };
 
@@ -89,7 +78,6 @@ const DEFAULT_CONNECTIONS: ConnectionState = {
   sso: true,
   tms: true,
   documents: true,
-  webhook: false,
 };
 
 type ConnectionsContextValue = {

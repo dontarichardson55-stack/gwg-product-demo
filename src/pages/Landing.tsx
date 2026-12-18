@@ -255,8 +255,8 @@ const heroLabelPos: Record<string, string> = {
   // where the ring is only as wide as the content column. Below sm the labels
   // sit on the ring edge instead of hanging outside it.
   right: "right-0 top-1/2 -translate-y-1/2 sm:translate-x-1/3",
-  // On phones the ring's bottom label would otherwise sit on the gold caption.
-  bottom: "left-1/2 bottom-8 -translate-x-1/2 translate-y-1/2 sm:bottom-0",
+  // Keep the bottom label above the gold caption at every width.
+  bottom: "left-1/2 bottom-8 -translate-x-1/2 translate-y-1/2",
   left: "left-0 top-1/2 -translate-y-1/2 sm:-translate-x-1/4",
 };
 
@@ -747,8 +747,8 @@ function StageCards() {
   );
 }
 
-/* Bottom-of-page guest entrance: limited, view-only access with a path for each
-   kind of visitor. The Virtual Classroom leads because it is the product's
+/* Bottom-of-page guest entrance: limited, interactive access with a path for
+   each kind of visitor. The Virtual Classroom leads because it is the product's
    clearest demonstration, and every option deep-links into the same portal. */
 function GuestWalkthroughSection() {
   return (
@@ -771,9 +771,9 @@ function GuestWalkthroughSection() {
                 Walk through the platform before you sign in.
               </h2>
               <p className="mt-4 max-w-2xl text-sm leading-7 text-white/80">
-                Limited, view-only access to the priority tools. The Virtual Classroom is the
-                clearest look at how a GWG session runs, or choose the view that matches your
-                role.
+                Limited, interactive access to the priority tools. The Virtual Classroom now
+                includes Ori, GWG’s learning guide, grounded in illustrative SOPs, compliance rules and
+                connected apps — or choose the view that matches your role.
               </p>
               <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-gold/35 bg-gold/10 px-3 py-1 font-mono text-[9px] uppercase tracking-[0.16em] text-gold">
                 <span className="size-1.5 rounded-full bg-gold" /> Fracht Group · demonstration workspace
@@ -785,11 +785,18 @@ function GuestWalkthroughSection() {
                 scores and records are illustrative, not Fracht systems of record.
               </p>
             </div>
-            <Button asChild size="lg" className="h-11 w-fit bg-white px-7 font-semibold text-navy hover:bg-white/90">
-              <Link to="/guest">
-                Start the guest walkthrough <ArrowRight className="size-4" />
-              </Link>
-            </Button>
+            <div className="flex flex-wrap gap-2">
+              <Button asChild size="lg" className="h-11 w-fit bg-white px-7 font-semibold text-navy hover:bg-white/90">
+                <Link to="/guest">
+                  Start the guest walkthrough <ArrowRight className="size-4" />
+                </Link>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="h-11 w-fit border-white/30 bg-transparent px-7 font-semibold text-white hover:bg-white/10 hover:text-white">
+                <Link to="/walkthrough">
+                  Open the full walkthrough <ArrowRight className="size-4" />
+                </Link>
+              </Button>
+            </div>
           </div>
 
           <div className="mt-8 grid gap-2 rounded-xl border border-white/15 bg-white/[0.04] p-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -898,6 +905,9 @@ export default function Landing() {
             <Button asChild variant="outline" size="sm" className="hidden sm:inline-flex">
               <Link to="/guest">Enter as guest</Link>
             </Button>
+            <Button asChild variant="outline" size="sm" className="hidden md:inline-flex">
+              <Link to="/walkthrough">Walkthrough</Link>
+            </Button>
             {isAuthenticated ? (
               <Button asChild size="sm">
                 <Link to="/dashboard">
@@ -935,7 +945,7 @@ export default function Landing() {
                 <span className="relative inline-flex size-1.5 rounded-full bg-gold" />
               </span>
               <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/90">
-                Workforce development · measure and improve
+                Personalized learning · measured progress
               </span>
             </motion.div>
 
@@ -945,9 +955,9 @@ export default function Landing() {
               transition={{ duration: 0.7, delay: 0.1, ease }}
               className="mt-6 font-display text-4xl font-bold leading-[1.04] tracking-tight sm:text-5xl lg:text-[3.4rem]"
             >
-              Workforce development,
+              Learning that fits
               <br />
-              <span className="text-primary">from onboarding to continuous learning —</span>
+              <span className="text-primary">each person, from onboarding to continuous learning —</span>
               <br />
               measured,{" "}
               <span className="relative inline-block">
@@ -975,11 +985,10 @@ export default function Landing() {
               transition={{ duration: 0.7, delay: 0.2, ease }}
               className="mt-6 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8"
             >
-              GWG is workforce development infrastructure for organizations. We start from how
-              people actually learn — not from a procedure chopped into formats — so onboarding,
-              role-based training, and continuous learning adapt to each person and are measured from
-              a recorded starting point, with dated scorecards your managers, learning leaders, and
-              compliance teams can review and export.
+              GWG helps people learn — with a path that fits their role, their starting point and
+              the way they work. Onboarding, role-based training and continuous learning adapt to
+              each person, and progress is measured against a recorded starting point, with dated
+              scorecards your managers, learning leaders and compliance teams can review and export.
             </motion.p>
 
             <motion.div
@@ -988,7 +997,7 @@ export default function Landing() {
               transition={{ duration: 0.8, delay: 0.4 }}
               className="mt-7 flex flex-wrap items-center gap-2"
             >
-              {["Onboarding at scale", "Role-based capability", "Continuous learning", "Dated scorecards"].map((chip) => (
+              {["Onboarding at scale", "Personalized learning paths", "Continuous learning", "Dated scorecards"].map((chip) => (
                 <span
                   key={chip}
                   className="rounded-full border border-border/80 bg-card px-3 py-1 text-xs font-medium text-muted-foreground"
@@ -1014,6 +1023,11 @@ export default function Landing() {
               </Button>
               <Button asChild variant="ghost" size="lg" className="h-11 px-6 font-semibold">
                 <Link to="/guest">Enter as guest</Link>
+              </Button>
+              <Button asChild variant="outline" size="lg" className="h-11 px-6 font-semibold">
+                <Link to="/walkthrough">
+                  Walkthrough <ArrowRight className="size-4" />
+                </Link>
               </Button>
               <Link
                 to={catalogHref}

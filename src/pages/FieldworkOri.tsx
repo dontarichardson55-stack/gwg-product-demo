@@ -1,141 +1,106 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronRight } from "lucide-react";
+import { FIELDWORK_CASES } from "../data/fieldworkCases";
+import type { OriReply, OriTopic } from "../lib/oriTypes";
 
-type Source = { id: string; title: string; meta: string };
-
-type Reply = {
-  label: string;
-  title: string;
-  body: string;
-  sources: Source[];
-};
+export type LearningStyle = "example" | "short" | "source";
 
 type Turn =
   | { id: string; role: "user"; text: string }
-  | { id: string; role: "ori"; reply: Reply };
+  | { id: string; role: "ori"; reply: OriReply };
 
-const stop: Reply = {
-  label: "Stop conditions",
-  title: "Two stop conditions.",
-  body: "An unverified UN number or an incomplete shipper declaration stops the acceptance. A missing signature is incomplete. Everything else is a correction, not a refusal.",
-  sources: [
-    { id: "01", title: "Fracht DG desk SOP", meta: "§4.2 · acceptance gate" },
-    { id: "02", title: "IATA DGR", meta: "1.5 · shipper responsibilities" },
-    { id: "03", title: "CargoWise record", meta: "FRT-AIR-DG-014 · 12 Nov" },
-  ],
-};
+const defaultTopics: OriTopic[] = FIELDWORK_CASES[0].ori;
 
-const clock: Reply = {
-  label: "24-month clock",
-  title: "24 months to train. 36 to keep.",
-  body: "Recurrent training is due within 24 months. The record is retained for 36. The gap is the audit window, not a grace period.",
-  sources: [
-    { id: "01", title: "Fracht DG desk SOP", meta: "§2.1 · recurrence" },
-    { id: "02", title: "IATA DGR", meta: "1.5 · training records" },
-    { id: "03", title: "Last approved decision", meta: "18 Nov 2026 · M. Keller" },
-  ],
-};
-
-const record: Reply = {
-  label: "Evidence record",
-  title: "Three things stay.",
-  body: "The standard, the task and the person accountable. FRT-SC-001 records baseline 46, measured 82, a delta of +36, three evidence items, and M. Keller's 18 November sign-off.",
-  sources: [
-    { id: "01", title: "Sealed scorecard", meta: "FRT-SC-001 · 18 Nov" },
-    { id: "02", title: "Manager review", meta: "M. Keller · 18 Nov" },
-    { id: "03", title: "Evidence index", meta: "03 items · read-only" },
-  ],
-};
-
-const un: Reply = {
-  label: "UN 3480 / PI 965",
-  title: "The worked example is UN 3480.",
-  body: "UN 3480 is Class 9 lithium-ion batteries. The air packing instruction is PI 965. The declaration, SDS and packing instruction must agree. A mismatch is a stop condition.",
-  sources: [
-    { id: "01", title: "Worked example", meta: "FRA / IAH · 38 kg" },
-    { id: "02", title: "Fracht DG desk SOP", meta: "§3.1 · packing instruction" },
-    { id: "03", title: "IATA DGR", meta: "PI 965 · Class 9" },
-  ],
-};
-
-const sign: Reply = {
-  label: "Who signed?",
-  title: "M. Keller signed the review.",
-  body: "Mira Keller, learning director, signed the 18 November review. The sealed record is read-only. A correction creates a new revision; it does not overwrite the signed record.",
-  sources: [
-    { id: "01", title: "Manager review", meta: "M. Keller · 18 Nov 2026" },
-    { id: "02", title: "Sealed scorecard", meta: "FRT-SC-001 · read-only" },
-    { id: "03", title: "Evidence index", meta: "03 items · immutable" },
-  ],
-};
-
-const oriScope: Reply = {
-  label: "Ori's boundary",
-  title: "Read by default. Write with confirmation.",
-  body: "I read the SOP, IATA DGR 1.5 and the training record, and I name what I used. I never write to the record on my own. Anything that changes the record asks for a second confirmation.",
-  sources: [
-    { id: "01", title: "GWG product guide", meta: "Ori · read / write boundary" },
-    { id: "02", title: "Access policy", meta: "Learner · manager · admin" },
-    { id: "03", title: "Audit log", meta: "Every read is attributed" },
-  ],
-};
-
-const help: Reply = {
-  label: "What can I ask?",
-  title: "Ask the work, keep the source.",
-  body: "Ask about stop conditions, the 24-month clock, UN 3480 and PI 965, the sealed record, who signed it, or how Ori's read/write boundary works. This demo uses scripted answers, so it responds immediately.",
-  sources: [
-    { id: "01", title: "Demo scope", meta: "Scripted · local · no live model" },
-    { id: "02", title: "Fracht DG desk SOP", meta: "FRT-AIR-DG-014" },
-    { id: "03", title: "IATA DGR", meta: "1.5 · training and records" },
-  ],
-};
-
-const fallback: Reply = {
-  label: "Demo answer",
-  title: "That one is outside the demo script.",
-  body: "I can answer questions about the DG acceptance gate, the 24-month recurrence clock, UN 3480 / PI 965, the sealed record, the reviewer, or Ori's permissions. Try one of those.",
-  sources: [
-    { id: "01", title: "Demo scope", meta: "Scripted · local · no live model" },
-    { id: "02", title: "GWG product guide", meta: "Ori · cited answers" },
-  ],
-};
-
-const prompts: { label: string; question: string }[] = [
-  { label: "Stop conditions", question: "What stops a DG acceptance?" },
-  { label: "24-month clock", question: "What is the 24-month clock?" },
-  { label: "UN 3480 / PI 965", question: "What about UN 3480 and PI 965?" },
-  { label: "Evidence record", question: "What is in the evidence record?" },
-  { label: "Who signed?", question: "Who signed the review?" },
-];
-
-function resolveOri(question: string): Reply {
-  const q = question.toLowerCase();
-
-  if (/(who|sign|signed|reviewer|manager|keller)/.test(q)) return sign;
-  if (/(stop|refus|block|unsigned|incomplete|declaration)/.test(q)) return stop;
-  if (/(24|clock|recurr|month|36|retention|audit window)/.test(q)) return clock;
-  if (/(3480|965|class 9|lithium|packing|sds)/.test(q)) return un;
-  if (/(record|evidence|seal|scorecard|score|baseline|delta)/.test(q)) return record;
-  if (/(ori|source|cite|write|permission|confirmation|boundary)/.test(q)) return oriScope;
-  if (/(hello|hi|help|what can|ask|question)/.test(q)) return help;
-  return fallback;
+function welcomeFor(topics: OriTopic[]): OriReply {
+  return {
+    label: "Ori / ready",
+    title: "Ask the work.",
+    body: "I can explain the rule, the document and the signed record for this case. Type a question or start with a prompt below. Every answer names its source.",
+    worked:
+      "Start with a concrete decision: a document is missing, the cutoff is close, and someone asks for an exception. Ask what the rule allows.",
+    sources: topics[0]?.sources ?? [
+      { id: "01", title: "Illustrative desk guide", meta: "Current case" },
+      { id: "02", title: "Demo notes", meta: "Scripted · demo only · no live AI" },
+      { id: "03", title: "Evidence index", meta: "read-only" },
+    ],
+  };
 }
 
-const welcome: Reply = {
-  label: "Ori / ready",
-  title: "Ask the work.",
-  body: "I can explain the SOP, the 24-month clock, the worked example or the sealed record. Type a question or start with a prompt below. Every answer names its source.",
-  sources: [
-    { id: "01", title: "Fracht DG desk SOP", meta: "FRT-AIR-DG-014" },
-    { id: "02", title: "IATA DGR", meta: "1.5 · training and records" },
-    { id: "03", title: "Sealed scorecard", meta: "FRT-SC-001" },
-  ],
-};
+function fallbackFor(topics: OriTopic[]): OriReply {
+  return {
+    label: "Demo answer",
+    title: "That one is outside the demo script.",
+    body: `I can answer questions on these: ${topics
+      .map((topic) => topic.label)
+      .join(", ")}. Try one of those. This demo uses scripted answers, so it responds immediately and never retrieves live data.`,
+    sources: [
+      { id: "01", title: "Demo notes", meta: "Scripted · demo only · no live AI" },
+      { id: "02", title: "GWG product guide", meta: "Ori · cited answers" },
+    ],
+  };
+}
 
-export function OriChat() {
+function helpFor(topics: OriTopic[]): OriReply {
+  return {
+    label: "What can I ask?",
+    title: "Ask the work, keep the source.",
+    body: `Ask about ${topics
+      .map((topic) => topic.label)
+      .join(", ")}. I answer in the style you chose and name the source behind each answer. This demo uses scripted answers, so there is no live model and no customer data.`,
+    worked: `Try “${topics[0]?.question ?? "What stops this decision?"}”`,
+    sources: [
+      { id: "01", title: "Demo notes", meta: "Scripted · demo only · no live AI" },
+      { id: "02", title: "Illustrative desk guide", meta: "Current case" },
+      { id: "03", title: "Access policy", meta: "Read by default" },
+    ],
+  };
+}
+
+function resolveOri(question: string, topics: OriTopic[]): OriReply {
+  const q = question.toLowerCase().trim();
+
+  if (/(^|\b)(hello|hi|help)(\b|$)|what can i ask/.test(q)) return helpFor(topics);
+
+  let best: OriTopic | null = null;
+  let bestScore = 0;
+  for (const topic of topics) {
+    const score = topic.keywords.reduce(
+      (count, keyword) => (q.includes(keyword) ? count + 1 : count),
+      0,
+    );
+    if (score > bestScore) {
+      best = topic;
+      bestScore = score;
+    }
+  }
+
+  return best ?? fallbackFor(topics);
+}
+
+function firstSentence(text: string) {
+  const end = text.search(/[.!?](\s|$)/);
+  return end === -1 ? text : text.slice(0, end + 1);
+}
+
+/**
+ * Ori, the classroom coach.
+ *
+ * The answers are local and scripted. `topics` lets each case bring its own
+ * rule, documents and sources without changing the chat behaviour; the default
+ * set is the original DG case used by the studio.
+ */
+export function OriChat({
+  style = "source",
+  topics = defaultTopics,
+  caseCode,
+}: {
+  style?: LearningStyle;
+  topics?: readonly OriTopic[];
+  caseCode?: string;
+}) {
+  const list = topics.length > 0 ? (topics as OriTopic[]) : defaultTopics;
   const [turns, setTurns] = useState<Turn[]>([
-    { id: "welcome", role: "ori", reply: welcome },
+    { id: "welcome", role: "ori", reply: welcomeFor(list) },
   ]);
   const [draft, setDraft] = useState("");
   const logRef = useRef<HTMLDivElement | null>(null);
@@ -148,7 +113,7 @@ export function OriChat() {
   const ask = (question: string) => {
     const value = question.trim();
     if (!value) return;
-    const reply = resolveOri(value);
+    const reply = resolveOri(value, list);
     setTurns((previous) => [
       ...previous,
       { id: `you-${previous.length}`, role: "user", text: value },
@@ -170,7 +135,13 @@ export function OriChat() {
             <div className="fw-chat__msg fw-chat__msg--ori" key={turn.id}>
               <span className="fw-chat__who">Ori / cited</span>
               <h4>{turn.reply.title}</h4>
-              <p>{turn.reply.body}</p>
+              <p>{style === "short" ? firstSentence(turn.reply.body) : turn.reply.body}</p>
+              {style === "example" && turn.reply.worked ? (
+                <div className="fw-chat__worked">
+                  <b>Worked example</b>
+                  <p>{turn.reply.worked}</p>
+                </div>
+              ) : null}
               <div className="fw-chat__sources">
                 {turn.reply.sources.map((source) => (
                   <div className="fw-chat__source" key={`${turn.id}-${source.id}`}>
@@ -188,14 +159,14 @@ export function OriChat() {
       </div>
 
       <div className="fw-chat__prompts" aria-label="Suggested questions">
-        {prompts.map((prompt) => (
+        {list.map((topic) => (
           <button
             className="fw-chat__prompt"
-            key={prompt.label}
+            key={topic.label}
             type="button"
-            onClick={() => ask(prompt.question)}
+            onClick={() => ask(topic.question)}
           >
-            {prompt.label}
+            {topic.label}
             <ChevronRight />
           </button>
         ))}
@@ -210,7 +181,7 @@ export function OriChat() {
       >
         <input
           aria-label="Ask Ori"
-          placeholder="Ask about the SOP, the clock or the record…"
+          placeholder="Ask about the rule, the document or the record…"
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
         />
@@ -218,7 +189,10 @@ export function OriChat() {
           <ArrowRight />
         </button>
       </form>
-      <p className="fw-chat__note">Live demo / scripted answers · cites sources · read-only</p>
+      <p className="fw-chat__note">
+        Demo / scripted answers · cites sources · read-only
+        {caseCode ? ` · ${caseCode}` : ""}
+      </p>
     </div>
   );
 }

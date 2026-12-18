@@ -1,8 +1,8 @@
-// Static site Worker for the public GWG product demo: every request is served
+// Static site Worker for the public GWG product demo. Every request is served
 // from the uploaded build output (SPA fallback is configured by the manifest),
-// with the baseline hardening headers. The public demo contains no accounts or
-// customer records; it is intentionally embeddable in Freebuff's preview panel,
-// so framing is limited to Freebuff-owned origins rather than denied outright.
+// with the baseline hardening headers. The one exception is the demo request
+// endpoint: it stores a work email, company, role family and optional note in
+// D1 so a GWG lead can reply. It never receives learner data.
 const SECURITY_HEADERS = {
   "content-security-policy": [
     "default-src 'self'",
@@ -11,7 +11,7 @@ const SECURITY_HEADERS = {
     "img-src 'self' data:",
     "font-src 'self'",
     "connect-src 'self'",
-    "frame-ancestors 'self' https://freebuff.com https://*.freebuff.com",
+    "frame-ancestors 'none'",
     "base-uri 'self'",
     "form-action 'self'",
     "object-src 'none'",
@@ -22,9 +22,102 @@ const SECURITY_HEADERS = {
 
 // 101/204/205/304 responses must not carry a body.
 const NULL_BODY_STATUS = new Set([101, 204, 205, 304]);
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+function json(body, status = 200) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store",
+      "x-content-type-options": "nosniff",
+    },
+  });
+}
+
+function clean(value, max) {
+  return typeof value === "string" ? value.trim().replace(/\s+/g, " ").slice(0, max) : "";
+}
+
+async function handleDemoRequest(request, env, url) {
+  if (request.method !== "POST") return json({ error: "Method not allowed." }, 405);
+  if (!env.DB) return json({ error: "The request service is unavailable." }, 500);
+
+  const origin = request.headers.get("origin");
+  if (origin && origin !== url.origin) {
+    return json({ error: "Cross-origin requests are not accepted." }, 403);
+  }
+  const declaredLength = Number(request.headers.get("content-length") ?? 0);
+  if (Number.isFinite(declaredLength) && declaredLength > 8_192) {
+    return json({ error: "The request is too large." }, 413);
+  }
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ error: "Send a JSON request." }, 400);
+  }
+  if (!body || typeof body !== "object") return json({ error: "Send a request body." }, 400);
+
+  const email = clean(body.email, 200).toLowerCase();
+  const orgLabel = clean(body.orgLabel, 120);
+  const roleFamily = clean(body.roleFamily, 120);
+  const problem = clean(body.problem, 600);
+  const seats = Number(body.seats);
+
+  if (!EMAIL_PATTERN.test(email)) return json({ error: "Enter a valid work email." }, 400);
+  if (orgLabel.length < 2) return json({ error: "Enter your company." }, 400);
+  if (roleFamily.length < 2) return json({ error: "Enter one role family." }, 400);
+  if (!Number.isInteger(seats) || seats < 1 || seats > 10000) {
+    return json({ error: "Team size must be a whole number from 1 to 10,000." }, 400);
+  }
+
+  await env.DB.prepare(
+    `CREATE TABLE IF NOT EXISTS demo_requests (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      created_at TEXT NOT NULL,
+      org_label TEXT NOT NULL,
+      email TEXT NOT NULL,
+      role_family TEXT NOT NULL,
+      seats INTEGER NOT NULL,
+      problem TEXT,
+      source TEXT NOT NULL DEFAULT 'demo'
+    )`,
+  ).run();
+
+  await env.DB.prepare(
+    "CREATE UNIQUE INDEX IF NOT EXISTS demo_requests_dedupe ON demo_requests(email, org_label, role_family)",
+  ).run();
+
+  const existing = await env.DB.prepare(
+    "SELECT id FROM demo_requests WHERE email = ? AND org_label = ? AND role_family = ? LIMIT 1",
+  )
+    .bind(email, orgLabel, roleFamily)
+    .first();
+
+  if (existing) return json({ ok: true, duplicate: true });
+
+  await env.DB.prepare(
+    "INSERT INTO demo_requests (created_at, org_label, email, role_family, seats, problem, source) VALUES (?, ?, ?, ?, ?, ?, 'demo')",
+  )
+    .bind(new Date().toISOString(), orgLabel, email, roleFamily, seats, problem || null)
+    .run();
+
+  return json({ ok: true }, 201);
+}
 
 export default {
   async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname === "/api/demo-request") {
+      try {
+        return await handleDemoRequest(request, env, url);
+      } catch {
+        return json({ error: "The request could not be saved. Try again." }, 500);
+      }
+    }
+
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     for (const [name, value] of Object.entries(SECURITY_HEADERS)) {

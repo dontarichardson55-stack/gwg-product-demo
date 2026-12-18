@@ -1,864 +1,763 @@
-import { useEffect, useState } from "react";
-import type { ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import { Link } from "react-router";
-import { ArrowRight, ArrowUpRight, Check, Menu, X } from "lucide-react";
-import { GwgLogo } from "../components/gwg/bits";
 import {
-  buyerQuestions,
-  comparisonRows,
-  evidenceStages,
+  ArrowRight,
+  ArrowUpRight,
+  ChevronDown,
+  Menu,
+  ShieldCheck,
+  X,
+} from "lucide-react";
+import { GwgLogo } from "../components/gwg/bits";
+import DemoRequestForm from "../components/DemoRequestForm";
+import {
+  ApiClip,
+  BaselineVisual,
+  ClassroomClip,
+  CompareVisual,
+  ComplianceVisual,
+  GovernanceVisual,
+  IntegrationsVisual,
+  LoopVisual,
+  MomentumVisual,
+  PersonalizeClip,
+  RecordVisual,
+  StudioVisual,
+} from "../components/gwg/LandingVisuals";
+import {
+  buildOnGwg,
+  compliance,
   faqs,
-  marketNotes,
-  roleViews,
-  scopeGroups,
-  scorecardFields,
-  sources,
-  type EvidenceStageId,
-  type RoleViewId,
+  governance,
+  integrations,
+  navGroups,
+  pillars,
+  principles,
+  type NavLink,
 } from "../data/gwgLandingData";
-import "@fontsource-variable/fraunces/full.css";
-import "@fontsource-variable/fraunces/full-italic.css";
 import "@fontsource-variable/archivo";
-import "@fontsource/ibm-plex-mono/400.css";
-import "@fontsource/ibm-plex-mono/500.css";
-import "../gwg-landing.css";
+import "../gwg-next.css";
 
-function Kicker({
-  index,
-  children,
-  light = false,
+function MegaMenu({
+  group,
+  onFollow,
+  onClose,
 }: {
-  index: string;
-  children: ReactNode;
-  light?: boolean;
+  group: (typeof navGroups)[number];
+  onFollow: (link: NavLink) => void;
+  onClose: () => void;
 }) {
   return (
-    <p className={`gwl-kicker${light ? " gwl-kicker--light" : ""}`}>
-      <span>{index}</span>
-      {children}
-    </p>
-  );
-}
-
-function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
-  return (
-    <a className="gwl-ext" href={href} target="_blank" rel="noreferrer">
-      {children}
-      <span className="gwl-sr"> (opens in a new tab)</span>
-      <ArrowUpRight size={12} strokeWidth={1.8} aria-hidden="true" />
-    </a>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
-/* Hero model                                                                 */
-/* -------------------------------------------------------------------------- */
-
-function HeroModel() {
-  return (
-    <div
-      className="gwl-model"
-      role="group"
-      aria-label="Product model of the GWG capability record"
-    >
-      <div className="gwl-model__bar">
-        <span className="gwl-model__bar-label">
-          <i aria-hidden="true" />
-          Product model
-        </span>
-        <span>No customer data</span>
-      </div>
-
-      <div className="gwl-model__head">
-        <span className="gwl-label">One person · one route</span>
-        <p className="gwl-model__title">One record, from baseline to proof.</p>
-        <p className="gwl-model__copy">
-          Every stage produces an artifact the next stage can use. The end of
-          the chain is a dated scorecard the customer owns and can verify.
-        </p>
-      </div>
-
-      <ol className="gwl-model__steps">
-        {evidenceStages.map((stage) => (
-          <li key={stage.id}>
-            <span className="gwl-model__n">{stage.n}</span>
-            <span className="gwl-model__step">
-              <b>{stage.label}</b>
-              <small>{stage.artifact}</small>
-            </span>
-            <ArrowRight size={14} strokeWidth={1.8} aria-hidden="true" />
-          </li>
-        ))}
-      </ol>
-
-      <div className="gwl-model__foot">
-        <span>Customer-owned</span>
-        <span>Exportable</span>
-        <span>Verifiable</span>
-      </div>
-    </div>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
-/* Evidence chain                                                             */
-/* -------------------------------------------------------------------------- */
-
-function EvidenceChain() {
-  const [active, setActive] = useState<EvidenceStageId>(evidenceStages[0].id);
-  const stage =
-    evidenceStages.find((item) => item.id === active) ?? evidenceStages[0];
-
-  return (
-    <div className="gwl-chain">
-      <div
-        className="gwl-chain__tabs"
-        role="group"
-        aria-label="Evidence chain stages"
-      >
-        {evidenceStages.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            className={item.id === active ? "is-active" : ""}
-            aria-pressed={item.id === active}
-            aria-controls="chain-panel"
-            onClick={() => setActive(item.id)}
-          >
-            <span>{item.n}</span>
-            {item.label}
-          </button>
-        ))}
-      </div>
-
-      <div className="gwl-chain__panel" id="chain-panel" aria-live="polite">
-        <div className="gwl-chain__head">
-          <span className="gwl-label">
-            Stage {stage.n} / {stage.label}
-          </span>
-          <span className="gwl-chain__artifact">{stage.artifact}</span>
-        </div>
-        <h3>{stage.title}</h3>
-        <p className="gwl-chain__copy">{stage.copy}</p>
-        <div className="gwl-chain__handoff">
-          <span>Hands to the next stage</span>
-          <p>{stage.handoff}</p>
-        </div>
-      </div>
-
-      <ol className="gwl-chain__map" aria-label="Artifacts in the chain">
-        {evidenceStages.map((item) => (
-          <li key={item.id} className={item.id === active ? "is-active" : ""}>
-            <span>{item.n}</span>
-            <b>{item.artifact}</b>
-          </li>
-        ))}
-      </ol>
-    </div>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
-/* Role views                                                                 */
-/* -------------------------------------------------------------------------- */
-
-function RoleViews() {
-  const [active, setActive] = useState<RoleViewId>(roleViews[0].id);
-  const view = roleViews.find((item) => item.id === active) ?? roleViews[0];
-
-  return (
-    <div className="gwl-roles">
-      <div className="gwl-roles__tabs" role="group" aria-label="Record views">
-        {roleViews.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            className={item.id === active ? "is-active" : ""}
-            aria-pressed={item.id === active}
-            aria-controls="record-view-panel"
-            onClick={() => setActive(item.id)}
-          >
-            {item.label}
-          </button>
-        ))}
-      </div>
-
-      <div className="gwl-roles__panel" id="record-view-panel" aria-live="polite">
-        <div className="gwl-roles__head">
-          <span className="gwl-label">{view.label} view</span>
-          <span className="gwl-roles__chip">
-            {view.id === "organization" ? "Aggregate" : "Private"}
-          </span>
-        </div>
-        <h3>{view.title}</h3>
-        <p className="gwl-roles__copy">{view.copy}</p>
-
-        <dl className="gwl-roles__facts">
-          <div>
-            <dt>Sees</dt>
-            <dd>{view.sees}</dd>
+    <div className="gx2-mega" id="gx2-mega" onMouseLeave={onClose}>
+      <div className="gx2-shell gx2-mega__in">
+        <div>
+          <p className="gx2-mega__label">{group.label}</p>
+          <div className="gx2-mega__grid">
+            {group.links.map((link) =>
+              link.external ? (
+                <a
+                  key={link.label}
+                  className="gx2-mega__link"
+                  href={link.href}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <b>
+                    {link.label}
+                    <ArrowUpRight
+                      size={13}
+                      strokeWidth={1.9}
+                      aria-hidden="true"
+                    />
+                  </b>
+                  {link.note && <small>{link.note}</small>}
+                </a>
+              ) : (
+                <a
+                  key={link.label}
+                  className="gx2-mega__link"
+                  href={link.href}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    onFollow(link);
+                  }}
+                >
+                  <b>
+                    {link.label}
+                    <ArrowRight
+                      size={13}
+                      strokeWidth={1.9}
+                      aria-hidden="true"
+                    />
+                  </b>
+                  {link.note && <small>{link.note}</small>}
+                </a>
+              ),
+            )}
           </div>
-          <div>
-            <dt>Can</dt>
-            <dd>{view.can}</dd>
-          </div>
-          <div>
-            <dt>Owns</dt>
-            <dd>{view.owns}</dd>
-          </div>
-        </dl>
-      </div>
-    </div>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
-/* Scorecard anatomy + verification                                           */
-/* -------------------------------------------------------------------------- */
-
-function ScorecardAnatomy() {
-  return (
-    <div className="gwl-anatomy">
-      <div className="gwl-anatomy__bar">
-        <span>Sealed scorecard / anatomy</span>
-        <span>Customer-owned</span>
-      </div>
-      <div className="gwl-anatomy__body">
-        <span className="gwl-label">Product model / no values</span>
-        <p className="gwl-anatomy__title">What the record holds.</p>
-        <dl className="gwl-anatomy__fields">
-          {scorecardFields.map((field) => (
-            <div key={field.label}>
-              <dt>{field.label}</dt>
-              <dd>{field.detail}</dd>
-            </div>
-          ))}
-        </dl>
-        <div className="gwl-anatomy__foot">
-          <span>Read-only when sealed</span>
-          <span>Exportable</span>
-          <span>Verifiable</span>
         </div>
+
+        <a
+          className="gx2-mega__feat"
+          href={group.featured.href}
+          onClick={(event) => {
+            event.preventDefault();
+            onFollow({
+              label: group.featured.cta,
+              href: group.featured.href,
+            });
+          }}
+        >
+          <span>{group.featured.kicker}</span>
+          <h3>{group.featured.title}</h3>
+          <p>{group.featured.body}</p>
+          <b>
+            {group.featured.cta}
+            <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
+          </b>
+        </a>
       </div>
     </div>
   );
 }
 
-function VerificationMap() {
-  return (
-    <div className="gwl-verify-map">
-      <div className="gwl-verify-map__col is-confirm">
-        <span className="gwl-label">What a verifier confirms</span>
-        <ul>
-          <li>
-            <Check size={14} strokeWidth={2.2} aria-hidden="true" />
-            Validity
-          </li>
-          <li>
-            <Check size={14} strokeWidth={2.2} aria-hidden="true" />
-            Standard
-          </li>
-          <li>
-            <Check size={14} strokeWidth={2.2} aria-hidden="true" />
-            Issue date
-          </li>
-          <li>
-            <Check size={14} strokeWidth={2.2} aria-hidden="true" />
-            Current status
-          </li>
-        </ul>
-      </div>
-      <div className="gwl-verify-map__col is-protect">
-        <span className="gwl-label">What it does not expose</span>
-        <ul>
-          <li>
-            <X size={14} strokeWidth={2.2} aria-hidden="true" />
-            The learner's private profile
-          </li>
-          <li>
-            <X size={14} strokeWidth={2.2} aria-hidden="true" />
-            Practice evidence
-          </li>
-          <li>
-            <X size={14} strokeWidth={2.2} aria-hidden="true" />
-            The underlying customer data
-          </li>
-        </ul>
-      </div>
-    </div>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
-/* Page                                                                       */
-/* -------------------------------------------------------------------------- */
-
-export default function GwgLanding() {
+export default function Landing() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [openNav, setOpenNav] = useState<string | null>(null);
+  const [scrolled, setScrolled] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const closeMenuRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const menuWasOpen = useRef(false);
 
-  useEffect(() => {
-    if (!window.location.hash) {
+  const startHref = "#demo";
+  const startLabel = "Request a demo";
+  const demoHref = "/walkthrough";
+  const demoLabel = "See the sample workspace";
+
+  useLayoutEffect(() => {
+    // The app shell sets smooth scrolling. A shared #section link would then
+    // animate for a second and can be overridden by the browser's own fragment
+    // scroll, so the landing lands instantly and deterministically.
+    const root = document.documentElement;
+    const previousBehavior = root.style.scrollBehavior;
+    const previousRestoration = window.history.scrollRestoration;
+    root.style.scrollBehavior = "auto";
+    window.history.scrollRestoration = "manual";
+
+    const hash = window.location.hash;
+    if (!hash) {
       window.scrollTo(0, 0);
+      return () => {
+        root.style.scrollBehavior = previousBehavior;
+        window.history.scrollRestoration = previousRestoration;
+      };
     }
+    // React mounts after the browser's own fragment scroll, so a shared
+    // /#platform link would otherwise land at the top of the page.
+    let id = hash.slice(1);
+    try {
+      id = decodeURIComponent(id);
+    } catch {
+      // A malformed fragment such as "#%" is not an id; keep it literal.
+    }
+    const target = () => document.getElementById(id);
+    const land = () =>
+      target()?.scrollIntoView({ block: "start", behavior: "instant" });
+    land();
+    const landedY = window.scrollY;
+
+    // Web fonts can settle after that first scroll and shift the section. Land
+    // once more only if the reader has not moved the page since.
+    let settled = false;
+    void document.fonts.ready.then(() => {
+      requestAnimationFrame(() => {
+        if (settled || window.location.hash !== hash) return;
+        if (Math.abs(window.scrollY - landedY) > 2) return;
+        land();
+      });
+    });
+    return () => {
+      settled = true;
+      root.style.scrollBehavior = previousBehavior;
+      window.history.scrollRestoration = previousRestoration;
+    };
   }, []);
 
   useEffect(() => {
-    if (!menuOpen) return;
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen && !openNav) return;
     function onKey(event: KeyboardEvent) {
-      if (event.key === "Escape") setMenuOpen(false);
+      if (event.key !== "Escape") return;
+      if (openNav) {
+        const trigger = document.querySelector<HTMLElement>(
+          `[data-nav="${openNav}"]`,
+        );
+        setOpenNav(null);
+        requestAnimationFrame(() => trigger?.focus());
+      }
+      setMenuOpen(false);
+    }
+    function onPointerDown(event: PointerEvent) {
+      if (!headerRef.current?.contains(event.target as Node)) setOpenNav(null);
     }
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [menuOpen, openNav]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
   }, [menuOpen]);
 
-  function closeMenu() {
-    setMenuOpen(false);
+  useEffect(() => {
+    if (menuOpen) {
+      menuWasOpen.current = true;
+      closeMenuRef.current?.focus();
+      return;
+    }
+    if (menuWasOpen.current) {
+      menuWasOpen.current = false;
+      menuButtonRef.current?.focus();
+    }
+  }, [menuOpen]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    function onTab(event: KeyboardEvent) {
+      if (event.key !== "Tab") return;
+      const drawer = drawerRef.current;
+      if (!drawer) return;
+      const focusable = Array.from(
+        drawer.querySelectorAll<HTMLElement>("a[href], button:not([disabled])"),
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!drawer.contains(document.activeElement)) {
+        event.preventDefault();
+        first.focus();
+        return;
+      }
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+    window.addEventListener("keydown", onTab);
+    return () => window.removeEventListener("keydown", onTab);
+  }, [menuOpen]);
+
+  useEffect(() => {
+    const nodes = Array.from(
+      document.querySelectorAll<HTMLElement>(".gx2 [data-reveal]"),
+    );
+    if (
+      typeof IntersectionObserver === "undefined" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      nodes.forEach((node) => node.classList.add("is-in"));
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add("is-in");
+          observer.unobserve(entry.target);
+        }
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+    );
+    nodes.forEach((node) => observer.observe(node));
+    return () => observer.disconnect();
+  }, []);
+
+  function jumpTo(id: string) {
+    window.history.replaceState(null, "", `#${id}`);
+    const land = () =>
+      document
+        .getElementById(id)
+        ?.scrollIntoView({ block: "start", behavior: "instant" });
+    land();
+    requestAnimationFrame(land);
   }
 
+  function jump(event: MouseEvent<HTMLAnchorElement>) {
+    const id = event.currentTarget.getAttribute("href")?.slice(1);
+    if (!id) return;
+    event.preventDefault();
+    jumpTo(id);
+  }
+
+  function follow(link: NavLink) {
+    const trigger = openNav
+      ? document.querySelector<HTMLElement>(`[data-nav="${openNav}"]`)
+      : null;
+    setOpenNav(null);
+    setMenuOpen(false);
+    if (link.href.startsWith("#")) jumpTo(link.href.slice(1));
+    if (trigger)
+      requestAnimationFrame(() => trigger.focus({ preventScroll: true }));
+  }
+
+  const openGroup = navGroups.find((group) => group.id === openNav);
+
   return (
-    <div className="gwg26" id="top">
-      <a className="gwl-skip" href="#main">
+    <div className="gx2 gx2-lite" id="top">
+      <a className="gx2-skip" href="#gx2-main">
         Skip to content
       </a>
 
-      <header className="gwl-header">
-        <div className="gwl-shell gwl-header__inner">
-          <Link to="/" className="gwl-brand" aria-label="GWG home">
-            <GwgLogo size={30} className="gwl-brand__mark" />
-            <span className="gwl-brand__type">
+      <header
+        className={`gx2-head${scrolled ? " is-scrolled" : ""}`}
+        ref={headerRef}
+        onMouseLeave={() => setOpenNav(null)}
+      >
+        <div className="gx2-shell gx2-head__in">
+          <Link to="/" className="gx2-brand">
+            <GwgLogo size={34} />
+            <span className="gx2-brand__type">
               <strong>GWG</strong>
-              <small>Workforce development infrastructure</small>
+              <small>Workforce development</small>
             </span>
           </Link>
 
-          <nav className="gwl-nav" aria-label="Primary">
-            <a href="#gap">The problem</a>
-            <a href="#chain">The evidence</a>
-            <a href="#record">The record</a>
-            <a href="#scope">Scope</a>
-            <a href="#questions">Questions</a>
+          <nav className="gx2-nav" aria-label="Primary">
+            {navGroups.map((group) => (
+              <button
+                key={group.id}
+                type="button"
+                className={`gx2-nav__btn${openNav === group.id ? " is-open" : ""}`}
+                aria-expanded={openNav === group.id}
+                aria-controls="gx2-mega"
+                data-nav={group.id}
+                onClick={() => setOpenNav(group.id)}
+                onMouseEnter={() => setOpenNav(group.id)}
+                onKeyDown={(event) => {
+                  if (event.key !== "ArrowDown") return;
+                  event.preventDefault();
+                  setOpenNav(group.id);
+                  requestAnimationFrame(() => {
+                    document
+                      .querySelector<HTMLElement>("#gx2-mega .gx2-mega__link")
+                      ?.focus();
+                  });
+                }}
+              >
+                {group.label}
+                <ChevronDown size={14} strokeWidth={1.9} aria-hidden="true" />
+              </button>
+            ))}
           </nav>
 
-          <div className="gwl-header__actions">
-            <Link to="/walkthrough" className="gwl-textlink">
-              Interactive sample
+          <div className="gx2-head__act">
+            <Link to="/guest" className="gx2-head__text gx2-textlink">
+              Demo classroom
             </Link>
-            <a href="#chain" className="gwl-btn gwl-btn--small">
-              See how it works
-              <ArrowRight size={14} strokeWidth={1.8} aria-hidden="true" />
-            </a>
+            <Link
+              to={startHref}
+              onClick={() => jumpTo("demo")}
+              className="gx2-btn gx2-btn--signal gx2-btn--sm"
+            >
+              {startLabel}
+              <ArrowRight size={13} strokeWidth={2} aria-hidden="true" />
+            </Link>
             <button
               type="button"
-              className="gwl-menu"
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              className="gx2-burger"
+              aria-label="Open menu"
               aria-expanded={menuOpen}
-              aria-controls="gwl-mobile-nav"
-              onClick={() => setMenuOpen((open) => !open)}
+              ref={menuButtonRef}
+              onClick={() => setMenuOpen(true)}
             >
-              {menuOpen ? (
-                <X size={22} strokeWidth={1.8} aria-hidden="true" />
-              ) : (
-                <Menu size={22} strokeWidth={1.8} aria-hidden="true" />
-              )}
+              <Menu size={20} strokeWidth={1.9} aria-hidden="true" />
             </button>
           </div>
         </div>
 
-        {menuOpen && (
-          <div className="gwl-mobile" id="gwl-mobile-nav">
-            <nav aria-label="Mobile">
-              <a href="#gap" onClick={closeMenu}>
-                The problem
-              </a>
-              <a href="#chain" onClick={closeMenu}>
-                The evidence
-              </a>
-              <a href="#record" onClick={closeMenu}>
-                The record
-              </a>
-              <a href="#evidence" onClick={closeMenu}>
-                Verification
-              </a>
-              <a href="#scope" onClick={closeMenu}>
-                Scope
-              </a>
-              <a href="#questions" onClick={closeMenu}>
-                Questions
-              </a>
-            </nav>
-            <div className="gwl-mobile__actions">
-              <a href="#chain" className="gwl-btn gwl-btn--signal" onClick={closeMenu}>
-                See how it works
-                <ArrowRight size={14} strokeWidth={1.8} aria-hidden="true" />
-              </a>
-              <Link to="/walkthrough" className="gwl-textlink" onClick={closeMenu}>
-                Interactive sample (logistics)
-              </Link>
-            </div>
-          </div>
+        {openGroup && (
+          <MegaMenu
+            group={openGroup}
+            onFollow={follow}
+            onClose={() => setOpenNav(null)}
+          />
         )}
       </header>
 
-      <main id="main" tabIndex={-1}>
-        {/* Hero ------------------------------------------------------------- */}
-        <section className="gwl-hero" aria-labelledby="gwl-hero-title">
-          <div className="gwl-shell gwl-hero__grid">
-            <div className="gwl-hero__copy">
-              <Kicker index="00">Workforce development, measured</Kicker>
-              <h1 id="gwl-hero-title">
-                Learning that
-                <br />
-                changes the work.
-                <br />
-                <em>Evidence</em> that
-                <br />
-                proves it.
-              </h1>
-              <p className="gwl-hero__lead">
-                GWG is workforce development infrastructure. It measures a
-                person's starting capability, builds a private learner profile,
-                personalizes the path, reinforces recall in the flow of work,
-                measures the change against the recorded starting point, and
-                produces a dated scorecard the customer owns and can verify.
-              </p>
-              <div className="gwl-hero__actions">
-                <a href="#chain" className="gwl-btn">
-                  See the evidence chain
-                  <ArrowRight size={15} strokeWidth={1.8} aria-hidden="true" />
-                </a>
-                <a href="#scope" className="gwl-btn gwl-btn--ghost">
-                  What GWG covers
-                  <ArrowRight size={15} strokeWidth={1.8} aria-hidden="true" />
-                </a>
-              </div>
-              <p className="gwl-hero__fine">
-                Workforce development, measured. The product model, not a
-                customer record.
-              </p>
-            </div>
-
-            <div className="gwl-hero__model">
-              <HeroModel />
-              <p className="gwl-model__hint">
-                A product model, not a customer record. The linked interactive
-                sample is an illustrative logistics walkthrough.
-              </p>
-            </div>
-          </div>
-
-          <div className="gwl-shell gwl-lifecycle">
-            <p>One record, from first day to next role.</p>
-            <div className="gwl-lifecycle__items">
-              {evidenceStages.map((stage) => (
-                <div key={stage.id}>
-                  <span>{stage.n}</span>
-                  <b>{stage.label}</b>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Problem ---------------------------------------------------------- */}
-        <section className="gwl-gap" id="gap" aria-labelledby="gwl-gap-title">
-          <div className="gwl-shell gwl-gap__grid">
-            <div>
-              <Kicker index="01" light>
-                The problem
-              </Kicker>
-              <h2 className="gwl-h2 gwl-h2--light" id="gwl-gap-title">
-                Training reports activity. <em>Buyers need proof.</em>
-              </h2>
-            </div>
-
-            <div className="gwl-gap__evidence">
-              <blockquote>
-                <p>
-                  “In 2025, the most common training program outcome measured
-                  was employee satisfaction with training.”
-                </p>
-                <footer>
-                  <span>ATD</span>
-                  <ExternalLink href={sources[0].href}>
-                    2026 State of the Industry
-                  </ExternalLink>
-                </footer>
-              </blockquote>
-
-              <p className="gwl-gap__body">
-                Satisfaction tells you how a course felt. It does not tell you
-                whether the handover was safer, the escalation was cleaner, or
-                the new hire could run the desk. GWG was built for the second
-                question.
-              </p>
-
-              <div className="gwl-gap__questions">
-                <span className="gwl-label">The questions a buyer asks</span>
-                <ol>
-                  {buyerQuestions.map((question) => (
-                    <li key={question}>{question}</li>
-                  ))}
-                </ol>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Evidence chain --------------------------------------------------- */}
-        <section className="gwl-chain-section" id="chain" aria-labelledby="gwl-chain-title">
-          <div className="gwl-shell">
-            <div className="gwl-section-intro">
-              <div>
-                <Kicker index="02">The answer</Kicker>
-                <h2 className="gwl-h2" id="gwl-chain-title">
-                  An evidence chain, not another completion report.
-                </h2>
-              </div>
-              <p>
-                Every stage produces an artifact the next stage can use. The
-                chain ends in a dated, exportable, verifiable scorecard.
-              </p>
-            </div>
-            <EvidenceChain />
-          </div>
-        </section>
-
-        {/* Record views ----------------------------------------------------- */}
-        <section className="gwl-views" id="record" aria-labelledby="gwl-views-title">
-          <div className="gwl-shell gwl-views__grid">
-            <div className="gwl-views__copy">
-              <Kicker index="03" light>
-                One record
-              </Kicker>
-              <h2 className="gwl-h2 gwl-h2--light" id="gwl-views-title">
-                One record. Three useful views.
-              </h2>
-              <p>
-                A record is only useful if the people around it can act. GWG
-                keeps one source of truth and changes the view, not the truth.
-                Individual evidence stays private; the organization sees the
-                pattern.
-              </p>
-              <ul className="gwl-views__list">
-                <li>
-                  <span>01</span>
-                  The learner sees what is next.
-                </li>
-                <li>
-                  <span>02</span>
-                  The manager sees the decision.
-                </li>
-                <li>
-                  <span>03</span>
-                  The organization sees the pattern.
-                </li>
-              </ul>
-            </div>
-            <RoleViews />
-          </div>
-        </section>
-
-        {/* Evidence and verification ---------------------------------------- */}
-        <section
-          className="gwl-evidence"
-          id="evidence"
-          aria-labelledby="gwl-evidence-title"
+      {menuOpen && (
+        <div
+          className="gx2-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu"
+          ref={drawerRef}
         >
-          <div className="gwl-shell">
-            <div className="gwl-section-intro">
-              <div>
-                <Kicker index="04">Evidence</Kicker>
-                <h2 className="gwl-h2" id="gwl-evidence-title">
-                  A record you can defend.
-                </h2>
-              </div>
-              <p>
-                The scorecard captures the baseline, the evidence, the standard
-                and the decision. When it is sealed, it is read-only,
-                exportable and owned by the customer.
-              </p>
-            </div>
-
-            <div className="gwl-evidence__grid">
-              <ScorecardAnatomy />
-              <div>
-                <span className="gwl-label">Public verification</span>
-                <h3 className="gwl-evidence__subtitle">
-                  Proof without exposure.
-                </h3>
-                <p className="gwl-evidence__copy">
-                  A third party can confirm that a record is valid and current
-                  without seeing the learner's private evidence. Verification
-                  is a property of the record, not a dashboard screen the
-                  customer has to keep open.
-                </p>
-                <VerificationMap />
-              </div>
-            </div>
+          <div className="gx2-drawer__bar">
+            <Link
+              to="/"
+              className="gx2-brand"
+              onClick={() => setMenuOpen(false)}
+            >
+              <GwgLogo size={30} />
+              <span className="gx2-brand__type">
+                <strong>GWG</strong>
+                <small>Workforce development</small>
+              </span>
+            </Link>
+            <button
+              type="button"
+              className="gx2-burger"
+              aria-label="Close menu"
+              ref={closeMenuRef}
+              onClick={() => setMenuOpen(false)}
+            >
+              <X size={20} strokeWidth={1.9} aria-hidden="true" />
+            </button>
           </div>
-        </section>
-
-        {/* Scope + market --------------------------------------------------- */}
-        <section className="gwl-scope" id="scope" aria-labelledby="gwl-scope-title">
-          <div className="gwl-shell">
-            <div className="gwl-section-intro">
-              <div>
-                <Kicker index="05">The scope</Kicker>
-                <h2 className="gwl-h2" id="gwl-scope-title">
-                  The workforce-development layer, without the HR system you
-                  already own.
-                </h2>
+          <div className="gx2-drawer__body">
+            {navGroups.map((group) => (
+              <div className="gx2-drawer__group" key={group.id}>
+                <p>{group.label}</p>
+                {group.links.map((link) =>
+                  link.external ? (
+                    <a
+                      key={link.label}
+                      className="gx2-drawer__link"
+                      href={link.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      <span>
+                        {link.label}
+                        {link.note && <small>{link.note}</small>}
+                      </span>
+                      <ArrowUpRight
+                        size={15}
+                        strokeWidth={1.9}
+                        aria-hidden="true"
+                      />
+                    </a>
+                  ) : (
+                    <a
+                      key={link.label}
+                      className="gx2-drawer__link"
+                      href={link.href}
+                      onClick={(event) => {
+                        event.preventDefault();
+                        follow(link);
+                      }}
+                    >
+                      <span>
+                        {link.label}
+                        {link.note && <small>{link.note}</small>}
+                      </span>
+                      <ArrowRight
+                        size={15}
+                        strokeWidth={1.9}
+                        aria-hidden="true"
+                      />
+                    </a>
+                  ),
+                )}
               </div>
-              <p>
-                GWG covers the full workforce-development scope: learning,
-                skills, compliance, practice, manager review, measurement and
-                proof. Payroll, recruiting and HR remain in the customer's
-                system of record.
-              </p>
-            </div>
-
-            <div className="gwl-scope__promise">
-              <span className="gwl-label">The scope promise</span>
-              <p>
-                GWG does everything a comprehensive suite does, <em>except
-                payroll, recruiting and HR</em>. It adds the capability record.
-              </p>
-            </div>
-
-            <div className="gwl-scope__grid">
-              {scopeGroups.map((group, index) => (
-                <div
-                  className={`gwl-scope__card${index === 1 ? " is-gwg" : ""}`}
-                  key={group.label}
-                >
-                  <span className="gwl-label">{group.label}</span>
-                  <p>{group.note}</p>
-                  <ul>
-                    {group.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-
-            <div className="gwl-market">
-              <div className="gwl-market__intro">
-                <div>
-                  <span className="gwl-label">Market context</span>
-                  <h3>What the category already does. What it still leaves open.</h3>
-                </div>
-                <p>
-                  Learning platforms are strong at content, delivery and
-                  compliance. Enterprise suites connect HR, payroll and service
-                  data. GWG covers the workforce-development layer end to end,
-                  with one capability record as the outcome. Some platforms now
-                  report capability impact. GWG's design requirement is more
-                  specific: a recorded starting point, inspectable evidence and
-                  a verifiable record the customer owns.
-                </p>
-              </div>
-
-              <div className="gwl-market__lesson">
-                <span className="gwl-label">The lesson from the category</span>
-                <p>
-                  KnowledgeCity shows the breadth of a modern platform: library,
-                  LMS, compliance, skills and performance. GWG treats that
-                  breadth as the entry point, then makes the capability record
-                  the unit of delivery: a recorded starting point, practice
-                  evidence, manager review and a dated scorecard the customer
-                  can verify.
-                </p>
-                <ExternalLink href="https://www.knowledgecity.com/">
-                  KnowledgeCity, platform overview
-                </ExternalLink>
-              </div>
-
-              <div className="gwl-market__notes">
-                {marketNotes.map((note) => (
-                  <div key={note.name}>
-                    <b>{note.name}</b>
-                    <p>{note.what}</p>
-                    <ExternalLink href={note.href}>Public source</ExternalLink>
-                  </div>
-                ))}
-              </div>
-
-              <div
-                className="gwl-compare-wrap"
-                tabIndex={0}
-                role="region"
-                aria-label="Category comparison of learning platforms, enterprise suites and GWG"
+            ))}
+            <div className="gx2-drawer__act">
+              <Link
+                to={startHref}
+                onClick={() => {
+                  jumpTo("demo");
+                  setMenuOpen(false);
+                }}
+                className="gx2-btn gx2-btn--signal"
               >
-                <table className="gwl-compare">
-                  <caption className="gwl-sr">
-                    Category comparison, not a feature audit
-                  </caption>
-                  <thead>
-                    <tr>
-                      <th scope="col">Dimension</th>
-                      <th scope="col">Learning platform</th>
-                      <th scope="col">Enterprise suite</th>
-                      <th scope="col">GWG</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {comparisonRows.map((row) => (
-                      <tr key={row.dimension}>
-                        <th scope="row">{row.dimension}</th>
-                        <td data-label="Learning platform">{row.learning}</td>
-                        <td data-label="Enterprise suite">{row.suite}</td>
-                        <td className="is-gwg" data-label="GWG">
-                          {row.gwg}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-
-              <p className="gwl-market__note">
-                Category comparison, not a feature audit. Vendor capabilities
-                vary by module, contract and packaging. Names are used for
-                context only; no customer, partner or endorsement relationship
-                is implied. No vendor logos are displayed.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* First cohort ----------------------------------------------------- */}
-        <section className="gwl-pilot" id="start" aria-labelledby="gwl-pilot-title">
-          <div className="gwl-shell gwl-pilot__grid">
-            <div className="gwl-pilot__copy">
-              <Kicker index="06">Start small</Kicker>
-              <h2 className="gwl-h2" id="gwl-pilot-title">
-                Start with one role. <em>Prove the change.</em>
-              </h2>
-              <p>
-                A first cohort is scoped around one role family, not a catalog.
-                The pilot runs for <strong>4–6 weeks — about two months</strong> —
-                from baseline to sealed record. The route is built from the work,
-                the standard and the evidence the manager needs to make a
-                decision.
-              </p>
-              <ul className="gwl-pilot__points">
-                <li>Baseline the role.</li>
-                <li>Practice the work, not the slides.</li>
-                <li>Review the evidence with the manager.</li>
-                <li>Seal the record and decide what is next.</li>
-              </ul>
-            </div>
-
-            <div className="gwl-pilot__card">
-              <div className="gwl-pilot__card-head">
-                <span className="gwl-label">First record · 4–6 weeks</span>
-                <span>Product model</span>
-              </div>
-              <h3>Four artifacts. One record.</h3>
-              <ol>
-                {evidenceStages.map((stage) => (
-                  <li key={stage.id}>
-                    <span>{stage.n}</span>
-                    <span>
-                      <b>{stage.label}</b>
-                      <small>{stage.artifact}</small>
-                    </span>
-                  </li>
-                ))}
-              </ol>
-              <Link to="/walkthrough" className="gwl-btn gwl-btn--signal">
-                Open the sample walkthrough
-                <ArrowUpRight size={14} strokeWidth={1.8} aria-hidden="true" />
+                {startLabel}
+                <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
               </Link>
-              <p className="gwl-pilot__card-note">
-                Illustrative logistics sample. Invented records, no customer
-                data.
-              </p>
+              <Link
+                to={demoHref}
+                className="gx2-textlink"
+                onClick={() => setMenuOpen(false)}
+              >
+                {demoLabel}
+              </Link>
+              <Link
+                to="/guest"
+                className="gx2-textlink"
+                onClick={() => setMenuOpen(false)}
+              >
+                Demo classroom
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <main id="gx2-main" tabIndex={-1}>
+        <section className="gx2-hero" aria-labelledby="gx2-hero-title">
+          <div className="gx2-shell">
+            <h1 id="gx2-hero-title" className="gx2-hero__statement">
+              GWG turns real work into <span>proof</span> of what people can do.
+            </h1>
+            <p className="gx2-hero__lead">
+              GWG is a comprehensive suite for turning real work into proof of what people can do,
+              and a foundation your company can build on. Two connected engines.
+            </p>
+            <p className="gx2-hero__lead gx2-hero__lead--sub">
+              GWG is workforce development infrastructure, not a course catalog, not a replacement
+              for the system you already run.
+            </p>
+            <div className="gx2-hero__actions">
+              <Link to={startHref} onClick={() => jumpTo("demo")} className="gx2-btn gx2-btn--signal">
+                {startLabel}
+                <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
+              </Link>
+              <a
+                href="#suite"
+                className="gx2-btn gx2-btn--outline"
+                onClick={(event) => {
+                  event.preventDefault();
+                  jumpTo("suite");
+                }}
+              >
+                See the platform
+                <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
+              </a>
+            </div>
+            <p className="gx2-hero__fine">Demo note: illustrative view only.</p>
+            <BaselineVisual compact />
+          </div>
+        </section>
+
+        <section id="compare" className="gx2-band" data-reveal>
+          <div className="gx2-shell">
+            <h2>
+              Real work in.
+              <br />
+              <span>Proof out.</span>
+            </h2>
+            <p>
+              A learning platform records what people were shown. It does not tell you who
+              understood the work — or who can do the work.
+            </p>
+            <CompareVisual compact />
+          </div>
+        </section>
+
+        <section id="suite" className="gx2-band" data-reveal>
+          <div className="gx2-shell">
+            <h2>
+              One standard.
+              <br />
+              <span>Two engines.</span>
+            </h2>
+            <p>The suite is also a foundation you can build on.</p>
+            <LoopVisual items={pillars} compact />
+          </div>
+        </section>
+
+        <section id="studio" className="gx2-band" data-reveal>
+          <div className="gx2-shell">
+            <div className="gx2-lean__split">
+              <div className="gx2-lean__copy">
+                <h2>
+                  From written standard
+                  <br />
+                  <span>to your classroom.</span>
+                </h2>
+                <p>
+                  Drop in a written procedure. GWG drafts video, audio, text and visual lessons.
+                  Your experts approve and publish.
+                </p>
+                <StudioVisual compact />
+              </div>
+              <ClassroomClip />
             </div>
           </div>
         </section>
 
-        {/* Questions -------------------------------------------------------- */}
-        <section
-          className="gwl-faq"
-          id="questions"
-          aria-labelledby="gwl-faq-title"
-        >
-          <div className="gwl-shell gwl-faq__grid">
-            <div className="gwl-faq__intro">
-              <Kicker index="07">Questions</Kicker>
-              <h2 className="gwl-h2" id="gwl-faq-title">
-                Before the first call.
-              </h2>
-              <p>
-                The short answers. If your question is about a specific role,
-                bring the role standard to the conversation.
-              </p>
+        <section id="integrations" className="gx2-band" data-reveal>
+          <div className="gx2-shell">
+            <div className="gx2-lean__split">
+              <div className="gx2-lean__copy">
+                <h2>
+                  Built on APIs.
+                  <br />
+                  <span>Open by design.</span>
+                </h2>
+                <p>
+                  Interoperability is core. Documented APIs and open standards carry approved
+                  tasks in and signed records out.
+                </p>
+                <IntegrationsVisual items={integrations} compact />
+                <p className="gx2-lean__note">Example connections, planned with your team.</p>
+              </div>
+              <ApiClip />
             </div>
-            <div className="gwl-faq__list">
+          </div>
+        </section>
+
+        <section id="build" className="gx2-band gx2-band--dark" data-reveal>
+          <div className="gx2-shell">
+            <div className="gx2-lean__split">
+              <div className="gx2-lean__copy">
+                <h2>
+                  {buildOnGwg.title}
+                  <br />
+                  <span>{buildOnGwg.titleAccent}</span>
+                </h2>
+                <p>{buildOnGwg.lead}</p>
+                <p className="gx2-build__fixed">Core purpose preserved · Two engines · One record</p>
+                <ul className="gx2-lean__list">
+                  {buildOnGwg.doors.map((door) => (
+                    <li key={door.n}>{door.title}</li>
+                  ))}
+                </ul>
+              </div>
+              <PersonalizeClip />
+            </div>
+            <div className="gx2-build__boundary">
+              <ShieldCheck size={17} strokeWidth={1.9} aria-hidden="true" />
+              <p>{buildOnGwg.boundary}</p>
+            </div>
+            <Link to="/walkthrough?view=build" className="gx2-btn gx2-btn--outline">
+              Build options demo
+              <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
+
+        <section id="learner" className="gx2-band" data-reveal>
+          <div className="gx2-shell">
+            <h2>
+              Personalized at scale.
+              <br />
+              <span>Not linear learning.</span>
+            </h2>
+            <p>
+              A baseline check shows what someone knows and how they learn best. The next task fits
+              the person; one signed record tracks progress.
+            </p>
+          </div>
+        </section>
+
+        <section id="momentum" className="gx2-band" data-reveal>
+          <div className="gx2-shell">
+            <h2>
+              The work
+              <br />
+              <span>stays in use.</span>
+            </h2>
+            <p>
+              The next task arrives inside your team's tools. GWG is not a line item you never
+              open.
+            </p>
+            <MomentumVisual compact />
+          </div>
+        </section>
+
+        <section id="why" className="gx2-band" data-reveal>
+          <div className="gx2-shell">
+            <h2>
+              Two engines.
+              <br />
+              <span>One record.</span>
+            </h2>
+            <ul className="gx2-lean__list">
+              {principles.map((principle) => (
+                <li key={principle.n}>{principle.title}</li>
+              ))}
+            </ul>
+            <RecordVisual compact />
+          </div>
+        </section>
+
+        <section id="governance" className="gx2-band" data-reveal>
+          <div className="gx2-shell">
+            <h2>
+              Controls and evidence
+              <br />
+              <span>your security team can review.</span>
+            </h2>
+            <p>
+              Data stays isolated. Access is limited by role. Automation can only retrieve or
+              draft. Every signed record keeps its standard, evidence and signature.
+            </p>
+            <div className="gx2-lean__minis">
+              <GovernanceVisual items={governance} compact />
+              <ComplianceVisual pack={compliance.pack} compact />
+            </div>
+          </div>
+        </section>
+
+        <section className="gx2-demo" id="demo" aria-labelledby="gx2-demo-title">
+          <div className="gx2-shell">
+            <div className="gx2-demo__panel" data-reveal>
+              <div className="gx2-demo__intro">
+                <h2 id="gx2-demo-title">
+                  Bring one role.
+                  <br />
+                  <span>See the difference.</span>
+                </h2>
+                <p>One role family is enough.</p>
+              </div>
+              <DemoRequestForm />
+            </div>
+          </div>
+        </section>
+
+        <section id="questions" className="gx2-band" data-reveal>
+          <div className="gx2-shell">
+            <h2>
+              Before
+              <br />
+              <span>the first call.</span>
+            </h2>
+            <div className="gx2-lean__faq">
               {faqs.map((faq) => (
-                <details key={faq.question}>
-                  <summary>{faq.question}</summary>
-                  <p>{faq.answer}</p>
-                </details>
+                <p key={faq.question}>
+                  <strong>{faq.question}</strong> {faq.answer}
+                </p>
               ))}
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="gwl-footer">
-        <div className="gwl-shell">
-          <div className="gwl-footer__top">
-            <div className="gwl-footer__brand">
-              <div className="gwl-footer__wordmark" aria-label="GWG">
-                GWG<span>.</span>
-              </div>
-              <p className="gwl-footer__promise">
-                Workforce development, measured.
-              </p>
-              <p className="gwl-footer__small">
-                Workforce development infrastructure for organizations that
-                need to prove the work changed. This page describes the product
-                model and cited market context; no customer data is shown.
-              </p>
+      <footer className="gx2-foot">
+        <div className="gx2-shell">
+          <div className="gx2-lean__footrow">
+            <strong>GWG</strong>
+            <div className="gx2-lean__footlinks">
+              <a href="#suite" onClick={jump}>Suite</a>
+              <a href="#studio" onClick={jump}>Studio</a>
+              <a href="#integrations" onClick={jump}>Connections</a>
+              <a href="#build" onClick={jump}>Build on GWG</a>
+              <a href="#governance" onClick={jump}>Controls</a>
+              <a href="#questions" onClick={jump}>Questions</a>
+              <Link to={demoHref}>Sample workspace</Link>
+              <Link to={startHref} onClick={() => jumpTo("demo")}>{startLabel}</Link>
             </div>
-
-            <div className="gwl-footer__col">
-              <span className="gwl-label">Platform</span>
-              <a href="#gap">The problem</a>
-              <a href="#chain">The evidence chain</a>
-              <a href="#record">The record</a>
-              <a href="#evidence">Verification</a>
-              <a href="#scope">Scope</a>
-              <a href="#questions">Questions</a>
-            </div>
-
-            <div className="gwl-footer__col">
-              <span className="gwl-label">Product</span>
-              <Link to="/walkthrough">Interactive sample (logistics)</Link>
-              <Link to="/guest">Classroom sample</Link>
-              <a href="#start">Start a first cohort</a>
-              <a href="#top">Back to top</a>
-            </div>
-
-            <div className="gwl-footer__col gwl-footer__col--sources">
-              <span className="gwl-label">Research</span>
-              {sources.map((source) => (
-                <ExternalLink key={source.href} href={source.href}>
-                  {source.label}
-                </ExternalLink>
-              ))}
-            </div>
-          </div>
-
-          <div className="gwl-footer__bottom">
-            <span>© 2026 GWG. Workforce development, measured.</span>
-            <span>
-              Vendor names are market context only. No partnership or customer
-              relationship is implied.
-            </span>
+            <p className="gx2-lean__fine">© 2026 GWG. Illustrative views only.</p>
           </div>
         </div>
       </footer>

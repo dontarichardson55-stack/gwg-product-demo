@@ -1,5 +1,6 @@
 import {
   ArrowLeft,
+  ArrowRight,
   BadgeCheck,
   Check,
   GraduationCap,
@@ -7,9 +8,12 @@ import {
   Lock,
   Presentation,
   ShieldCheck,
+  X,
 } from "lucide-react";
-import { Link, useSearchParams } from "react-router";
+import { useState } from "react";
+import { Link, useNavigate, useSearchParams } from "react-router";
 import { BrandWordmark } from "@/components/gwg/bits";
+import ClassroomCopilot from "@/components/gwg/ClassroomCopilot";
 import ClassroomTour from "@/components/guest/ClassroomTour";
 import LearnerPath from "@/components/guest/LearnerPath";
 import { Button } from "@/components/ui/button";
@@ -39,20 +43,27 @@ const tourIcons = {
 /**
  * Limited guest walkthrough.
  *
- * Read-only, no account, no backend: every number on this page comes from
+ * No account, no backend: every number on this page comes from
  * `data/guestSample.ts`, which frames Fracht Group's public service lines with
- * illustrative learners, scores and records. The tours themselves are the real
- * `GUEST_TOUR_OPTIONS` definition the landing page links from, so the entry
- * points and the portal cannot drift apart.
+ * illustrative learners, scores and records. The Virtual Classroom adds the
+ * same Ori copilot as the full workspace, reading the shared demo connection
+ * state. The tours themselves are the real `GUEST_TOUR_OPTIONS` definition the
+ * landing page links from, so the entry points and the portal cannot drift apart.
  */
 export default function Guest() {
   const [params, setParams] = useSearchParams();
+  const navigate = useNavigate();
+  const [notice, setNotice] = useState<string | null>(null);
   const active = findGuestTour(params.get("tour")) ?? GUEST_TOUR_OPTIONS[0];
 
   const select = (id: GuestTourId) => {
     const next = new URLSearchParams(params);
     next.set("tour", id);
     setParams(next, { replace: true });
+  };
+
+  const openFullView = (view: "documents" | "admin" | "evidence" | "learning") => {
+    navigate(`/walkthrough?view=${view}`);
   };
 
   return (
@@ -73,6 +84,11 @@ export default function Guest() {
             <span className="hidden rounded-full border border-border/80 bg-card px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground sm:inline">
               Fracht Group · demo workspace · illustrative
             </span>
+            <Button asChild size="sm" className="bg-navy text-white hover:bg-navy-soft">
+              <Link to="/walkthrough">
+                Full walkthrough <ArrowRight className="size-3.5" />
+              </Link>
+            </Button>
             <Button asChild variant="outline" size="sm">
               <Link to="/">
                 <ArrowLeft className="size-3.5" /> Back to landing
@@ -90,10 +106,11 @@ export default function Guest() {
           Walk through the platform.
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
-          A limited, view-only look at the priority tools, framed around Fracht Group&apos;s four service
-          lines. The company profile comes from Fracht&apos;s public materials; every learner, score, date
-          and record on this page is illustrative, was not supplied by Fracht, and does not describe
-          Fracht systems of record.
+          A limited, interactive look at the priority tools, framed around Fracht Group&apos;s four service
+          lines. The Virtual Classroom adds Ori, GWG’s learning guide, which answers from illustrative SOPs,
+          compliance rules and connected systems. The company profile comes from Fracht&apos;s public materials; every
+          learner, score, date and record on this page is illustrative, was not supplied by Fracht, and
+          does not describe Fracht systems of record.
         </p>
 
         <div className="mt-6 flex flex-wrap items-center gap-2">
@@ -141,6 +158,18 @@ export default function Guest() {
             );
           })}
         </div>
+
+        {active.id === "classroom" ? (
+          <section aria-label="Ori" className="mt-8">
+            <ClassroomCopilot
+              onNotify={setNotice}
+              onOpenDocuments={() => openFullView("documents")}
+              onOpenAdmin={() => openFullView("admin")}
+              onOpenEvidence={() => openFullView("evidence")}
+              onOpenLearning={() => openFullView("learning")}
+            />
+          </section>
+        ) : null}
 
         <div className="mt-8 grid gap-8 lg:grid-cols-[1.55fr_1fr] lg:items-start">
           <section
@@ -203,7 +232,7 @@ export default function Guest() {
               <div className="flex items-center gap-2">
                 <Lock className="size-4 text-gold" />
                 <h3 className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/70">
-                  Kept closed to guests
+                  Not in this guest view
                 </h3>
               </div>
               <ul className="mt-3 space-y-3">
@@ -229,7 +258,7 @@ export default function Guest() {
       <footer className="border-t border-border/60">
         <div className="mx-auto flex w-full max-w-6xl flex-col items-start justify-between gap-3 px-4 py-6 sm:flex-row sm:items-center">
           <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground">
-            No account · no Fracht records · view-only preview
+            No account · no Fracht records · simulated API connectors
           </p>
           <div className="flex items-center gap-4">
             <a
@@ -247,6 +276,16 @@ export default function Guest() {
           </div>
         </div>
       </footer>
+
+      {notice ? (
+        <div role="status" className="fixed bottom-4 right-4 z-[60] flex max-w-sm items-start gap-3 rounded-xl border border-navy/20 bg-navy px-4 py-3 text-sm text-white shadow-2xl">
+          <Check className="mt-0.5 size-4 shrink-0 text-gold" />
+          <p className="flex-1 leading-5">{notice}</p>
+          <button type="button" onClick={() => setNotice(null)} aria-label="Dismiss" className="text-white/60 hover:text-white">
+            <X className="size-4" />
+          </button>
+        </div>
+      ) : null}
     </div>
   );
 }

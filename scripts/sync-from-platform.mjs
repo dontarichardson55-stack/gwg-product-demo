@@ -1,11 +1,14 @@
 /**
  * Refresh the demo's copies of the files it shares with the platform.
  *
- * The demo renders the platform's real landing page and design tokens; when
- * those change at the repo root, run `npm run sync` inside demo/ and rebuild.
- * Auth/Convex are the intentional differences in src/hooks/use-auth.ts, and the
- * demo's src/lib/accessLinks.ts overrides the signed-out CTA destination. This
- * script never touches either of those files.
+ * The demo keeps its own landing page (GwgLanding.tsx) because its CTAs point at
+ * the sample routes, but it shares the landing design system with the platform.
+ * When those change at the repo root, run `npm run sync` inside demo/ and
+ * rebuild. The landing data and visuals are not copied: both landings import
+ * src/data/gwgLandingData.ts and src/components/gwg/LandingVisuals.tsx
+ * directly. Auth/Convex are the intentional differences in
+ * src/hooks/use-auth.ts, and the demo's src/lib/accessLinks.ts overrides the
+ * signed-out CTA destination. This script never touches those files.
  */
 import { copyFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -15,7 +18,8 @@ const demoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const platformRoot = resolve(demoRoot, "..");
 
 const shared = [
-  "src/pages/Landing.tsx",
+  "src/gwg-landing.css",
+  "src/gwg-next.css",
   "src/index.css",
   "src/components/ui/button.tsx",
   "src/components/ui/badge.tsx",

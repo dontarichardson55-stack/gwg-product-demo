@@ -38,9 +38,9 @@ export const GUEST_TOUR_OPTIONS: readonly GuestTourOption[] = [
   {
     id: "classroom",
     label: "Virtual Classroom",
-    eyebrow: "Flagship walkthrough",
+    eyebrow: "Main walkthrough",
     description:
-      "Step into a facilitated session. Drive the deck, hear the slide narration, and mark up the local practice board inside a sample session built around a Fracht service line.",
+      "Step into a facilitated session. Drive the slide deck, hear the narration and try the local practice board in a sample session built around a freight service line. The session follows the learning path from briefing to practice, review and a signed record.",
     duration: "5 min",
     sections: ["classroom", "learning", "coach"],
     start: "classroom",
@@ -51,7 +51,7 @@ export const GUEST_TOUR_OPTIONS: readonly GuestTourOption[] = [
     label: "Learner path",
     eyebrow: "Learner view",
     description:
-      "See the week a Fracht learner sees: what is due, what comes next, and where to take a real question between sessions.",
+      "See what a sample learner sees: the fixed starting point, what is due next, the hint at the hard step, and where to take a real question between sessions. Private practice shapes the path and never becomes the record.",
     duration: "3 min",
     sections: ["dashboard", "learning", "coach", "profile"],
     start: "learning",
@@ -62,22 +62,22 @@ export const GUEST_TOUR_OPTIONS: readonly GuestTourOption[] = [
     label: "Manager view",
     eyebrow: "Team overview",
     description:
-      "Read capability across desks and offices, follow program progress, and see each person's next review.",
+      "See proficiency across desks and offices, follow fixed-start paths and check each person's next review. The manager sees evidence and decisions, not the learner's private practice.",
     duration: "3 min",
     sections: ["dashboard", "learners", "programs", "activity"],
     start: "dashboard",
-          highlights: ["Desk capability", "Program progress", "Next review dates"],
+    highlights: ["Desk proficiency", "Fixed-start progress", "Next review dates"],
   },
   {
     id: "evidence",
     label: "Evidence & scorecards",
     eyebrow: "Evidence view",
     description:
-      "Compare measured programs from their starting point to dated scorecards.",
+      "Compare measured programs from their fixed starting point to dated scorecards. A named reviewer signs, and the work tools keep every source attached and every change recorded.",
     duration: "3 min",
     sections: ["scorecards", "programs", "profile"],
     start: "scorecards",
-    highlights: ["Dated scorecards", "Starting point vs measured", "Program evidence"],
+    highlights: ["Dated scorecards", "Fixed start vs measured", "Program evidence"],
   },
 ] as const;
 

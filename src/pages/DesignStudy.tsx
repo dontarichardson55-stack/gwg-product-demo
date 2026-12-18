@@ -54,7 +54,9 @@ function StudyBar({
     <div className="fw-studybar">
       <div className="fw-studybar__brand">
         <GwgLogo size={16} />
-        <strong>GWG / Fieldwork</strong>
+        <strong>
+          GWG<span className="fw-studybar__brand-long"> / Fieldwork</span>
+        </strong>
       </div>
       <nav className="fw-studybar__nav" aria-label="Design study screens">
         {screens.map((item) => (
@@ -153,10 +155,10 @@ export function LegacyLandingStudy({ onScreen }: { onScreen: (next: Screen) => v
         </nav>
         <div className="fw-nav__actions">
           <Link to="/guest" className="fw-textlink">
-            Guest walkthrough <ArrowUpRight />
+            Sample classroom <ArrowUpRight />
           </Link>
-          <a href="#pilot" className="fw-button">
-            Start a pilot <ArrowRight />
+          <a href="#deployment" className="fw-button">
+            Start a deployment <ArrowRight />
           </a>
         </div>
       </header>
@@ -196,7 +198,7 @@ export function LegacyLandingStudy({ onScreen }: { onScreen: (next: Screen) => v
                   <b>01</b> learner record
                 </span>
                 <span>
-                  <b>4–6</b> week pilot
+                  <b>01</b> role family
                 </span>
                 <span>Built for Fracht Group</span>
               </div>
@@ -206,14 +208,14 @@ export function LegacyLandingStudy({ onScreen }: { onScreen: (next: Screen) => v
               <article className="fw-docket" aria-label="Illustrative learner manifest">
                 <div className="fw-docket__head">
                   <div>
-                    <span className="fw-mono">Learner manifest / FRA-4412</span>
+                    <span className="fw-mono">Learner manifest / DEMO-4412</span>
                     <b>Air export · Basel DG desk</b>
                   </div>
                   <div className="fw-seal">
                     <span>
                       GWG
                       <br />
-                      verified
+                      record
                     </span>
                     <b>82</b>
                   </div>
@@ -266,7 +268,7 @@ export function LegacyLandingStudy({ onScreen }: { onScreen: (next: Screen) => v
 
                 <div className="fw-docket__foot">
                   <span>
-                    FRT-SC-001
+                    DEMO-SC-001
                     <br />
                     18 Nov 2026
                   </span>
@@ -409,7 +411,7 @@ export function LegacyLandingStudy({ onScreen }: { onScreen: (next: Screen) => v
               </div>
               <div className="fw-room-frame__body">
                 <div className="fw-room-frame__kicker">
-                  <span>FRA / IAH · FRT-AIR-DG-014</span>
+                  <span>FRA / IAH · DEMO-AIR-DG-014</span>
                   <span>Briefing · 5 min</span>
                 </div>
                 <h3>
@@ -463,15 +465,15 @@ export function LegacyLandingStudy({ onScreen }: { onScreen: (next: Screen) => v
                 A scorecard is useful only if someone can defend it. GWG records the
                 standard, the task and the person who signed it off — then seals it.
               </p>
-              <a href="#pilot" className="fw-proof__link">
-                See how a pilot starts <ArrowUpRight />
+              <a href="#deployment" className="fw-proof__link">
+                See how a deployment starts <ArrowUpRight />
               </a>
             </div>
 
             <div className="fw-score">
               <div className="fw-score__head">
                 <div>
-                  <span className="fw-mono">Sealed scorecard / FRT-SC-001</span>
+                  <span className="fw-mono">Sealed scorecard / DEMO-SC-001</span>
                   <h3>
                     DG acceptance
                     <br />
@@ -482,7 +484,7 @@ export function LegacyLandingStudy({ onScreen }: { onScreen: (next: Screen) => v
                   <span>
                     GWG
                     <br />
-                    verified
+                    record
                   </span>
                   <b>82</b>
                 </div>
@@ -521,7 +523,7 @@ export function LegacyLandingStudy({ onScreen }: { onScreen: (next: Screen) => v
           </div>
         </section>
 
-        <section className="fw-close" id="pilot">
+        <section className="fw-close" id="deployment">
           <div className="fw-shell fw-close__inner">
             <div>
               <p className="fw-section__label">06 / Start small</p>
@@ -533,9 +535,8 @@ export function LegacyLandingStudy({ onScreen }: { onScreen: (next: Screen) => v
             </div>
             <div className="fw-close__side">
               <p>
-                Three role families. Four to six weeks — about two months. One
-                manager cohort. A proof that can survive your next audit
-                conversation — before you move the whole organisation.
+                One role family. One manager cohort. One standard the record
+                can prove — before you move the whole organisation.
               </p>
               <button
                 className="fw-button"
@@ -574,15 +575,15 @@ export function LegacyLandingStudy({ onScreen }: { onScreen: (next: Screen) => v
             </div>
             <div className="fw-footer__col">
               <span className="fw-mono">See it</span>
-              <Link to="/guest">Guest walkthrough</Link>
+              <Link to="/guest">Sample classroom</Link>
               <Link to="/walkthrough">Full walkthrough</Link>
-              <a href="#pilot">Start a pilot</a>
+              <a href="#deployment">Start a deployment</a>
             </div>
             <div className="fw-footer__col">
               <span className="fw-mono">For Fracht Group</span>
               <span>Air · Ocean · Road · Rail</span>
               <span>Illustrative records only</span>
-              <a href="#pilot">Start a pilot</a>
+              <a href="#deployment">Start a deployment</a>
             </div>
           </div>
           <div className="fw-footer__legal">
@@ -648,9 +649,9 @@ const oriAnswers: Record<
     title: "Two stop conditions.",
     body: "An unverified UN number or an incomplete shipper declaration stops the acceptance. Everything else is a correction, not a refusal.",
     sources: [
-      { id: "01", title: "Fracht DG desk SOP", meta: "§4.2 · acceptance gate" },
+      { id: "01", title: "Illustrative DG desk guide", meta: "§4.2 · acceptance gate" },
       { id: "02", title: "IATA DGR", meta: "1.5 · shipper responsibilities" },
-      { id: "03", title: "CargoWise record", meta: "FRT-AIR-DG-014 · 12 Nov" },
+      { id: "03", title: "Forwarding system record", meta: "DEMO-AIR-DG-014 · 12 Nov" },
     ],
   },
   clock: {
@@ -658,7 +659,7 @@ const oriAnswers: Record<
     title: "24 months to train. 36 to keep.",
     body: "Recurrent training is due within 24 months. The record is retained for 36. The gap is the audit window, not a grace period.",
     sources: [
-      { id: "01", title: "Fracht DG desk SOP", meta: "§2.1 · recurrence" },
+      { id: "01", title: "Illustrative DG desk guide", meta: "§2.1 · recurrence" },
       { id: "02", title: "IATA DGR", meta: "1.5 · training records" },
       { id: "03", title: "Last approved decision", meta: "18 Nov 2026 · M. Keller" },
     ],
@@ -668,7 +669,7 @@ const oriAnswers: Record<
     title: "Three things stay.",
     body: "The standard, the task and the person accountable. Ori can read anything; it writes only after a second confirmation.",
     sources: [
-      { id: "01", title: "Sealed scorecard", meta: "FRT-SC-001 · 18 Nov" },
+      { id: "01", title: "Sealed scorecard", meta: "DEMO-SC-001 · 18 Nov" },
       { id: "02", title: "Manager review", meta: "M. Keller · 18 Nov" },
       { id: "03", title: "Evidence index", meta: "03 items · read-only" },
     ],
@@ -700,7 +701,7 @@ export function LegacyClassroomStudy() {
           <div className="fw-appbar__context">
             <b>Fracht Group</b>
             <i />
-            <span>Guest workspace</span>
+            <span>Workspace · demo data</span>
           </div>
           <nav className="fw-appbar__nav" aria-label="Workspace">
             <a href="#briefing" aria-current="page">
@@ -785,7 +786,7 @@ export function LegacyClassroomStudy() {
 
         <section className="fw-briefing" id="briefing">
           <div className="fw-briefing__top">
-            <span className="fw-mono">FRA / IAH · FRT-AIR-DG-014</span>
+            <span className="fw-mono">FRA / IAH · DEMO-AIR-DG-014</span>
             <div className="fw-slide-count">
               <b>05</b>
               <span>min briefing</span>
@@ -897,7 +898,7 @@ export function LegacyClassroomStudy() {
                 <em>Keep the source.</em>
               </h3>
               <p>
-                Ori reads the SOP, the tariff and the last approved decision. It answers
+                Ori reads the guide, the tariff and the last approved decision. It answers
                 with a citation, not a paragraph.
               </p>
             </div>
@@ -947,32 +948,35 @@ export function LegacyClassroomStudy() {
                 aria-expanded={traceOpen}
                 onClick={() => setTraceOpen((value) => !value)}
               >
-                <span>Show the trace</span>
+                <span>Show the sources</span>
                 <ChevronDown />
               </button>
               {traceOpen ? (
                 <div className="fw-trace__list">
                   <div className="fw-trace__row">
                     <div>
-                      <b>Retrieve / DG acceptance</b>
-                      <span>SOP §4.2 · IATA 1.5</span>
+                      <b>Source / DG guide</b>
+                      <span>Guide §4.2 · IATA DGR 1.5</span>
                     </div>
-                    <i>42 ms</i>
+                    <i>Cited</i>
                   </div>
                   <div className="fw-trace__row">
                     <div>
-                      <b>Check / training record</b>
-                      <span>FRT-AIR-DG-014 · read-only</span>
+                      <b>Source / training record</b>
+                      <span>DEMO-AIR-DG-014 · read-only</span>
                     </div>
-                    <i>18 ms</i>
+                    <i>Read-only</i>
                   </div>
                   <div className="fw-trace__row">
                     <div>
-                      <b>Compose / cited answer</b>
-                      <span>3 sources ranked</span>
+                      <b>Answer / cited</b>
+                      <span>3 sources cited</span>
                     </div>
-                    <i>ready</i>
+                    <i>Ready</i>
                   </div>
+                  <p className="fw-trace__note">
+                    Illustrative source view. No live retrieval or customer data.
+                  </p>
                 </div>
               ) : null}
             </div>
@@ -1013,7 +1017,7 @@ const studioPlan: {
     facts: [
       { label: "Route", value: "04 scenes" },
       { label: "Evidence", value: "03 items" },
-      { label: "Time", value: "50 min" },
+      { label: "Time", value: "35 min" },
     ],
   },
   {
@@ -1082,7 +1086,7 @@ export function LegacyStudioStudy({ onScreen }: { onScreen: (next: Screen) => vo
         </Link>
         <div className="fw-studio__context">
           <b>Fracht Group</b>
-          <span>150+ offices · 50+ countries</span>
+          <span>Air · ocean · road · rail</span>
           <span>Guest workspace</span>
         </div>
         <nav className="fw-studio__nav" aria-label="Workspace">
@@ -1113,7 +1117,7 @@ export function LegacyStudioStudy({ onScreen }: { onScreen: (next: Screen) => vo
             <span className="fw-studio__nav-label">Learning coach</span>
           </a>
           <a href="#studio">
-            <span className="fw-studio__nav-label">Documents &amp; SOP</span>
+            <span className="fw-studio__nav-label">Documents &amp; guides</span>
           </a>
           <span className="fw-mono">Organization</span>
           <a href="#studio">
@@ -1187,14 +1191,14 @@ export function LegacyStudioStudy({ onScreen }: { onScreen: (next: Screen) => vo
             aria-pressed={tab === "run"}
             onClick={() => setTab("run")}
           >
-            Run / live room
+            Run / demo room
           </button>
           <button
             type="button"
             aria-pressed={tab === "build"}
             onClick={() => setTab("build")}
           >
-            Build from SOP
+            Build from guide
           </button>
         </div>
 
@@ -1210,7 +1214,7 @@ export function LegacyStudioStudy({ onScreen }: { onScreen: (next: Screen) => vo
           <div>
             <span>Route</span>
             <b>
-              04 scenes · <em>50 min</em>
+              04 scenes · <em>35 min</em>
             </b>
           </div>
           <div>
@@ -1253,10 +1257,10 @@ export function LegacyStudioStudy({ onScreen }: { onScreen: (next: Screen) => vo
           <section className="fw-stage">
             <div className="fw-stage__top">
               <span>
-                {tab === "run" ? `Scene / ${current.n} · live` : "Build / source to scene"}
+                {tab === "run" ? `Scene / ${current.n} · demo` : "Build / source to scene"}
               </span>
               <span className="fw-state-pill">
-                {tab === "build" ? "SOP linked" : sealed ? "Sealed" : "On air"}
+                {tab === "build" ? "Guide linked" : sealed ? "Sealed" : "On air"}
               </span>
             </div>
             <div className="fw-stage__count">
@@ -1290,17 +1294,17 @@ export function LegacyStudioStudy({ onScreen }: { onScreen: (next: Screen) => vo
             ) : (
               <>
                 <h2>
-                  From SOP to
+                  From guide to
                   <br />
                   <em>scene.</em>
                 </h2>
                 <p>
-                  The scene is assembled from the desk's own SOP, the current tariff and
+                  The scene is assembled from the desk's own guide, the current tariff and
                   the last approved decision. Every claim keeps its source.
                 </p>
                 <div className="fw-stage__facts">
                   <div className="fw-stage__fact">
-                    <span>Desk SOP</span>
+                    <span>Desk guide</span>
                     <b>§4.2</b>
                   </div>
                   <div className="fw-stage__fact">

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -11,16 +11,23 @@ import {
 } from "lucide-react";
 import { Brand } from "./FieldworkBrand";
 import { OriChat } from "./FieldworkOri";
+import { PlatformAdditions } from "../components/gwg/PlatformAdditions";
+import { ProcessToolsDemo } from "../components/gwg/ProcessToolsDemo";
+import { BuildOnGwgDemo } from "../components/gwg/BuildOnGwgDemo";
 
 type StudioSection =
   | "overview"
   | "people"
   | "programs"
   | "learning"
+  | "upskilling"
   | "evidence"
   | "studio"
+  | "process"
+  | "build"
   | "coach"
   | "documents"
+  | "platform"
   | "workforce"
   | "admin";
 
@@ -34,6 +41,7 @@ const navGroups: { label: string; items: NavItem[] }[] = [
       { id: "people", label: "People", count: "128" },
       { id: "programs", label: "Programs", count: "12" },
       { id: "learning", label: "Learning" },
+      { id: "upskilling", label: "Practice", count: "06" },
       { id: "evidence", label: "Evidence" },
     ],
   },
@@ -41,8 +49,11 @@ const navGroups: { label: string; items: NavItem[] }[] = [
     label: "Build",
     items: [
       { id: "studio", label: "Classroom Studio", count: "04" },
+      { id: "process", label: "Work tools", count: "05" },
+      { id: "build", label: "Build on GWG", count: "05" },
       { id: "coach", label: "Learning coach" },
-      { id: "documents", label: "Documents & SOP" },
+      { id: "documents", label: "Documents & guides" },
+      { id: "platform", label: "Platform additions", count: "02" },
     ],
   },
   {
@@ -57,23 +68,9 @@ const navGroups: { label: string; items: NavItem[] }[] = [
 const studioPlan = [
   {
     n: "01",
-    title: "What this session covers",
-    meta: "Briefing · 5 min",
-    time: "00:00",
-    headline: "What this session",
-    accent: "covers.",
-    copy: "Three decisions, one route. The room starts with what the learner can already do, not with a definition.",
-    facts: [
-      { label: "Route", value: "04 scenes" },
-      { label: "Evidence", value: "03 items" },
-      { label: "Time", value: "50 min" },
-    ],
-  },
-  {
-    n: "02",
     title: "The 24-month clock",
     meta: "Briefing · 5 min",
-    time: "00:05",
+    time: "00:00",
     headline: "The 24-month",
     accent: "clock.",
     copy: "Recurrent training is due within 24 months. Records are kept for 36. The gap is where desks lose the thread.",
@@ -84,10 +81,10 @@ const studioPlan = [
     ],
   },
   {
-    n: "03",
+    n: "02",
     title: "Mark the stop conditions",
-    meta: "Practice · 15 min",
-    time: "00:10",
+    meta: "Drill · 15 min",
+    time: "00:05",
     headline: "Mark the",
     accent: "stop conditions.",
     copy: "Two conditions stop an acceptance. The rest are corrections. Read the declaration before reaching for the checklist.",
@@ -98,17 +95,31 @@ const studioPlan = [
     ],
   },
   {
-    n: "04",
-    title: "A sealed decision",
-    meta: "Checkpoint · 10 min",
-    time: "00:25",
+    n: "03",
+    title: "Defend the decision",
+    meta: "Review · 10 min",
+    time: "00:20",
     headline: "Defend the",
     accent: "decision.",
     copy: "One acceptance, three sources, a manager who disagrees. The record shows the reasoning, not just the outcome.",
     facts: [
       { label: "Sources", value: "03" },
       { label: "Reviewer", value: "M. Keller" },
-      { label: "Seal", value: "18 Nov" },
+      { label: "Standard", value: "IATA 1.5" },
+    ],
+  },
+  {
+    n: "04",
+    title: "Sign the record",
+    meta: "Sign · 5 min",
+    time: "00:30",
+    headline: "Sign what",
+    accent: "changed.",
+    copy: "The manager signs the decision, the evidence is locked and the record becomes read-only.",
+    facts: [
+      { label: "Standard", value: "IATA 1.5" },
+      { label: "Evidence", value: "03 items" },
+      { label: "Signed", value: "18 Nov" },
     ],
   },
 ];
@@ -142,18 +153,18 @@ type StudioPanel = {
   note?: string;
 };
 
-const studioPanels: Record<Exclude<StudioSection, "studio">, StudioPanel> = {
+const studioPanels: Record<Exclude<StudioSection, "studio" | "platform" | "process" | "build">, StudioPanel> = {
   overview: {
     label: "Overview",
     kicker: "Workspace / Monday",
     title: "The workspace,",
     accent: "at a glance.",
-    copy: "A live view of the people, programs and evidence that need attention this week. Every value is illustrative.",
+    copy: "A working view of the people, learning paths, work tools, build options and evidence that need attention this week in the Fracht Group workspace. Every value is illustrative.",
     tag: "4 service lines",
     stats: [
       { label: "Learners", value: "128", note: "Across four desks" },
       { label: "Programs", value: "12", note: "6 active this week" },
-      { label: "Evidence complete", value: "84%", note: "03 items open" },
+      { label: "Evidence complete", value: "84%", note: "02 in manager review" },
       { label: "Reviews due", value: "06", note: "Next 7 days" },
     ],
     table: {
@@ -163,13 +174,13 @@ const studioPanels: Record<Exclude<StudioSection, "studio">, StudioPanel> = {
         ["DG acceptance · Basel", "M. Keller", "Review today", "09:30"],
         ["NVOCC documentation · Hamburg", "P. Voss", "2 scenes due", "Wed"],
         ["Incoterms & quoting · Basel", "I. Aebi", "Evidence ready", "Thu"],
-        ["Project rail · Houston", "M. Keller", "Sealed", "18 Nov"],
+        ["Project rail · Houston", "M. Keller", "Signed", "02 Dec"],
       ],
     },
     cards: [
       {
         title: "One evidence model.",
-        body: "Air, ocean, road and rail share the same baseline, manager review and sealed record.",
+        body: "Air, ocean, road and rail share the same baseline, manager review and signed record.",
         meta: "Fit / four service lines",
       },
       {
@@ -183,130 +194,166 @@ const studioPanels: Record<Exclude<StudioSection, "studio">, StudioPanel> = {
         meta: "Fit / multi-site scale",
       },
     ],
-    note: "Overview is a demo view. No live Fracht record is connected.",
+    note: "Overview is a demo view. The learning engine, work tools and build options are shown as illustrative examples; no live Fracht record is connected.",
   },
   people: {
     label: "People",
-    kicker: "People / capability record",
+    kicker: "People / proficiency record",
     title: "One record.",
     accent: "Every desk.",
     copy: "The learner record follows the work: role, desk, evidence, manager review and the next date that matters.",
-    tag: "128 learners",
+    tag: "128 learners · 5 shown",
     stats: [
       { label: "Ready", value: "76", note: "Above target" },
       { label: "In practice", value: "38", note: "Active this week" },
+      { label: "Not started", value: "14", note: "Baseline due" },
       { label: "Reviews due", value: "06", note: "Next 7 days" },
     ],
     table: {
       title: "Learner record",
       columns: ["Learner", "Desk", "Programme", "Readiness", "Next review"],
       rows: [
-        ["M. Brunner", "Air export · Basel", "DG acceptance", "82 / 100", "18 Nov"],
-        ["A. Okafor", "Ocean import · Hamburg", "NVOCC documentation", "74 / 100", "21 Nov"],
-        ["J. Castillo", "Road · Basel", "Incoterms & quoting", "68 / 100", "24 Nov"],
-        ["K. Tanaka", "Rail · Houston", "Project rail", "91 / 100", "02 Dec"],
-        ["S. Ferreira", "Air export · Basel", "DG acceptance", "58 / 100", "28 Nov"],
+        ["M. Brunner", "Air export · Basel", "DG acceptance", "82 / 100", "04 Dec"],
+        ["A. Osei", "Ocean import · Hamburg", "NVOCC documentation", "84 / 100", "05 Dec"],
+        ["N. Weber", "Road · Basel", "Incoterms & quoting", "79 / 100", "08 Dec"],
+        ["C. Mendoza", "Rail · Houston", "Project rail", "81 / 100", "09 Dec"],
+        ["S. Ferreira", "Air export · Basel", "DG acceptance", "58 / 100", "10 Dec"],
       ],
     },
-    note: "Names and scores are illustrative. No learner data is stored by this demo.",
+    note: "Names and scores are illustrative. The learner's private practice stays private; this view shows evidence and readiness only.",
   },
   programs: {
     label: "Programs",
     kicker: "Programs / built from work",
     title: "Programs built around",
     accent: "real freight work.",
-    copy: "Each program starts with a desk decision, a standard and a piece of evidence. The catalogue is small on purpose.",
-    tag: "12 programs",
+    copy: "Each program starts with a desk decision, a written standard and a piece of evidence. Pattern review and written-standard drafts help a person shape a fixed-start practice path; the catalogue stays small on purpose.",
+    tag: "12 programs · 6 shown",
     cards: [
-      { title: "DG acceptance", body: "Stop conditions, declaration and packing instruction.", meta: "Air · Basel · 50 min" },
-      { title: "NVOCC documentation", body: "House bills, release and the import desk handoff.", meta: "Ocean · Hamburg · 45 min" },
+      { title: "DG acceptance", body: "Exceptions, document control and the hold decision.", meta: "Air · Basel · 35 min" },
+      { title: "NVOCC documentation", body: "House bills, release and the next step for the import desk.", meta: "Ocean · Hamburg · 45 min" },
       { title: "Incoterms & quoting", body: "Risk transfer, margin and the customer conversation.", meta: "Road · Basel · 40 min" },
       { title: "Project rail", body: "Axle load, deck height and route clearance.", meta: "Rail · Houston · 60 min" },
-      { title: "DG recurrent", body: "The 24-month clock, records and the audit window.", meta: "Air · all desks · 30 min" },
+      { title: "DG recurrent", body: "The 24-month clock, records and the review window.", meta: "Air · all desks · 30 min" },
       { title: "Manager review", body: "How to read evidence without reading a dashboard.", meta: "All · managers · 25 min" },
     ],
-    note: "Program cards are illustrative. Open Classroom Studio to inspect one session.",
+    note: "Program cards are illustrative. Open Classroom Studio to inspect one session, or open Work tools to see how real work proposes a change.",
   },
   learning: {
     label: "Learning",
     kicker: "Learning / this week",
-    title: "What is live",
+    title: "What is running",
     accent: "this week.",
-    copy: "Sessions in flight, what is waiting on a reviewer, and where a learner can pick up the next decision.",
-    tag: "6 sessions live",
+    copy: "Sessions in flight, what is waiting on a reviewer, and where a learner can pick up the next decision. The learning engine holds the fixed start, the next task, the hint and the review.",
+    tag: "6 sessions",
     table: {
       title: "Session board",
       columns: ["Session", "Cohort", "State", "Next"],
       rows: [
-        ["DG acceptance / 02", "Basel air · 28", "Live now", "Briefing"],
-        ["NVOCC docs / 04", "Hamburg ocean · 18", "In review", "Wed 10:00"],
-        ["Incoterms / 03", "Basel road · 22", "Practice", "Thu 09:30"],
-        ["Project rail / 01", "Houston rail · 12", "Sealed", "02 Dec"],
+        ["DG acceptance", "Basel air · 28", "In progress", "Briefing"],
+        ["NVOCC documentation", "Hamburg ocean · 18", "In review", "Wed 10:00"],
+        ["Incoterms & quoting", "Basel road · 22", "Practice", "Thu 09:30"],
+        ["Project rail", "Houston rail · 12", "Signed", "02 Dec"],
         ["DG recurrent / 07", "All air · 46", "Draft", "05 Dec"],
+        ["DG refresh / 02", "All desks · 24", "Scheduled", "08 Dec"],
       ],
     },
-    note: "Open the classroom from the session board in the full product; this demo keeps it read-only.",
+    note: "The session board is read-only here; open the classroom to run any of the four cases.",
+  },
+  upskilling: {
+    label: "Practice",
+    kicker: "Deliberate practice / review",
+    title: "Practice first,",
+    accent: "then review.",
+    copy: "Short, work-shaped practice paths sit on top of the classroom. The learner answers a real prompt, scores it against a written standard, gets a hint without the answer and meets a named reviewer on the same criteria. Private practice shapes the path; it never becomes the signed record.",
+    tag: "06 practice paths",
+    stats: [
+      { label: "Active", value: "38", note: "Across four desks" },
+      { label: "Completed", value: "22", note: "This month" },
+      { label: "Reviewed", value: "17", note: "Manager feedback" },
+      { label: "Required", value: "91%", note: "Compliance refresher" },
+    ],
+    table: {
+      title: "Practice board",
+      columns: ["Practice path", "Audience", "In progress", "Reviewed"],
+      rows: [
+        ["Coaching conversations", "Managers · 12", "07", "05"],
+        ["Compliance refresher", "All desks · 96", "18", "09"],
+        ["Customer de-escalation", "Frontline · 28", "09", "02"],
+        ["AI & digital fluency", "All desks · 64", "14", "01"],
+      ],
+    },
+    cards: [
+      { title: "The missed deadline", body: "Write the opening, the next question and the action you would agree.", meta: "Coaching · practice · 15 min" },
+      { title: "The near miss", body: "Decide what must be reported, who to tell and what to record.", meta: "Compliance · practice · 10 min" },
+      { title: "The third call", body: "Separate the customer's experience from the facts and commit to one next step.", meta: "De-escalation · practice · 12 min" },
+      { title: "One real task", body: "Use an AI assistant, then verify the output against a named source.", meta: "AI fluency · practice · 18 min" },
+    ],
+    note: "Illustrative practice data. Six practice paths in the catalogue; four are active on this desk. Completion here is practice evidence, not a signed scorecard or a compliance certificate.",
   },
   evidence: {
     label: "Evidence",
-    kicker: "Evidence / audit view",
+    kicker: "Evidence / record view",
     title: "Dated proof,",
     accent: "not completion.",
-    copy: "The standard, the task and the person accountable. Sealed records are read-only; corrections create a new revision.",
-    tag: "03 sealed",
+    copy: "The standard, the task and the person accountable. GWG measures against a fixed starting point; a named reviewer signs. Signed records are read-only; corrections create a new revision.",
+    tag: "07 records",
     stats: [
-      { label: "Sealed", value: "03", note: "Read-only" },
-      { label: "In review", value: "02", note: "Manager queue" },
-      { label: "Next audit", value: "36 mo", note: "Retention window" },
+      { label: "Signed", value: "06", note: "Read-only" },
+      { label: "In review", value: "01", note: "Manager queue" },
+      { label: "Next review", value: "36 mo", note: "Retention window" },
     ],
     table: {
       title: "Evidence index",
       columns: ["Record", "Learner", "Standard", "State", "Date"],
       rows: [
-        ["FRT-SC-001", "M. Brunner", "IATA DGR 1.5", "Sealed", "18 Nov"],
-        ["FRT-SC-002", "A. Okafor", "NVOCC desk SOP", "In review", "21 Nov"],
-        ["FRT-SC-003", "J. Castillo", "Incoterms 2020", "Sealed", "24 Nov"],
-        ["FRT-SC-004", "K. Tanaka", "Project rail SOP", "Draft", "02 Dec"],
+        ["DEMO-SC-007", "M. Brunner", "DG acceptance guide · v4.2", "Signed", "18 Nov"],
+        ["DEMO-SC-001", "M. Brunner", "IATA DGR 1.5", "Signed", "18 Nov"],
+        ["DEMO-SC-011", "A. Osei", "NVOCC documentation", "Signed", "19 Nov"],
+        ["DEMO-SC-014", "N. Weber", "Incoterms & quoting", "Signed", "20 Nov"],
+        ["DEMO-SC-018", "C. Mendoza", "Project rail", "Signed", "21 Nov"],
+        ["DEMO-SC-005", "S. Ferreira", "DG desk guide · v4.2", "In review", "28 Nov"],
+        ["DEMO-SC-006", "M. Brunner", "IATA DGR 1.5", "Signed", "02 Dec"],
       ],
     },
-    note: "Every record is illustrative. No Fracht system is connected.",
+    note: "Every record is illustrative. This is a manager snapshot; the classroom is where a record is signed. No Fracht system is connected.",
   },
   coach: {
     label: "Learning coach",
     kicker: "Ori / learning coach",
     title: "Ask across",
     accent: "the work.",
-    copy: "Ori sits beside the classroom with the source open. This local demo answers a focused set of questions immediately.",
-    tag: "Live demo",
+    copy: "Ori sits beside the learner with the source open. It gives a hint at the hard step, names what it used and refuses to sign, approve or publish. A named reviewer signs the proof.",
+    tag: "Demo response",
     coach: true,
-    note: "Scripted demo responses. No live model or customer data is used.",
+    note: "Scripted demo responses. No live model, no learner input values and no customer data are used.",
   },
   documents: {
-    label: "Documents & SOP",
-    kicker: "Documents / source of truth",
+    label: "Documents & guides",
+    kicker: "Documents / your standards",
     title: "The source,",
     accent: "kept current.",
-    copy: "SOPs, tariffs and standards have an owner, a version and a date. A scene can only cite the version the desk can see.",
-    tag: "18 documents",
+    copy: "Guides, tariffs and standards have an owner, a version and a date. A scene can only cite the version the desk can see. An approved written standard can become a fixed-start practice draft, pending human approval.",
+    tag: "18 documents · 5 shown",
     table: {
-      title: "Document register",
+      title: "Document list",
       columns: ["Document", "Version", "Owner", "State"],
       rows: [
-        ["DG desk SOP", "v4.2", "P. Voss", "Current"],
-        ["NVOCC import SOP", "v2.8", "A. Okafor", "Current"],
+        ["DG desk guide", "v4.2", "P. Voss", "Current"],
+        ["NVOCC import guide", "v2.8", "A. Okafor", "Current"],
         ["Incoterms guide", "2020", "I. Aebi", "Current"],
-        ["Project rail SOP", "v1.6", "K. Tanaka", "Review due"],
+        ["Project rail guide", "v1.6", "K. Tanaka", "Review due"],
         ["DG training record", "2026", "M. Keller", "Read-only"],
       ],
     },
-    note: "Document names and versions are illustrative.",
+    note: "Document names and versions are illustrative. Drafts never publish without a person.",
   },
   workforce: {
     label: "Workforce",
     kicker: "Workforce / four service lines",
     title: "Four service lines.",
     accent: "One standard.",
-    copy: "The same evidence model across air, ocean, road and rail, with the desk context kept intact.",
+    copy: "The same evidence model and learning engine across air, ocean, road and rail, with desk context and approved work activity kept intact.",
     tag: "96 desks",
     stats: [
       { label: "Air", value: "28", note: "Basel · Frankfurt" },
@@ -327,17 +374,18 @@ const studioPanels: Record<Exclude<StudioSection, "studio">, StudioPanel> = {
     kicker: "Administration / boundary",
     title: "The boundary,",
     accent: "made visible.",
-    copy: "Roles, connected tools and the evidence policy. The public demo shows the shape of the controls, not a live admin console.",
+    copy: "Roles, AI helper approvals, connected tools and the evidence policy. AI helpers can look up approved information or draft only; a second administrator approves each version. The public demo shows the shape of the controls, not a live admin console.",
     tag: "Demo boundary",
     table: {
       title: "Controls",
       columns: ["Control", "Setting", "Owner"],
       rows: [
-        ["Learner record access", "Role-scoped", "M. Keller"],
-        ["Evidence writes", "Second confirmation", "M. Keller"],
+        ["Learner record access", "Role-based", "M. Keller"],
+        ["Evidence changes", "Second confirmation", "M. Keller"],
         ["Connected tools", "None in public demo", "I. Aebi"],
+        ["AI helper versions", "Second administrator approval", "M. Keller"],
         ["Retention", "36 months", "Compliance"],
-        ["Session reset", "On page reload", "Demo"],
+        ["Session reset", "Each visit", "Demo"],
       ],
     },
     note: "No admin action in this demo writes to a real system.",
@@ -353,10 +401,13 @@ const searchItems: { label: string; meta: string; target: StudioSection }[] = [
     })),
   ),
   { label: "M. Brunner", meta: "Learner · Air export · Basel", target: "people" },
-  { label: "A. Okafor", meta: "Learner · Ocean import · Hamburg", target: "people" },
+  { label: "A. Osei", meta: "Learner · Ocean import · Hamburg", target: "people" },
   { label: "DG acceptance", meta: "Programme · Air · Basel", target: "programs" },
-  { label: "FRT-SC-001", meta: "Sealed record · 18 Nov 2026", target: "evidence" },
-  { label: "DG desk SOP", meta: "Document · v4.2", target: "documents" },
+  { label: "DEMO-SC-001", meta: "Signed record · 18 Nov 2026", target: "evidence" },
+  { label: "DG desk guide", meta: "Document · v4.2", target: "documents" },
+  { label: "Practice Studio", meta: "Build · practice design", target: "platform" },
+  { label: "Work tools", meta: "Build · real work & approved automation", target: "process" },
+  { label: "Build on GWG", meta: "Build · AI helpers, records, your own network", target: "build" },
 ];
 
 function StudioComposer({
@@ -388,10 +439,10 @@ function StudioComposer({
         <div>
           <p className="fw-kicker">Classroom studio / 03</p>
           <h1>
-            A session, <em>composed.</em>
+            A session, <em>built from the desk.</em>
           </h1>
           <p>
-            Run the room from one page: the scene, the route, the teaching team and the
+            Run the room from one page: the scene, the plan, the teaching team and the
             evidence it captures. Built from the desk's own documents.
           </p>
         </div>
@@ -402,7 +453,7 @@ function StudioComposer({
             disabled={sealed}
             onClick={onSeal}
           >
-            {sealed ? "Session sealed" : "Publish session"}
+            {sealed ? "Session signed" : "Publish session"}
             {sealed ? <Check /> : <ArrowUpRight />}
           </button>
         </div>
@@ -410,10 +461,10 @@ function StudioComposer({
 
       <div className="fw-studio__tabs">
         <button type="button" aria-pressed={tab === "run"} onClick={() => setTab("run")}>
-          Run / live room
+          Run / demo room
         </button>
         <button type="button" aria-pressed={tab === "build"} onClick={() => setTab("build")}>
-          Build from SOP
+          Build from guide
         </button>
       </div>
 
@@ -427,14 +478,14 @@ function StudioComposer({
           <b>Basel DG desk · 28 learners</b>
         </div>
         <div>
-          <span>Route</span>
+          <span>Plan</span>
           <b>
-            04 scenes · <em>50 min</em>
+            04 scenes · <em>35 min</em>
           </b>
         </div>
         <div>
           <span>Evidence</span>
-          <b>{sealed ? "03 items · sealed" : "03 items · in draft"}</b>
+          <b>{sealed ? "03 items · signed" : "03 items · in draft"}</b>
         </div>
       </div>
 
@@ -471,9 +522,9 @@ function StudioComposer({
 
         <section className="fw-stage">
           <div className="fw-stage__top">
-            <span>{tab === "run" ? `Scene / ${current.n} · live` : "Build / source to scene"}</span>
+            <span>{tab === "run" ? `Scene / ${current.n} · demo` : "Build / source to scene"}</span>
                           <span className="fw-state-pill">
-                {sealed ? "Sealed" : tab === "build" ? "SOP linked" : "On air"}
+                {sealed ? "Signed" : tab === "build" ? "Guide linked" : "On air"}
               </span>
           </div>
           <div className="fw-stage__count">
@@ -505,17 +556,17 @@ function StudioComposer({
           ) : (
             <>
               <h2>
-                From SOP to
+                From guide to
                 <br />
                 <em>scene.</em>
               </h2>
               <p>
-                The scene is assembled from the desk's own SOP, the current tariff and the
+                The scene is assembled from the desk's own guide, the current tariff and the
                 last approved decision. Every claim keeps its source.
               </p>
               <div className="fw-stage__facts">
                 <div className="fw-stage__fact">
-                  <span>Desk SOP</span>
+                  <span>Desk guide</span>
                   <b>§4.2</b>
                 </div>
                 <div className="fw-stage__fact">
@@ -529,7 +580,7 @@ function StudioComposer({
               </div>
               <div className="fw-source-list">
                 <span>
-                  <Check /> Fracht DG desk SOP · v4.2
+                  <Check /> Illustrative DG desk guide · v4.2
                 </span>
                 <span>
                   <Check /> IATA DGR 1.5 · current
@@ -609,8 +660,8 @@ function StudioComposer({
             </div>
             <p>
               {sealed
-                ? "4 of 4 scenes mapped. The record is sealed and read-only."
-                : "2 of 4 scenes mapped. The seal is not ready yet."}
+                ? "4 of 4 scenes mapped. The session is signed and read-only."
+                : "2 of 4 scenes mapped. The session is not ready to sign yet."}
             </p>
           </div>
           <button className="fw-textlink fw-evidence-mini__action" type="button" onClick={onPreview}>
@@ -627,7 +678,7 @@ function StudioPanelView({
   onOpenStudio,
   onOpenClassroom,
 }: {
-  section: Exclude<StudioSection, "studio">;
+  section: Exclude<StudioSection, "studio" | "platform" | "process" | "build">;
   onOpenStudio: () => void;
   onOpenClassroom: () => void;
 }) {
@@ -664,12 +715,12 @@ function StudioPanelView({
         <section className="fw-panel__coach">
           <div className="fw-panel__block-head">
             <div>
-              <span className="fw-mono">Ori / local demo</span>
+              <span className="fw-mono">Ori / demo</span>
               <h2>Ask a cited question.</h2>
             </div>
-            <span className="fw-state-pill">Live</span>
+            <span className="fw-state-pill">Demo</span>
           </div>
-          <OriChat />
+          <OriChat style="example" />
         </section>
       ) : null}
 
@@ -739,7 +790,12 @@ function StudioPanelView({
 }
 
 export function StudioStudy({ onScreen }: { onScreen: (next: "classroom" | "landing") => void }) {
-  const [section, setSection] = useState<StudioSection>("overview");
+  const [searchParams] = useSearchParams();
+  const [section, setSection] = useState<StudioSection>(() => {
+    const requested = searchParams.get("section") ?? searchParams.get("view");
+    const known = navGroups.some((group) => group.items.some((item) => item.id === requested));
+    return known ? (requested as StudioSection) : "overview";
+  });
   const [tab, setTab] = useState<"run" | "build">("run");
   const [activePlan, setActivePlan] = useState(0);
   const [mode, setMode] = useState<"socratic" | "direct">("socratic");
@@ -776,8 +832,18 @@ export function StudioStudy({ onScreen }: { onScreen: (next: "classroom" | "land
     };
   }, [searchOpen]);
 
-  const panel = section === "studio" ? null : studioPanels[section];
-  const activeLabel = panel?.label ?? "Classroom Studio";
+  const panel =
+    section === "studio" || section === "platform" || section === "process" || section === "build"
+      ? null
+      : studioPanels[section];
+  const activeLabel =
+    section === "platform"
+      ? "Platform additions"
+      : section === "process"
+        ? "Work tools"
+        : section === "build"
+          ? "Build on GWG"
+          : panel?.label ?? "Classroom Studio";
   const results = searchItems.filter((item) =>
     `${item.label} ${item.meta}`.toLowerCase().includes(searchQuery.trim().toLowerCase()),
   );
@@ -796,8 +862,9 @@ export function StudioStudy({ onScreen }: { onScreen: (next: "classroom" | "land
         </Link>
         <div className="fw-studio__context">
           <b>Fracht Group</b>
-          <span>150+ offices · 50+ countries</span>
-          <span>Guest workspace</span>
+          <span>Air · ocean · road · rail</span>
+          <span>Illustrative workspace</span>
+          <span>Demo data only</span>
         </div>
         <nav className="fw-studio__nav" aria-label="Workspace">
           {navGroups.map((group) => (
@@ -825,7 +892,7 @@ export function StudioStudy({ onScreen }: { onScreen: (next: "classroom" | "land
           <Link to="/" aria-label="GWG home">
             <Brand size={22} />
           </Link>
-          <span>Fracht Group · guest</span>
+          <span>Fracht Group · workspace · demo data</span>
         </div>
         <div className="fw-studio__topline">
           <div className="fw-breadcrumb">
@@ -833,7 +900,7 @@ export function StudioStudy({ onScreen }: { onScreen: (next: "classroom" | "land
             <ChevronRight />
             <span>{activeLabel}</span>
             <ChevronRight />
-            <b>{section === "studio" ? "DG acceptance" : "Demo data"}</b>
+            <b>{section === "studio" ? "DG acceptance" : "Sample records"}</b>
           </div>
           <div className="fw-studio__tools">
             <button
@@ -895,6 +962,12 @@ export function StudioStudy({ onScreen }: { onScreen: (next: "classroom" | "land
             setMode={setMode}
             onPreview={() => onScreen("classroom")}
           />
+        ) : section === "process" ? (
+          <ProcessToolsDemo />
+        ) : section === "build" ? (
+          <BuildOnGwgDemo />
+        ) : section === "platform" ? (
+          <PlatformAdditions />
         ) : (
           <StudioPanelView
             section={section}
@@ -949,7 +1022,7 @@ export function StudioStudy({ onScreen }: { onScreen: (next: "classroom" | "land
                 <p className="fw-command__empty">No demo result. Try a desk, program or record.</p>
               )}
             </div>
-            <p className="fw-command__note">Search is local and illustrative. No live index.</p>
+            <p className="fw-command__note">Search covers the sample workspace only. No live search.</p>
           </div>
         </div>
       ) : null}

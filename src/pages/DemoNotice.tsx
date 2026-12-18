@@ -10,7 +10,7 @@ import "../gwg-landing.css";
  * the landing page (which made the buttons look broken), each one lands here:
  * a real page that says what the surface is and where the visitor can go
  * instead. The page uses the public capability-record system rather than the
- * logistics sample shell, so following a notice CTA does not leave the new design.
+ * customer-workspace shell, so following a notice CTA does not leave the new design.
  */
 export default function DemoNotice({
   eyebrow,
@@ -49,7 +49,7 @@ export default function DemoNotice({
             Back to the overview
           </Link>
           <Link className="gwl-textlink" to="/guest">
-            Open the logistics classroom
+            Open the Fracht Group classroom
             <ArrowUpRight size={13} strokeWidth={1.8} aria-hidden="true" />
           </Link>
         </div>

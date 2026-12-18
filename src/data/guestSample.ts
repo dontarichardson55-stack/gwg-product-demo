@@ -244,7 +244,7 @@ export const sampleTeam: SampleTeamRow[] = teamSeeds.map((row) => ({
 
 const scorecardSeeds: Omit<SampleScorecard, "desk">[] = [
   {
-    code: "FRT-SC-001",
+    code: "DEMO-SC-001",
     program: "DG acceptance — IATA DGR 7.3",
     division: "AIR",
     sealed: "18 Nov 2026",
@@ -254,7 +254,7 @@ const scorecardSeeds: Omit<SampleScorecard, "desk">[] = [
     digest: "demo:sha256:4c1a…",
   },
   {
-    code: "FRT-SC-002",
+    code: "DEMO-SC-002",
     program: "NVOCC documentation & ISF/AMS filing",
     division: "OCEAN",
     sealed: "13 Nov 2026",
@@ -264,7 +264,7 @@ const scorecardSeeds: Omit<SampleScorecard, "desk">[] = [
     digest: "demo:sha256:9f03…",
   },
   {
-    code: "FRT-SC-003",
+    code: "DEMO-SC-003",
     program: "Incoterms 2020 & cross-border quoting",
     division: "ROAD",
     sealed: "06 Nov 2026",
@@ -274,7 +274,7 @@ const scorecardSeeds: Omit<SampleScorecard, "desk">[] = [
     digest: "demo:sha256:2b7d…",
   },
   {
-    code: "FRT-SC-004",
+    code: "DEMO-SC-004",
     program: "Project rail load engineering",
     division: "RAIL",
     sealed: "30 Oct 2026",
