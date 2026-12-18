@@ -869,13 +869,13 @@ export const buildOnGwg: {
   title: "A comprehensive suite.",
   titleAccent: "A foundation to build on.",
   lead:
-    "GWG keeps its original purpose: real work turned into proof of what people can do. Personalize the platform with your own tools and AI helpers. Skip the cost of building the base.",
+    "GWG keeps its original purpose: real work turned into proof of what people can do. Build your own AI agents on approved tools, human approval and a dated record. Skip the cost of building the base.",
   doors: [
     {
       n: "01",
-      title: "Connect your own tools and helpers",
-      body: "Connect systems and AI helpers; a person approves every change.",
-      tag: "Connect",
+      title: "Build your own AI agents",
+      body: "Give builders approved tools, versioned releases, human approval and a dated record.",
+      tag: "Create",
     },
     {
       n: "02",
@@ -917,7 +917,7 @@ export const buildStack: BuildStack = {
       tone: "build",
       label: "What your teams build in-house",
       note: "On top of the same proof rules",
-      items: ["Your tools", "AI helpers", "Approved blocks", "Records in your systems", "Your own network"],
+      items: ["Your AI agents", "Your tools", "Approved blocks", "Records in your systems", "Your own network"],
     },
     {
       tone: "core",
@@ -1003,6 +1003,6 @@ export const faqs: Faq[] = [
   {
     question: "Can companies build on top of GWG?",
     answer:
-      "Add your own tools and AI helpers, or run GWG in your network.",
+      "Build AI agents with approved tools, or run GWG in your network.",
   },
 ];
