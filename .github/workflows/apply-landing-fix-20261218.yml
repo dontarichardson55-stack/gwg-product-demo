@@ -1,0 +1,52 @@
+name: Apply landing hook-order fix (one-time)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: main
+      - name: Apply patch
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("src/components/gwg/LandingVisuals.tsx")
+          s = p.read_text()
+          old = """export function CurriculumVisual({ formats, compact = false }: { formats: CurriculumFormat[]; compact?: boolean }) {
+            if (compact)
+              return (
+                <MiniFlow
+                  label="From a written procedure to a published lesson"
+                  items={["Drop your procedure", "Draft lesson", "Expert review", "Publish"]}
+                />
+              );
+            const [active, setActive] = useState<CurriculumFormat["id"]>("video");
+          """
+          new = """export function CurriculumVisual({ formats, compact = false }: { formats: CurriculumFormat[]; compact?: boolean }) {
+            const [active, setActive] = useState<CurriculumFormat["id"]>("video");
+            if (compact)
+              return (
+                <MiniFlow
+                  label="From a written procedure to a published lesson"
+                  items={["Drop your procedure", "Draft lesson", "Expert review", "Publish"]}
+                />
+              );
+          """
+          if old not in s:
+              raise SystemExit("target block not found")
+          p.write_text(s.replace(old, new, 1))
+          PY
+          git config user.name "Buffy"
+          git config user.email "noreply@codebuff.com"
+          git add src/components/gwg/LandingVisuals.tsx
+          if git diff --cached --quiet; then echo "already applied"; exit 0; fi
+          git commit -m "Move CurriculumVisual state hook above compact early return"
+          git push origin HEAD:main
