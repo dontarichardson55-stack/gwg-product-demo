@@ -1,0 +1,44 @@
+name: demo agent briefs sync
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/agent-briefs-sync.yml
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Apply agent briefs update
+        run: |
+          set -euo pipefail
+          curl -fsSL -m 120 -o /tmp/demo-agent-briefs.tgz "https://tmpfiles.org/dl/1797660945.855fe2080941576b/wzAoBLS1K6m5/demo-agent-briefs.tgz"
+          echo "92a5d9730bd4e879cf4317e196725716ae0024a96e547896cbcf394f60d4da51  /tmp/demo-agent-briefs.tgz" | sha256sum -c -
+          tar -xzf /tmp/demo-agent-briefs.tgz -C .
+          git status --short -uall
+          changed=$(git status --porcelain -uall | awk '{print $2}')
+          for f in $changed; do
+            case "$f" in
+              src/gwg-next.css|src/data/gwgLandingData.ts|src/components/gwg/LandingVisuals.tsx|src/pages/GwgLanding.tsx) ;;
+              *) echo "Unexpected change: $f"; exit 1 ;;
+            esac
+          done
+      - name: Build
+        run: npm ci && npm run build
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard src)" ]; then echo "No content changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/gwg-next.css src/data/gwgLandingData.ts src/components/gwg/LandingVisuals.tsx src/pages/GwgLanding.tsx
+          git commit -m "feat: replace starter agent costs with one-sentence briefs"
+          git push origin HEAD:main
