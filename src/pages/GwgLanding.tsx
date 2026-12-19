@@ -579,9 +579,8 @@ export default function Landing() {
                 GWG turns real work into <span>proof</span> of what people can do.
               </h1>
               <p className="gx2-hero__lead">
-                GWG is a comprehensive suite for turning real work into proof of what people can do,
-                and a foundation your company can build on. Two connected engines turn standards into
-                practice and signed records.
+                A comprehensive suite for workforce performance — and a foundation your company can
+                build on. Two connected engines turn your standards into practice and signed records.
               </p>
               <p className="gx2-hero__lead gx2-hero__lead--sub">
                 GWG is workforce development infrastructure, not a course catalog and not a
@@ -719,7 +718,7 @@ export default function Landing() {
                 <span>to your classroom.</span>
               </h2>
               <p>
-                Bring a procedure. GWG drafts video, audio, text and visual lessons.
+                Bring your procedure. GWG drafts video, audio, text and visual lessons.
                 Your experts approve and publish.
               </p>
               <StudioVisual compact />
@@ -865,7 +864,7 @@ export default function Landing() {
                   <br />
                   <span>See the difference.</span>
                 </h2>
-                <p>One role family is enough.</p>
+                <p>Start with one role family.</p>
               </div>
               <DemoRequestForm />
             </div>

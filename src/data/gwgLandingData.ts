@@ -20,7 +20,7 @@ export const navGroups: NavGroup[] = [
     id: "platform",
     label: "Platform",
     links: [
-      { label: "The GWG suite", note: "The complete proof suite", href: "#suite" },
+      { label: "The GWG suite", note: "One suite for learning, work and signed proof", href: "#suite" },
       { label: "The Classroom and Private Studio", note: "From a written standard to practice", href: "#studio" },
       { label: "Connections", note: "Built on APIs and open standards", href: "#integrations" },
       { label: "Build on GWG", note: "Personalize the platform with your tools", href: "#build" },
