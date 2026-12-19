@@ -53,7 +53,7 @@ import {
   type PersonalizedLearner,
   type SolutionExample,
   type StarterAgent,
-  type SuiteUpgrade,
+  type SuiteOption,
 } from "../../data/gwgLandingData";
 
 type LoopItem = { n: string; id: string; title: string; body: string };
@@ -2941,24 +2941,24 @@ export function AgentBuildVisual({ build }: { build: AgentBuild }) {
 }
 
 /* ==========================================================================
-   GWG starter agents and suite upgrades — five named agents on day one
+   GWG starter agents and additional options — five named agents on day one
    ========================================================================== */
 
 const starterIcons = [GraduationCap, AudioLines, Target, FileText, Briefcase];
 
-/** Five GWG-branded starter agents plus the suite upgrades from GitHub sources. */
+/** Five GWG-branded starter agents plus additional options from GitHub sources. */
 export function StarterSuiteVisual({
   agents,
-  upgrades,
+  options,
 }: {
   agents: readonly StarterAgent[];
-  upgrades: readonly SuiteUpgrade[];
+  options: readonly SuiteOption[];
 }) {
   return (
     <div
       className="gx2-viz gx2-starter"
       role="group"
-      aria-label="Five GWG starter agents with brief descriptions and five suite upgrades"
+      aria-label="Five GWG starter agents with brief descriptions and five additional options"
     >
       <div className="gx2-starter__grid">
         {agents.map((agent, index) => {
@@ -2975,12 +2975,12 @@ export function StarterSuiteVisual({
         })}
       </div>
       <div className="gx2-starter__suite">
-        <span className="gx2-starter__suitelabel">Suite upgrades</span>
+        <span className="gx2-starter__suitelabel">Additional options</span>
         <ul>
-          {upgrades.map((upgrade) => (
-            <li key={upgrade.label}>
+          {options.map((option) => (
+            <li key={option.label}>
               <Check size={11} strokeWidth={2.6} aria-hidden="true" />
-              {upgrade.label}
+              {option.label}
             </li>
           ))}
         </ul>

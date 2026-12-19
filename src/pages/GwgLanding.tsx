@@ -45,7 +45,7 @@ import {
   principles,
   starterAgents,
   starterFoundation,
-  suiteUpgrades,
+  suiteOptions,
   type NavLink,
 } from "../data/gwgLandingData";
 import "@fontsource-variable/archivo";
@@ -705,7 +705,7 @@ export default function Landing() {
             <p>{starterFoundation.lead}</p>
             <StarterSuiteVisual
               agents={starterAgents}
-              upgrades={suiteUpgrades}
+              options={suiteOptions}
             />
           </div>
         </section>

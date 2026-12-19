@@ -1054,14 +1054,14 @@ export const starterAgents: StarterAgent[] = [
   },
 ];
 
-export type SuiteUpgrade = {
+export type SuiteOption = {
   label: string;
   source: string;
   license: "MIT" | "Apache-2.0";
 };
 
-/** Suite upgrades adapted from open-source sources. */
-export const suiteUpgrades: SuiteUpgrade[] = [
+/** Additional suite options adapted from open-source sources. */
+export const suiteOptions: SuiteOption[] = [
   {
     label: "Document intake",
     source: "microsoft/markitdown",
