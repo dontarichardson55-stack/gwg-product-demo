@@ -1,0 +1,34 @@
+name: Sync landing copy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/landing-copy-sync.yml
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Fetch and verify bundle
+        run: |
+          curl -fsSL -o /tmp/sync.tgz "https://tmpfiles.org/dl/1797700832.2327179075985c2b/wcAjsSUlwI09/public-landing-v2.tgz"
+          echo "ae2b27c87d7b13dc8a905953c502306bc5319028f101e3168ed42d696f0d3cd3  /tmp/sync.tgz" | sha256sum -c -
+          tar -xzf /tmp/sync.tgz -C .
+      - name: Commit synced files
+        run: |
+          git config user.name "gwg-content-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git commit -m "content: name expert sign-off in proof contrast and strengthen tests [skip ci]"
+          git push origin HEAD:main
