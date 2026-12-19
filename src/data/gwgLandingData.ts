@@ -869,7 +869,7 @@ export const buildOnGwg: {
   title: "A comprehensive suite.",
   titleAccent: "A foundation to build on.",
   lead:
-    "GWG exists to turn real work into proof of what people can do. Build your own AI agents on approved tools, human approval and a dated record.",
+    "GWG turns real work into proof of what people can do. Build your own AI agents on approved tools, human approval and a dated record.",
   doors: [
     {
       n: "01",

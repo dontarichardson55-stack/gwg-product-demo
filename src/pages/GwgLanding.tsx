@@ -584,7 +584,7 @@ export default function Landing() {
                 records.
               </p>
               <p className="gx2-hero__lead gx2-hero__lead--sub">
-                Use the suite today. Build your own AI agents and tools on the same proof rules.
+                Use the suite today. Build your own AI agents on the same proof rules.
                 GWG is workforce development infrastructure, not a course catalog and not a
                 replacement for the system you already run.
               </p>
@@ -674,7 +674,7 @@ export default function Landing() {
               </h2>
               <p>
                 A completion record shows what someone was shown. A signed GWG record shows what
-                they can do — and no agent can change it.
+                they can do — a named expert reviews and signs it; no agent can change it.
               </p>
             </div>
             <CompareVisual compact />
@@ -813,8 +813,8 @@ export default function Landing() {
                 <span>stays in use.</span>
               </h2>
               <p>
-                Practice arrives in your team's tools. GWG becomes part of the workday — not a
-                platform left idle.
+                Practice arrives in your team's tools. GWG joins the workday — not a platform
+                left idle.
               </p>
             </div>
             <MomentumVisual compact />
