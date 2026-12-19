@@ -380,7 +380,7 @@ export function BuildOnGwgDemo() {
                 </button>
               )}
               <span className="fw-mono fw-platform__hint">
-                Helper: DG desk assistant · version:{" "}
+                Helper: quality check assistant · version:{" "}
                 {botStep === 0
                   ? "Draft"
                   : botStep === 1
@@ -647,7 +647,7 @@ export function BuildOnGwgDemo() {
   accessKey: "from your secure store",
 });
 
-await kit.draftPractice(standardId, "DG desk");
+await kit.draftPractice(standardId, "quality check");
 // -> a draft waits for a person to approve`}</pre>
                 <div className="fw-process__split">
                   <div>

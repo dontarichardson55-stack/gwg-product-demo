@@ -89,7 +89,7 @@ function DemoApp() {
                 <DemoNotice
                   eyebrow="Catalog"
                   title="The catalog and work tools live in a signed-in workspace."
-                  body="Fixed-start paths, authors, written-standard drafts and approved helpers belong to each company. The demo cannot show a real catalog or live connection, but the sample workspace includes an illustrative Fracht Group view with invented records. It is not a customer catalog or a customer relationship."
+                  body="Fixed-start paths, authors, written-standard drafts and approved helpers belong to each company. The demo cannot show a real catalog or live connection, but the sample workspace includes an illustrative sample company view with invented records. It is not a customer catalog or a customer relationship."
                 />
               }
             />
@@ -109,7 +109,7 @@ function DemoApp() {
                 <DemoNotice
                   eyebrow="Page not found"
                   title="That page is not part of this demo."
-                  body="This public demo includes the landing page and the sample Fracht Group workspace, with its learning engine and work tools. Anything else belongs to the signed-in platform."
+                  body="This public demo includes the landing page and the sample workspace, with its learning engine and work tools. Anything else belongs to the signed-in platform."
                 />
               }
             />

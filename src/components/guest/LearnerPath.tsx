@@ -9,7 +9,7 @@ import {
   type Division,
 } from "@/data/guestSample";
 
-const DIVISIONS: Division[] = ["AIR", "OCEAN", "ROAD", "RAIL"];
+const DIVISIONS: Division[] = ["TEAM_A", "TEAM_B", "TEAM_C", "TEAM_D"];
 
 const WEEK = [
   { id: "mon", day: "Mon", label: "Assignment opened" },
@@ -30,13 +30,13 @@ function statusFor(doneSteps: number, totalSteps: number): Status {
 /**
  * Interactive learner path.
  *
- * Each service line has its own illustrative learner at a real Fracht desk, with
- * illustrative assignments and steps. Ticking a step updates that division's
+ * Each sample team has its own illustrative learner at a sample site, with
+ * illustrative assignments and steps. Ticking a step updates that team's
  * progress locally; the assignment's status is derived from the steps, never
  * stored. No requests, no persistence.
  */
 export default function LearnerPath() {
-  const [division, setDivision] = useState<Division>("AIR");
+  const [division, setDivision] = useState<Division>("TEAM_A");
   const path = learnerPaths.find((entry) => entry.division === division) ?? learnerPaths[0];
   const [done, setDone] = useState<Record<string, boolean>>({});
   const [week, setWeek] = useState<string[]>([]);
@@ -78,7 +78,7 @@ export default function LearnerPath() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-2">
         <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground">
-          Learner division
+          Learner team
         </span>
         {DIVISIONS.map((item) => (
           <button
@@ -102,7 +102,7 @@ export default function LearnerPath() {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/60">
-              {DEMO_DIVISIONS[path.division]} · {path.desk}
+              {DEMO_DIVISIONS[path.division]} · {path.site}
             </span>
             <p className="mt-2 font-display text-xl font-bold tracking-tight">{path.learner}</p>
             <p className="mt-0.5 text-xs text-white/70">{path.role}</p>

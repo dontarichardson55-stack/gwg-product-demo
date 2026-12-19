@@ -292,8 +292,8 @@ export function LandingStudy({ onScreen }: { onScreen: (next: Screen) => void })
                 <em>Three useful views.</em>
               </blockquote>
               <p>
-                Most learning systems report activity. GWG reports capability — and gives
-                each person who needs it a different, defensible view of the same truth.
+                Most learning systems report activity. GWG reports what people can do,
+                and gives each person who needs it a clear view of the same record.
               </p>
             </div>
             <table className="fw-people__table">
@@ -371,9 +371,9 @@ export function LandingStudy({ onScreen }: { onScreen: (next: Screen) => void })
               </h2>
               <p className="fw-room__copy">
                 The classroom is a working room, not a video call with slides. A route
-                holds the session. A briefing sets the decision. Four cases — air, ocean,
-                road and rail — each run end to end. Ori sits beside the learner with the
-                source open.
+                holds the session. A briefing sets the decision. Four cases, all built on
+                the same quality check example, each run end to end. Ori sits beside the
+                learner with the source open.
               </p>
               <button
                 className="fw-room__cta"

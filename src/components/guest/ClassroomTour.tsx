@@ -10,7 +10,7 @@ import {
   type Division,
 } from "@/data/guestSample";
 
-const DIVISIONS: Division[] = ["AIR", "OCEAN", "ROAD", "RAIL"];
+const DIVISIONS: Division[] = ["TEAM_A", "TEAM_B", "TEAM_C", "TEAM_D"];
 
 function preferredEnglishVoice(): SpeechSynthesisVoice | null {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return null;
@@ -29,13 +29,13 @@ function preferredEnglishVoice(): SpeechSynthesisVoice | null {
 /**
  * Interactive Virtual Classroom.
  *
- * Three local interactions on illustrative data framed around Fracht Group's
- * four service lines: drive the deck, play the audio narration with a synced
+ * Three local interactions on illustrative data using one general quality-check
+ * example across four sample teams: drive the deck, play the audio narration with a synced
  * transcript, and mark the practice board. Everything is component state — no
- * requests, no persistence, and nothing from a Fracht system.
+ * requests, no persistence, and nothing from a real company system.
  */
 export default function ClassroomTour() {
-  const [division, setDivision] = useState<Division>("AIR");
+  const [division, setDivision] = useState<Division>("TEAM_A");
   const session =
     classroomSessions.find((entry) => entry.division === division) ?? classroomSessions[0];
   const [slideIndex, setSlideIndex] = useState(0);
@@ -165,7 +165,7 @@ export default function ClassroomTour() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-2">
         <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground">
-          Session division
+          Session team
         </span>
         {DIVISIONS.map((item) => (
           <button
@@ -188,7 +188,7 @@ export default function ClassroomTour() {
       <div className="rounded-xl border border-navy/80 bg-navy p-5 text-white">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/60">
-            {DEMO_DIVISIONS[session.division]} · {session.desk} · sample session
+            {DEMO_DIVISIONS[session.division]} · {session.site} · sample session
           </span>
           <span className="rounded-full border border-gold/50 bg-gold/15 px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-gold">
             {session.duration} · {total} slides
@@ -254,7 +254,7 @@ export default function ClassroomTour() {
         <h3 className="mt-3 font-display text-lg font-semibold tracking-tight">{slide.title}</h3>
         <p className="mt-1.5 text-sm leading-6 text-muted-foreground">{slide.body}</p>
 
-        <LaneVisual lane={session.lane} />
+        <RouteVisual route={session.route} />
 
         <div className="mt-4 flex items-center gap-1.5" role="group" aria-label="Slides">
           {session.slides.map((entry, index) => (
@@ -413,17 +413,17 @@ export default function ClassroomTour() {
   );
 }
 
-/** A deliberately simple lane sketch: enough to orient the session, not a routing plan. */
-function LaneVisual({ lane }: { lane: ClassroomSession["lane"] }) {
+/** A deliberately simple walkthrough sketch: enough to orient the session, not a routing plan. */
+function RouteVisual({ route }: { route: ClassroomSession["route"] }) {
   return (
     <figure className="mt-4 overflow-hidden rounded-xl border border-white/10 bg-navy">
       <svg
         viewBox="0 0 320 150"
         role="img"
-        aria-label={`Sample lane: ${lane.from} to ${lane.to}`}
+        aria-label={`Sample walkthrough: ${route.from} to ${route.to}`}
         className="h-auto w-full"
       >
-        <title>{`Sample lane: ${lane.from} to ${lane.to}`}</title>
+        <title>{`Sample walkthrough: ${route.from} to ${route.to}`}</title>
         <g stroke="rgba(255,255,255,0.28)" strokeWidth="1.5" fill="none" strokeLinecap="round">
           <circle cx="46" cy="76" r="12" />
           <circle cx="274" cy="76" r="12" />
@@ -441,22 +441,22 @@ function LaneVisual({ lane }: { lane: ClassroomSession["lane"] }) {
       </svg>
       <div className="grid gap-2 border-t border-white/10 px-3 py-2.5 sm:grid-cols-3">
         <div>
-          <p className="font-mono text-[8px] uppercase tracking-[0.14em] text-white/40">Lane</p>
+          <p className="font-mono text-[8px] uppercase tracking-[0.14em] text-white/40">Route</p>
           <p className="mt-0.5 text-[11px] text-white/80">
-            {lane.from} → {lane.to}
+            {route.from} → {route.to}
           </p>
         </div>
         <div>
-          <p className="font-mono text-[8px] uppercase tracking-[0.14em] text-white/40">Mode</p>
-          <p className="mt-0.5 text-[11px] text-white/80">{lane.mode}</p>
+          <p className="font-mono text-[8px] uppercase tracking-[0.14em] text-white/40">Focus</p>
+          <p className="mt-0.5 text-[11px] text-white/80">{route.mode}</p>
         </div>
         <div>
-          <p className="font-mono text-[8px] uppercase tracking-[0.14em] text-white/40">Focus</p>
-          <p className="mt-0.5 text-[11px] text-white/80">{lane.detail}</p>
+          <p className="font-mono text-[8px] uppercase tracking-[0.14em] text-white/40">Detail</p>
+          <p className="mt-0.5 text-[11px] text-white/80">{route.detail}</p>
         </div>
       </div>
       <figcaption className="border-t border-white/10 px-3 py-2 font-mono text-[9px] uppercase tracking-[0.14em] text-white/50">
-        Sample lane visual · illustrative, not a real routing plan
+        Sample walkthrough visual · illustrative, not a real procedure
       </figcaption>
     </figure>
   );

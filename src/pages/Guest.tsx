@@ -44,7 +44,7 @@ const tourIcons = {
  * Limited guest walkthrough.
  *
  * No account, no backend: every number on this page comes from
- * `data/guestSample.ts`, which frames Fracht Group's public service lines with
+ * `data/guestSample.ts`, which uses the general quality-check example with
  * illustrative learners, scores and records. The Virtual Classroom adds the
  * same Ori copilot as the full workspace, reading the shared demo connection
  * state. The tours themselves are the real `GUEST_TOUR_OPTIONS` definition the
@@ -82,7 +82,7 @@ export default function Guest() {
           </Link>
           <div className="flex items-center gap-2">
             <span className="hidden rounded-full border border-border/80 bg-card px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground sm:inline">
-              Fracht Group · demo workspace · illustrative
+              Your company · demo workspace · illustrative
             </span>
             <Button asChild size="sm" className="bg-navy text-white hover:bg-navy-soft">
               <Link to="/walkthrough">
@@ -106,15 +106,14 @@ export default function Guest() {
           Walk through the platform.
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
-          A limited, interactive look at the priority tools, framed around Fracht Group&apos;s four service
-          lines. The Virtual Classroom adds Ori, GWG’s learning guide, which answers from illustrative SOPs,
-          compliance rules and connected systems. The company profile comes from Fracht&apos;s public materials; every
-          learner, score, date and record on this page is illustrative, was not supplied by Fracht, and
-          does not describe Fracht systems of record.
+          A limited, interactive look at the priority tools, using one general quality-check example
+          across four sample teams. The Virtual Classroom adds Ori, GWG’s learning guide, which answers from illustrative written standards,
+          quality rules and connected systems. Every learner, score, date and record on this page is illustrative,
+          was not supplied by a real company, and does not describe a real company's systems of record.
         </p>
 
         <div className="mt-6 flex flex-wrap items-center gap-2">
-          {(["AIR", "OCEAN", "ROAD", "RAIL"] as const).map((division) => (
+          {(["TEAM_A", "TEAM_B", "TEAM_C", "TEAM_D"] as const).map((division) => (
             <span
               key={division}
               className="rounded-full border border-border/80 bg-card px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground"
@@ -123,7 +122,7 @@ export default function Guest() {
             </span>
           ))}
           <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground/70">
-            Illustrative records · not Fracht systems of record
+            Illustrative records · not real company records
           </span>
         </div>
 
@@ -186,7 +185,7 @@ export default function Guest() {
                 </h2>
               </div>
               <span className="rounded-full border border-gold/50 bg-gold/15 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.16em] text-gold-ink">
-                illustrative · Fracht demo workspace
+                illustrative · sample workspace
               </span>
             </div>
 
@@ -209,7 +208,7 @@ export default function Guest() {
             </div>
 
             <p className="mt-6 rounded-lg bg-muted/60 px-3 py-2 font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
-              Illustrative records · modelled on Fracht Group&apos;s public profile
+              Illustrative records · sample company data
             </p>
           </section>
 
@@ -258,7 +257,7 @@ export default function Guest() {
       <footer className="border-t border-border/60">
         <div className="mx-auto flex w-full max-w-6xl flex-col items-start justify-between gap-3 px-4 py-6 sm:flex-row sm:items-center">
           <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground">
-            No account · no Fracht records · simulated API connectors
+            No account · no company records · simulated API connectors
           </p>
           <div className="flex items-center gap-4">
             <a
@@ -302,7 +301,7 @@ function ManagerPanel() {
               </span>
               <span className="font-mono text-[10px] text-muted-foreground">{row.cohort} people</span>
             </div>
-            <p className="mt-2 text-sm font-semibold leading-tight">{row.desk}</p>
+            <p className="mt-2 text-sm font-semibold leading-tight">{row.site}</p>
             <p className="text-xs text-muted-foreground">{row.program}</p>
             <div className="mt-2 flex items-baseline gap-2">
               <span className="font-display text-lg font-bold tabular-nums">{row.baseline}</span>
@@ -316,7 +315,7 @@ function ManagerPanel() {
       <div className="overflow-hidden rounded-xl border border-border/70">
         <div className="hidden grid-cols-[1.1fr_1.1fr_0.7fr_0.7fr] bg-navy px-4 py-2.5 font-mono text-[9px] uppercase tracking-[0.14em] text-white/70 sm:grid">
           <span>Person</span>
-          <span>Role · desk</span>
+          <span>Role · team</span>
           <span>Progress</span>
           <span>Next review</span>
         </div>
@@ -336,7 +335,7 @@ function ManagerPanel() {
                 <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-muted-foreground/70">
                   {DIVISION_SHORT[row.division]}
                 </span>{" "}
-                {row.desk}
+                {row.site}
               </span>
             </span>
             <span className="font-mono text-[11px] text-muted-foreground">
@@ -392,7 +391,7 @@ function EvidencePanel() {
             <span className="mr-1.5 rounded border border-border/80 px-1 py-0.5 font-mono text-[8px] uppercase tracking-[0.1em]">
               {DIVISION_SHORT[row.division]}
             </span>
-            <span className="text-foreground">{row.desk}</span>
+            <span className="text-foreground">{row.site}</span>
             <span className="mt-0.5 block text-[11px] text-muted-foreground">{row.program}</span>
           </span>
           <span className="font-mono text-[11px] text-muted-foreground">

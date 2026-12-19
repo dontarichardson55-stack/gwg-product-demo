@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { ArrowRight, Check, Download, X } from "lucide-react";
 import { Brand } from "./FieldworkBrand";
-import { ClassroomMedia } from "./FieldworkMedia";
 import { OriChat, type LearningStyle } from "./FieldworkOri";
 import {
   FIELDWORK_CASES,
@@ -116,7 +115,7 @@ function CaseLibrary({
               </span>
             </span>
             <b>{entry.title}</b>
-            <span className="fw-library__desk">{entry.desk}</span>
+            <span className="fw-library__desk">{entry.team}</span>
             <small>{entry.tagline}</small>
             <em>
               {entry.decisions.length} decisions · {entry.standard}
@@ -263,7 +262,7 @@ function BriefingPanel({
       </div>
 
       <p className="fw-briefing__note">
-        Illustrative example · invented records · not a Fracht-controlled
+        Illustrative example · invented records · not a company-controlled
         procedure.
       </p>
 
@@ -317,11 +316,7 @@ function BriefingPanel({
         </div>
       </div>
 
-      {caseFile.media === "audio" ? (
-        <ClassroomMedia />
-      ) : (
-        <CasePacket caseFile={caseFile} />
-      )}
+      <CasePacket caseFile={caseFile} />
 
       <div className="fw-practice">
         <div className="fw-practice__head">
@@ -710,7 +705,7 @@ function SealPanel({
       "",
       `Record: ${seal.record}`,
       `Learner: ${learner.name}`,
-      `Desk: ${seal.desk}`,
+      `Team: ${seal.team}`,
       `Case: ${caseFile.title} / ${caseFile.code}`,
       `Standard: ${seal.standard}`,
       `Baseline: ${seal.baseline}`,
@@ -721,7 +716,7 @@ function SealPanel({
       `Review: ${seal.review}`,
       `Status: ${status.toUpperCase()}`,
       "",
-      "This is an illustrative demo record. It is not a Fracht-controlled document",
+      "This is an illustrative demo record. It is not a company-controlled document",
       "and not a compliance certification.",
     ].join("\n");
     const blob = new Blob([record], { type: "text/plain;charset=utf-8" });
@@ -762,7 +757,7 @@ function SealPanel({
             <h3>
               {seal.title}
               <br />
-              <em>{seal.desk}</em>
+              <em>{seal.team}</em>
             </h3>
           </div>
           <div className="fw-seal">
@@ -896,7 +891,7 @@ export function ClassroomStudy() {
             <Brand size={25} />
           </Link>
           <div className="fw-appbar__context">
-            <b>Fracht Group</b>
+            <b>Your company</b>
             <i />
             <span>Workspace · demo data</span>
           </div>
@@ -948,15 +943,15 @@ export function ClassroomStudy() {
 
       <div className="fw-classroom__head">
         <div className="fw-classroom__title">
-          <p className="fw-kicker">Fracht Group · demo data · virtual classroom / 04</p>
+          <p className="fw-kicker">Your company · demo data · virtual classroom / 04</p>
           <h1>
             {caseFile.title} <em>— case {caseFile.n}</em>
           </h1>
         </div>
         <div className="fw-classroom__meta">
           <div>
-            <span>Desk</span>
-            <b>{caseFile.desk}</b>
+            <span>Team</span>
+            <b>{caseFile.team}</b>
           </div>
           <div>
             <span>Format</span>

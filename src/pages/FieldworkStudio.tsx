@@ -68,15 +68,15 @@ const navGroups: { label: string; items: NavItem[] }[] = [
 const studioPlan = [
   {
     n: "01",
-    title: "The 24-month clock",
+    title: "Check the request",
     meta: "Briefing · 5 min",
     time: "00:00",
-    headline: "The 24-month",
-    accent: "clock.",
-    copy: "Recurrent training is due within 24 months. Records are kept for 36. The gap is where desks lose the thread.",
+    headline: "The request",
+    accent: "detail.",
+    copy: "The written standard sets three checks. The first is the request reference and the named owner.",
     facts: [
-      { label: "Recurrence", value: "24 months" },
-      { label: "Retention", value: "36 months" },
+      { label: "Standard", value: "v1.4" },
+      { label: "Checks", value: "03" },
       { label: "Stop conditions", value: "02", em: " / 06" },
     ],
   },
@@ -87,7 +87,7 @@ const studioPlan = [
     time: "00:05",
     headline: "Mark the",
     accent: "stop conditions.",
-    copy: "Two conditions stop an acceptance. The rest are corrections. Read the declaration before reaching for the checklist.",
+    copy: "Two conditions stop a quality check. The rest are corrections. Read the request detail before reaching for the checklist.",
     facts: [
       { label: "Stop", value: "02" },
       { label: "Corrections", value: "04" },
@@ -101,11 +101,11 @@ const studioPlan = [
     time: "00:20",
     headline: "Defend the",
     accent: "decision.",
-    copy: "One acceptance, three sources, a manager who disagrees. The record shows the reasoning, not just the outcome.",
+    copy: "One request, three sources, a reviewer who disagrees. The record shows the reasoning, not just the outcome.",
     facts: [
       { label: "Sources", value: "03" },
-      { label: "Reviewer", value: "M. Keller" },
-      { label: "Standard", value: "IATA 1.5" },
+      { label: "Reviewer", value: "M. Okafor" },
+      { label: "Standard", value: "v1.4" },
     ],
   },
   {
@@ -115,9 +115,9 @@ const studioPlan = [
     time: "00:30",
     headline: "Sign what",
     accent: "changed.",
-    copy: "The manager signs the decision, the evidence is locked and the record becomes read-only.",
+    copy: "The reviewer signs the decision, the evidence is locked and the record becomes read-only.",
     facts: [
-      { label: "Standard", value: "IATA 1.5" },
+      { label: "Standard", value: "v1.4" },
       { label: "Evidence", value: "03 items" },
       { label: "Signed", value: "18 Nov" },
     ],
@@ -125,9 +125,9 @@ const studioPlan = [
 ];
 
 const studioTeam = [
-  { initials: "MK", name: "Mira Keller", role: "Learning director", cue: "Leads" },
-  { initials: "PV", name: "Pieter Voss", role: "DG subject lead", cue: "Queues" },
-  { initials: "IA", name: "Ines Aebi", role: "Classroom producer", cue: "Records" },
+  { initials: "MO", name: "M. Okafor", role: "Quality lead", cue: "Leads" },
+  { initials: "AR", name: "A. Rivera", role: "Operations analyst", cue: "Queues" },
+  { initials: "JC", name: "J. Chen", role: "Classroom producer", cue: "Records" },
   { initials: "OR", name: "Ori", role: "Learning coach", cue: "Cites" },
 ];
 
@@ -159,49 +159,49 @@ const studioPanels: Record<Exclude<StudioSection, "studio" | "platform" | "proce
     kicker: "Workspace / Monday",
     title: "The workspace,",
     accent: "at a glance.",
-    copy: "A working view of the people, learning paths, work tools, build options and evidence that need attention this week in the Fracht Group workspace. Every value is illustrative.",
-    tag: "4 service lines",
+    copy: "A working view of the people, learning paths, work tools, build options and evidence that need attention this week in the sample workspace. Every value is illustrative.",
+    tag: "4 teams",
     stats: [
-      { label: "Learners", value: "128", note: "Across four desks" },
+      { label: "Learners", value: "128", note: "Across four teams" },
       { label: "Programs", value: "12", note: "6 active this week" },
-      { label: "Evidence complete", value: "84%", note: "02 in manager review" },
+      { label: "Evidence complete", value: "84%", note: "02 in reviewer queue" },
       { label: "Reviews due", value: "06", note: "Next 7 days" },
     ],
     table: {
       title: "This week",
       columns: ["Item", "Owner", "State", "When"],
       rows: [
-        ["DG acceptance · Basel", "M. Keller", "Review today", "09:30"],
-        ["NVOCC documentation · Hamburg", "P. Voss", "2 scenes due", "Wed"],
-        ["Incoterms & quoting · Basel", "I. Aebi", "Evidence ready", "Thu"],
-        ["Project rail · Houston", "M. Keller", "Signed", "02 Dec"],
+        ["Quality check · Team A", "M. Okafor", "Review today", "09:30"],
+        ["Checking the record · Team B", "A. Rivera", "2 scenes due", "Wed"],
+        ["Checking a change · Team C", "J. Chen", "Evidence ready", "Thu"],
+        ["Checking the review · Team D", "M. Okafor", "Signed", "02 Dec"],
       ],
     },
     cards: [
       {
         title: "One evidence model.",
-        body: "Air, ocean, road and rail share the same baseline, manager review and signed record.",
-        meta: "Fit / four service lines",
+        body: "All four teams share the same baseline, reviewer sign-off and signed record.",
+        meta: "Fit / four teams",
       },
       {
-        title: "The 24-month clock.",
-        body: "DG recurrent training and the 36-month retention window stay visible by desk.",
-        meta: "Fit / regulated recurrence",
+        title: "The written standard.",
+        body: "The quality check standard stays visible for every team and every site.",
+        meta: "Fit / one standard",
       },
       {
-        title: "150+ offices.",
-        body: "One standard travels across countries without flattening local desk practice.",
+        title: "Four sites.",
+        body: "One standard travels across sites without flattening local practice.",
         meta: "Fit / multi-site scale",
       },
     ],
-    note: "Overview is a demo view. The learning engine, work tools and build options are shown as illustrative examples; no live Fracht record is connected.",
+    note: "Overview is a demo view. The learning engine, work tools and build options are shown as illustrative examples; no live company record is connected.",
   },
   people: {
     label: "People",
     kicker: "People / proficiency record",
     title: "One record.",
-    accent: "Every desk.",
-    copy: "The learner record follows the work: role, desk, evidence, manager review and the next date that matters.",
+    accent: "Every team.",
+    copy: "The learner record follows the work: role, team, evidence, reviewer sign-off and the next date that matters.",
     tag: "128 learners · 5 shown",
     stats: [
       { label: "Ready", value: "76", note: "Above target" },
@@ -211,13 +211,13 @@ const studioPanels: Record<Exclude<StudioSection, "studio" | "platform" | "proce
     ],
     table: {
       title: "Learner record",
-      columns: ["Learner", "Desk", "Programme", "Readiness", "Next review"],
+      columns: ["Learner", "Team", "Programme", "Readiness", "Next review"],
       rows: [
-        ["M. Brunner", "Air export · Basel", "DG acceptance", "82 / 100", "04 Dec"],
-        ["A. Osei", "Ocean import · Hamburg", "NVOCC documentation", "84 / 100", "05 Dec"],
-        ["N. Weber", "Road · Basel", "Incoterms & quoting", "79 / 100", "08 Dec"],
-        ["C. Mendoza", "Rail · Houston", "Project rail", "81 / 100", "09 Dec"],
-        ["S. Ferreira", "Air export · Basel", "DG acceptance", "58 / 100", "10 Dec"],
+        ["L. Meier", "Team A · Quality reviewer", "Quality check", "82 / 100", "04 Dec"],
+        ["A. Rivera", "Team B · Operations analyst", "Checking the record", "84 / 100", "05 Dec"],
+        ["J. Chen", "Team C · Team lead", "Checking a change", "79 / 100", "08 Dec"],
+        ["K. Patel", "Team D · Quality checker", "Checking the review", "81 / 100", "09 Dec"],
+        ["S. Morgan", "Team A · Quality reviewer", "Quality check", "58 / 100", "10 Dec"],
       ],
     },
     note: "Names and scores are illustrative. The learner's private practice stays private; this view shows evidence and readiness only.",
@@ -226,16 +226,16 @@ const studioPanels: Record<Exclude<StudioSection, "studio" | "platform" | "proce
     label: "Programs",
     kicker: "Programs / built from work",
     title: "Programs built around",
-    accent: "real freight work.",
-    copy: "Each program starts with a desk decision, a written standard and a piece of evidence. Pattern review and written-standard drafts help a person shape a fixed-start practice path; the catalogue stays small on purpose.",
+    accent: "real quality checks.",
+    copy: "Each program starts with a quality check decision, a written standard and a piece of evidence. Pattern review and written-standard drafts help a person shape a fixed-start practice path; the catalogue stays small on purpose.",
     tag: "12 programs · 6 shown",
     cards: [
-      { title: "DG acceptance", body: "Exceptions, document control and the hold decision.", meta: "Air · Basel · 35 min" },
-      { title: "NVOCC documentation", body: "House bills, release and the next step for the import desk.", meta: "Ocean · Hamburg · 45 min" },
-      { title: "Incoterms & quoting", body: "Risk transfer, margin and the customer conversation.", meta: "Road · Basel · 40 min" },
-      { title: "Project rail", body: "Axle load, deck height and route clearance.", meta: "Rail · Houston · 60 min" },
-      { title: "DG recurrent", body: "The 24-month clock, records and the review window.", meta: "Air · all desks · 30 min" },
-      { title: "Manager review", body: "How to read evidence without reading a dashboard.", meta: "All · managers · 25 min" },
+      { title: "Quality check", body: "The request detail, stop conditions and the review decision.", meta: "Team A · Site A · 35 min" },
+      { title: "Checking the record", body: "Match the supporting record and correct the count.", meta: "Team B · Site B · 45 min" },
+      { title: "Checking a change", body: "Owner, effective date and approval before publish.", meta: "Team C · Site C · 40 min" },
+      { title: "Checking the review", body: "Reviewer sign-off and the signed record.", meta: "Team D · Site D · 60 min" },
+      { title: "Quality check refresh", body: "The written standard, versions and the retention window.", meta: "All teams · 30 min" },
+      { title: "Reviewer sign-off", body: "How to read evidence without reading a dashboard.", meta: "All · reviewers · 25 min" },
     ],
     note: "Program cards are illustrative. Open Classroom Studio to inspect one session, or open Work tools to see how real work proposes a change.",
   },
@@ -250,12 +250,12 @@ const studioPanels: Record<Exclude<StudioSection, "studio" | "platform" | "proce
       title: "Session board",
       columns: ["Session", "Cohort", "State", "Next"],
       rows: [
-        ["DG acceptance", "Basel air · 28", "In progress", "Briefing"],
-        ["NVOCC documentation", "Hamburg ocean · 18", "In review", "Wed 10:00"],
-        ["Incoterms & quoting", "Basel road · 22", "Practice", "Thu 09:30"],
-        ["Project rail", "Houston rail · 12", "Signed", "02 Dec"],
-        ["DG recurrent / 07", "All air · 46", "Draft", "05 Dec"],
-        ["DG refresh / 02", "All desks · 24", "Scheduled", "08 Dec"],
+        ["Quality check", "Team A · 28", "In progress", "Briefing"],
+        ["Checking the record", "Team B · 18", "In review", "Wed 10:00"],
+        ["Checking a change", "Team C · 22", "Practice", "Thu 09:30"],
+        ["Checking the review", "Team D · 12", "Signed", "02 Dec"],
+        ["Quality check refresh / 07", "All teams · 46", "Draft", "05 Dec"],
+        ["Quality check refresh / 02", "All teams · 24", "Scheduled", "08 Dec"],
       ],
     },
     note: "The session board is read-only here; open the classroom to run any of the four cases.",
@@ -268,28 +268,28 @@ const studioPanels: Record<Exclude<StudioSection, "studio" | "platform" | "proce
     copy: "Short, work-shaped practice paths sit on top of the classroom. The learner answers a real prompt, scores it against a written standard, gets a hint without the answer and meets a named reviewer on the same criteria. Private practice shapes the path; it never becomes the signed record.",
     tag: "06 practice paths",
     stats: [
-      { label: "Active", value: "38", note: "Across four desks" },
+      { label: "Active", value: "38", note: "Across four teams" },
       { label: "Completed", value: "22", note: "This month" },
-      { label: "Reviewed", value: "17", note: "Manager feedback" },
-      { label: "Required", value: "91%", note: "Compliance refresher" },
+      { label: "Reviewed", value: "17", note: "Reviewer feedback" },
+      { label: "Required", value: "91%", note: "Quality refresher" },
     ],
     table: {
       title: "Practice board",
       columns: ["Practice path", "Audience", "In progress", "Reviewed"],
       rows: [
-        ["Coaching conversations", "Managers · 12", "07", "05"],
-        ["Compliance refresher", "All desks · 96", "18", "09"],
-        ["Customer de-escalation", "Frontline · 28", "09", "02"],
-        ["AI & digital fluency", "All desks · 64", "14", "01"],
+        ["Reviewer conversations", "Reviewers · 12", "07", "05"],
+        ["Quality check refresher", "All teams · 96", "18", "09"],
+        ["Requester conversations", "Frontline · 28", "09", "02"],
+        ["Quality check & feedback", "All teams · 64", "14", "01"],
       ],
     },
     cards: [
-      { title: "The missed deadline", body: "Write the opening, the next question and the action you would agree.", meta: "Coaching · practice · 15 min" },
-      { title: "The near miss", body: "Decide what must be reported, who to tell and what to record.", meta: "Compliance · practice · 10 min" },
-      { title: "The third call", body: "Separate the customer's experience from the facts and commit to one next step.", meta: "De-escalation · practice · 12 min" },
-      { title: "One real task", body: "Use an AI assistant, then verify the output against a named source.", meta: "AI fluency · practice · 18 min" },
+      { title: "The missed check", body: "Write the opening, the next question and the action you would agree.", meta: "Reviewer · practice · 15 min" },
+      { title: "The near miss", body: "Decide what must be reported, who to tell and what to record.", meta: "Quality · practice · 10 min" },
+      { title: "The third call", body: "Separate the requester's experience from the facts and commit to one next step.", meta: "Conversation · practice · 12 min" },
+      { title: "One real task", body: "Use an AI helper, then verify the output against a named source.", meta: "AI fluency · practice · 18 min" },
     ],
-    note: "Illustrative practice data. Six practice paths in the catalogue; four are active on this desk. Completion here is practice evidence, not a signed scorecard or a compliance certificate.",
+    note: "Illustrative practice data. Six practice paths in the catalogue; four are active for this team. Completion here is practice evidence, not a signed scorecard or a compliance certificate.",
   },
   evidence: {
     label: "Evidence",
@@ -307,16 +307,15 @@ const studioPanels: Record<Exclude<StudioSection, "studio" | "platform" | "proce
       title: "Evidence index",
       columns: ["Record", "Learner", "Standard", "State", "Date"],
       rows: [
-        ["DEMO-SC-007", "M. Brunner", "DG acceptance guide · v4.2", "Signed", "18 Nov"],
-        ["DEMO-SC-001", "M. Brunner", "IATA DGR 1.5", "Signed", "18 Nov"],
-        ["DEMO-SC-011", "A. Osei", "NVOCC documentation", "Signed", "19 Nov"],
-        ["DEMO-SC-014", "N. Weber", "Incoterms & quoting", "Signed", "20 Nov"],
-        ["DEMO-SC-018", "C. Mendoza", "Project rail", "Signed", "21 Nov"],
-        ["DEMO-SC-005", "S. Ferreira", "DG desk guide · v4.2", "In review", "28 Nov"],
-        ["DEMO-SC-006", "M. Brunner", "IATA DGR 1.5", "Signed", "02 Dec"],
+        ["DEMO-SC-001", "L. Meier", "Quality check · v1.4", "Signed", "18 Nov"],
+        ["DEMO-SC-002", "A. Rivera", "Checking the record", "Signed", "19 Nov"],
+        ["DEMO-SC-003", "N. Weber", "Checking a change", "Signed", "20 Nov"],
+        ["DEMO-SC-004", "C. Mendoza", "Checking the review", "Signed", "21 Nov"],
+        ["DEMO-SC-005", "L. Meier", "Quality check · v1.4", "In review", "28 Nov"],
+        ["DEMO-SC-006", "A. Rivera", "Quality check · v1.4", "Signed", "02 Dec"],
       ],
     },
-    note: "Every record is illustrative. This is a manager snapshot; the classroom is where a record is signed. No Fracht system is connected.",
+    note: "Every record is illustrative. This is a reviewer snapshot; the classroom is where a record is signed. No live company system is connected.",
   },
   coach: {
     label: "Learning coach",
@@ -333,41 +332,41 @@ const studioPanels: Record<Exclude<StudioSection, "studio" | "platform" | "proce
     kicker: "Documents / your standards",
     title: "The source,",
     accent: "kept current.",
-    copy: "Guides, tariffs and standards have an owner, a version and a date. A scene can only cite the version the desk can see. An approved written standard can become a fixed-start practice draft, pending human approval.",
+    copy: "Guides, standards and written rules have an owner, a version and a date. A scene can only cite the version the team can see. An approved written standard can become a fixed-start practice draft, pending human approval.",
     tag: "18 documents · 5 shown",
     table: {
       title: "Document list",
       columns: ["Document", "Version", "Owner", "State"],
       rows: [
-        ["DG desk guide", "v4.2", "P. Voss", "Current"],
-        ["NVOCC import guide", "v2.8", "A. Okafor", "Current"],
-        ["Incoterms guide", "2020", "I. Aebi", "Current"],
-        ["Project rail guide", "v1.6", "K. Tanaka", "Review due"],
-        ["DG training record", "2026", "M. Keller", "Read-only"],
+        ["Quality check standard", "v1.4", "M. Okafor", "Current"],
+        ["Record check guide", "v1.4", "A. Rivera", "Current"],
+        ["Change check guide", "v1.4", "J. Chen", "Current"],
+        ["Review sign-off guide", "v1.4", "K. Patel", "Review due"],
+        ["Quality check record", "2026", "M. Okafor", "Read-only"],
       ],
     },
     note: "Document names and versions are illustrative. Drafts never publish without a person.",
   },
   workforce: {
     label: "Workforce",
-    kicker: "Workforce / four service lines",
-    title: "Four service lines.",
+    kicker: "Workforce / four teams",
+    title: "Four teams.",
     accent: "One standard.",
-    copy: "The same evidence model and learning engine across air, ocean, road and rail, with desk context and approved work activity kept intact.",
-    tag: "96 desks",
+    copy: "The same evidence model and learning engine across four teams, with local context and approved work activity kept intact.",
+    tag: "4 teams",
     stats: [
-      { label: "Air", value: "28", note: "Basel · Frankfurt" },
-      { label: "Ocean", value: "34", note: "Hamburg · Singapore" },
-      { label: "Road", value: "22", note: "Basel · cross-border" },
-      { label: "Rail", value: "12", note: "Houston · project" },
+      { label: "Team A", value: "28", note: "Site A" },
+      { label: "Team B", value: "34", note: "Site B" },
+      { label: "Team C", value: "22", note: "Site C" },
+      { label: "Team D", value: "12", note: "Site D" },
     ],
     cards: [
-      { title: "Air export", body: "DG acceptance, security and charter readiness.", meta: "28 desks · Basel / FRA" },
-      { title: "Ocean import", body: "NVOCC documentation, release and demurrage.", meta: "34 desks · Hamburg / SIN" },
-      { title: "Road commercial", body: "Incoterms, quoting and cross-border risk.", meta: "22 desks · Basel" },
-      { title: "Project rail", body: "Axle load, clearance and multi-modal moves.", meta: "12 desks · Houston" },
+      { title: "Quality check", body: "Request detail, supporting record and the review decision.", meta: "Team A · Site A" },
+      { title: "Record check", body: "Supporting records, counts and corrections.", meta: "Team B · Site B" },
+      { title: "Change check", body: "Owners, effective dates and approval.", meta: "Team C · Site C" },
+      { title: "Review check", body: "Reviewer sign-off and signed records.", meta: "Team D · Site D" },
     ],
-    note: "Desk counts are illustrative, modelled on Fracht's public service lines.",
+    note: "Team counts are illustrative.",
   },
   admin: {
     label: "Administration",
@@ -380,11 +379,11 @@ const studioPanels: Record<Exclude<StudioSection, "studio" | "platform" | "proce
       title: "Controls",
       columns: ["Control", "Setting", "Owner"],
       rows: [
-        ["Learner record access", "Role-based", "M. Keller"],
-        ["Evidence changes", "Second confirmation", "M. Keller"],
-        ["Connected tools", "None in public demo", "I. Aebi"],
-        ["AI helper versions", "Second administrator approval", "M. Keller"],
-        ["Retention", "36 months", "Compliance"],
+        ["Learner record access", "Role-based", "M. Okafor"],
+        ["Evidence changes", "Second confirmation", "M. Okafor"],
+        ["Connected tools", "None in public demo", "J. Chen"],
+        ["AI helper versions", "Second administrator approval", "M. Okafor"],
+        ["Retention", "36 months", "Quality lead"],
         ["Session reset", "Each visit", "Demo"],
       ],
     },
@@ -400,11 +399,11 @@ const searchItems: { label: string; meta: string; target: StudioSection }[] = [
       target: item.id,
     })),
   ),
-  { label: "M. Brunner", meta: "Learner · Air export · Basel", target: "people" },
-  { label: "A. Osei", meta: "Learner · Ocean import · Hamburg", target: "people" },
-  { label: "DG acceptance", meta: "Programme · Air · Basel", target: "programs" },
+  { label: "L. Meier", meta: "Learner · Team A · Quality reviewer", target: "people" },
+  { label: "A. Rivera", meta: "Learner · Team B · Operations analyst", target: "people" },
+  { label: "Quality check", meta: "Programme · Team A · Site A", target: "programs" },
   { label: "DEMO-SC-001", meta: "Signed record · 18 Nov 2026", target: "evidence" },
-  { label: "DG desk guide", meta: "Document · v4.2", target: "documents" },
+  { label: "Quality check standard", meta: "Document · v1.4", target: "documents" },
   { label: "Practice Studio", meta: "Build · practice design", target: "platform" },
   { label: "Work tools", meta: "Build · real work & approved automation", target: "process" },
   { label: "Build on GWG", meta: "Build · AI helpers, records, your own network", target: "build" },
@@ -439,11 +438,11 @@ function StudioComposer({
         <div>
           <p className="fw-kicker">Classroom studio / 03</p>
           <h1>
-            A session, <em>built from the desk.</em>
+            A session, <em>built from the standard.</em>
           </h1>
           <p>
             Run the room from one page: the scene, the plan, the teaching team and the
-            evidence it captures. Built from the desk's own documents.
+            evidence it captures. Built from the team's own written standard.
           </p>
         </div>
         <div className="fw-studio__title-actions">
@@ -471,11 +470,11 @@ function StudioComposer({
       <div className="fw-studio__metaline">
         <div>
           <span>Programme</span>
-          <b>DG acceptance · Air export</b>
+          <b>Quality check · Team A</b>
         </div>
         <div>
           <span>Audience</span>
-          <b>Basel DG desk · 28 learners</b>
+          <b>Quality team · Site A · 28 learners</b>
         </div>
         <div>
           <span>Plan</span>
@@ -561,17 +560,17 @@ function StudioComposer({
                 <em>scene.</em>
               </h2>
               <p>
-                The scene is assembled from the desk's own guide, the current tariff and the
+                The scene is assembled from the team's own standard, the current checklist and the
                 last approved decision. Every claim keeps its source.
               </p>
               <div className="fw-stage__facts">
                 <div className="fw-stage__fact">
-                  <span>Desk guide</span>
+                  <span>Written standard</span>
                   <b>§4.2</b>
                 </div>
                 <div className="fw-stage__fact">
                   <span>Standard</span>
-                  <b>IATA 1.5</b>
+                  <b>v1.4</b>
                 </div>
                 <div className="fw-stage__fact">
                   <span>Last approved</span>
@@ -580,10 +579,10 @@ function StudioComposer({
               </div>
               <div className="fw-source-list">
                 <span>
-                  <Check /> Illustrative DG desk guide · v4.2
+                  <Check /> Quality check standard · v1.4
                 </span>
                 <span>
-                  <Check /> IATA DGR 1.5 · current
+                  <Check /> Written standard · current
                 </span>
                 <span>
                   <Check /> Last approved decision · 18 Nov
@@ -861,8 +860,8 @@ export function StudioStudy({ onScreen }: { onScreen: (next: "classroom" | "land
           <Brand size={27} />
         </Link>
         <div className="fw-studio__context">
-          <b>Fracht Group</b>
-          <span>Air · ocean · road · rail</span>
+          <b>Your company</b>
+          <span>Team A · Team B · Team C · Team D</span>
           <span>Illustrative workspace</span>
           <span>Demo data only</span>
         </div>
@@ -892,15 +891,15 @@ export function StudioStudy({ onScreen }: { onScreen: (next: "classroom" | "land
           <Link to="/" aria-label="GWG home">
             <Brand size={22} />
           </Link>
-          <span>Fracht Group · workspace · demo data</span>
+          <span>Your company · workspace · demo data</span>
         </div>
         <div className="fw-studio__topline">
           <div className="fw-breadcrumb">
-            <span>Fracht Group</span>
+            <span>Your company</span>
             <ChevronRight />
             <span>{activeLabel}</span>
             <ChevronRight />
-            <b>{section === "studio" ? "DG acceptance" : "Sample records"}</b>
+            <b>{section === "studio" ? "Quality check" : "Sample records"}</b>
           </div>
           <div className="fw-studio__tools">
             <button
@@ -924,9 +923,9 @@ export function StudioStudy({ onScreen }: { onScreen: (next: "classroom" | "land
               Preview room <Play />
             </button>
             <div className="fw-identity">
-              <span className="fw-identity__avatar">LV</span>
+              <span className="fw-identity__avatar">AR</span>
               <span>
-                <b>Lena Vogt</b>
+                <b>Alex Rivera</b>
                 <span>Admin</span>
               </span>
             </div>
@@ -1019,7 +1018,7 @@ export function StudioStudy({ onScreen }: { onScreen: (next: "classroom" | "land
                   </button>
                 ))
               ) : (
-                <p className="fw-command__empty">No demo result. Try a desk, program or record.</p>
+                <p className="fw-command__empty">No demo result. Try a team, program or record.</p>
               )}
             </div>
             <p className="fw-command__note">Search covers the sample workspace only. No live search.</p>

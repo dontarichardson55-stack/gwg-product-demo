@@ -47,7 +47,7 @@ const VISIBILITY = {
   manager: {
     label: "Manager view",
     sees: [
-      "Evidence and decisions for each desk",
+      "Evidence and decisions for each team",
       "Reviews due and pending sign-offs",
       "Aggregated practice progress",
     ],
@@ -66,42 +66,42 @@ const VISIBILITY = {
 
 const MINED_TASKS = [
   {
-    id: "scan-pallet",
-    title: "Scan pallet at the goods-in desk",
-    desk: "Warehouse · 5 tasks",
+    id: "scan-request",
+    title: "Check the request pack at intake",
+    team: "Team A · 5 tasks",
     signal: "4 repeats · 1 success",
     proposal: "practice",
     action: "Draft task practice from the approved written standard.",
   },
   {
-    id: "check-declaration",
-    title: "Check the DG declaration before acceptance",
-    desk: "Air export · 9 tasks",
+    id: "check-record",
+    title: "Check the supporting record before review",
+    team: "Quality team · 9 tasks",
     signal: "5 stop conditions missed",
     proposal: "standard",
     action: "Draft a fix to the written standard and a short hint for the hard step.",
   },
   {
-    id: "handoff-ocean",
-    title: "Hand off an ocean import file",
-    desk: "Ocean import · 4 tasks",
-    signal: "3 files passed on with no owner",
+    id: "handoff-review",
+    title: "Hand off a review to the named reviewer",
+    team: "Site B · 4 tasks",
+    signal: "3 reviews passed on with no owner",
     proposal: "watch",
     action: "Refresh the practice path once more work activity arrives.",
   },
 ];
 
 const DRAFT_STEPS = [
-  { n: "01", title: "Measure", body: "Fixed-start check against the DG acceptance standard." },
-  { n: "02", title: "Practice", body: "Two document-pack decisions at the air export desk." },
-  { n: "03", title: "Review", body: "Manager review against the same standard." },
+  { n: "01", title: "Measure", body: "Fixed-start check against the quality check standard." },
+  { n: "02", title: "Practice", body: "Two request-pack decisions at the quality team." },
+  { n: "03", title: "Review", body: "Reviewer sign-off against the same standard." },
   { n: "04", title: "Prove", body: "Named reviewer signs the dated record." },
 ];
 
 const FDE_STEPS = [
   {
     label: "Proposed",
-    detail: "A repeated task is linked to the active DG desk helper as a tested change proposal.",
+    detail: "A repeated task is linked to the active quality check helper as a tested change proposal.",
   },
   {
     label: "Tested",
@@ -370,12 +370,12 @@ export function ProcessToolsDemo() {
                     <div>
                       <b>{task.title}</b>
                       <span>
-                        {task.desk} · {task.signal}
+                        {task.team} · {task.signal}
                       </span>
                       <em>{task.action}</em>
                     </div>
                     <span className="fw-platform__pill is-approved">{task.proposal}</span>
-                    {task.id === "check-declaration" ? (
+                    {task.id === "check-record" ? (
                       <button
                         className="fw-button fw-button--ghost"
                         type="button"
@@ -407,7 +407,7 @@ export function ProcessToolsDemo() {
           <div className="fw-panel__stats">
             <div className="fw-panel__stat">
               <span>Helper</span>
-              <b>DG desk</b>
+              <b>Quality check</b>
               <small>Practice helper</small>
             </div>
             <div className="fw-panel__stat">
@@ -506,8 +506,8 @@ export function ProcessToolsDemo() {
           <div className="fw-panel__stats">
             <div className="fw-panel__stat">
               <span>Source</span>
-              <b>DG guide</b>
-              <small>v4.2 · approved</small>
+              <b>Quality check standard</b>
+              <small>v1.4 · approved</small>
             </div>
             <div className="fw-panel__stat">
               <span>Practice path</span>
@@ -566,7 +566,7 @@ export function ProcessToolsDemo() {
             <section className="fw-panel__block">
               <div className="fw-panel__block-head">
                 <div>
-                  <span className="fw-mono">DG Acceptance Guide · v4.2</span>
+                  <span className="fw-mono">Quality check standard · v1.4</span>
                   <h2>Fixed-start practice draft.</h2>
                 </div>
                 <span className="fw-panel__demo">Illustrative</span>
@@ -586,13 +586,13 @@ export function ProcessToolsDemo() {
               <div className="fw-panel__block-head">
                 <div>
                   <span className="fw-mono">Approved source</span>
-                  <h2>DG Acceptance Guide · v4.2</h2>
+                  <h2>Quality check standard · v1.4</h2>
                 </div>
                 <span className="fw-panel__demo">Approved</span>
               </div>
               <p className="fw-panel__note">
-                STOP conditions: missing UN number, unsigned declaration, lithium battery mark
-                missing, overpack label missing. The draft keeps this source attached and never
+                STOP conditions: missing request reference, unsigned request detail, supporting
+                record that does not match. The draft keeps this source attached and never
                 publishes without a person.
               </p>
             </section>
@@ -605,8 +605,8 @@ export function ProcessToolsDemo() {
           <div className="fw-panel__stats">
             <div className="fw-panel__stat">
               <span>Proposal</span>
-              <b>DG hint</b>
-              <small>Target: DG desk helper</small>
+              <b>Quality hint</b>
+              <small>Target: quality check helper</small>
             </div>
             <div className="fw-panel__stat">
               <span>State</span>
@@ -680,8 +680,8 @@ export function ProcessToolsDemo() {
             </div>
           </section>
           <p className="fw-panel__note">
-            Source task: Check the DG declaration before acceptance. Proposal: add a short hint for
-            the DG declaration stop conditions. The helper suggests; a named reviewer remains the
+            Source task: Check the supporting record before review. Proposal: add a short hint for
+            the quality check stop conditions. The helper suggests; a named reviewer remains the
             only person who can sign.
           </p>
         </>

@@ -134,15 +134,15 @@ const VIEW_IDS = new Set<ViewId>(NAV_GROUPS.flatMap((group) => group.items.map((
 const CONNECTION_KEYS = Object.keys(CONNECTION_META) as ConnectionKey[];
 
 const GUIDE: { view: ViewId; label: string; detail: string }[] = [
-  { view: "dashboard", label: "Dashboard", detail: "The Monday view across four desks, four programs and the next reviews." },
-  { view: "people", label: "People", detail: "The full roster, with search, desk filters and a working export." },
+  { view: "dashboard", label: "Dashboard", detail: "The Monday view across four teams, four programs and the next reviews." },
+  { view: "people", label: "People", detail: "The full roster, with search, team filters and a working export." },
   { view: "profile", label: "Employee profile", detail: "One person's proficiency, learning path, evidence and manager notes." },
   { view: "learning", label: "Learning", detail: "The learner's week, the next assignment and the practice controls." },
   { view: "documents", label: "Documents & guides", detail: "Upload an illustrative guide, analyse it and turn it into a learning path." },
   { view: "programs", label: "Programs", detail: "The program the guide generated, its modules and its cohort." },
   { view: "evidence", label: "Evidence", detail: "Dated scorecards, a digest and an export you can hand to compliance." },
-  { view: "workforce", label: "Workforce", detail: "Readiness and coverage by service line, with the risk list." },
-  { view: "classroom", label: "Virtual classroom", detail: "Drive the DG session, then ask Ori across the guide, compliance and the connected apps." },
+  { view: "workforce", label: "Workforce", detail: "Readiness and coverage by team, with the risk list." },
+  { view: "classroom", label: "Virtual classroom", detail: "Drive the quality check session, then ask Ori across the guide, the rules and the connected apps." },
   { view: "studio", label: "Classroom Studio", detail: "A guide becomes a guided session, applied practice and evidence the learner and manager can use." },
 ];
 
@@ -380,14 +380,14 @@ function AddLearnerModal({
 }) {
   const [name, setName] = useState("");
   const [role, setRole] = useState("");
-  const [division, setDivision] = useState<Division>("Air");
-  const [location, setLocation] = useState("Basel HQ");
+  const [division, setDivision] = useState<Division>("Team A");
+  const [location, setLocation] = useState("Site A");
   const [manager, setManager] = useState("Lena Vogt");
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
     if (!name.trim() || !role.trim()) return;
-    onAdd({ name: name.trim(), role: role.trim(), division, location: location.trim() || "Basel HQ", manager });
+    onAdd({ name: name.trim(), role: role.trim(), division, location: location.trim() || "Site A", manager });
   };
 
   return (
@@ -408,14 +408,14 @@ function AddLearnerModal({
         </Field>
         <div className="grid gap-3 sm:grid-cols-2">
           <Field label="Role">
-            <input className={inputClass} value={role} onChange={(event) => setRole(event.target.value)} placeholder="e.g. Air export agent" />
+            <input className={inputClass} value={role} onChange={(event) => setRole(event.target.value)} placeholder="e.g. Quality reviewer" />
           </Field>
           <Field label="Division">
             <select className={inputClass} value={division} onChange={(event) => setDivision(event.target.value as Division)}>
-              <option>Air</option>
-              <option>Ocean</option>
-              <option>Road</option>
-              <option>Rail</option>
+              <option>Team A</option>
+              <option>Team B</option>
+              <option>Team C</option>
+              <option>Team D</option>
             </select>
           </Field>
         </div>
@@ -578,7 +578,7 @@ function CreateProgramModal({
   onCreate: (input: { name: string; division: Division; role: string }) => void;
 }) {
   const [name, setName] = useState(defaultDivision ? `${DIVISION_LABEL[defaultDivision]} proficiency plan` : "");
-  const [division, setDivision] = useState<Division>(defaultDivision ?? "Air");
+  const [division, setDivision] = useState<Division>(defaultDivision ?? "Team A");
   const [role, setRole] = useState("Operations");
 
   const submit = (event: FormEvent) => {
@@ -601,15 +601,15 @@ function CreateProgramModal({
     >
       <form id="create-program-form" onSubmit={submit} className="space-y-3">
         <Field label="Program name">
-          <input className={inputClass} value={name} onChange={(event) => setName(event.target.value)} placeholder="e.g. DG acceptance — 2027 refresh" autoFocus />
+          <input className={inputClass} value={name} onChange={(event) => setName(event.target.value)} placeholder="e.g. Quality check — 2027 refresh" autoFocus />
         </Field>
         <div className="grid gap-3 sm:grid-cols-2">
           <Field label="Division">
             <select className={inputClass} value={division} onChange={(event) => setDivision(event.target.value as Division)}>
-              <option>Air</option>
-              <option>Ocean</option>
-              <option>Road</option>
-              <option>Rail</option>
+              <option>Team A</option>
+              <option>Team B</option>
+              <option>Team C</option>
+              <option>Team D</option>
             </select>
           </Field>
           <Field label="Role family">
@@ -711,7 +711,7 @@ function InviteMemberModal({
           <input className={inputClass} value={name} onChange={(event) => setName(event.target.value)} placeholder="e.g. N. Weber" autoFocus />
         </Field>
         <Field label="Work email">
-          <input className={inputClass} type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="name@fracht.example" />
+          <input className={inputClass} type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="name@example.com" />
         </Field>
         <Field label="Role">
           <select className={inputClass} value={role} onChange={(event) => setRole(event.target.value as Member["role"])}>
@@ -727,21 +727,21 @@ function InviteMemberModal({
 
 function coachReply(input: string, style: "Socratic" | "Direct"): string {
   const text = input.toLowerCase();
-  if (text.includes("isf") || text.includes("ams") || text.includes("filing")) {
+  if (text.includes("record") || text.includes("evidence")) {
     return style === "Direct"
-      ? "Check the clock first: work back from the 24-hour loading cut-off. Then confirm the eight ISF elements and the consignee tax ID. If either is missing, stop and notify the customer before the cut-off."
-      : "Start with the clock and the data. Which date are you working back from, and which of the eight ISF elements is still missing?";
+      ? "Start with the written standard and the request reference. Then check the request detail and the supporting record. If either is missing, stop the check and notify the quality lead."
+      : "Start with the written standard and the request reference. Which request detail are you checking, and what does the supporting record show?";
   }
-  if (text.includes("lithium") || text.includes("battery")) {
-    return "Check the UN number, the Section II limit, the lithium battery mark, and the overpack label. If any one is missing, stop acceptance and place the consignment on hold.";
+  if (text.includes("review") || text.includes("sign")) {
+    return "Check the named reviewer, lock the evidence, and sign the dated record. If a stop condition applies, do not release: record the reason and escalate to the quality lead.";
   }
-  if (text.includes("dgr") || text.includes("dg") || text.includes("acceptance")) {
+  if (text.includes("quality") || text.includes("stop condition") || text.includes("check")) {
     return style === "Direct"
-      ? "Use the seven-step acceptance sequence. The two stop conditions to mark in the drill are a missing UN number and a packing-group mismatch. Record the decision and do not break the hold."
-      : "Which stop condition would make you refuse this consignment, and what evidence would you record before you escalate it?";
+      ? "Use the six-step quality check sequence. The two stop conditions to mark in the drill are a missing request reference and a supporting record that does not match. Record the decision and do not release."
+      : "Which stop condition would make you stop this request, and what evidence would you record before you escalate it?";
   }
-  if (text.includes("tariff") || text.includes("de minimis")) {
-    return "The 2026 update changes the US de minimis treatment and the EU parcel duty. Check the destination, the value band, and the customer notice before you quote.";
+  if (text.includes("version") || text.includes("standard") || text.includes("change")) {
+    return "Standard v1.4 adds the supporting record match check and the 2026 retention note. Check the owner, the effective date, and the team notice before you publish.";
   }
   return style === "Direct"
     ? "Open the learner's next assignment, check the due date, and log one practice rep. Then ask the manager for a review."
@@ -759,7 +759,7 @@ export default function Walkthrough() {
   const [activity, setActivity] = useState<ActivityItem[]>(ACTIVITY);
   const [members, setMembers] = useState<Member[]>(MEMBERS);
 
-  const [selectedLearnerId, setSelectedLearnerId] = useState("m-brunner");
+  const [selectedLearnerId, setSelectedLearnerId] = useState("l-meier");
   const [selectedProgramId, setSelectedProgramId] = useState<string | null>(null);
   const [selectedScorecardId, setSelectedScorecardId] = useState<string | null>(null);
 
@@ -774,7 +774,7 @@ export default function Walkthrough() {
   const [peopleSearch, setPeopleSearch] = useState("");
   const [peopleDivision, setPeopleDivision] = useState<Division | "All">("All");
 
-  const [learningLearnerId, setLearningLearnerId] = useState("m-brunner");
+  const [learningLearnerId, setLearningLearnerId] = useState("l-meier");
   const [learningWeek, setLearningWeek] = useState<string[]>([]);
 
   const [sopText, setSopText] = useState(SAMPLE_SOP);
@@ -784,14 +784,14 @@ export default function Walkthrough() {
   const sopInputRef = useRef<HTMLInputElement | null>(null);
 
   const [coachMessages, setCoachMessages] = useState<CoachMessage[]>([
-    { role: "coach", text: "I'm the demo learning coach. Ask me about a stop condition, a filing clock, or what to practice next." },
-    { role: "user", text: "What should I check first when an ISF filing is running late?" },
-    { role: "coach", text: "Start with the clock and the data. Which date are you working back from, and which of the eight ISF elements is still missing?" },
+    { role: "coach", text: "I'm the demo learning coach. Ask me about a stop condition, a request detail, or what to practice next." },
+    { role: "user", text: "What should I check first when a supporting record does not match?" },
+    { role: "coach", text: "Start with the written standard and the request reference. Does the request detail match the supporting record?" },
   ]);
   const [coachDraft, setCoachDraft] = useState("");
   const [coachStyle, setCoachStyle] = useState<"Socratic" | "Direct">("Socratic");
   const [coachMemory, setCoachMemory] = useState<string | null>(
-    "Self-reported: wants to move from air export to the DG desk.",
+    "Self-reported: wants to move from checking requests to signing records.",
   );
 
   const [verifiedIds, setVerifiedIds] = useState<string[]>([]);
@@ -871,7 +871,7 @@ export default function Walkthrough() {
 
   const divisionStats = useMemo(
     () =>
-      (["Air", "Ocean", "Road", "Rail"] as Division[]).map((division) => {
+      (["Team A", "Team B", "Team C", "Team D"] as Division[]).map((division) => {
         const group = learners.filter((item) => item.division === division);
         const baseline = group.length ? Math.round(group.reduce((sum, item) => sum + item.baseline, 0) / group.length) : 0;
         const current = group.length ? Math.round(group.reduce((sum, item) => sum + item.current, 0) / group.length) : 0;
@@ -916,7 +916,7 @@ export default function Walkthrough() {
       division: input.division,
       location: input.location,
       manager: input.manager,
-      email: `${input.name.toLowerCase().replace(/[^a-z]/g, ".")}@fracht.example`,
+      email: `${input.name.toLowerCase().replace(/[^a-z]/g, ".")}@example.com`,
       employeeId: `FR-${Math.floor(2000 + Math.random() * 700)}`,
       startDate: "Today",
       status: "WATCH",
@@ -1086,12 +1086,12 @@ export default function Walkthrough() {
       notify("Existing scorecard opened.");
       return;
     }
-    const baselineMap: Record<Division, [number, number]> = { Air: [46, 82], Ocean: [41, 78], Road: [38, 74], Rail: [35, 81] };
+    const baselineMap: Record<Division, [number, number]> = { "Team A": [46, 82], "Team B": [41, 78], "Team C": [38, 74], "Team D": [35, 81] };
     const [baseline, measured] = baselineMap[program.division];
     const card: Scorecard = {
       id: `DEMO-SC-${String(scorecards.length + 1).padStart(3, "0")}`,
       division: program.division,
-      location: learners.find((item) => item.division === program.division)?.location ?? "Basel HQ",
+      location: learners.find((item) => item.division === program.division)?.location ?? "Site A",
       program: program.name,
       sealed: "04 Dec 2026",
       covered: Math.max(program.learners, 12),
@@ -1196,9 +1196,9 @@ export default function Walkthrough() {
     const id = "sop-program";
     const program: Program = {
       id,
-      name: "DG acceptance — guide refresh",
-      division: "Air",
-      role: "DG acceptance desk",
+      name: "Quality check — guide refresh",
+      division: "Team A",
+      role: "Quality team · Site A",
       learners: 28,
       progress: 0,
       phase: "Baseline",
@@ -1259,7 +1259,7 @@ export default function Walkthrough() {
       ["name", "role", "division", "location", "baseline", "current", "target", "status", "next_review"],
       ...learners.map((item) => [item.name, item.role, item.division, item.location, String(item.baseline), String(item.current), String(item.target), item.status, item.nextReview]),
     ];
-    download("fracht-demo-roster.csv", rows.map((row) => row.map((cell) => `"${cell.replace(/"/g, '""')}"`).join(",")).join("\n"), "text/csv");
+    download("sample-roster.csv", rows.map((row) => row.map((cell) => `"${cell.replace(/"/g, '""')}"`).join(",")).join("\n"), "text/csv");
     notify("Roster exported as CSV.");
   };
 
@@ -1273,9 +1273,9 @@ export default function Walkthrough() {
   const renderDashboard = () => (
     <div className="space-y-5">
       <PageHeader
-        eyebrow="Fracht Group · demo workspace"
+        eyebrow="Your company · demo workspace"
         title="Good morning, Lena"
-        description="A Monday view of the four Fracht service lines. Every person, score, date and record here is illustrative; the controls are live."
+        description="A Monday view of the four sample teams. Every person, score, date and record here is illustrative; the controls are live."
         actions={
           <>
             <Button type="button" variant="outline" onClick={() => go("documents")}>
@@ -1289,7 +1289,7 @@ export default function Walkthrough() {
       />
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <Kpi label="Learners" value="126" detail="across 4 service lines" icon={Users} />
+        <Kpi label="Learners" value="126" detail="across 4 teams" icon={Users} />
         <Kpi label="Active programs" value={String(programs.length + 4)} detail="3 currently measured" icon={Target} />
         <Kpi label="Average proficiency" value="3.4 / 4" detail="illustrative cohort trend" icon={Award} />
         <Kpi label="Reviews due" value="18" detail="this week" icon={CalendarClock} />
@@ -1357,7 +1357,7 @@ export default function Walkthrough() {
           </div>
           <div className="mt-4 rounded-xl border border-gold/40 bg-gold/10 p-3">
             <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-gold-ink">Manager note</p>
-            <p className="mt-1 text-xs leading-5 text-foreground">K. Tanaka needs a supervised load plan before the next Houston departure.</p>
+            <p className="mt-1 text-xs leading-5 text-foreground">K. Patel needs a supervised sign-off before the next review cycle.</p>
             <Button type="button" size="sm" variant="outline" className="mt-2" onClick={() => openLearner("k-tanaka")}>Open K. Tanaka</Button>
           </div>
         </Panel>
@@ -1368,7 +1368,7 @@ export default function Walkthrough() {
           <div className="flex items-center justify-between gap-2">
             <div>
               <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-primary">Programs in focus</p>
-              <h2 className="mt-1 font-display text-lg font-bold">Four desks, one standard.</h2>
+              <h2 className="mt-1 font-display text-lg font-bold">Four teams, one standard.</h2>
             </div>
             <Button type="button" size="sm" variant="ghost" onClick={() => go("programs")}>View all <ChevronRight className="size-3.5" /></Button>
           </div>
@@ -1443,7 +1443,7 @@ export default function Walkthrough() {
             />
           </div>
           <div className="flex flex-wrap gap-1.5">
-            {(["All", "Air", "Ocean", "Road", "Rail"] as const).map((item) => (
+            {(["All", "Team A", "Team B", "Team C", "Team D"] as const).map((item) => (
               <button
                 key={item}
                 type="button"
@@ -1974,7 +1974,7 @@ export default function Walkthrough() {
           description="Open a program to see its modules, cohort, progress and evidence. Create one, assign it and publish it from here."
           actions={
             <>
-              <Button type="button" variant="outline" onClick={() => download("fracht-demo-programs.json", JSON.stringify(programs, null, 2))}><Download className="size-4" /> Export programs</Button>
+              <Button type="button" variant="outline" onClick={() => download("sample-programs.json", JSON.stringify(programs, null, 2))}><Download className="size-4" /> Export programs</Button>
               <Button type="button" onClick={() => setModal({ kind: "create-program" })}><Plus className="size-4" /> Create program</Button>
             </>
           }
@@ -2072,7 +2072,7 @@ export default function Walkthrough() {
           actions={
             <>
               <Button type="button" variant="outline" onClick={() => { setVerifiedIds(scorecards.map((card) => card.id)); notify("All demo digests checked."); }}><BadgeCheck className="size-4" /> Verify all</Button>
-              <Button type="button" onClick={() => { download("fracht-demo-scorecards.json", JSON.stringify(scorecards, null, 2)); notify("All scorecards exported as JSON."); }}><Download className="size-4" /> Export all</Button>
+              <Button type="button" onClick={() => { download("sample-scorecards.json", JSON.stringify(scorecards, null, 2)); notify("All scorecards exported as JSON."); }}><Download className="size-4" /> Export all</Button>
             </>
           }
         />
@@ -2140,7 +2140,7 @@ export default function Walkthrough() {
         description="Reviews, baselines, evidence and document events. Filter the demo feed or export it."
         actions={
           <>
-            <Button type="button" variant="outline" onClick={() => { download("fracht-demo-activity.json", JSON.stringify(activity, null, 2)); notify("Activity exported as JSON."); }}><Download className="size-4" /> Export activity</Button>
+            <Button type="button" variant="outline" onClick={() => { download("sample-activity.json", JSON.stringify(activity, null, 2)); notify("Activity exported as JSON."); }}><Download className="size-4" /> Export activity</Button>
             <Button type="button" onClick={() => notify("All demo notifications marked read.")}>Mark all read</Button>
           </>
         }
@@ -2180,7 +2180,7 @@ export default function Walkthrough() {
       <PageHeader
         eyebrow="Documents & guides"
         title="Turn an SOP into a learning path."
-        description="Upload a text SOP or use the illustrative Fracht DG acceptance SOP. Analyse it, map the competencies and build the program."
+        description="Upload a text SOP or use the illustrative quality check standard. Analyse it, map the competencies and build the program."
         actions={
           <>
             <Button type="button" variant="outline" onClick={() => sopInputRef.current?.click()}><Upload className="size-4" /> Upload guide</Button>
@@ -2276,7 +2276,7 @@ export default function Walkthrough() {
             {sopText}
           </div>
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-            <p className="font-mono text-[8px] uppercase tracking-[0.12em] text-muted-foreground">Modelled on public IATA DGR acceptance practice · not a Fracht controlled document</p>
+            <p className="font-mono text-[8px] uppercase tracking-[0.12em] text-muted-foreground">General quality-check example · not a company-controlled document</p>
             <Button type="button" size="sm" variant="ghost" onClick={() => void copyText(`${SAMPLE_SOP_META.docId} · Rev ${SAMPLE_SOP_META.revision}`, "Document reference copied.")}>Copy reference</Button>
           </div>
         </Panel>
@@ -2315,7 +2315,7 @@ export default function Walkthrough() {
             ))}
           </div>
           <form onSubmit={(event) => { event.preventDefault(); sendCoach(); }} className="mt-4 flex gap-2 border-t border-border/60 pt-3">
-            <input className={cn(inputClass, "mt-0 flex-1")} value={coachDraft} onChange={(event) => setCoachDraft(event.target.value)} placeholder="Ask about a stop condition, a filing clock or what to practice next" />
+            <input className={cn(inputClass, "mt-0 flex-1")} value={coachDraft} onChange={(event) => setCoachDraft(event.target.value)} placeholder="Ask about a stop condition, a supporting record or what to practice next" />
             <Button type="submit" aria-label="Send message"><Send className="size-4" /> Send</Button>
           </form>
         </Panel>
@@ -2325,10 +2325,10 @@ export default function Walkthrough() {
             <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-primary">Suggested prompts</p>
             <div className="mt-3 grid gap-2">
               {[
-                "What are the two DG stop conditions?",
-                "How do I handle a late ISF filing?",
+                "What are the two stop conditions?",
+                "How do I check a record that does not match?",
                 "What should I practice next?",
-                "How does lithium battery acceptance work?",
+                "How does a quality check decision work?",
               ].map((prompt) => (
                 <button key={prompt} type="button" onClick={() => sendCoach(prompt)} className="rounded-lg border border-border/60 px-3 py-2 text-left text-xs transition-colors hover:border-primary/40 hover:bg-muted/30">{prompt}</button>
               ))}
@@ -2360,7 +2360,7 @@ export default function Walkthrough() {
       onNotify={notify}
       onCaptureEvidence={(label) => {
         setActivity((current) => [
-          { id: `activity-${Date.now()}`, title: "Classroom evidence captured", detail: `${label} · DG acceptance`, time: "Just now", tone: "primary" },
+          { id: `activity-${Date.now()}`, title: "Classroom evidence captured", detail: `${label} · Quality check`, time: "Just now", tone: "primary" },
           ...current,
         ]);
         notify(`Evidence captured: ${label}.`);
@@ -2402,19 +2402,19 @@ export default function Walkthrough() {
           <Panel>
             <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-primary">Why this matters</p>
             <ul className="mt-3 space-y-3 text-xs leading-5 text-muted-foreground">
-              <li className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-primary" /> The deck is not a video. The learner makes an acceptance decision on a document pack.</li>
+              <li className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-primary" /> The deck is not a video. The learner makes a quality check decision on a request pack.</li>
               <li className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-primary" /> Ori answers from the SOP, the compliance rule and the connected app—not a generic model.</li>
               <li className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-primary" /> Every read names its source; a write is staged behind a second confirmation.</li>
-              <li className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-primary" /> Forwarding system, HR system, document system and identity provider keep their own source of truth. The demo connectors are simulated.</li>
+              <li className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-primary" /> The operations system, HR system, document system and identity provider keep their own source of truth. The demo connectors are simulated.</li>
             </ul>
             <div className="mt-4 grid gap-2">
-              <Button type="button" variant="outline" onClick={() => { setCoachDraft("Help me prepare for the DG acceptance drill."); go("coach"); }}><MessageSquare className="size-4" /> Ask coach</Button>
+              <Button type="button" variant="outline" onClick={() => { setCoachDraft("Help me prepare for the quality check drill."); go("coach"); }}><MessageSquare className="size-4" /> Ask coach</Button>
               <Button type="button" variant="outline" onClick={() => openLearner("m-brunner")}><UserRound className="size-4" /> Open learner profile</Button>
             </div>
           </Panel>
           <Panel>
             <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-primary">Linked evidence</p>
-            <p className="mt-2 text-xs leading-5 text-muted-foreground">The Air desk cohort has a sealed scorecard: DEMO-SC-001, 46 → 82, 28 covered.</p>
+            <p className="mt-2 text-xs leading-5 text-muted-foreground">The Team A cohort has a sealed scorecard: DEMO-SC-001, 46 → 82, 28 covered.</p>
             <Button type="button" size="sm" className="mt-3" onClick={() => { setSelectedScorecardId("DEMO-SC-001"); go("evidence"); }}>Open DEMO-SC-001</Button>
           </Panel>
         </div>
@@ -2427,11 +2427,11 @@ export default function Walkthrough() {
       <PageHeader
         eyebrow="Workforce"
         title="Readiness across the network."
-        description="A high-level view of proficiency and coverage across service lines. The values are illustrative, the navigation and exports are live."
+        description="A high-level view of proficiency and coverage across teams. The values are illustrative, the navigation and exports are live."
         actions={
           <>
-            <Button type="button" variant="outline" onClick={() => { download("fracht-demo-workforce.json", JSON.stringify(divisionStats, null, 2)); notify("Workforce view exported as JSON."); }}><Download className="size-4" /> Export view</Button>
-            <Button type="button" onClick={() => setModal({ kind: "create-program", division: "Air" })}><Plus className="size-4" /> Create development plan</Button>
+            <Button type="button" variant="outline" onClick={() => { download("sample-workforce.json", JSON.stringify(divisionStats, null, 2)); notify("Workforce view exported as JSON."); }}><Download className="size-4" /> Export view</Button>
+            <Button type="button" onClick={() => setModal({ kind: "create-program", division: "Team A" })}><Plus className="size-4" /> Create development plan</Button>
           </>
         }
       />
@@ -2454,7 +2454,7 @@ export default function Walkthrough() {
       </div>
       <div className="grid gap-5 xl:grid-cols-[1.3fr_1fr]">
         <Panel>
-          <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-primary">Readiness by desk</p>
+          <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-primary">Readiness by team</p>
           <h2 className="mt-1 font-display text-lg font-bold">Starting point vs current.</h2>
           <div className="mt-5 space-y-4">
             {divisionStats.map((stat) => (
@@ -2593,7 +2593,7 @@ export default function Walkthrough() {
           </Link>
           <div className="hidden items-center gap-2 sm:flex">
             <span className="rounded-full border border-border/80 bg-muted/40 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
-              Fracht Group · demo workspace
+              Your company · demo workspace
             </span>
             <span className="rounded-full border border-gold/50 bg-gold/10 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-gold-ink">
               illustrative data
@@ -2640,7 +2640,7 @@ export default function Walkthrough() {
               <Avatar initials="LV" className="size-8 text-[10px]" />
               <div className="leading-tight">
                 <p className="text-xs font-semibold">Lena Vogt</p>
-                <p className="font-mono text-[8px] uppercase tracking-[0.12em] text-muted-foreground">Admin · Basel</p>
+                <p className="font-mono text-[8px] uppercase tracking-[0.12em] text-muted-foreground">Admin · Site A</p>
               </div>
             </div>
           </div>
@@ -2668,7 +2668,7 @@ export default function Walkthrough() {
       <div className="mx-auto flex max-w-[1500px]">
         <aside className="sticky top-16 hidden h-[calc(100vh-4rem)] w-64 shrink-0 flex-col border-r border-border/70 bg-white lg:flex">
           <div className="border-b border-border/60 px-4 py-4">
-            <p className="font-display text-sm font-bold">Fracht Group</p>
+            <p className="font-display text-sm font-bold">Your company</p>
             <p className="mt-1 font-mono text-[8px] uppercase tracking-[0.14em] text-muted-foreground">150+ offices · 50+ countries</p>
             <p className="mt-2 text-[10px] leading-4 text-muted-foreground">A complete, open demo of the GWG workspace. Every record is illustrative.</p>
           </div>

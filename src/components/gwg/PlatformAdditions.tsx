@@ -17,28 +17,28 @@ type IntakeItem = {
 };
 
 const EXAMPLE_DRAFT = {
-  title: "DG acceptance at the air desk",
-  role: "Air export agent",
-  task: "Decide whether a shipment can move and record the reason.",
+  title: "Quality check on a request pack",
+  role: "Quality reviewer",
+  task: "Decide whether a request can move forward and record the reason.",
   prompt:
-    "Read the shipment file. Write the decision, the source you checked and the note you would leave for the next desk.",
-  source: "IATA 1.5",
+    "Read the request pack. Write the decision, the source you checked and the note you would leave for the next team.",
+  source: "Quality check standard · v1.4",
   rubric: [
     ["Decision quality", "Names the rule and the evidence."],
     ["Next step", "Leaves one next action with an owner."],
   ] as [string, string][],
 };
 
-const SAMPLE_MANIFEST = `<manifest identifier="DG-2026">
+const SAMPLE_MANIFEST = `<manifest identifier="QC-2026">
   <metadata>
     <schema>ADL SCORM</schema>
     <schemaversion>1.2</schemaversion>
   </metadata>
   <organizations>
     <organization identifier="ORG-1">
-      <title>DG recurrent — 24 month</title>
-      <item identifier="I-1" identifierref="R-1"><title>Check the declaration</title></item>
-      <item identifier="I-2" identifierref="R-2"><title>Decide the hold</title></item>
+      <title>Quality check — three checks</title>
+      <item identifier="I-1" identifierref="R-1"><title>Check the request detail</title></item>
+      <item identifier="I-2" identifierref="R-2"><title>Review the supporting record</title></item>
     </organization>
   </organizations>
   <resources>
@@ -327,7 +327,7 @@ export function PlatformAdditions() {
             </div>
             <label className="fw-platform__field">
               <span>Package location</span>
-              <input value="https://content.fracht.example/dg/" readOnly />
+              <input value="https://content.example/quality-check/" readOnly />
             </label>
           </div>
 
@@ -359,7 +359,7 @@ export function PlatformAdditions() {
                   </div>
                   <input
                     value={row.task}
-                    placeholder="Check the declaration before release."
+                    placeholder="Check the request detail before release."
                     onChange={(event) => mapItem(row.id, event.target.value)}
                   />
                 </div>

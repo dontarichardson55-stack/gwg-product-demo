@@ -1,32 +1,21 @@
 /**
  * ILLUSTRATIVE DATA for the public demo's guest walkthrough.
  *
- * Fracht Group is a real company: a Swiss, family-owned international freight
- * forwarder and NVOCC founded in 1955 and headquartered in Basel. The company
- * profile facts used here — founding, ownership, office and country counts,
- * service lines, the Houston project-rail team, Fracht Forward and the public
- * awards — come from Fracht Group's own website and published reports.
+ * The sample company, teams, sites and people are invented. Every score,
+ * record and classroom session below is illustrative and was created for this
+ * demo. Nothing here is read from or written to a customer system.
  *
- * Everything recorded AGAINST the company is illustrative and was created for
- * this demo: the named staff, learners, scores, dates, certificates, sealed
- * scorecards and classroom sessions. No Fracht employee supplied them, and
- * nothing here is read from or written to a Fracht system.
- *
- * Industry content (IATA DGR recurrent training, ISF/AMS filing deadlines,
- * Incoterms 2020, US de minimis suspension, EU parcel duty, Suez/Hormuz
- * routing) reflects the public rules and market as of November 2026. It is
- * training context, not legal or customs advice.
- *
- * Desks are real Fracht locations (Basel HQ, Hamburg, Houston, Singapore).
- * The desk map below is the only place they are written.
+ * Every sample uses the same general quality-check example: a written quality
+ * standard applied to a request, its supporting record and its sign-off. Any
+ * company can map the same shape onto its own standards and work.
  */
 
-export type Division = "AIR" | "OCEAN" | "ROAD" | "RAIL";
+export type Division = "TEAM_A" | "TEAM_B" | "TEAM_C" | "TEAM_D";
 
 export type SampleTeamRow = {
   name: string;
   role: string;
-  desk: string;
+  site: string;
   division: Division;
   baseline: number;
   current: number;
@@ -38,7 +27,7 @@ export type SampleScorecard = {
   code: string;
   program: string;
   division: Division;
-  desk: string;
+  site: string;
   sealed: string;
   covered: number;
   baseline: number;
@@ -48,7 +37,7 @@ export type SampleScorecard = {
 
 export type SampleDivisionRow = {
   division: Division;
-  desk: string;
+  site: string;
   program: string;
   cohort: number;
   baseline: number;
@@ -56,31 +45,28 @@ export type SampleDivisionRow = {
   sealed: string;
 };
 
-/** The four Fracht service lines the walkthrough is built around. */
+/** The four sample teams the walkthrough is built around. */
 export const DEMO_DIVISIONS = {
-  AIR: "Air Freight",
-  OCEAN: "Ocean Freight",
-  ROAD: "Road Freight",
-  RAIL: "Rail Freight",
+  TEAM_A: "Team A",
+  TEAM_B: "Team B",
+  TEAM_C: "Team C",
+  TEAM_D: "Team D",
 } as const satisfies Record<Division, string>;
 
-/** Short labels for the division switcher. */
+/** Short labels for the team switcher. */
 export const DIVISION_SHORT: Record<Division, string> = {
-  AIR: "Air",
-  OCEAN: "Ocean",
-  ROAD: "Road",
-  RAIL: "Rail",
+  TEAM_A: "Team A",
+  TEAM_B: "Team B",
+  TEAM_C: "Team C",
+  TEAM_D: "Team D",
 };
 
-/**
- * Real Fracht desks used by the illustrative records. Nothing here is a
- * statement about headcount or performance at that office.
- */
-export const DEMO_DESKS = {
-  AIR: "Basel HQ",
-  OCEAN: "Hamburg",
-  ROAD: "Basel HQ",
-  RAIL: "Houston",
+/** Sample sites used by the illustrative records. */
+export const DEMO_SITES = {
+  TEAM_A: "Site A",
+  TEAM_B: "Site B",
+  TEAM_C: "Site C",
+  TEAM_D: "Site D",
 } as const satisfies Record<Division, string>;
 
 /* --------------------------------------------------------- Virtual Classroom */
@@ -99,7 +85,7 @@ export type ClassroomZone = {
   note: string;
 };
 
-export type ClassroomLane = {
+export type ClassroomRoute = {
   from: string;
   to: string;
   mode: string;
@@ -108,11 +94,11 @@ export type ClassroomLane = {
 
 export type ClassroomSession = {
   division: Division;
-  desk: string;
+  site: string;
   title: string;
   facilitator: string;
   duration: string;
-  lane: ClassroomLane;
+  route: ClassroomRoute;
   slides: ClassroomSlide[];
   practice: {
     prompt: string;
@@ -138,7 +124,7 @@ export type LearnerAssignment = {
 
 export type LearnerPath = {
   division: Division;
-  desk: string;
+  site: string;
   learner: string;
   role: string;
   baseline: number;
@@ -149,34 +135,34 @@ export type LearnerPath = {
 
 /* -------------------------------------------------------------- walkthrough */
 
-const divisionSeeds: Omit<SampleDivisionRow, "desk">[] = [
+const divisionSeeds: Omit<SampleDivisionRow, "site">[] = [
   {
-    division: "AIR",
-    program: "DG acceptance — IATA DGR 7.3",
+    division: "TEAM_A",
+    program: "Quality check",
     cohort: 28,
     baseline: 46,
     measured: 82,
     sealed: "18 Nov 2026",
   },
   {
-    division: "OCEAN",
-    program: "NVOCC documentation & ISF/AMS filing",
+    division: "TEAM_B",
+    program: "Checking the record",
     cohort: 34,
     baseline: 41,
     measured: 78,
     sealed: "13 Nov 2026",
   },
   {
-    division: "ROAD",
-    program: "Incoterms 2020 & cross-border quoting",
+    division: "TEAM_C",
+    program: "Checking a change",
     cohort: 22,
     baseline: 38,
     measured: 74,
     sealed: "06 Nov 2026",
   },
   {
-    division: "RAIL",
-    program: "Project rail load engineering",
+    division: "TEAM_D",
+    program: "Checking the review",
     cohort: 12,
     baseline: 35,
     measured: 81,
@@ -186,50 +172,50 @@ const divisionSeeds: Omit<SampleDivisionRow, "desk">[] = [
 
 export const sampleDivisions: SampleDivisionRow[] = divisionSeeds.map((row) => ({
   ...row,
-  desk: DEMO_DESKS[row.division],
+  site: DEMO_SITES[row.division],
 }));
 
-const teamSeeds: Omit<SampleTeamRow, "desk">[] = [
+const teamSeeds: Omit<SampleTeamRow, "site">[] = [
   {
-    name: "M. Brunner",
-    role: "Air export agent",
-    division: "AIR",
+    name: "L. Meier",
+    role: "Quality reviewer",
+    division: "TEAM_A",
     baseline: 46,
     current: 71,
     nextReview: "27 Nov 2026",
     support: "On track",
   },
   {
-    name: "A. Okafor",
-    role: "Ocean import coordinator",
-    division: "OCEAN",
+    name: "A. Rivera",
+    role: "Operations analyst",
+    division: "TEAM_B",
     baseline: 41,
     current: 63,
     nextReview: "24 Nov 2026",
     support: "Watch",
   },
   {
-    name: "J. Castillo",
-    role: "Customs entry writer",
-    division: "OCEAN",
+    name: "J. Chen",
+    role: "Team lead",
+    division: "TEAM_C",
     baseline: 52,
     current: 77,
     nextReview: "02 Dec 2026",
     support: "On track",
   },
   {
-    name: "K. Tanaka",
-    role: "Project rail engineer",
-    division: "RAIL",
+    name: "K. Patel",
+    role: "Quality checker",
+    division: "TEAM_D",
     baseline: 35,
     current: 58,
     nextReview: "01 Dec 2026",
     support: "Needs support",
   },
   {
-    name: "S. Ferreira",
-    role: "Cross-border dispatcher",
-    division: "ROAD",
+    name: "S. Morgan",
+    role: "Quality reviewer",
+    division: "TEAM_A",
     baseline: 44,
     current: 69,
     nextReview: "03 Dec 2026",
@@ -239,14 +225,14 @@ const teamSeeds: Omit<SampleTeamRow, "desk">[] = [
 
 export const sampleTeam: SampleTeamRow[] = teamSeeds.map((row) => ({
   ...row,
-  desk: DEMO_DESKS[row.division],
+  site: DEMO_SITES[row.division],
 }));
 
-const scorecardSeeds: Omit<SampleScorecard, "desk">[] = [
+const scorecardSeeds: Omit<SampleScorecard, "site">[] = [
   {
     code: "DEMO-SC-001",
-    program: "DG acceptance — IATA DGR 7.3",
-    division: "AIR",
+    program: "Quality check",
+    division: "TEAM_A",
     sealed: "18 Nov 2026",
     covered: 28,
     baseline: 46,
@@ -255,8 +241,8 @@ const scorecardSeeds: Omit<SampleScorecard, "desk">[] = [
   },
   {
     code: "DEMO-SC-002",
-    program: "NVOCC documentation & ISF/AMS filing",
-    division: "OCEAN",
+    program: "Checking the record",
+    division: "TEAM_B",
     sealed: "13 Nov 2026",
     covered: 34,
     baseline: 41,
@@ -265,8 +251,8 @@ const scorecardSeeds: Omit<SampleScorecard, "desk">[] = [
   },
   {
     code: "DEMO-SC-003",
-    program: "Incoterms 2020 & cross-border quoting",
-    division: "ROAD",
+    program: "Checking a change",
+    division: "TEAM_C",
     sealed: "06 Nov 2026",
     covered: 22,
     baseline: 38,
@@ -275,8 +261,8 @@ const scorecardSeeds: Omit<SampleScorecard, "desk">[] = [
   },
   {
     code: "DEMO-SC-004",
-    program: "Project rail load engineering",
-    division: "RAIL",
+    program: "Checking the review",
+    division: "TEAM_D",
     sealed: "30 Oct 2026",
     covered: 12,
     baseline: 35,
@@ -287,181 +273,181 @@ const scorecardSeeds: Omit<SampleScorecard, "desk">[] = [
 
 export const sampleScorecards: SampleScorecard[] = scorecardSeeds.map((row) => ({
   ...row,
-  desk: DEMO_DESKS[row.division],
+  site: DEMO_SITES[row.division],
 }));
 
-const learnerSeeds: Omit<LearnerPath, "desk">[] = [
+const learnerSeeds: Omit<LearnerPath, "site">[] = [
   {
-    division: "AIR",
+    division: "TEAM_A",
     learner: "L. Meier",
-    role: "Air export agent",
+    role: "Quality reviewer",
     baseline: 46,
     target: 82,
     coachNote:
-      "Recurrent DGR training is the gate: the 24-month clock closes in December, and lithium batteries are the next acceptance drill.",
+      "The written standard is clear. Check the supporting record first, then the request detail before the review.",
     assignments: [
       {
-        id: "air-dgr",
-        title: "DGR 7.3 — recurrent acceptance",
+        id: "qc-check",
+        title: "Quality check — apply the standard",
         due: "27 Nov 2026",
-        note: "The 67th edition applies from 1 January 2026; recurrent training is due within 24 months.",
+        note: "The written standard sets three checks; two conditions stop a check.",
         steps: [
-          { id: "air-d1", label: "Read the DGR 67th edition changes" },
-          { id: "air-d2", label: "Work the acceptance checklist drill" },
-          { id: "air-d3", label: "Sit the 7.3 competency assessment" },
+          { id: "a-1", label: "Read the quality check standard" },
+          { id: "a-2", label: "Work the request-pack check drill" },
+          { id: "a-3", label: "Complete the quality check review" },
         ],
       },
       {
-        id: "air-lithium",
-        title: "Lithium batteries — UN3480 / UN3481",
+        id: "qc-record",
+        title: "Supporting record — match and correct",
         due: "01 Dec 2026",
-        note: "Section II consignments are the most common acceptance error at the counter.",
+        note: "A record that does not match the item stops the check.",
         steps: [
-          { id: "air-l1", label: "Classify the two battery types" },
-          { id: "air-l2", label: "Check the state-of-charge limit" },
-          { id: "air-l3", label: "Complete the acceptance checklist" },
+          { id: "a-4", label: "Compare the record with the item" },
+          { id: "a-5", label: "Check the count and the date" },
+          { id: "a-6", label: "Record the correction" },
         ],
       },
       {
-        id: "air-tariff",
-        title: "2026 tariff & de minimis update",
+        id: "qc-review",
+        title: "Review and sign-off",
         due: "04 Dec 2026",
-        note: "US de minimis is suspended and the EU parcel duty changed on 1 July 2026.",
+        note: "A named reviewer signs; an automated helper cannot.",
         steps: [
-          { id: "air-t1", label: "Review the effective-dated rules" },
-          { id: "air-t2", label: "Re-quote two live consignments" },
+          { id: "a-7", label: "Read the sign-off rule" },
+          { id: "a-8", label: "Review one request pack" },
         ],
       },
     ],
   },
   {
-    division: "OCEAN",
-    learner: "A. Okafor",
-    role: "Ocean import coordinator",
+    division: "TEAM_B",
+    learner: "A. Rivera",
+    role: "Operations analyst",
     baseline: 41,
     target: 78,
     coachNote:
-      "ISF is the next assessment — two late filings last month. Free-time and the Suez/Hormuz exception playbook follow.",
+      "Record checks are the next assessment. Match the request detail with the supporting record before the review.",
     assignments: [
       {
-        id: "ocean-isf",
-        title: "NVOCC documentation & ISF/AMS",
+        id: "record-check",
+        title: "Checking the record",
         due: "24 Nov 2026",
-        note: "ISF and ocean AMS are both due 24 hours before loading at the foreign port.",
+        note: "The request detail and the supporting record must agree.",
         steps: [
-          { id: "ocean-i1", label: "Map the eight ISF data elements" },
-          { id: "ocean-i2", label: "File the practice ISF" },
-          { id: "ocean-i3", label: "Review the reject queue" },
+          { id: "b-1", label: "Read the record standard" },
+          { id: "b-2", label: "Compare the counts" },
+          { id: "b-3", label: "Record the next step" },
         ],
       },
       {
-        id: "ocean-demurrage",
-        title: "Demurrage & detention control",
+        id: "record-fix",
+        title: "Correct a record mismatch",
         due: "28 Nov 2026",
-        note: "Free-time clocks start at discharge, not at booking.",
+        note: "A mismatch is a correction: hold the record until it is fixed.",
         steps: [
-          { id: "ocean-d1", label: "Read the free-time matrix" },
-          { id: "ocean-d2", label: "Work the exception case" },
-          { id: "ocean-d3", label: "Set the alert thresholds" },
+          { id: "b-4", label: "Read the correction rule" },
+          { id: "b-5", label: "Work the mismatch case" },
+          { id: "b-6", label: "Set a reminder for review" },
         ],
       },
       {
-        id: "ocean-routing",
-        title: "Suez return & Hormuz exception playbook",
+        id: "record-approve",
+        title: "Review and sign-off",
         due: "02 Dec 2026",
-        note: "Suez capacity is returning while Hormuz remains restricted; routing and war-risk cost both move.",
+        note: "The review closes only when the reviewer signs.",
         steps: [
-          { id: "ocean-r1", label: "Review the routing options" },
-          { id: "ocean-r2", label: "Apply the war-risk cost line" },
-          { id: "ocean-r3", label: "Draft the customer notice" },
+          { id: "b-7", label: "Review the sign-off options" },
+          { id: "b-8", label: "Record the review note" },
+          { id: "b-9", label: "Draft the requester notice" },
         ],
       },
     ],
   },
   {
-    division: "ROAD",
-    learner: "S. Ferreira",
-    role: "Cross-border dispatcher",
+    division: "TEAM_C",
+    learner: "J. Chen",
+    role: "Team lead",
     baseline: 44,
     target: 76,
     coachNote:
-      "Incoterms quoting is solid. ADR paperwork and transit guarantees need a check before the next cross-border lane goes live.",
+      "Change checks are solid. Approval and the effective date need a check before the next checklist update goes live.",
     assignments: [
       {
-        id: "road-incoterms",
-        title: "Incoterms 2020 — quoting",
+        id: "change-request",
+        title: "Checking a change — the request",
         due: "26 Nov 2026",
-        note: "Moving CIF to DDP adds import duty, VAT and import clearance to the seller's side.",
+        note: "A change request names an owner and an effective date.",
         steps: [
-          { id: "road-i1", label: "Review the 11 rules" },
-          { id: "road-i2", label: "Re-quote the CIF lane as DDP" },
-          { id: "road-i3", label: "Check the risk-transfer point" },
+          { id: "c-1", label: "Review the change rules" },
+          { id: "c-2", label: "Check the owner field" },
+          { id: "c-3", label: "Check the effective date" },
         ],
       },
       {
-        id: "road-adr",
-        title: "ADR awareness for road",
+        id: "change-approval",
+        title: "Approval before publish",
         due: "30 Nov 2026",
-        note: "Road dangerous goods follow ADR, not the IATA DGR.",
+        note: "A named approver approves before the checklist changes.",
         steps: [
-          { id: "road-a1", label: "Read the ADR classes" },
-          { id: "road-a2", label: "Complete the tunnel-code drill" },
-          { id: "road-a3", label: "Check the vehicle kit" },
+          { id: "c-4", label: "Read the approval rule" },
+          { id: "c-5", label: "Work the approval drill" },
+          { id: "c-6", label: "Record the approver" },
         ],
       },
       {
-        id: "road-transit",
-        title: "Customs transit — T1 & TIR",
+        id: "change-record",
+        title: "Publish and keep the record",
         due: "03 Dec 2026",
-        note: "A transit movement closes at the office of destination, not at the border.",
+        note: "The published version keeps its source, owner and date.",
         steps: [
-          { id: "road-t1", label: "Open the T1 drill" },
-          { id: "road-t2", label: "Match the guarantee" },
-          { id: "road-t3", label: "Close the movement" },
+          { id: "c-7", label: "Open the publish drill" },
+          { id: "c-8", label: "Match the version" },
+          { id: "c-9", label: "Close the change record" },
         ],
       },
     ],
   },
   {
-    division: "RAIL",
-    learner: "K. Tanaka",
-    role: "Project rail engineer",
+    division: "TEAM_D",
+    learner: "K. Patel",
+    role: "Quality checker",
     baseline: 35,
     target: 81,
     coachNote:
-      "Load engineering is strong; route clearance is the gap. The 308-tonne transformer case is the next walkthrough.",
+      "The checks are strong; the sign-off is the gap. The record that disagreed with the summary is the next walkthrough.",
     assignments: [
       {
-        id: "rail-load",
-        title: "Rail load engineering",
+        id: "review-sign",
+        title: "Checking the review — sign-off",
         due: "01 Dec 2026",
-        note: "Axle load, deck height and route clearance decide the car — not the sailing schedule.",
+        note: "A named reviewer signs; an email is not a signature.",
         steps: [
-          { id: "rail-l1", label: "Review the car types" },
-          { id: "rail-l2", label: "Calculate the axle load" },
-          { id: "rail-l3", label: "Select the car for the case" },
+          { id: "d-1", label: "Review the reviewer roles" },
+          { id: "d-2", label: "Check the window" },
+          { id: "d-3", label: "Record the sign-off" },
         ],
       },
       {
-        id: "rail-transformer",
-        title: "308-tonne transformer case",
+        id: "review-count",
+        title: "Match the record count",
         due: "05 Dec 2026",
-        note: "Izmir to Houston by sea, then rail to Wyoming; 200+ complex rail moves run each year.",
+        note: "The supporting record is the evidence; the summary is a written count.",
         steps: [
-          { id: "rail-t1", label: "Read the case pack" },
-          { id: "rail-t2", label: "Mark the transshipment risks" },
-          { id: "rail-t3", label: "Compare with the 260-tonne move" },
+          { id: "d-4", label: "Read the record case" },
+          { id: "d-5", label: "Mark the record risks" },
+          { id: "d-6", label: "Compare with the earlier review" },
         ],
       },
       {
-        id: "rail-permits",
-        title: "Permits & route clearance",
+        id: "review-hold",
+        title: "Holding a record",
         due: "08 Dec 2026",
-        note: "Clearance is checked against the loaded geometry, not the empty railcar.",
+        note: "A record does not close until the documents agree and the reviewer signs.",
         steps: [
-          { id: "rail-p1", label: "Read the clearance envelope" },
-          { id: "rail-p2", label: "Walk the route survey" },
-          { id: "rail-p3", label: "Log the permit dependencies" },
+          { id: "d-7", label: "Read the hold rule" },
+          { id: "d-8", label: "Walk the hold process" },
+          { id: "d-9", label: "Log the reviewer handoff" },
         ],
       },
     ],
@@ -470,293 +456,293 @@ const learnerSeeds: Omit<LearnerPath, "desk">[] = [
 
 export const learnerPaths: LearnerPath[] = learnerSeeds.map((path) => ({
   ...path,
-  desk: DEMO_DESKS[path.division],
+  site: DEMO_SITES[path.division],
 }));
 
 /* ----------------------------------------------------------- classroom decks */
 
-const classroomSeeds: Omit<ClassroomSession, "desk">[] = [
+const classroomSeeds: Omit<ClassroomSession, "site">[] = [
   {
-    division: "AIR",
-    title: "Accepting a DG consignment",
-    facilitator: "Fracht Air · Basel DG desk",
+    division: "TEAM_A",
+    title: "Quality check: the request",
+    facilitator: "Quality team · Site A",
     duration: "5 min",
-    lane: {
-      from: "Frankfurt (FRA)",
-      to: "Houston (IAH)",
-      mode: "Charter · 100 kg to 100 t",
-      detail: "DG acceptance · 24-month recurrent",
+    route: {
+      from: "Request QC-0142",
+      to: "Signed record",
+      mode: "Quality check · three checks",
+      detail: "Quality check standard · v1.4",
     },
     slides: [
       {
         n: "01",
         title: "What this session covers",
-        body: "Session two of three in the DGR 7.3 path, ending in an acceptance drill on a document pack.",
+        body: "Session one of three in the quality check path, ending in a check on one request pack.",
         narration: [
-          "This is session two of three in the dangerous goods acceptance path.",
-          "It builds on the recurrent training and ends with one acceptance drill.",
+          "This is session one of three in the quality check path.",
+          "It builds on the written standard and ends with one request-pack check.",
         ],
       },
       {
         n: "02",
-        title: "The 24-month clock",
-        body: "IATA DGR recurrent training is due within 24 months of the previous course, and training records are kept for at least 36 months.",
+        title: "The written standard",
+        body: "The quality check standard sets three checks: request detail, supporting record and named sign-off. Records are kept for 36 months.",
         narration: [
-          "Recurrent training is due within twenty-four months of your last course.",
-          "The record is kept for thirty-six months and must be available to the authority.",
+          "The written standard sets three checks.",
+          "Check the request detail, match the supporting record and get a named sign-off.",
         ],
       },
       {
         n: "03",
-        title: "Practice: stop the acceptance",
-        body: "Mark the two items in the pack that must stop acceptance at the counter, then compare with the DGR checklist.",
+        title: "Practice: stop the check",
+        body: "Mark the two items in the request pack that must stop the check, then compare with the quality checklist.",
         narration: [
-          "Take the document pack below and mark the two items that must stop acceptance.",
+          "Take the request pack below and mark the two items that must stop the check.",
           "Nothing here is scored; your marks are compared with the checklist in the debrief.",
         ],
       },
       {
         n: "04",
         title: "Debrief and record",
-        body: "The facilitator compares the marks with the acceptance checklist and records the next step on the learner path.",
+        body: "The facilitator compares the marks with the quality checklist and records the next step on the learner path.",
         narration: [
           "In the live session the pack is reviewed against the checklist, not scored.",
-          "The debrief names the error behind each mark and records one next step.",
+          "The debrief names the reason behind each mark and records one next step.",
         ],
       },
       {
         n: "05",
         title: "Questions and follow-up",
-        body: "The annual DGR edition briefing sits between formal recerts; questions go to the DG desk.",
+        body: "Questions between sessions go to the quality team. The next session covers checking the record.",
         narration: [
-          "Because the DGR is republished every year, an edition briefing sits between recerts.",
-          "Questions between sessions go to the DG desk.",
+          "Questions between sessions go to the quality team.",
+          "The next session covers checking the record.",
         ],
       },
     ],
     practice: {
-      prompt: "Mark the two items that must stop acceptance.",
-      hint: "Example answer: UN number missing, and packing group mismatch.",
+      prompt: "Mark the two items that must stop the check.",
+      hint: "Example answer: request reference missing, and supporting record mismatch.",
       zones: [
-        { id: "un-missing", label: "UN number missing", note: "No UN number or proper shipping name" },
-        { id: "pg-mismatch", label: "Packing group mismatch", note: "PG II declared, PG III packed" },
-        { id: "quantity-ok", label: "Net quantity within limit", note: "Within the cargo limit" },
-        { id: "dgd-signed", label: "Shipper declaration signed", note: "Signed by a trained shipper" },
-        { id: "battery-mark", label: "Lithium battery mark", note: "Present on the outer package" },
-        { id: "overpack-label", label: "Overpack label", note: "Applied and visible" },
+        { id: "reference-missing", label: "Request reference missing", note: "No reference on the request detail" },
+        { id: "record-mismatch", label: "Supporting record mismatch", note: "Record lists a different item" },
+        { id: "quantity-ok", label: "Count within limit", note: "Within the written standard" },
+        { id: "request-signed", label: "Request detail signed", note: "Signed by the requester" },
+        { id: "current-version", label: "Current standard version", note: "Version 1.4 on file" },
+        { id: "owner-named", label: "Owner named", note: "Team A owner on request" },
       ],
     },
   },
   {
-    division: "OCEAN",
-    title: "ISF and the 24-hour clock",
-    facilitator: "Fracht Ocean · Hamburg import desk",
+    division: "TEAM_B",
+    title: "Checking the record",
+    facilitator: "Quality team · Site B",
     duration: "4 min",
-    lane: {
-      from: "Shanghai (CNSHA)",
-      to: "Hamburg (DEHAM)",
-      mode: "FCL · NVOCC bill of lading",
-      detail: "ISF/AMS · 24 h before loading",
+    route: {
+      from: "Item checked",
+      to: "Record stored",
+      mode: "Record check · count and date",
+      detail: "Quality check standard · v1.4",
     },
     slides: [
       {
         n: "01",
         title: "Session overview",
-        body: "Session one of three for ocean import. The filing clock is the whole session, and it starts before the vessel loads.",
+        body: "Session two of three. The record is the subject: it must match the item before the review closes.",
         narration: [
-          "This is the first of three sessions for ocean import.",
-          "The filing clock is the subject: it starts before the vessel loads.",
+          "This is the second of three sessions.",
+          "The record is the subject: it must match the item before the review closes.",
         ],
       },
       {
         n: "02",
-        title: "Two filings, two deadlines",
-        body: "ISF carries eight importer security elements and is due 24 hours before loading. Ocean AMS is also due 24 hours before loading at the foreign port.",
+        title: "Two records, one count",
+        body: "The request detail and the supporting record must agree. When the signed record differs from the summary, the record governs.",
         narration: [
-          "ISF carries eight importer security elements and is due twenty-four hours before loading.",
-          "Ocean AMS is a separate carrier filing and is due twenty-four hours before loading too.",
+          "The request detail and the supporting record must agree.",
+          "When the signed record differs from the summary, the record governs.",
         ],
       },
       {
         n: "03",
-        title: "Practice: mark the late filings",
-        body: "Mark the two filings in the queue that would miss the deadline, then compare with the clock in the debrief.",
+        title: "Practice: mark the missing record",
+        body: "Mark the two items in the packet that would stop the review, then compare with the checklist in the debrief.",
         narration: [
-          "Mark the two filings below that would miss the deadline.",
-          "The facilitator compares your marks with the filing clock.",
+          "Mark the two items below that would stop the review.",
+          "The facilitator compares your marks with the checklist.",
         ],
       },
       {
         n: "04",
         title: "Debrief and record",
-        body: "The debrief separates ISF from AMS, names the deadline that was missed, and records the next filing drill.",
+        body: "The debrief separates the record from the summary and records the next check drill.",
         narration: [
-          "ISF is importer security data; AMS is the carrier manifest. They are not the same filing.",
-          "The next filing drill is recorded on the learner path.",
+          "The record is evidence; the summary is a count written earlier.",
+          "The next check drill is recorded on the learner path.",
         ],
       },
       {
         n: "05",
         title: "Follow-up",
-        body: "Demurrage and detention control follows, then the Suez return and Hormuz exception playbook.",
+        body: "Checking a change follows, then checking the review.",
         narration: [
-          "Next is demurrage and detention control.",
-          "After that, the routing playbook covers Suez and Hormuz exceptions.",
+          "Next is checking a change.",
+          "After that, checking the review.",
         ],
       },
     ],
     practice: {
-      prompt: "Mark the two filings that would miss the deadline.",
-      hint: "Example answer: ISF at vessel arrival, and AMS after departure.",
+      prompt: "Mark the two items that would stop the review.",
+      hint: "Example answer: supporting record missing, and record count mismatch.",
       zones: [
-        { id: "isf-24h", label: "ISF 24 h before loading", note: "On time" },
-        { id: "isf-arrival", label: "ISF at vessel arrival", note: "Late by the whole transit" },
-        { id: "ams-24h", label: "Ocean AMS 24 h before loading", note: "On time" },
-        { id: "ams-departure", label: "AMS after departure", note: "Misses the 24-hour rule" },
-        { id: "isf-48h", label: "ISF 48 h before loading", note: "On time" },
-        { id: "entry-discharge", label: "Entry filed at discharge", note: "A separate step, not ISF or AMS" },
+        { id: "record-missing", label: "Supporting record missing", note: "No evidence attached" },
+        { id: "count-mismatch", label: "Record count mismatch", note: "Summary 640, record 604" },
+        { id: "request-signed", label: "Request detail signed", note: "On time" },
+        { id: "checklist-current", label: "Checklist current", note: "Version 1.4" },
+        { id: "owner-named", label: "Owner named", note: "Named on the request" },
+        { id: "review-booked", label: "Review booked", note: "A separate step, not evidence" },
       ],
     },
   },
   {
-    division: "ROAD",
-    title: "Incoterms that change the quote",
-    facilitator: "Fracht Road · Basel cross-border desk",
+    division: "TEAM_C",
+    title: "Checking a change",
+    facilitator: "Quality team · Site C",
     duration: "4 min",
-    lane: {
-      from: "Basel",
-      to: "Milan",
-      mode: "FTL · cross-border",
-      detail: "Incoterms 2020 · T1 transit",
+    route: {
+      from: "Change request",
+      to: "Approved standard",
+      mode: "Change check · owner and date",
+      detail: "Quality check standard · v1.4",
     },
     slides: [
       {
         n: "01",
         title: "Session overview",
-        body: "Incoterms decide cost, risk and who clears what. This session is about the quote that follows from that choice.",
+        body: "A change to the quality checklist needs an owner, an effective date and approval before it is published.",
         narration: [
-          "Incoterms decide cost, risk and who clears what.",
-          "This session is about the quote that has to follow the term.",
+          "A change to the quality checklist needs an owner and an effective date.",
+          "Approval comes before the change is published.",
         ],
       },
       {
         n: "02",
-        title: "CIF is not DDP",
-        body: "CIF ends at the destination port and risk passes on loading. DDP delivers cleared, with the seller as importer of record.",
+        title: "A change is not a note",
+        body: "A request that skips approval is not a change request. Hold it and name the missing approval.",
         narration: [
-          "CIF ends at the destination port, and risk passes when the goods are loaded.",
-          "DDP delivers cleared: the seller is the importer of record and carries duty and VAT.",
+          "A request that skips approval is not a change request.",
+          "Hold it and name the missing approval.",
         ],
       },
       {
         n: "03",
-        title: "Practice: mark what DDP adds",
-        body: "Mark the two obligations the seller takes on when a CIF quote becomes DDP, then compare with the quote sheet.",
+        title: "Practice: mark what must not be blank",
+        body: "Mark the two fields the change request must name, then compare with the request sheet.",
         narration: [
-          "Mark the two obligations the seller takes on when the quote moves from CIF to DDP.",
-          "The facilitator compares your marks with the quote sheet.",
+          "Mark the two fields the change request must name.",
+          "The facilitator compares your marks with the request sheet.",
         ],
       },
       {
         n: "04",
         title: "Debrief and record",
-        body: "The debrief separates cost from risk and records the lane to re-quote on the learner path.",
+        body: "The debrief separates the request from the approval and records the change to review on the learner path.",
         narration: [
-          "The debrief separates the cost lines from the risk-transfer point.",
-          "One lane is recorded to re-quote before the next session.",
+          "The debrief separates the request from the approval.",
+          "One change is recorded to review before the next session.",
         ],
       },
       {
         n: "05",
         title: "Follow-up",
-        body: "ADR awareness follows, then customs transit with T1 and TIR.",
+        body: "Checking the review follows, using the signed record as the worked example.",
         narration: [
-          "Next is ADR awareness for road dangerous goods.",
-          "Then customs transit: T1 and TIR.",
+          "Next is checking the review.",
+          "The worked example is the signed record.",
         ],
       },
     ],
     practice: {
-      prompt: "Mark the two obligations DDP adds to a CIF quote.",
-      hint: "Example answer: import duty & VAT, and import clearance.",
+      prompt: "Mark the two fields the change request must name.",
+      hint: "Example answer: change owner, and effective date.",
       zones: [
-        { id: "duty-vat", label: "Import duty & VAT", note: "Seller becomes importer of record" },
-        { id: "import-clearance", label: "Import clearance", note: "Seller clears at destination" },
-        { id: "main-carriage", label: "Main carriage", note: "Already in the CIF quote" },
-        { id: "export-clearance", label: "Export clearance", note: "Already the seller's job" },
-        { id: "marine-insurance", label: "Marine insurance", note: "CIF requires seller-paid cover" },
-        { id: "origin-loading", label: "Loading at origin", note: "Already in the CIF quote" },
+        { id: "owner", label: "Change owner", note: "Named person on the request" },
+        { id: "effective-date", label: "Effective date", note: "The date the standard changes" },
+        { id: "summary", label: "Summary note", note: "Helpful context, not required" },
+        { id: "version", label: "Proposed version", note: "Version 1.5" },
+        { id: "checklist", label: "Quality checklist", note: "Current checklist attached" },
+        { id: "email", label: "Verbal approval", note: "A call is not approval" },
       ],
     },
   },
   {
-    division: "RAIL",
-    title: "Engineering a 308-tonne transformer",
-    facilitator: "Fracht Rail · Houston project desk",
+    division: "TEAM_D",
+    title: "Checking the review",
+    facilitator: "Quality team · Site D",
     duration: "5 min",
-    lane: {
-      from: "Houston",
-      to: "Medicine Bow, WY",
-      mode: "Rail · 16-axle flatcar",
-      detail: "308 t transformer · route clearance",
+    route: {
+      from: "Review opened",
+      to: "Record signed",
+      mode: "Review check · sign-off",
+      detail: "Quality check standard · v1.4",
     },
     slides: [
       {
         n: "01",
         title: "Session overview",
-        body: "Session three of four in project rail. The car is chosen from the load and the route, not from the sailing schedule.",
+        body: "Session three of four. The signature is the subject: a named reviewer signs and the record becomes read-only.",
         narration: [
-          "This is session three of four in project rail.",
-          "The car is chosen from the load and the route, not from the sailing schedule.",
+          "This is session three of four.",
+          "The signature is the subject: a named reviewer signs and the record becomes read-only.",
         ],
       },
       {
         n: "02",
-        title: "The numbers that decide the car",
-        body: "Axle load, deck height and route clearance decide the car. Fracht's Houston team runs more than 200 complex rail moves a year on 12-, 16- and 20-axle equipment.",
+        title: "The signature closes the record",
+        body: "The reviewer checks the evidence, signs the record and the record becomes read-only. An email is not a signature.",
         narration: [
-          "Axle load, deck height and route clearance decide the car.",
-          "The Houston team runs more than two hundred complex rail moves a year.",
+          "The reviewer checks the evidence and signs the record.",
+          "The record becomes read-only, and an email is not a signature.",
         ],
       },
       {
         n: "03",
         title: "Practice: mark the constraints",
-        body: "Mark the two constraints that decide the railcar for the 308-tonne transformer, then compare with the route survey.",
+        body: "Mark the two items the review sign-off depends on, then compare with the evidence index.",
         narration: [
-          "Mark the two constraints that decide the railcar for the transformer.",
-          "Compare your marks with the route survey in the debrief.",
+          "Mark the two items the review sign-off depends on.",
+          "Compare your marks with the evidence index in the debrief.",
         ],
       },
       {
         n: "04",
         title: "Debrief and record",
-        body: "The debrief compares the marks with the clearance envelope and records the next move to walk through.",
+        body: "The debrief compares the marks with the evidence index and records the next review to walk through.",
         narration: [
-          "The debrief compares your marks with the loaded clearance envelope.",
-          "One move is recorded for the next walkthrough.",
+          "The debrief compares your marks with the evidence index.",
+          "One review is recorded for the next walkthrough.",
         ],
       },
       {
         n: "05",
         title: "Follow-up",
-        body: "Permits and route clearance follow, using the 260-tonne Germany-to-Galveston move as the comparison.",
+        body: "The next path covers team reviews and the quarterly quality check.",
         narration: [
-          "Next is permits and route clearance.",
-          "The comparison case is the 260-tonne move from Germany into Galveston.",
+          "Next is team reviews.",
+          "Then the quarterly quality check.",
         ],
       },
     ],
     practice: {
-      prompt: "Mark the two constraints that decide the railcar.",
-      hint: "Example answer: axle load & bridge rating, and route clearance.",
+      prompt: "Mark the two items the sign-off depends on.",
+      hint: "Example answer: signed request record, and supporting record.",
       zones: [
-        { id: "axle-load", label: "Axle load & bridge rating", note: "Sets the car and the speed" },
-        { id: "route-clearance", label: "Route clearance", note: "Checked against loaded geometry" },
-        { id: "container-count", label: "Container count", note: "Not applicable to breakbulk" },
-        { id: "crew-size", label: "Crew size", note: "Planned after the car is chosen" },
-        { id: "paint", label: "Paint specification", note: "Cosmetic, not structural" },
-        { id: "sailing", label: "Sailing schedule", note: "Ocean leg is already booked" },
+        { id: "signed-request", label: "Signed request record", note: "Names the check and owner" },
+        { id: "supporting-record", label: "Supporting record", note: "Matches the item checked" },
+        { id: "summary", label: "Summary note", note: "Helpful, not evidence" },
+        { id: "email", label: "Requester email", note: "A message is not a record" },
+        { id: "checklist", label: "Quality checklist", note: "Current version on file" },
+        { id: "booking", label: "Review booking", note: "Calendar entry is not proof" },
       ],
     },
   },
@@ -764,5 +750,5 @@ const classroomSeeds: Omit<ClassroomSession, "desk">[] = [
 
 export const classroomSessions: ClassroomSession[] = classroomSeeds.map((session) => ({
   ...session,
-  desk: DEMO_DESKS[session.division],
+  site: DEMO_SITES[session.division],
 }));

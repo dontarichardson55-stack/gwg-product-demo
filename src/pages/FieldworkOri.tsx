@@ -17,9 +17,9 @@ function welcomeFor(topics: OriTopic[]): OriReply {
     title: "Ask the work.",
     body: "I can explain the rule, the document and the signed record for this case. Type a question or start with a prompt below. Every answer names its source.",
     worked:
-      "Start with a concrete decision: a document is missing, the cutoff is close, and someone asks for an exception. Ask what the rule allows.",
+      "Start with a concrete decision: a request detail is missing, the review is close, and someone asks for an exception. Ask what the written standard allows.",
     sources: topics[0]?.sources ?? [
-      { id: "01", title: "Illustrative desk guide", meta: "Current case" },
+      { id: "01", title: "Quality check standard", meta: "Current case" },
       { id: "02", title: "Demo notes", meta: "Scripted · demo only · no live AI" },
       { id: "03", title: "Evidence index", meta: "read-only" },
     ],
@@ -50,7 +50,7 @@ function helpFor(topics: OriTopic[]): OriReply {
     worked: `Try “${topics[0]?.question ?? "What stops this decision?"}”`,
     sources: [
       { id: "01", title: "Demo notes", meta: "Scripted · demo only · no live AI" },
-      { id: "02", title: "Illustrative desk guide", meta: "Current case" },
+      { id: "02", title: "Quality check standard", meta: "Current case" },
       { id: "03", title: "Access policy", meta: "Read by default" },
     ],
   };
@@ -87,7 +87,7 @@ function firstSentence(text: string) {
  *
  * The answers are local and scripted. `topics` lets each case bring its own
  * rule, documents and sources without changing the chat behaviour; the default
- * set is the original DG case used by the studio.
+ * set is the quality check case used by the studio.
  */
 export function OriChat({
   style = "source",
