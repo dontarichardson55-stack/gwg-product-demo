@@ -1010,8 +1010,7 @@ export const faqs: Faq[] = [
 export type StarterAgent = {
   id: string;
   name: string;
-  tagline: string;
-  buildValue: string;
+  brief: string;
   source: string;
   license: "MIT" | "Apache-2.0";
 };
@@ -1021,40 +1020,35 @@ export const starterAgents: StarterAgent[] = [
   {
     id: "curriculum-builder",
     name: "GWG Forge",
-    tagline: "Curriculum design",
-    buildValue: "$380k",
+    brief: "Turns your written standards into reviewed course drafts.",
     source: "ANFAIA/SkillNet",
     license: "Apache-2.0",
   },
   {
     id: "practice-coach",
     name: "GWG Coach",
-    tagline: "Role-play scoring",
-    buildValue: "$210k",
+    brief: "Runs role-play drills and scores each attempt.",
     source: "minicoursegenerator/edu-role-play",
     license: "MIT",
   },
   {
     id: "skills-gap-analyst",
     name: "GWG Pathfinder",
-    tagline: "Skill pathways",
-    buildValue: "$160k",
+    brief: "Builds skill paths in the right order.",
     source: "enpasos/skillpilot",
     license: "Apache-2.0",
   },
   {
     id: "knowledge-guide",
     name: "GWG Atlas",
-    tagline: "Source-grounded answers",
-    buildValue: "$150k",
+    brief: "Answers from approved sources with citations.",
     source: "ANFAIA/SkillNet",
     license: "Apache-2.0",
   },
   {
     id: "builder-copilot",
     name: "GWG Companion",
-    tagline: "Enterprise assistant",
-    buildValue: "$450k",
+    brief: "Gives teams a company assistant with approved tools.",
     source: "LibreChat-AI/LibreChat",
     license: "MIT",
   },
@@ -1098,6 +1092,5 @@ export const suiteUpgrades: SuiteUpgrade[] = [
 export const starterFoundation = {
   title: "Five agents.",
   titleAccent: "Ready on day one.",
-  lead: "Start with five named assistants. Your experts sign off every draft.",
-  rebuildNote: "Est. rebuild cost per agent. Total: $1.35M+.",
+  lead: "Your experts approve every draft.",
 };

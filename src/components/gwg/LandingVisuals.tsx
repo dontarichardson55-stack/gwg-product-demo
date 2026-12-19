@@ -2950,17 +2950,15 @@ const starterIcons = [GraduationCap, AudioLines, Target, FileText, Briefcase];
 export function StarterSuiteVisual({
   agents,
   upgrades,
-  rebuildNote,
 }: {
   agents: readonly StarterAgent[];
   upgrades: readonly SuiteUpgrade[];
-  rebuildNote: string;
 }) {
   return (
     <div
       className="gx2-viz gx2-starter"
       role="group"
-      aria-label="Five GWG starter agents with estimated rebuild costs and five suite upgrades"
+      aria-label="Five GWG starter agents with brief descriptions and five suite upgrades"
     >
       <div className="gx2-starter__grid">
         {agents.map((agent, index) => {
@@ -2971,13 +2969,7 @@ export function StarterSuiteVisual({
                 <Icon size={16} strokeWidth={1.8} />
               </span>
               <b>{agent.name}</b>
-              <small>{agent.tagline}</small>
-              <span
-                className="gx2-starter__value"
-                title={`Estimated rebuild cost ${agent.buildValue}`}
-              >
-                {agent.buildValue}
-              </span>
+              <small>{agent.brief}</small>
             </article>
           );
         })}
@@ -2993,10 +2985,6 @@ export function StarterSuiteVisual({
           ))}
         </ul>
       </div>
-      <p className="gx2-starter__note">
-        <ShieldCheck size={12} strokeWidth={1.9} aria-hidden="true" />
-        {rebuildNote}
-      </p>
     </div>
   );
 }

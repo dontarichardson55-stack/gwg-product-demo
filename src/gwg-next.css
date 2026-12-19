@@ -12704,23 +12704,9 @@
 }
 
 .gx2-lite .gx2-starter__card small {
-  color: #52667d;
-  font-size: 11px;
-  line-height: 1.35;
-}
-
-.gx2-lite .gx2-starter__value {
-  justify-self: start;
-  margin-top: 2px;
-  padding: 2px 7px;
-  border: 1px solid #cfe8dd;
-  border-radius: 999px;
-  color: #167a5b;
-  background: #f1faf6;
-  font-family: var(--gx2-mono);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  color: #4a5f76;
+  font-size: 11.5px;
+  line-height: 1.45;
 }
 
 .gx2-lite .gx2-starter__suite {
@@ -12764,26 +12750,6 @@
 }
 
 .gx2-lite .gx2-starter__suite li svg {
-  flex: none;
-  color: #1f5fd6;
-}
-
-.gx2-lite .gx2-band p.gx2-starter__note {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  max-width: none;
-  margin: 0;
-  padding: 10px 16px;
-  border-top: 1px solid #dce7f1;
-  color: #33445c;
-  font-family: var(--gx2-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.gx2-lite .gx2-starter__note svg {
   flex: none;
   color: #1f5fd6;
 }

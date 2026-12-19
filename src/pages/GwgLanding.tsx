@@ -704,7 +704,6 @@ export default function Landing() {
             <StarterSuiteVisual
               agents={starterAgents}
               upgrades={suiteUpgrades}
-              rebuildNote={starterFoundation.rebuildNote}
             />
           </div>
         </section>
