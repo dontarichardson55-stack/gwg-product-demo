@@ -580,11 +580,12 @@ export default function Landing() {
               </h1>
               <p className="gx2-hero__lead">
                 GWG is a comprehensive suite for turning real work into proof of what people can do,
-                and a foundation your company can build on. Two connected engines.
+                and a foundation your company can build on. Two connected engines turn standards into
+                practice and signed records.
               </p>
               <p className="gx2-hero__lead gx2-hero__lead--sub">
-                GWG is workforce development infrastructure, not a course catalog, not a replacement
-                for the system you already run.
+                GWG is workforce development infrastructure, not a course catalog and not a
+                replacement for the system you already run.
               </p>
               <div className="gx2-hero__actions">
                 <Link to={startHref} onClick={() => jumpTo("demo")} className="gx2-btn gx2-btn--signal">
@@ -683,11 +684,11 @@ export default function Landing() {
           <div className="gx2-shell gx2-lean__split gx2-lean__split--wide gx2-lean__split--center">
             <div className="gx2-lean__copy">
               <h2>
-                One standard.
+                Your standards.
                 <br />
-                <span>Two engines.</span>
+                <span>Proven at work.</span>
               </h2>
-              <p>The suite is also a foundation you can build on.</p>
+              <p>One suite for learning, work and signed proof.</p>
             </div>
             <LoopVisual items={pillars} compact />
           </div>
@@ -718,7 +719,7 @@ export default function Landing() {
                 <span>to your classroom.</span>
               </h2>
               <p>
-                Drop in a written procedure. GWG drafts video, audio, text and visual lessons.
+                Bring a procedure. GWG drafts video, audio, text and visual lessons.
                 Your experts approve and publish.
               </p>
               <StudioVisual compact />
@@ -736,8 +737,7 @@ export default function Landing() {
                 <span>Open by design.</span>
               </h2>
               <p>
-                Interoperability is core. Documented APIs and open standards carry approved
-                tasks in and signed records out.
+                Documented APIs and open standards carry approved tasks in and signed records out.
               </p>
               <p className="gx2-lean__note">Example connections, planned with your team.</p>
             </div>
@@ -758,7 +758,7 @@ export default function Landing() {
                   <span>{buildOnGwg.titleAccent}</span>
                 </h2>
                 <p>{buildOnGwg.lead}</p>
-                <p className="gx2-build__fixed">Core purpose preserved · Two engines · One record</p>
+                <p className="gx2-build__fixed">One purpose · Two engines · One record</p>
                 <div className="gx2-build__boundary">
                   <ShieldCheck size={17} strokeWidth={1.9} aria-hidden="true" />
                   <p>{buildOnGwg.boundary}</p>
@@ -780,7 +780,7 @@ export default function Landing() {
               })}
             </ul>
             <Link to="/walkthrough?view=build" className="gx2-btn gx2-btn--outline gx2-lv-doors__cta">
-              Build options demo
+              Explore build options
               <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
             </Link>
           </div>
@@ -795,8 +795,8 @@ export default function Landing() {
                 <span>Not linear learning.</span>
               </h2>
               <p>
-                A baseline check shows what someone knows and how they learn best. The next task fits
-                the person; one signed record tracks progress.
+                A baseline check establishes what someone knows and how they learn best. Next tasks
+                adapt to the person; one signed record tracks progress.
               </p>
             </div>
             <BaselineVisual compact />
@@ -812,8 +812,8 @@ export default function Landing() {
                 <span>stays in use.</span>
               </h2>
               <p>
-                The next task arrives inside your team's tools. GWG is not a line item you never
-                open.
+                Practice arrives inside your team's tools. GWG becomes part of the workday — not a
+                platform left idle.
               </p>
             </div>
             <MomentumVisual compact />
@@ -824,9 +824,9 @@ export default function Landing() {
           <div className="gx2-shell gx2-lean__split gx2-lean__split--even gx2-lean__split--center">
             <div className="gx2-lean__copy">
               <h2>
-                Two engines.
+                Principles behind
                 <br />
-                <span>One record.</span>
+                <span>every signed record.</span>
               </h2>
               <ul className="gx2-lv-principles">
                 {principles.map((principle) => (
@@ -846,7 +846,7 @@ export default function Landing() {
               <span>your security team can review.</span>
             </h2>
             <p>
-              Data stays isolated. Access is limited by role. Automation can only retrieve or
+              Data stays isolated. Access is limited by role. Automation may only retrieve or
               draft. Every signed record keeps its standard, evidence and signature.
             </p>
             <div className="gx2-lean__minis gx2-lv-govgrid">

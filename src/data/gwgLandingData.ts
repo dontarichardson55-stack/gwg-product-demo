@@ -20,7 +20,7 @@ export const navGroups: NavGroup[] = [
     id: "platform",
     label: "Platform",
     links: [
-      { label: "The GWG suite", note: "One standard, two engines", href: "#suite" },
+      { label: "The GWG suite", note: "The complete proof suite", href: "#suite" },
       { label: "The Classroom and Private Studio", note: "From a written standard to practice", href: "#studio" },
       { label: "Connections", note: "Built on APIs and open standards", href: "#integrations" },
       { label: "Build on GWG", note: "Personalize the platform with your tools", href: "#build" },
@@ -30,7 +30,7 @@ export const navGroups: NavGroup[] = [
     featured: {
       kicker: "The platform",
       title: "Use the platform. Build on it.",
-      body: "Two connected engines, your own Classroom, APIs and open connections, and a dated record your company owns, all in one place.",
+      body: "Two connected engines, your own Classroom, open connections and a company-owned record — one platform you can extend.",
       href: "#suite",
       cta: "See the platform",
     },
@@ -41,13 +41,13 @@ export const navGroups: NavGroup[] = [
     links: [
       { label: "Build on GWG", note: "Personalize the platform with your tools and AI helpers", href: "#build" },
       { label: "Connections", note: "Built on APIs and open standards", href: "#integrations" },
-      { label: "Why GWG", note: "Two engines. One record.", href: "#why" },
+      { label: "Why GWG", note: "Proof your company owns.", href: "#why" },
       { label: "Request a demo", note: "Bring one role family", href: "#demo" },
     ],
     featured: {
       kicker: "For companies",
       title: "Start with one team. Add what you need.",
-      body: "You get tools your team can use from the start, plus a foundation you can add to as the work changes.",
+      body: "Start with tools your team can use on day one, on a foundation that grows with the work.",
       href: "#why",
       cta: "Why GWG",
     },
@@ -322,7 +322,7 @@ export const solutions: SolutionExample[] = [
       {
         n: "01",
         title: "Keep the stack",
-        body: "The existing learning platform, HR system and service tools stayed in place. GWG connected alongside them and used the company's own identity and credentials.",
+        body: "The existing learning platform, HR system and service tools stayed in place. GWG connected alongside them and used the company's own identity and sign-in.",
       },
       {
         n: "02",
@@ -746,7 +746,7 @@ export const interoperability: {
     {
       tag: "Two-way",
       name: "Systems that stay in step",
-      body: "Approved tasks come in, approved records go out. Live connections use your own credentials.",
+      body: "Approved tasks come in, approved records go out. Live connections use your own sign-in.",
     },
     {
       tag: "Extend",
@@ -764,12 +764,12 @@ export type Principle = { n: string; title: string; body: string };
 export const principles: Principle[] = [
   {
     n: "01",
-    title: "Start with the work your company runs.",
+    title: "Built around your work.",
     body: "GWG starts with your written standards and real tasks, then turns them into practice.",
   },
   {
     n: "02",
-    title: "One platform, many components.",
+    title: "One platform, built to extend.",
     body: "Use the parts together, or start with what one team needs.",
   },
   {
@@ -869,7 +869,7 @@ export const buildOnGwg: {
   title: "A comprehensive suite.",
   titleAccent: "A foundation to build on.",
   lead:
-    "GWG keeps its original purpose: real work turned into proof of what people can do. Build your own AI agents on approved tools, human approval and a dated record. Skip the cost of building the base.",
+    "GWG exists to turn real work into proof of what people can do. Build your own AI agents on approved tools, human approval and a dated record. Skip the cost of building the base yourself.",
   doors: [
     {
       n: "01",
@@ -903,7 +903,7 @@ export const buildOnGwg: {
     },
   ],
   boundary:
-    "Automation may draft; people approve and a named reviewer signs. The fixed start and the portable record stay intact.",
+    "Automation may draft; people approve and a named reviewer signs. The fixed start and the portable record remain intact.",
 };
 
 export type BuildStack = {
@@ -998,7 +998,7 @@ export const faqs: Faq[] = [
   {
     question: "Why does proficiency need a fixed starting point?",
     answer:
-      "Progress needs a known start. GWG fixes it before practice.",
+      "Progress needs a defined start. GWG sets it before practice.",
   },
   {
     question: "Can companies build on top of GWG?",
@@ -1021,7 +1021,7 @@ export const starterAgents: StarterAgent[] = [
   {
     id: "curriculum-builder",
     name: "GWG Forge",
-    tagline: "Curriculum drafts",
+    tagline: "Curriculum design",
     buildValue: "$380k",
     source: "ANFAIA/SkillNet",
     license: "Apache-2.0",
@@ -1037,7 +1037,7 @@ export const starterAgents: StarterAgent[] = [
   {
     id: "skills-gap-analyst",
     name: "GWG Pathfinder",
-    tagline: "Skill paths",
+    tagline: "Skill pathways",
     buildValue: "$160k",
     source: "enpasos/skillpilot",
     license: "Apache-2.0",
@@ -1045,7 +1045,7 @@ export const starterAgents: StarterAgent[] = [
   {
     id: "knowledge-guide",
     name: "GWG Atlas",
-    tagline: "Grounded answers",
+    tagline: "Source-grounded answers",
     buildValue: "$150k",
     source: "ANFAIA/SkillNet",
     license: "Apache-2.0",
@@ -1053,7 +1053,7 @@ export const starterAgents: StarterAgent[] = [
   {
     id: "builder-copilot",
     name: "GWG Companion",
-    tagline: "Company assistant",
+    tagline: "Enterprise assistant",
     buildValue: "$450k",
     source: "LibreChat-AI/LibreChat",
     license: "MIT",
@@ -1098,6 +1098,6 @@ export const suiteUpgrades: SuiteUpgrade[] = [
 export const starterFoundation = {
   title: "Five agents.",
   titleAccent: "Ready on day one.",
-  lead: "Start with five named assistants. Your experts approve every draft.",
+  lead: "Start with five named assistants. Your experts sign off every draft.",
   rebuildNote: "Est. rebuild cost per agent. Total: $1.35M+.",
 };

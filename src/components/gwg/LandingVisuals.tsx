@@ -923,7 +923,7 @@ export function CompareVisual({ compact = false }: { compact?: boolean } = {}) {
           <header>
             <span className="gx2-lv-compare__kicker">
               <BadgeCheck size={14} strokeWidth={2} aria-hidden="true" />
-              Proven
+              Signed
             </span>
             <span className="gx2-lv-compare__badge">Proof</span>
           </header>
