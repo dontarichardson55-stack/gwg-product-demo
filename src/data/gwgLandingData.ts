@@ -24,13 +24,13 @@ export const navGroups: NavGroup[] = [
       { label: "The Classroom and Private Studio", note: "From a written standard to practice", href: "#studio" },
       { label: "Connections", note: "Built on APIs and open standards", href: "#integrations" },
       { label: "Build on GWG", note: "Personalize the platform with your tools", href: "#build" },
-      { label: "Personalized at scale", note: "Practice that fits each person", href: "#learner" },
+      { label: "Built around each person", note: "Practice that fits each person", href: "#learner" },
       { label: "Controls and evidence", note: "Access, privacy and signed records", href: "#governance" },
     ],
     featured: {
       kicker: "The platform",
       title: "Use the platform. Build on it.",
-      body: "Two connected engines, your own Classroom, open connections and a company-owned record — one platform you can extend.",
+      body: "Two connected engines, your own Classroom, open connections and a company-owned record. It is one platform you can extend.",
       href: "#suite",
       cta: "See the platform",
     },
@@ -519,8 +519,8 @@ export const personalized: {
   note: string;
 } = {
   eyebrow: "Personalized learning at scale",
-  title: "Personalized at scale.",
-  titleAccent: "Not linear learning.",
+  title: "Built around each person.",
+  titleAccent: "Practice that fits the role.",
   lead:
     "A linear course gives everyone the same sequence and calls completion a success. GWG starts with a baseline check, then fits the next task to the role, your standard and the evidence.",
   linear: {

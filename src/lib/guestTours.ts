@@ -40,7 +40,7 @@ export const GUEST_TOUR_OPTIONS: readonly GuestTourOption[] = [
     label: "Virtual Classroom",
     eyebrow: "Main walkthrough",
     description:
-      "Step into a facilitated session. Drive the slide deck, hear the narration and try the local practice board in a sample session built around a freight service line. The session follows the learning path from briefing to practice, review and a signed record.",
+      "Step into a facilitated session. Drive the slide deck, hear the narration and try the local practice board in a sample session built from a written quality standard. The session follows the learning path from briefing to practice, review and a signed record.",
     duration: "5 min",
     sections: ["classroom", "learning", "coach"],
     start: "classroom",
@@ -62,11 +62,11 @@ export const GUEST_TOUR_OPTIONS: readonly GuestTourOption[] = [
     label: "Manager view",
     eyebrow: "Team overview",
     description:
-      "See proficiency across desks and offices, follow fixed-start paths and check each person's next review. The manager sees evidence and decisions, not the learner's private practice.",
+      "See proficiency across teams and sites, follow fixed-start paths and check each person's next review. The manager sees evidence and decisions, not the learner's private practice.",
     duration: "3 min",
     sections: ["dashboard", "learners", "programs", "activity"],
     start: "dashboard",
-    highlights: ["Desk proficiency", "Fixed-start progress", "Next review dates"],
+    highlights: ["Team proficiency", "Fixed-start progress", "Next review dates"],
   },
   {
     id: "evidence",
