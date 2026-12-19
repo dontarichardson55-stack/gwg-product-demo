@@ -3,9 +3,17 @@ import { Link } from "react-router";
 import {
   ArrowRight,
   ArrowUpRight,
+  BadgeCheck,
+  Blocks,
+  Check,
   ChevronDown,
+  Database,
   Menu,
+  Server,
+  Share2,
   ShieldCheck,
+  Sparkles,
+  UserCheck,
   X,
 } from "lucide-react";
 import { GwgLogo } from "../components/gwg/bits";
@@ -37,6 +45,8 @@ import {
 } from "../data/gwgLandingData";
 import "@fontsource-variable/archivo";
 import "../gwg-next.css";
+
+const doorIcons = [Sparkles, Database, Blocks, Share2, Server];
 
 function MegaMenu({
   group,
@@ -514,103 +524,160 @@ export default function Landing() {
 
       <main id="gx2-main" tabIndex={-1}>
         <section className="gx2-hero" aria-labelledby="gx2-hero-title">
-          <div className="gx2-shell">
-            <h1 id="gx2-hero-title" className="gx2-hero__statement">
-              GWG turns real work into <span>proof</span> of what people can do.
-            </h1>
-            <p className="gx2-hero__lead">
-              GWG is a comprehensive suite for turning real work into proof of what people can do,
-              and a foundation your company can build on. Two connected engines.
-            </p>
-            <p className="gx2-hero__lead gx2-hero__lead--sub">
-              GWG is workforce development infrastructure, not a course catalog, not a replacement
-              for the system you already run.
-            </p>
-            <div className="gx2-hero__actions">
-              <Link to={startHref} onClick={() => jumpTo("demo")} className="gx2-btn gx2-btn--signal">
-                {startLabel}
-                <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
-              </Link>
-              <a
-                href="#suite"
-                className="gx2-btn gx2-btn--outline"
-                onClick={(event) => {
-                  event.preventDefault();
-                  jumpTo("suite");
-                }}
-              >
-                See the platform
-                <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
-              </a>
+          <div className="gx2-shell gx2-hero__grid">
+            <div className="gx2-hero__copy">
+              <h1 id="gx2-hero-title" className="gx2-hero__statement">
+                GWG turns real work into <span>proof</span> of what people can do.
+              </h1>
+              <p className="gx2-hero__lead">
+                GWG is a comprehensive suite for turning real work into proof of what people can do,
+                and a foundation your company can build on. Two connected engines.
+              </p>
+              <p className="gx2-hero__lead gx2-hero__lead--sub">
+                GWG is workforce development infrastructure, not a course catalog, not a replacement
+                for the system you already run.
+              </p>
+              <div className="gx2-hero__actions">
+                <Link to={startHref} onClick={() => jumpTo("demo")} className="gx2-btn gx2-btn--signal">
+                  {startLabel}
+                  <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
+                </Link>
+                <a
+                  href="#suite"
+                  className="gx2-btn gx2-btn--outline"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    jumpTo("suite");
+                  }}
+                >
+                  See the platform
+                  <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
+                </a>
+              </div>
+              <p className="gx2-hero__fine">Demo note: illustrative view only.</p>
             </div>
-            <p className="gx2-hero__fine">Demo note: illustrative view only.</p>
-            <BaselineVisual compact />
+            <figure className="gx2-hero__media">
+              <div className="gx2-hero__photo">
+                <img
+                  src="/gwg/team.jpg"
+                  alt="A team member in safety glasses reviews a tablet on the operations floor while colleagues work behind her."
+                  width={1392}
+                  height={752}
+                  fetchPriority="high"
+                  decoding="async"
+                />
+                <span className="gx2-hero__photo-tag">DG acceptance</span>
+                <span className="gx2-hero__photo-rule" aria-hidden="true" />
+              </div>
+              <figcaption className="gx2-hero__proof">
+                <div className="gx2-hero__proof-top">
+                  <span className="gx2-hero__proof-kicker">
+                    <BadgeCheck size={14} strokeWidth={2} aria-hidden="true" />
+                    Signed record
+                  </span>
+                  <span className="gx2-hero__proof-verified">
+                    <Check size={11} strokeWidth={2.8} aria-hidden="true" />
+                    Verified
+                  </span>
+                </div>
+                <div className="gx2-hero__proof-score">
+                  <div>
+                    <small>Baseline</small>
+                    <span>42</span>
+                  </div>
+                  <ArrowRight size={18} strokeWidth={2} aria-hidden="true" />
+                  <div>
+                    <small>After</small>
+                    <b>96</b>
+                  </div>
+                  <span className="gx2-hero__proof-bars" aria-hidden="true">
+                    <i />
+                    <i />
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                </div>
+                <div className="gx2-hero__proof-foot">
+                  <span className="gx2-hero__proof-avatar" aria-hidden="true">
+                    <UserCheck size={14} strokeWidth={2} />
+                  </span>
+                  <span>
+                    <b>M. Okafor</b>
+                    <small>Reviewer</small>
+                  </span>
+                  <code>GWG-7K2M</code>
+                </div>
+              </figcaption>
+            </figure>
           </div>
         </section>
 
         <section id="compare" className="gx2-band" data-reveal>
-          <div className="gx2-shell">
-            <h2>
-              Real work in.
-              <br />
-              <span>Proof out.</span>
-            </h2>
-            <p>
-              A learning platform records what people were shown. It does not tell you who
-              understood the work — or who can do the work.
-            </p>
+          <div className="gx2-shell gx2-lean__split gx2-lean__split--center">
+            <div className="gx2-lean__copy">
+              <h2>
+                Real work in.
+                <br />
+                <span>Proof out.</span>
+              </h2>
+              <p>
+                A learning platform records what people were shown. It does not tell you who
+                understood the work — or who can do the work.
+              </p>
+            </div>
             <CompareVisual compact />
           </div>
         </section>
 
         <section id="suite" className="gx2-band" data-reveal>
-          <div className="gx2-shell">
-            <h2>
-              One standard.
-              <br />
-              <span>Two engines.</span>
-            </h2>
-            <p>The suite is also a foundation you can build on.</p>
+          <div className="gx2-shell gx2-lean__split gx2-lean__split--wide gx2-lean__split--center">
+            <div className="gx2-lean__copy">
+              <h2>
+                One standard.
+                <br />
+                <span>Two engines.</span>
+              </h2>
+              <p>The suite is also a foundation you can build on.</p>
+            </div>
             <LoopVisual items={pillars} compact />
           </div>
         </section>
 
         <section id="studio" className="gx2-band" data-reveal>
-          <div className="gx2-shell">
-            <div className="gx2-lean__split">
-              <div className="gx2-lean__copy">
-                <h2>
-                  From written standard
-                  <br />
-                  <span>to your classroom.</span>
-                </h2>
-                <p>
-                  Drop in a written procedure. GWG drafts video, audio, text and visual lessons.
-                  Your experts approve and publish.
-                </p>
-                <StudioVisual compact />
-              </div>
-              <ClassroomClip />
+          <div className="gx2-shell gx2-lean__split gx2-lean__split--even gx2-lean__split--center">
+            <div className="gx2-lean__copy">
+              <h2>
+                From written standard
+                <br />
+                <span>to your classroom.</span>
+              </h2>
+              <p>
+                Drop in a written procedure. GWG drafts video, audio, text and visual lessons.
+                Your experts approve and publish.
+              </p>
+              <StudioVisual compact />
             </div>
+            <ClassroomClip />
           </div>
         </section>
 
         <section id="integrations" className="gx2-band" data-reveal>
-          <div className="gx2-shell">
-            <div className="gx2-lean__split">
-              <div className="gx2-lean__copy">
-                <h2>
-                  Built on APIs.
-                  <br />
-                  <span>Open by design.</span>
-                </h2>
-                <p>
-                  Interoperability is core. Documented APIs and open standards carry approved
-                  tasks in and signed records out.
-                </p>
-                <IntegrationsVisual items={integrations} compact />
-                <p className="gx2-lean__note">Example connections, planned with your team.</p>
-              </div>
+          <div className="gx2-shell gx2-lean__split gx2-lean__split--center">
+            <div className="gx2-lean__copy">
+              <h2>
+                Built on APIs.
+                <br />
+                <span>Open by design.</span>
+              </h2>
+              <p>
+                Interoperability is core. Documented APIs and open standards carry approved
+                tasks in and signed records out.
+              </p>
+              <p className="gx2-lean__note">Example connections, planned with your team.</p>
+            </div>
+            <div className="gx2-lean__visualstack">
+              <IntegrationsVisual items={integrations} compact />
               <ApiClip />
             </div>
           </div>
@@ -618,7 +685,7 @@ export default function Landing() {
 
         <section id="build" className="gx2-band gx2-band--dark" data-reveal>
           <div className="gx2-shell">
-            <div className="gx2-lean__split">
+            <div className="gx2-lean__split gx2-lean__split--even gx2-lean__split--center">
               <div className="gx2-lean__copy">
                 <h2>
                   {buildOnGwg.title}
@@ -627,19 +694,27 @@ export default function Landing() {
                 </h2>
                 <p>{buildOnGwg.lead}</p>
                 <p className="gx2-build__fixed">Core purpose preserved · Two engines · One record</p>
-                <ul className="gx2-lean__list">
-                  {buildOnGwg.doors.map((door) => (
-                    <li key={door.n}>{door.title}</li>
-                  ))}
-                </ul>
+                <div className="gx2-build__boundary">
+                  <ShieldCheck size={17} strokeWidth={1.9} aria-hidden="true" />
+                  <p>{buildOnGwg.boundary}</p>
+                </div>
               </div>
               <PersonalizeClip />
             </div>
-            <div className="gx2-build__boundary">
-              <ShieldCheck size={17} strokeWidth={1.9} aria-hidden="true" />
-              <p>{buildOnGwg.boundary}</p>
-            </div>
-            <Link to="/walkthrough?view=build" className="gx2-btn gx2-btn--outline">
+            <ul className="gx2-lv-doors">
+              {buildOnGwg.doors.map((door, index) => {
+                const Icon = doorIcons[index] ?? Sparkles;
+                return (
+                  <li key={door.n}>
+                    <span className="gx2-lv-doors__icon">
+                      <Icon size={18} strokeWidth={1.8} aria-hidden="true" />
+                    </span>
+                    <b>{door.title}</b>
+                  </li>
+                );
+              })}
+            </ul>
+            <Link to="/walkthrough?view=build" className="gx2-btn gx2-btn--outline gx2-lv-doors__cta">
               Build options demo
               <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
             </Link>
@@ -647,46 +722,53 @@ export default function Landing() {
         </section>
 
         <section id="learner" className="gx2-band" data-reveal>
-          <div className="gx2-shell">
-            <h2>
-              Personalized at scale.
-              <br />
-              <span>Not linear learning.</span>
-            </h2>
-            <p>
-              A baseline check shows what someone knows and how they learn best. The next task fits
-              the person; one signed record tracks progress.
-            </p>
+          <div className="gx2-shell gx2-lean__split gx2-lean__split--center">
+            <div className="gx2-lean__copy">
+              <h2>
+                Personalized at scale.
+                <br />
+                <span>Not linear learning.</span>
+              </h2>
+              <p>
+                A baseline check shows what someone knows and how they learn best. The next task fits
+                the person; one signed record tracks progress.
+              </p>
+            </div>
+            <BaselineVisual compact />
           </div>
         </section>
 
         <section id="momentum" className="gx2-band" data-reveal>
-          <div className="gx2-shell">
-            <h2>
-              The work
-              <br />
-              <span>stays in use.</span>
-            </h2>
-            <p>
-              The next task arrives inside your team's tools. GWG is not a line item you never
-              open.
-            </p>
+          <div className="gx2-shell gx2-lean__split gx2-lean__split--center">
+            <div className="gx2-lean__copy">
+              <h2>
+                The work
+                <br />
+                <span>stays in use.</span>
+              </h2>
+              <p>
+                The next task arrives inside your team's tools. GWG is not a line item you never
+                open.
+              </p>
+            </div>
             <MomentumVisual compact />
           </div>
         </section>
 
         <section id="why" className="gx2-band" data-reveal>
-          <div className="gx2-shell">
-            <h2>
-              Two engines.
-              <br />
-              <span>One record.</span>
-            </h2>
-            <ul className="gx2-lean__list">
-              {principles.map((principle) => (
-                <li key={principle.n}>{principle.title}</li>
-              ))}
-            </ul>
+          <div className="gx2-shell gx2-lean__split gx2-lean__split--even gx2-lean__split--center">
+            <div className="gx2-lean__copy">
+              <h2>
+                Two engines.
+                <br />
+                <span>One record.</span>
+              </h2>
+              <ul className="gx2-lv-principles">
+                {principles.map((principle) => (
+                  <li key={principle.n}>{principle.title}</li>
+                ))}
+              </ul>
+            </div>
             <RecordVisual compact />
           </div>
         </section>
@@ -702,7 +784,7 @@ export default function Landing() {
               Data stays isolated. Access is limited by role. Automation can only retrieve or
               draft. Every signed record keeps its standard, evidence and signature.
             </p>
-            <div className="gx2-lean__minis">
+            <div className="gx2-lean__minis gx2-lv-govgrid">
               <GovernanceVisual items={governance} compact />
               <ComplianceVisual pack={compliance.pack} compact />
             </div>

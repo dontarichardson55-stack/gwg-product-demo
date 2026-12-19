@@ -5,9 +5,11 @@ import {
   AudioLines,
   BadgeCheck,
   BarChart3,
+  Briefcase,
   Building2,
   Check,
   CheckCircle2,
+  CircleDashed,
   Clapperboard,
   Clock3,
   Database,
@@ -163,8 +165,7 @@ export function ClassroomClip() {
     >
       <div className="gx2-clip__bar">
         <span>
-          <b>GWG</b>
-          <i aria-hidden="true" />
+          <i className="gx2-clip__mark" aria-hidden="true" />
           Classroom Studio
         </span>
         <span className="gx2-clip__tag">Draft</span>
@@ -176,11 +177,10 @@ export function ClassroomClip() {
           </span>
           <div>
             <b>DG acceptance standard</b>
-            <small>Written procedure · v4.2</small>
+            <small>v4.2</small>
           </div>
-          <span className="gx2-clip__linked">
-            <Check size={10} strokeWidth={2.8} aria-hidden="true" />
-            Linked
+          <span className="gx2-clip__linked" aria-hidden="true">
+            <Check size={11} strokeWidth={2.8} />
           </span>
         </div>
         <div className="gx2-cf">
@@ -232,7 +232,7 @@ export function ClassroomClip() {
             <i />
             <i />
           </span>
-          <span>Expert approved</span>
+          <span>Approved</span>
           <span className="gx2-clip__ok">
             <BadgeCheck size={12} strokeWidth={2} aria-hidden="true" />
             Published
@@ -253,11 +253,12 @@ export function ApiClip() {
     >
       <div className="gx2-clip__bar">
         <span>
-          <b>GWG</b>
-          <i aria-hidden="true" />
+          <i className="gx2-clip__mark" aria-hidden="true" />
           APIs
         </span>
-        <span className="gx2-clip__tag">Two-way</span>
+        <span className="gx2-clip__tag">
+          <ArrowRight size={10} strokeWidth={2.2} aria-hidden="true" />
+        </span>
       </div>
       <div className="gx2-clip__body gx2-clip__body--apis">
         <div className="gx2-conn">
@@ -265,7 +266,7 @@ export function ApiClip() {
             <span className="gx2-api__glyph" aria-hidden="true">
               <Network size={12} strokeWidth={2} />
             </span>
-            <b>Your systems</b>
+            <b>Systems</b>
           </span>
           <svg
             className="gx2-api__swap"
@@ -302,9 +303,9 @@ export function ApiClip() {
               <path d="M19 4H3m0 0 4-3M3 4l4 3" />
             </svg>
           </div>
-          <div className="gx2-api__res">
+          <div className="gx2-api__res" aria-hidden="true">
             <i />
-            <small>Signed</small>
+            <BadgeCheck size={11} strokeWidth={2} />
           </div>
         </div>
         <div className="gx2-clip__status gx2-clip__status--split">
@@ -312,9 +313,8 @@ export function ApiClip() {
             <KeyRound size={11} strokeWidth={2} aria-hidden="true" />
             Single sign-on
           </span>
-          <span>
-            <Globe size={11} strokeWidth={2} aria-hidden="true" />
-            Open standards
+          <span aria-hidden="true">
+            <Globe size={11} strokeWidth={2} />
           </span>
         </div>
       </div>
@@ -332,11 +332,12 @@ export function PersonalizeClip() {
     >
       <div className="gx2-clip__bar">
         <span>
-          <b>GWG</b>
-          <i aria-hidden="true" />
+          <i className="gx2-clip__mark" aria-hidden="true" />
           Your workspace
         </span>
-        <span className="gx2-clip__tag">Illustrative</span>
+        <span className="gx2-clip__tag">
+          <Sparkles size={10} strokeWidth={2} aria-hidden="true" />
+        </span>
       </div>
       <div className="gx2-clip__body gx2-clip__body--personal">
         <div className="gx2-per__layer">
@@ -370,7 +371,7 @@ export function PersonalizeClip() {
           <Layers size={11} strokeWidth={2} />
         </div>
         <div className="gx2-per__base">
-          <b>GWG foundation</b>
+          <b>Foundation</b>
           <span>Two engines</span>
           <span>One record</span>
           <span>Controls</span>
@@ -383,10 +384,44 @@ export function PersonalizeClip() {
 export function BaselineVisual({ compact = false }: { compact?: boolean } = {}) {
   if (compact)
     return (
-      <MiniFlow
-        label="A baseline check leads to a personalized path"
-        items={["Baseline check", "What they know", "How they learn best", "The personalized path"]}
-      />
+      <div
+        className="gx2-lv-base"
+        role="img"
+        aria-label="A baseline check at 42, a fitted path, and a signed record at 96"
+      >
+        <div className="gx2-lv-base__stage">
+          <div className="gx2-lv-base__col">
+            <span className="gx2-lv-base__label">Baseline</span>
+            <div className="gx2-lv-base__ring">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="60" r="48" className="is-track" />
+                <circle cx="60" cy="60" r="48" className="is-value" />
+              </svg>
+              <b>42</b>
+            </div>
+          </div>
+          <div className="gx2-lv-base__path">
+            <svg viewBox="0 0 220 120" preserveAspectRatio="none" aria-hidden="true">
+              <path className="is-dim" d="M0 60 C40 60 50 20 90 20 S150 20 220 20" />
+              <path className="is-dim" d="M0 60 C40 60 50 100 90 100 S150 100 220 100" />
+              <path className="is-live" d="M0 60 C40 60 50 60 90 60 S150 44 220 44" />
+              <circle cx="90" cy="60" r="5" />
+              <circle cx="156" cy="48" r="5" />
+            </svg>
+            <span className="gx2-lv-base__label">Path</span>
+          </div>
+          <div className="gx2-lv-base__col">
+            <span className="gx2-lv-base__label">Proof</span>
+            <div className="gx2-lv-base__record">
+              <BadgeCheck size={18} strokeWidth={1.9} aria-hidden="true" />
+              <b>96</b>
+              <svg className="gx2-lv-base__sig" viewBox="0 0 80 18" aria-hidden="true">
+                <path d="M3 13 C12 3 18 16 26 9 S40 4 46 11 S58 15 66 6 S74 7 77 10" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
     );
   return (
     <div
@@ -554,10 +589,56 @@ export function BaselineVisual({ compact = false }: { compact?: boolean } = {}) 
 export function RecordVisual({ compact = false }: { compact?: boolean } = {}) {
   if (compact)
     return (
-      <MiniFlow
-        label="A signed record of what changed"
-        items={["Accepting a DG consignment", "Signed off", "Verification ID"]}
-      />
+      <div
+        className="gx2-lv-record"
+        role="img"
+        aria-label="A signed record for DG acceptance: baseline 42 to 96, reviewed by M. Okafor, verification ID GWG-7K2M"
+      >
+        <div className="gx2-lv-record__back" aria-hidden="true" />
+        <article className="gx2-lv-record__sheet">
+          <header>
+            <span className="gx2-lv-record__seal">
+              <BadgeCheck size={17} strokeWidth={1.9} aria-hidden="true" />
+            </span>
+            <div>
+              <small>Signed record</small>
+              <b>DG acceptance</b>
+            </div>
+            <span className="gx2-lv-record__id">GWG-7K2M</span>
+          </header>
+          <div className="gx2-lv-record__score">
+            <span>42</span>
+            <ArrowRight size={15} strokeWidth={2} aria-hidden="true" />
+            <b>96</b>
+            <span className="gx2-lv-record__meter" aria-hidden="true">
+              <i />
+            </span>
+          </div>
+          <ul className="gx2-lv-record__checks" aria-hidden="true">
+            {[0, 1, 2, 3, 4].map((row) => (
+              <li key={row}>
+                <Check size={11} strokeWidth={2.6} />
+                <i />
+                <i />
+              </li>
+            ))}
+          </ul>
+          <footer>
+            <div className="gx2-lv-record__sign">
+              <svg viewBox="0 0 120 34" aria-hidden="true">
+                <path d="M4 24 C18 4 26 30 38 16 S58 6 66 20 S84 28 96 10 S110 12 116 18" />
+              </svg>
+              <span>M. Okafor</span>
+              <small>Reviewer</small>
+            </div>
+            <span className="gx2-lv-record__qr" aria-hidden="true">
+              {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((cell) => (
+                <i key={cell} />
+              ))}
+            </span>
+          </footer>
+        </article>
+      </div>
     );
   return (
     <div
@@ -796,11 +877,82 @@ const compareRows = [
 export function CompareVisual({ compact = false }: { compact?: boolean } = {}) {
   if (compact)
     return (
-      <MiniFlow
-        joined
-        label="What you already run compared with the two-engine model"
-        items={["What you already run", "The two-engine model"]}
-      />
+      <div
+        className="gx2-lv-compare"
+        role="img"
+        aria-label="A completion record compared with a signed proof record that rises from 42 to 96"
+      >
+        <article className="gx2-lv-compare__card gx2-lv-compare__card--shown">
+          <header>
+            <span className="gx2-lv-compare__kicker">
+              <CircleDashed size={14} strokeWidth={2} aria-hidden="true" />
+              Shown
+            </span>
+            <span className="gx2-lv-compare__badge">Completion</span>
+          </header>
+          <div className="gx2-lv-compare__sheet" aria-hidden="true">
+            {[0, 1, 2].map((row) => (
+              <div className="gx2-lv-compare__row" key={row}>
+                <span className="gx2-lv-compare__dot" />
+                <span>
+                  <b />
+                  <em />
+                </span>
+                <Check size={12} strokeWidth={2.4} />
+              </div>
+            ))}
+            <div className="gx2-lv-compare__flat">
+              {[0, 1, 2, 3, 4].map((bar) => (
+                <i key={bar} />
+              ))}
+            </div>
+          </div>
+          <footer>
+            <span className="gx2-lv-compare__ghost">?</span>
+            <span className="gx2-lv-compare__bar" aria-hidden="true">
+              <i />
+            </span>
+          </footer>
+        </article>
+        <div className="gx2-lv-compare__bridge" aria-hidden="true">
+          <ArrowRight size={15} strokeWidth={2.2} />
+        </div>
+        <article className="gx2-lv-compare__card gx2-lv-compare__card--proven">
+          <header>
+            <span className="gx2-lv-compare__kicker">
+              <BadgeCheck size={14} strokeWidth={2} aria-hidden="true" />
+              Proven
+            </span>
+            <span className="gx2-lv-compare__badge">Proof</span>
+          </header>
+          <div className="gx2-lv-compare__score">
+            <span>42</span>
+            <ArrowRight size={15} strokeWidth={2} aria-hidden="true" />
+            <b>96</b>
+          </div>
+          <div className="gx2-lv-compare__chart" aria-hidden="true">
+            <svg viewBox="0 0 240 70" preserveAspectRatio="none">
+              <path
+                className="gx2-lv-compare__area"
+                d="M0 62 C30 60 42 52 66 50 S104 44 128 34 S168 30 190 18 S220 10 240 6 L240 70 L0 70 Z"
+              />
+              <path
+                className="gx2-lv-compare__line"
+                d="M0 62 C30 60 42 52 66 50 S104 44 128 34 S168 30 190 18 S220 10 240 6"
+              />
+              <circle cx="240" cy="6" r="4" />
+            </svg>
+          </div>
+          <footer>
+            <svg className="gx2-lv-compare__sig" viewBox="0 0 120 34" aria-hidden="true">
+              <path d="M4 24 C18 4 26 30 38 16 S58 6 66 20 S84 28 96 10 S110 12 116 18" />
+            </svg>
+            <span className="gx2-lv-compare__seal" aria-hidden="true">
+              <BadgeCheck size={15} strokeWidth={1.9} />
+            </span>
+          </footer>
+        </article>
+      </div>
     );
   return (
     <div
@@ -997,8 +1149,58 @@ function LoopMini({ index }: { index: number }) {
 
 /** One standard through four controls, shown as a single evidence rail. */
 export function LoopVisual({ items, compact = false }: { items: LoopItem[]; compact?: boolean }) {
-  if (compact)
-    return <MiniFlow label="One standard, four steps, one signed record" items={items.map((item) => item.title)} />;
+  if (compact) {
+    const icons = [Gauge, Target, Repeat2, BadgeCheck];
+    const labels = ["Baseline", "Practice", "Support", "Proof"];
+    return (
+      <div
+        className="gx2-lv-loop"
+        role="img"
+        aria-label="One standard, four steps, one signed record: baseline, practice, support and proof"
+      >
+        <div className="gx2-lv-loop__head">
+          <span className="gx2-lv-loop__std">
+            <i aria-hidden="true" />
+            One standard
+          </span>
+          <span className="gx2-lv-loop__seal">
+            <BadgeCheck size={13} strokeWidth={2} aria-hidden="true" />
+            Signed record
+          </span>
+        </div>
+        <div className="gx2-lv-loop__track">
+          <svg
+            className="gx2-lv-loop__path"
+            viewBox="0 0 800 150"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path d="M40 58 H760" />
+            <path
+              className="is-return"
+              d="M760 58 C760 124 700 124 640 124 H160 C100 124 40 124 40 58"
+            />
+          </svg>
+          {items.map((item, index) => {
+            const Icon = icons[index] ?? Gauge;
+            return (
+              <div className={`gx2-lv-loop__node is-${item.id}`} key={item.id}>
+                <span className="gx2-lv-loop__orb">
+                  <Icon size={19} strokeWidth={1.9} aria-hidden="true" />
+                </span>
+                <b>{labels[index] ?? item.title}</b>
+              </div>
+            );
+          })}
+        </div>
+        <div className="gx2-lv-loop__foot" aria-hidden="true">
+          {[0, 1, 2, 3, 4].map((tick) => (
+            <i key={tick} />
+          ))}
+        </div>
+      </div>
+    );
+  }
   const icons = [Gauge, Target, Repeat2, BadgeCheck];
   return (
     <div
@@ -1072,13 +1274,37 @@ const sessionItems = [
 
 /** The private studio: a written standard becomes a source-linked path. */
 export function StudioVisual({ compact = false }: { compact?: boolean } = {}) {
-  if (compact)
+  if (compact) {
+    const steps = [
+      { label: "Standard", icon: FileText },
+      { label: "Studio", icon: Clapperboard },
+      { label: "Classroom", icon: GraduationCap },
+    ];
     return (
-      <MiniFlow
-        label="From written standard to practice path to signed proof"
-        items={["Written standard", "Practice path", "Signed proof"]}
-      />
+      <div
+        className="gx2-lv-pipe"
+        role="img"
+        aria-label="From written standard to studio to classroom"
+      >
+        {steps.map(({ label, icon: Icon }, index) => (
+          <div className="gx2-lv-pipe__step" key={label}>
+            <span className="gx2-lv-pipe__orb">
+              <Icon size={15} strokeWidth={1.9} aria-hidden="true" />
+            </span>
+            <b>{label}</b>
+            {index < steps.length - 1 && (
+              <ArrowRight
+                className="gx2-lv-pipe__arrow"
+                size={13}
+                strokeWidth={2}
+                aria-hidden="true"
+              />
+            )}
+          </div>
+        ))}
+      </div>
     );
+  }
   return (
     <div
       className="gx2-viz gx2-forge"
@@ -1276,7 +1502,48 @@ const ledger = [
 /** Trust center: boundaries, role rights, control rules and the activity ledger. */
 export function GovernanceVisual({ items, compact = false }: { items: GovernanceItem[]; compact?: boolean }) {
   if (compact)
-    return <MiniFlow joined label="Governance controls" items={items.slice(0, 3).map((item) => item.title)} />;
+    return (
+      <div
+        className="gx2-lv-gov"
+        role="img"
+        aria-label="Isolated company spaces, role access, draft-only automation and signed records"
+      >
+        <div className="gx2-lv-gov__head">
+          <span className="gx2-lv-gov__chip">
+            <LockKeyhole size={12} strokeWidth={2} aria-hidden="true" />
+            Isolated
+          </span>
+          <span className="gx2-lv-gov__chip">
+            <Users size={12} strokeWidth={2} aria-hidden="true" />
+            Role access
+          </span>
+        </div>
+        <div className="gx2-lv-gov__matrix" aria-hidden="true">
+          {[0, 1, 2, 3].map((row) => (
+            <div className="gx2-lv-gov__row" key={row}>
+              <span className="gx2-lv-gov__avatar">
+                <UserCheck size={11} strokeWidth={2} />
+              </span>
+              <i />
+              <span className="gx2-lv-gov__cell is-on" />
+              <span className="gx2-lv-gov__cell" />
+              <span className="gx2-lv-gov__cell is-on" />
+              <span className="gx2-lv-gov__cell" />
+            </div>
+          ))}
+        </div>
+        <div className="gx2-lv-gov__foot">
+          <span className="gx2-lv-gov__chip">
+            <SlidersHorizontal size={12} strokeWidth={2} aria-hidden="true" />
+            Draft only
+          </span>
+          <span className="gx2-lv-gov__chip is-signed">
+            <BadgeCheck size={12} strokeWidth={2} aria-hidden="true" />
+            Signed
+          </span>
+        </div>
+      </div>
+    );
   return (
     <div
       className="gx2-viz gx2-trust"
@@ -1412,8 +1679,59 @@ export function GovernanceVisual({ items, compact = false }: { items: Governance
 
 /** Company connections map: a hub and a six-card connection list. */
 export function IntegrationsVisual({ items, compact = false }: { items: IntegrationItem[]; compact?: boolean }) {
-  if (compact)
-    return <MiniFlow joined label="Connection examples" items={items.slice(0, 6).map((item) => item.name)} />;
+  if (compact) {
+    const shown = items.slice(0, 6);
+    return (
+      <div
+        className="gx2-lv-hub"
+        role="img"
+        aria-label={`GWG connection examples: ${shown.map((item) => item.name).join(", ")}`}
+      >
+        <svg
+          className="gx2-lv-hub__lines"
+          viewBox="0 0 520 310"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          {shown.map((item, index) => {
+            const angle = (-90 + index * 60) * (Math.PI / 180);
+            const x = 260 + Math.cos(angle) * 196;
+            const y = 155 + Math.sin(angle) * 118;
+            const bend = index % 2 === 0 ? 18 : -18;
+            return (
+              <path
+                key={item.name}
+                d={`M260 155 Q ${(260 + x) / 2 + bend} ${(155 + y) / 2 - 12} ${x} ${y}`}
+              />
+            );
+          })}
+        </svg>
+        <span className="gx2-lv-hub__core">
+          <Layers size={18} strokeWidth={1.9} aria-hidden="true" />
+          <b>GWG</b>
+        </span>
+        {shown.map((item, index) => {
+          const angle = (-90 + index * 60) * (Math.PI / 180);
+          return (
+            <span
+              className="gx2-lv-hub__node"
+              key={item.name}
+              style={
+                {
+                  left: `${50 + Math.cos(angle) * 37.5}%`,
+                  top: `${50 + Math.sin(angle) * 38}%`,
+                  "--tone": item.tone,
+                } as CSSProperties
+              }
+            >
+              <i aria-hidden="true" />
+              <b>{item.name}</b>
+            </span>
+          );
+        })}
+      </div>
+    );
+  }
   const nodes = items.slice(0, 6).map((item, index) => {
     const angle = (-90 + index * 60) * (Math.PI / 180);
     return {
@@ -1727,10 +2045,38 @@ const momentumDays: MomentumDay[] = [
 export function MomentumVisual({ compact = false }: { compact?: boolean } = {}) {
   if (compact)
     return (
-      <MiniFlow
-        label="Learning that stays in use"
-        items={["Dormant system", "In use"]}
-      />
+      <div
+        className="gx2-lv-pulse"
+        role="img"
+        aria-label="Tasks, practice and proof stay in the flow of work"
+      >
+        <svg
+          className="gx2-lv-pulse__line"
+          viewBox="0 0 640 140"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path className="is-base" d="M0 70 H640" />
+          <path
+            className="is-live"
+            d="M0 70 H120 L142 70 L154 44 L168 96 L182 58 L196 70 H300 L322 70 L334 36 L348 102 L362 52 L376 70 H470 L492 70 L504 42 L518 94 L532 60 L546 70 H640"
+          />
+        </svg>
+        <div className="gx2-lv-pulse__nodes">
+          {[
+            { label: "Task", icon: Briefcase },
+            { label: "Practice", icon: Repeat2 },
+            { label: "Proof", icon: BadgeCheck },
+          ].map(({ label, icon: Icon }, index) => (
+            <div className={`gx2-lv-pulse__node is-${index}`} key={label}>
+              <span>
+                <Icon size={18} strokeWidth={1.9} aria-hidden="true" />
+              </span>
+              <b>{label}</b>
+            </div>
+          ))}
+        </div>
+      </div>
     );
   return (
     <div
@@ -2621,10 +2967,34 @@ const complianceRows = [
 export function ComplianceVisual({ pack, compact = false }: { pack: string[]; compact?: boolean }) {
   if (compact)
     return (
-      <MiniFlow
-        label="Compliance evidence you can show"
-        items={["Signed record", "Reviewer signature", "Verification ID"]}
-      />
+      <div
+        className="gx2-lv-pack"
+        role="img"
+        aria-label="An evidence pack with a complete checklist, 14 of 14 controls and a 100 percent seal"
+      >
+        <div className="gx2-lv-pack__doc">
+          <header>
+            <span className="gx2-lv-pack__seal">
+              <ShieldCheck size={17} strokeWidth={1.9} aria-hidden="true" />
+            </span>
+            <b>Evidence pack</b>
+          </header>
+          <ul aria-hidden="true">
+            {[0, 1, 2, 3, 4].map((row) => (
+              <li key={row}>
+                <Check size={11} strokeWidth={2.6} />
+                <i />
+              </li>
+            ))}
+          </ul>
+          <footer>
+            <span className="gx2-lv-pack__score">14/14</span>
+            <span className="gx2-lv-pack__ring" aria-hidden="true">
+              <i>100%</i>
+            </span>
+          </footer>
+        </div>
+      </div>
     );
   return (
     <div
