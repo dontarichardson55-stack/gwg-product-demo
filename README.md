@@ -5,9 +5,9 @@ work into proof of what people can do.
 
 **Live demo:** <https://site-8e6560c9dfa4461580555dfe3175d3d0.freebuff.page/>
 
-The demo shows the GWG product model. It is not connected to a live system. It
-has no accounts and no customer data. Every learner, score, date and record is
-illustrative.
+The demo shows the GWG product model. It is not connected to a customer system.
+It has no accounts and no customer data. Every learner, score, date and record
+is illustrative.
 
 ## What it shows
 
@@ -49,7 +49,3 @@ npm run build
 This is an evaluation demo, not a production workspace. Do not add customer
 data, credentials, private platform source or invented proof to this
 repository.
-
-## License
-
-See [LICENSE](LICENSE).
