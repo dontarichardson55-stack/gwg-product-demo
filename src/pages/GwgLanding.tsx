@@ -580,9 +580,11 @@ export default function Landing() {
               </h1>
               <p className="gx2-hero__lead">
                 A comprehensive suite for workforce performance — and a foundation your company can
-                build on. Two connected engines turn your standards into practice and signed records.
+                build on. Two connected engines turn your written standards into practice and signed
+                records.
               </p>
               <p className="gx2-hero__lead gx2-hero__lead--sub">
+                Use the suite today. Build your own AI agents and tools on the same proof rules.
                 GWG is workforce development infrastructure, not a course catalog and not a
                 replacement for the system you already run.
               </p>
@@ -671,8 +673,8 @@ export default function Landing() {
                 <span>Proof out.</span>
               </h2>
               <p>
-                A learning platform records what people were shown. It does not tell you who
-                understood the work — or who can do the work.
+                A completion record shows what someone was shown. A signed GWG record shows what
+                they can do — and no agent can change it.
               </p>
             </div>
             <CompareVisual compact />
@@ -718,7 +720,7 @@ export default function Landing() {
               </h2>
               <p>
                 Bring your procedure. GWG drafts video, audio, text and visual lessons.
-                Your experts approve and publish.
+                Your named experts review, approve and sign off.
               </p>
               <StudioVisual compact />
             </div>
@@ -737,7 +739,7 @@ export default function Landing() {
               <p>
                 Documented APIs and open standards carry approved tasks in and signed records out.
               </p>
-              <p className="gx2-lean__note">Example connections, planned with your team.</p>
+              <p className="gx2-lean__note">Example connections.</p>
             </div>
             <div className="gx2-lean__visualstack">
               <IntegrationsVisual items={integrations} compact />
@@ -773,6 +775,7 @@ export default function Landing() {
                       <Icon size={18} strokeWidth={1.8} aria-hidden="true" />
                     </span>
                     <b>{door.title}</b>
+                    <small>{door.body}</small>
                   </li>
                 );
               })}
@@ -794,7 +797,7 @@ export default function Landing() {
               </h2>
               <p>
                 A baseline check establishes what someone knows and how they learn best. Next tasks
-                adapt to the person; one signed record tracks progress.
+                adapt; one signed record tracks progress.
               </p>
             </div>
             <BaselineVisual compact />
@@ -810,7 +813,7 @@ export default function Landing() {
                 <span>stays in use.</span>
               </h2>
               <p>
-                Practice arrives inside your team's tools. GWG becomes part of the workday — not a
+                Practice arrives in your team's tools. GWG becomes part of the workday — not a
                 platform left idle.
               </p>
             </div>

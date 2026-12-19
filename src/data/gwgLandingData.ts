@@ -869,41 +869,41 @@ export const buildOnGwg: {
   title: "A comprehensive suite.",
   titleAccent: "A foundation to build on.",
   lead:
-    "GWG exists to turn real work into proof of what people can do. Build your own AI agents on approved tools, human approval and a dated record. Skip the cost of building the base yourself.",
+    "GWG exists to turn real work into proof of what people can do. Build your own AI agents on approved tools, human approval and a dated record.",
   doors: [
     {
       n: "01",
       title: "Build your own AI agents",
-      body: "Give builders approved tools, versioned releases, human approval and a dated record.",
+      body: "Approved tools. Versioned releases.",
       tag: "Create",
     },
     {
       n: "02",
       title: "Use GWG records in your systems",
-      body: "Bring approved records into your own tools.",
+      body: "Signed records in your tools.",
       tag: "Use",
     },
     {
       n: "03",
       title: "Build with approved blocks",
-      body: "Build from approved blocks; proof needs a named reviewer.",
+      body: "Reuse approved blocks across teams.",
       tag: "Build",
     },
     {
       n: "04",
       title: "Share in a reviewed directory",
-      body: "Share templates, paths and helpers in a reviewed directory.",
+      body: "Share paths and helpers.",
       tag: "Share",
     },
     {
       n: "05",
       title: "Run GWG in your own environment",
-      body: "Run GWG in your own network under the same rules.",
+      body: "Your own network, same rules.",
       tag: "Own",
     },
   ],
   boundary:
-    "Automation may draft; people approve and a named reviewer signs. The fixed start and the portable record remain intact.",
+    "Automation may draft; people approve and a named reviewer signs. The fixed start and record stay intact.",
 };
 
 export type BuildStack = {
@@ -1092,5 +1092,5 @@ export const suiteUpgrades: SuiteUpgrade[] = [
 export const starterFoundation = {
   title: "Five agents.",
   titleAccent: "Ready on day one.",
-  lead: "Your experts approve every draft.",
+  lead: "Your named experts approve every draft.",
 };
