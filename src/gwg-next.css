@@ -12718,7 +12718,7 @@
   color: #167a5b;
   background: #f1faf6;
   font-family: var(--gx2-mono);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.04em;
 }
@@ -12736,7 +12736,7 @@
 .gx2-lite .gx2-starter__suitelabel {
   color: #52667d;
   font-family: var(--gx2-mono);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.09em;
   text-transform: uppercase;
 }
@@ -12778,7 +12778,7 @@
   border-top: 1px solid #dce7f1;
   color: #33445c;
   font-family: var(--gx2-mono);
-  font-size: 9.5px;
+  font-size: 10.5px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }

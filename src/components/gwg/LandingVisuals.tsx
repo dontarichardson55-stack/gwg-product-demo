@@ -2960,7 +2960,7 @@ export function StarterSuiteVisual({
     <div
       className="gx2-viz gx2-starter"
       role="group"
-      aria-label="Five GWG starter agents and five suite upgrades"
+      aria-label="Five GWG starter agents with estimated rebuild costs and five suite upgrades"
     >
       <div className="gx2-starter__grid">
         {agents.map((agent, index) => {
@@ -2972,7 +2972,12 @@ export function StarterSuiteVisual({
               </span>
               <b>{agent.name}</b>
               <small>{agent.tagline}</small>
-              <span className="gx2-starter__value">{agent.buildValue}</span>
+              <span
+                className="gx2-starter__value"
+                title={`Estimated rebuild cost ${agent.buildValue}`}
+              >
+                {agent.buildValue}
+              </span>
             </article>
           );
         })}

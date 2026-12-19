@@ -1099,5 +1099,5 @@ export const starterFoundation = {
   title: "Five agents.",
   titleAccent: "Ready on day one.",
   lead: "Start with five named assistants. Your experts approve every draft.",
-  rebuildNote: "Est. rebuild cost: $1.5M+.",
+  rebuildNote: "Est. rebuild cost per agent. Total: $1.35M+.",
 };
