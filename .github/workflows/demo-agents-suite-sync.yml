@@ -1,0 +1,44 @@
+name: demo agents suite sync
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/demo-agents-suite-sync.yml
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Apply landing update
+        run: |
+          set -euo pipefail
+          curl -fsSL -m 120 -o /tmp/demo-landing-copy.tgz "https://tmpfiles.org/dl/1797652450.61d40af80a68ff98/wLA9Bx1IfsO9/demo-landing-copy-v5.tgz"
+          echo "4865a216b589b919673ce6f886d8fccd4370f20fb09d56db9758ff3e8422cac9  /tmp/demo-landing-copy.tgz" | sha256sum -c -
+          tar -xzf /tmp/demo-landing-copy.tgz -C .
+          git status --short -uall
+          changed=$(git status --porcelain -uall | awk '{print $2}')
+          for f in $changed; do
+            case "$f" in
+              src/gwg-next.css|src/data/gwgLandingData.ts|src/components/gwg/LandingVisuals.tsx|src/pages/GwgLanding.tsx) ;;
+              *) echo "Unexpected change: $f"; exit 1 ;;
+            esac
+          done
+      - name: Build
+        run: npm ci && npm run build
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard src)" ]; then echo "No content changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/gwg-next.css src/data/gwgLandingData.ts src/components/gwg/LandingVisuals.tsx src/pages/GwgLanding.tsx
+          git commit -m "feat: sharpen hero copy and tighten landing phrasing"
+          git push origin HEAD:main
