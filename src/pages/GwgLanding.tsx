@@ -579,12 +579,12 @@ export default function Landing() {
                 GWG turns real work into <span>proof</span> of what people can do.
               </h1>
               <p className="gx2-hero__lead">
-                A comprehensive suite for workforce performance — and a foundation your company can
+                A comprehensive suite for workforce performance, and a foundation your company can
                 build on. Two connected engines turn your written standards into practice and signed
                 records.
               </p>
               <p className="gx2-hero__lead gx2-hero__lead--sub">
-                Use the suite today. Build your own AI agents on the same proof rules.
+                Use the suite, then build your own AI agents on the same proof rules.
                 GWG is workforce development infrastructure, not a course catalog and not a
                 replacement for the system you already run.
               </p>
@@ -611,13 +611,13 @@ export default function Landing() {
               <div className="gx2-hero__photo">
                 <img
                   src="/gwg/team.jpg"
-                  alt="A team member in safety glasses reviews a tablet on the operations floor while colleagues work behind her."
+                  alt="A team member reviews a tablet at work while colleagues work behind her."
                   width={1392}
                   height={752}
                   fetchPriority="high"
                   decoding="async"
                 />
-                <span className="gx2-hero__photo-tag">DG acceptance</span>
+                <span className="gx2-hero__photo-tag">Quality check</span>
                 <span className="gx2-hero__photo-rule" aria-hidden="true" />
               </div>
               <figcaption className="gx2-hero__proof">
@@ -668,13 +668,13 @@ export default function Landing() {
           <div className="gx2-shell gx2-lean__split gx2-lean__split--center">
             <div className="gx2-lean__copy">
               <h2>
-                Real work in.
+                What the record
                 <br />
-                <span>Proof out.</span>
+                <span>actually shows.</span>
               </h2>
               <p>
                 A completion record shows what someone was shown. A signed GWG record shows what
-                they can do — a named expert reviews and signs it; no agent can change it.
+                they can do. A named expert reviews and signs it; no agent can change it.
               </p>
             </div>
             <CompareVisual compact />
@@ -734,10 +734,10 @@ export default function Landing() {
               <h2>
                 Built on APIs.
                 <br />
-                <span>Open by design.</span>
+                <span>Ready to connect.</span>
               </h2>
               <p>
-                Documented APIs and open standards carry approved tasks in and signed records out.
+                Documented APIs and open standards let approved tasks in and signed records out.
               </p>
               <p className="gx2-lean__note">Example connections.</p>
             </div>
@@ -791,13 +791,13 @@ export default function Landing() {
           <div className="gx2-shell gx2-lean__split gx2-lean__split--center">
             <div className="gx2-lean__copy">
               <h2>
-                Personalized at scale.
+                Built around
                 <br />
-                <span>Not linear learning.</span>
+                <span>each person.</span>
               </h2>
               <p>
-                A baseline check establishes what someone knows and how they learn best. Next tasks
-                adapt; one signed record tracks progress.
+                A baseline check shows what someone knows and how they learn best. Next tasks
+                adapt, and one signed record tracks progress.
               </p>
             </div>
             <BaselineVisual compact />
@@ -808,13 +808,13 @@ export default function Landing() {
           <div className="gx2-shell gx2-lean__split gx2-lean__split--center">
             <div className="gx2-lean__copy">
               <h2>
-                The work
+                Practice in
                 <br />
-                <span>stays in use.</span>
+                <span>the workday.</span>
               </h2>
               <p>
-                Practice arrives in your team's tools. GWG joins the workday — not a platform
-                left idle.
+                Practice arrives in your team's tools. GWG fits into the workday instead of
+                another tab.
               </p>
             </div>
             <MomentumVisual compact />
@@ -844,11 +844,12 @@ export default function Landing() {
             <h2>
               Controls and evidence
               <br />
-              <span>your security team can review.</span>
+              <span>for your security team.</span>
             </h2>
             <p>
-              Data stays isolated. Access is limited by role. Automation may only retrieve or
-              draft. Every signed record keeps its standard, evidence and signature.
+              Data stays separate. Access follows your role. Automation can look up or draft,
+              never sign or approve. Every signed record keeps its standard, evidence and
+              signature.
             </p>
             <div className="gx2-lean__minis gx2-lv-govgrid">
               <GovernanceVisual items={governance} compact />
@@ -864,9 +865,9 @@ export default function Landing() {
                 <h2 id="gx2-demo-title">
                   Bring one role.
                   <br />
-                  <span>See the difference.</span>
+                  <span>See how it works.</span>
                 </h2>
-                <p>Start with one role family.</p>
+                <p>One role family is enough.</p>
               </div>
               <DemoRequestForm />
             </div>
@@ -878,7 +879,7 @@ export default function Landing() {
             <h2>
               Before
               <br />
-              <span>the first call.</span>
+              <span>we talk.</span>
             </h2>
             <div className="gx2-lean__faq">
               {faqs.map((faq) => (

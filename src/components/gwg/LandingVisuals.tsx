@@ -89,15 +89,15 @@ function VizFoot({ children }: { children: ReactNode }) {
 }
 
 const recordCriteria = [
-  "Declaration complete",
-  "UN number matched",
-  "Packing list matched",
-  "Quantity reconciled",
-  "Segregation checked",
-  "Hazard labels present",
-  "Handling codes applied",
-  "Pilot notice filed",
-  "Loading position set",
+  "Checklist complete",
+  "Request details matched",
+  "Supporting notes linked",
+  "Quantities reconciled",
+  "Required steps checked",
+  "Labels and dates present",
+  "Handling notes applied",
+  "Review notice filed",
+  "Priority position set",
   "Signature block ready",
   "Linked to source",
   "Reviewer sign-off",
@@ -106,19 +106,19 @@ const recordCriteria = [
 const evidence = [
   {
     icon: FileText,
-    title: "DG declaration",
+    title: "Quality check record",
     note: "2 pages · linked to source",
     state: "Matched",
   },
   {
     icon: FileCheck2,
-    title: "Packing list",
+    title: "Supporting notes",
     note: "1 page · linked to source",
     state: "Matched",
   },
   {
     icon: Layers,
-    title: "Shipment plan",
+    title: "Work plan",
     note: "3 pages · reviewed",
     state: "Reviewed",
   },
@@ -178,7 +178,7 @@ export function ClassroomClip() {
             <FileText size={14} strokeWidth={1.9} />
           </span>
           <div>
-            <b>DG acceptance standard</b>
+            <b>Quality check standard</b>
             <small>v4.2</small>
           </div>
           <span className="gx2-clip__linked" aria-hidden="true">
@@ -347,7 +347,7 @@ export function PersonalizeClip() {
             <span className="gx2-per__mark" aria-hidden="true">
               <Building2 size={13} strokeWidth={2} />
             </span>
-            <b>Meridian Freight</b>
+            <b>Your company</b>
             <span className="gx2-per__swatch" aria-hidden="true">
               <i />
               <i />
@@ -431,7 +431,7 @@ export function BaselineVisual({ compact = false }: { compact?: boolean } = {}) 
       role="group"
       aria-label="Baseline check and personalized learning path example"
     >
-      <VizChrome label="Baseline check / Air export · DG acceptance" />
+      <VizChrome label="Baseline check / Quality check · Work sample" />
       <div className="gx2-base__flow">
         <section className="gx2-base__col">
           <header>
@@ -455,21 +455,21 @@ export function BaselineVisual({ compact = false }: { compact?: boolean } = {}) 
             <li>
               <Check size={12} strokeWidth={2.6} aria-hidden="true" />
               <span>
-                Declaration and UN number
+                Checklist and dates
                 <small>Secure</small>
               </span>
             </li>
             <li className="is-gap">
               <Target size={12} strokeWidth={2} aria-hidden="true" />
               <span>
-                Segregation rules
+                Approval steps
                 <small>Needs practice</small>
               </span>
             </li>
             <li>
               <Check size={12} strokeWidth={2.6} aria-hidden="true" />
               <span>
-                Packing group check
+                Sign-off requirements
                 <small>Secure</small>
               </span>
             </li>
@@ -531,7 +531,7 @@ export function BaselineVisual({ compact = false }: { compact?: boolean } = {}) 
             <li>
               <i>1</i>
               <div>
-                <b>Segregation drill</b>
+                <b>Approval drill</b>
                 <small>6 min · applied decision</small>
               </div>
               <em>Next</em>
@@ -594,7 +594,7 @@ export function RecordVisual({ compact = false }: { compact?: boolean } = {}) {
       <div
         className="gx2-lv-record"
         role="img"
-        aria-label="A signed record for DG acceptance: baseline 42 to 96, reviewed by M. Okafor, verification ID GWG-7K2M"
+        aria-label="A signed record for a quality check: baseline 42 to 96, reviewed by M. Okafor, verification ID GWG-7K2M"
       >
         <div className="gx2-lv-record__back" aria-hidden="true" />
         <article className="gx2-lv-record__sheet">
@@ -604,7 +604,7 @@ export function RecordVisual({ compact = false }: { compact?: boolean } = {}) {
             </span>
             <div>
               <small>Signed record</small>
-              <b>DG acceptance</b>
+              <b>Quality check</b>
             </div>
             <span className="gx2-lv-record__id">GWG-7K2M</span>
           </header>
@@ -648,13 +648,13 @@ export function RecordVisual({ compact = false }: { compact?: boolean } = {}) {
       role="group"
       aria-label="Signed proof record example"
     >
-      <VizChrome label="Proof record / Air export" />
+      <VizChrome label="Proof record / Quality check" />
       <div className="gx2-proof__head">
         <div>
           <p className="gx2-proof__eyebrow">
-            Signed record · Operations · Basel
+            Signed record · Quality check · Team example
           </p>
-          <h3>Accepting a DG consignment</h3>
+          <h3>Completing a quality check</h3>
           <p className="gx2-proof__sub">
             Written standard v4.2 · company-owned
           </p>
@@ -793,7 +793,7 @@ export function RecordVisual({ compact = false }: { compact?: boolean } = {}) {
           <section className="gx2-proof__panel gx2-proof__panel--sign">
             <p className="gx2-viz__k">Reviewer signature</p>
             <blockquote>
-              “The declaration, UN number and segregation match the standard.”
+              “The checklist, request details and approval steps match the standard.”
             </blockquote>
             <div className="gx2-proof__signer">
               <span className="gx2-proof__avatar">OM</span>
@@ -1104,7 +1104,7 @@ function LoopMini({ index }: { index: number }) {
           <Sparkles size={13} strokeWidth={1.9} aria-hidden="true" />
           <span>
             Next task
-            <small>Verify the declaration</small>
+            <small>Verify the request details</small>
           </span>
           <b>12m</b>
         </div>
@@ -1317,7 +1317,7 @@ export function StudioVisual({ compact = false }: { compact?: boolean } = {}) {
       <div className="gx2-forge__head">
         <div>
           <p className="gx2-viz__k">Your written standard</p>
-          <h3>DG acceptance standard.pdf</h3>
+          <h3>Quality check standard.pdf</h3>
         </div>
         <span className="gx2-forge__chip">
           <Check size={11} strokeWidth={2.6} aria-hidden="true" />
@@ -1337,7 +1337,7 @@ export function StudioVisual({ compact = false }: { compact?: boolean } = {}) {
               <FileText size={17} strokeWidth={1.8} aria-hidden="true" />
             </span>
             <div>
-              <b>DG acceptance standard.pdf</b>
+              <b>Quality check standard.pdf</b>
               <small>42 pages · attached</small>
             </div>
             <span className="gx2-forge__filetag">PDF</span>
@@ -1345,7 +1345,7 @@ export function StudioVisual({ compact = false }: { compact?: boolean } = {}) {
           <div className="gx2-forge__excerpt">
             <span>Page 12 · from your standard</span>
             <p>
-              “The acceptor checks the declaration, UN number and segregation
+              “The reviewer checks the request details, approval steps and sign-off
               before release.”
             </p>
           </div>
@@ -1356,7 +1356,7 @@ export function StudioVisual({ compact = false }: { compact?: boolean } = {}) {
             </div>
             <div>
               <dt>Unit</dt>
-              <dd>Air export · Basel</dd>
+              <dd>Quality team · Site A</dd>
             </div>
             <div>
               <dt>Version</dt>
@@ -1377,7 +1377,7 @@ export function StudioVisual({ compact = false }: { compact?: boolean } = {}) {
           </header>
           <div className="gx2-forge__path">
             <span>Fixed start to signed proof</span>
-            <b>DG acceptance · Air export</b>
+            <b>Quality check · Sample team</b>
           </div>
           <div className="gx2-forge__list">
             {sessionItems.map((item) => {
@@ -1446,7 +1446,7 @@ export function StudioVisual({ compact = false }: { compact?: boolean } = {}) {
               <span>LS</span>
             </div>
             <div>
-              <b>Air export · Basel</b>
+              <b>Sample team · Site A</b>
               <small>28 learners · one cohort</small>
             </div>
           </div>
@@ -2004,7 +2004,7 @@ const momentumDays: MomentumDay[] = [
   {
     day: "Mon",
     kind: "Task",
-    title: "Check the declaration",
+    title: "Check the request details",
     note: "14 min · written standard",
     state: "Done",
     tone: "task",
@@ -2012,7 +2012,7 @@ const momentumDays: MomentumDay[] = [
   {
     day: "Tue",
     kind: "Help",
-    title: "Segregation step",
+    title: "Approval step",
     note: "The coach gives more help",
     state: "Guided",
     tone: "help",
@@ -2020,7 +2020,7 @@ const momentumDays: MomentumDay[] = [
   {
     day: "Wed",
     kind: "Practice",
-    title: "Segregation check",
+    title: "Approval check",
     note: "Drafts the next practice · source attached",
     state: "Draft",
     tone: "practice",
@@ -2213,17 +2213,17 @@ function FormatPreview({ id }: { id: CurriculumFormat["id"] }) {
         <div className="gx2-cur__screen">
           <span className="gx2-cur__scene-tag">Scene 01 · Briefing</span>
           <div className="gx2-cur__screenboard">
-            <b>Acceptance stops when a check fails.</b>
-            <span className="is-stop">STOP · UN number missing</span>
-            <span className="is-stop">STOP · Packing group mismatch</span>
+            <b>A quality check stops when a required check fails.</b>
+            <span className="is-stop">STOP · Request detail missing</span>
+            <span className="is-stop">STOP · Approval step mismatch</span>
             <span className="is-ok">Correction · record and continue</span>
           </div>
           <span className="gx2-cur__play">
             <Play size={18} fill="currentColor" strokeWidth={0} aria-hidden="true" />
           </span>
           <div className="gx2-cur__captions">
-            “Two conditions stop an acceptance: a missing UN number or a
-            packing-group mismatch.”
+            “Two conditions stop a quality check: a missing request detail or a
+            mismatched approval step.”
           </div>
           <div className="gx2-cur__timeline" aria-hidden="true">
             <i style={{ width: "36%" }} />
@@ -2246,19 +2246,19 @@ function FormatPreview({ id }: { id: CurriculumFormat["id"] }) {
     return (
       <div className="gx2-cur__paper">
         <span className="gx2-cur__paperk">Text lesson · 4 min</span>
-        <h4>When a consignment stops</h4>
+        <h4>When a quality check stops</h4>
         <p>
-          Acceptance stops only when the declaration or the package fails a
-          required check. Everything else is a correction.
+          A quality check stops only when the request or the supporting records
+          fail a required check. Everything else is a correction.
         </p>
         <div className="gx2-cur__points">
-          <span><b>01</b> UN number present and matched</span>
-          <span><b>02</b> Packing group matches the package</span>
-          <span><b>03</b> Net quantity inside the limit</span>
+          <span><b>01</b> Request details present and matched</span>
+          <span><b>02</b> Approval step matches the request</span>
+          <span><b>03</b> Quantities inside the limit</span>
         </div>
         <blockquote>
-          “The acceptor checks the declaration, UN number and segregation before
-          release.” <em>§4.2</em>
+          “The reviewer checks the request details, approval steps and sign-off
+          before release.” <em>§4.2</em>
         </blockquote>
       </div>
     );
@@ -2281,9 +2281,9 @@ function FormatPreview({ id }: { id: CurriculumFormat["id"] }) {
           <span className="gx2-cur__paperk">Transcript · linked to source</span>
           <p>
             “Recurrent training is due within 24 months. Records are kept for 36
-            months. Two conditions stop an acceptance...”
+            months. Two conditions stop a quality check...”
           </p>
-          <small>Narrated from DG acceptance standard · §4.2</small>
+          <small>Narrated from Quality check standard · §4.2</small>
         </div>
       </div>
     );
@@ -2292,22 +2292,22 @@ function FormatPreview({ id }: { id: CurriculumFormat["id"] }) {
     return (
       <div className="gx2-cur__drill">
         <span className="gx2-cur__paperk">Practice · GO / STOP · 2 decisions</span>
-        <h4>Accept or stop the consignment</h4>
-        <p>No UN number and a packing-group mismatch are present in the pack.</p>
+        <h4>Approve or stop the quality check</h4>
+        <p>A missing request detail and a mismatched approval step are present in the pack.</p>
         <div className="gx2-cur__options">
           <span className="is-correct">
             <CheckCircle2 size={14} strokeWidth={1.9} aria-hidden="true" />
-            Stop acceptance and hold the consignment
+            Stop the check and hold the request
           </span>
           <span>
             <ArrowRight size={14} strokeWidth={1.9} aria-hidden="true" />
-            Accept and note the discrepancy
+            Approve and note the discrepancy
           </span>
         </div>
         <div className="gx2-cur__feedback">
-          <b>Correct.</b> A missing UN number is a stop condition. The hold stays
-          until the shipper corrects the declaration.
-          <em>Source · IATA 1.5</em>
+          <b>Correct.</b> A missing request detail is a stop condition. The hold stays
+          until the owner corrects the request.
+          <em>Source · Quality standard 1.5</em>
         </div>
       </div>
     );
@@ -2315,7 +2315,7 @@ function FormatPreview({ id }: { id: CurriculumFormat["id"] }) {
   return (
     <div className="gx2-cur__project">
       <span className="gx2-cur__paperk">Create · Team project · 10 min</span>
-      <h4>Handoff to the DG desk</h4>
+      <h4>Handoff to the review team</h4>
       <div className="gx2-cur__milestones">
         {["Map the handoff", "Define the stop conditions", "Rehearse the handoff"].map(
           (item, index) => (
@@ -2329,7 +2329,7 @@ function FormatPreview({ id }: { id: CurriculumFormat["id"] }) {
       </div>
       <div className="gx2-cur__deliverable">
         <Target size={13} strokeWidth={1.9} aria-hidden="true" />
-        Deliverable · a five-minute handoff a shift lead can review
+        Deliverable · a five-minute handoff a team lead can review
       </div>
     </div>
   );
@@ -2393,8 +2393,8 @@ export function CurriculumVisual({ formats, compact = false }: { formats: Curric
               <FileText size={16} strokeWidth={1.8} aria-hidden="true" />
             </span>
             <div>
-              <b>DG acceptance standard.pdf</b>
-              <small>42 pages · v4.2 · Operations</small>
+              <b>Quality check standard.pdf</b>
+              <small>42 pages · v4.2 · Quality team</small>
             </div>
             <span className="gx2-cur__chip">
               <Check size={10} strokeWidth={2.8} aria-hidden="true" /> Linked
@@ -2494,12 +2494,12 @@ function ExampleMock({ item }: { item: SolutionExample }) {
             <span className="gx2-ex__mockplay">
               <Play size={14} fill="currentColor" strokeWidth={0} aria-hidden="true" />
             </span>
-            <b>Accept or stop the consignment</b>
+            <b>Approve or stop the quality check</b>
             <small>Scene 02 · captions on</small>
           </div>
           <div className="gx2-ex__mockrow">
             <FileText size={12} strokeWidth={1.9} aria-hidden="true" />
-            <span>Source · DG acceptance standard §4.2</span>
+            <span>Source · Quality check standard §4.2</span>
             <Check size={11} strokeWidth={2.8} aria-hidden="true" />
           </div>
           <div className="gx2-ex__mockrow">
@@ -2520,20 +2520,20 @@ function ExampleMock({ item }: { item: SolutionExample }) {
     return (
       <div className="gx2-ex__mock gx2-ex__mock--paths">
         <div className="gx2-ex__plants">
-          {["Plant A", "Plant B", "Plant C", "Plant D"].map((plant) => (
-            <span key={plant}>
+          {["Site A", "Site B", "Site C", "Site D"].map((site) => (
+            <span key={site}>
               <Check size={10} strokeWidth={2.8} aria-hidden="true" />
-              {plant}
+              {site}
             </span>
           ))}
         </div>
         <div className="gx2-ex__pathcards">
           <div>
             <span>Shared path</span>
-            <b>Line leader onboarding</b>
+            <b>Team lead onboarding</b>
             <small>Fixed start → practice → manager review</small>
             <em className="is-ok">
-              <BadgeCheck size={11} strokeWidth={1.9} aria-hidden="true" /> Approved · reused by 4 plants
+              <BadgeCheck size={11} strokeWidth={1.9} aria-hidden="true" /> Approved · reused by 4 sites
             </em>
           </div>
           <div>
@@ -2568,7 +2568,7 @@ function ExampleMock({ item }: { item: SolutionExample }) {
 
 const exampleShotLabels: Record<SolutionExample["visual"], string> = {
   classroom: "Classroom Studio / Built in-house",
-  paths: "Shared library / Four plants",
+  paths: "Shared library / Four sites",
   stack: "Build on GWG / Platform layers",
 };
 
@@ -2995,7 +2995,7 @@ export function StarterSuiteVisual({
 
 const complianceRows = [
   {
-    name: "DG acceptance · Air export",
+    name: "Quality check · Sample team",
     standard: "Written standard v4.2 · 12 of 12 criteria",
     state: "Signed",
     tone: "ok",
@@ -3007,7 +3007,7 @@ const complianceRows = [
     tone: "ok",
   },
   {
-    name: "High-risk control · segregation",
+    name: "High-risk control · approval step",
     standard: "Practice open · review booked",
     state: "In review",
     tone: "wait",

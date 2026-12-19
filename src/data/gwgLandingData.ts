@@ -238,24 +238,24 @@ export type SolutionExample = {
  */
 export const solutions: SolutionExample[] = [
   {
-    id: "logistics",
+    id: "classroom",
     n: "01",
-    company: "Global freight forwarder",
-    sector: "Logistics",
+    company: "Multi-site company",
+    sector: "Company-wide learning",
     size: "1,200 people · 6 sites",
     title: "From a 42-page standard to a working classroom.",
     problem:
-      "Dangerous goods acceptance lived in a long written standard on a 24-month recertification cycle. Every site taught it differently, and no manager could show who was ready to accept a consignment.",
+      "A quality standard lived in a long written document on a 24-month recertification cycle. Every site taught it differently, and no manager could show who was ready to sign off a quality check.",
     built: [
       {
         n: "01",
         title: "Own the curriculum",
-        body: "The dangerous goods team loaded its own written standard and approved decisions into Classroom Studio. From those sources, the team built a briefing video, a short text lesson, a narrated audio rule and an applied drill.",
+        body: "The quality team loaded its own written standard and approved decisions into Classroom Studio. From those sources, the team built a briefing video, a short text lesson, a narrated audio rule and an applied drill.",
       },
       {
         n: "02",
         title: "Practice the decision",
-        body: "Learners work with the same consignment pack they see at the desk. The session moves from briefing to drill to review, and the source stays attached to every line.",
+        body: "Learners work with the same request pack they see during a quality check. The session moves from briefing to drill to review, and the source stays attached to every line.",
       },
       {
         n: "03",
@@ -274,24 +274,24 @@ export const solutions: SolutionExample[] = [
     visual: "classroom",
   },
   {
-    id: "manufacturing",
+    id: "sites",
     n: "02",
-    company: "Regional manufacturer",
-    sector: "Manufacturing",
-    size: "800 people · 4 plants",
-    title: "One standard, four plants, every shift.",
+    company: "Regional company",
+    sector: "Multi-site teams",
+    size: "800 people · 4 sites",
+    title: "One standard, four sites, every shift.",
     problem:
-      "Each plant wrote its own onboarding for line leaders. Good practice never crossed a site boundary, readiness sat in local spreadsheets, and a shift change could reset the standard.",
+      "Each site wrote its own onboarding for team leads. Good practice never crossed a site boundary, readiness sat in local spreadsheets, and a shift change could reset the standard.",
     built: [
       {
         n: "01",
         title: "One shared library",
-        body: "The operations team built a small set of role paths from the written standard and approved building blocks, then shared them with all four plants.",
+        body: "The operations team built a small set of role paths from the written standard and approved building blocks, then shared them with all four sites.",
       },
       {
         n: "02",
         title: "Practice fitted to each person",
-        body: "Every line leader starts from a documented baseline. The next task depends on the role, the standard and the evidence that person has produced, not on a fixed module order.",
+        body: "Every team lead starts from a documented baseline. The next task depends on the role, the standard and the evidence that person has produced, not on a fixed module order.",
       },
       {
         n: "03",
@@ -300,12 +300,12 @@ export const solutions: SolutionExample[] = [
       },
     ],
     stats: [
-      { label: "Plants on one standard", value: "4", note: "one shared library" },
+      { label: "Sites on one standard", value: "4", note: "one shared library" },
       { label: "Shared paths", value: "01", note: "reused across sites" },
       { label: "Approved by a person", value: "100%", note: "no automatic publish" },
     ],
     outcome:
-      "A line leader in any plant gets the same standard, a path that fits the person and a manager review that takes minutes instead of a spreadsheet hunt.",
+      "A team lead at any site gets the same standard, a path that fits the person and a manager review that takes minutes instead of a spreadsheet hunt.",
     tags: ["Shared practice library", "Role paths", "Manager review"],
     visual: "paths",
   },
@@ -313,11 +313,11 @@ export const solutions: SolutionExample[] = [
     id: "services",
     n: "03",
     company: "Shared-services operations group",
-    sector: "Financial services",
+    sector: "Shared services",
     size: "2,400 people · 3 regions",
     title: "A proof layer on top of the systems they already run.",
     problem:
-      "The learning platform tracked assignments and completion. HR held the roles. The work itself ran in service tools. None of them produced a signed record of who could perform a high-risk control, and no one wanted another system to replace them.",
+      "The learning platform tracked assignments and completion. HR held the roles. The work itself ran in service tools. None of them produced a signed record of who could perform a critical task, and no one wanted another system to replace them.",
     built: [
       {
         n: "01",
@@ -411,7 +411,7 @@ export const curriculumFormats: CurriculumFormat[] = [
     kicker: "Scene 01 · Briefing video",
     title: "What this session covers",
     body: "A three-scene storyboard with captions and narration, drafted from your own written standard. Your team checks the script and publishes it to the cohort.",
-    source: "DG acceptance standard · §4.2",
+    source: "Quality check standard · §4.2",
     details: ["Storyboard · 3 scenes", "Captions and narration", "Source attached to every scene"],
   },
   {
@@ -419,9 +419,9 @@ export const curriculumFormats: CurriculumFormat[] = [
     label: "Text lesson",
     minutes: "4 min",
     kicker: "Reading · Applied summary",
-    title: "When a consignment stops",
+    title: "When a quality check stops",
     body: "A short lesson with the key points, exact excerpts and a source link for every claim. Learners can read it on any device and open the full standard beside it.",
-    source: "DG acceptance standard · §4.2",
+    source: "Quality check standard · §4.2",
     details: ["Key points and excerpts", "Linked source for every claim", "Readable on any device"],
   },
   {
@@ -431,7 +431,7 @@ export const curriculumFormats: CurriculumFormat[] = [
     kicker: "Listen · Rule in brief",
     title: "The two stop conditions",
     body: "A narrated rule for people who learn by listening. The full transcript is attached, so the source stays visible and every word can be checked.",
-    source: "DG acceptance standard · §4.2",
+    source: "Quality check standard · §4.2",
     details: ["Narration and transcript", "Play on any device", "Same source and version"],
   },
   {
@@ -439,19 +439,19 @@ export const curriculumFormats: CurriculumFormat[] = [
     label: "Applied drill",
     minutes: "6 min",
     kicker: "Practice · GO / STOP",
-    title: "Accept or stop the consignment",
+    title: "Approve or stop the quality check",
     body: "The learner makes a decision against the real document pack and gets specific feedback, with the source opened after the choice. Practice is scored against your standard.",
-    source: "IATA 1.5 · approved decision",
+    source: "Quality check standard · approved decision",
     details: ["Real document pack", "Specific feedback", "Source shown after the choice"],
   },
   {
     id: "project",
     label: "Team project",
     minutes: "10 min",
-    kicker: "Create · Handoff to the desk",
-    title: "Handoff to the DG desk",
+    kicker: "Create · Handoff to the review team",
+    title: "Handoff to the review team",
     body: "A practical deliverable with milestones and a role to play. A manager reviews the work against your written standard before a named reviewer signs.",
-    source: "DG acceptance standard · §4.4",
+    source: "Quality check standard · §4.4",
     details: ["Role and three milestones", "One assessable deliverable", "Manager reviews the work"],
   },
 ];
@@ -546,7 +546,7 @@ export const personalized: {
     {
       initials: "AM",
       name: "A. Mensah",
-      role: "Air export agent · Basel",
+      role: "Quality reviewer · Team A",
       start: "Fixed start 42",
       next: "Signed · 96 · next case ready",
       state: "signed",
@@ -556,9 +556,9 @@ export const personalized: {
     {
       initials: "RK",
       name: "R. Keller",
-      role: "Ocean import agent · Hamburg",
+      role: "Operations analyst · Team B",
       start: "Fixed start 58",
-      next: "Segregation drill · 8 min",
+      next: "Approval drill · 8 min",
       state: "practice",
       stateLabel: "In practice",
       progress: 62,
@@ -566,7 +566,7 @@ export const personalized: {
     {
       initials: "LS",
       name: "L. Santos",
-      role: "Road desk lead · Basel",
+      role: "Team lead · Team C",
       start: "Fixed start 71",
       next: "Review and sign the record",
       state: "review",
@@ -664,7 +664,7 @@ export const compliance: {
   title: "Compliance is more than a certificate.",
   titleAccent: "It is evidence you can show.",
   lead:
-    "Regulated and high-risk work needs proof that people are trained, assessed and signed off against the standard. GWG keeps that proof in one dated, company-owned record: the standard and its version, the fixed start, the work evidence, the reviewer's decision and the signature.",
+    "High-stakes work needs proof that people are trained, assessed and signed off against the standard. GWG keeps that proof in one dated, company-owned record: the standard and its version, the fixed start, the work evidence, the reviewer's decision and the signature.",
   points: [
     {
       tag: "Traceable",
@@ -764,7 +764,7 @@ export type Principle = { n: string; title: string; body: string };
 export const principles: Principle[] = [
   {
     n: "01",
-    title: "Built around your work.",
+    title: "Start with your work.",
     body: "GWG starts with your written standards and real tasks, then turns them into practice.",
   },
   {
@@ -779,7 +779,7 @@ export const principles: Principle[] = [
   },
   {
     n: "04",
-    title: "People approve. The platform records.",
+    title: "People approve every change.",
     body: "Automation may draft. A named reviewer signs, and a second administrator approves each change.",
   },
   {
@@ -874,7 +874,7 @@ export const buildOnGwg: {
     {
       n: "01",
       title: "Build your own AI agents",
-      body: "Approved tools. Versioned releases.",
+      body: "Approved tools, versioned releases.",
       tag: "Create",
     },
     {
@@ -886,7 +886,7 @@ export const buildOnGwg: {
     {
       n: "03",
       title: "Build with approved blocks",
-      body: "Reuse approved blocks across teams.",
+      body: "Reuse blocks your teams approved.",
       tag: "Build",
     },
     {
@@ -898,7 +898,7 @@ export const buildOnGwg: {
     {
       n: "05",
       title: "Run GWG in your own environment",
-      body: "Your own network, same rules.",
+      body: "Same rules on your network.",
       tag: "Own",
     },
   ],
@@ -998,12 +998,12 @@ export const faqs: Faq[] = [
   {
     question: "Why does proficiency need a fixed starting point?",
     answer:
-      "Progress needs a defined start. GWG sets it before practice.",
+      "Progress needs a clear start. GWG sets it before practice.",
   },
   {
     question: "Can companies build on top of GWG?",
     answer:
-      "Build AI agents with approved tools, or run GWG in your network.",
+      "Yes. Build AI agents with approved tools, or run GWG in your network.",
   },
 ];
 
@@ -1090,7 +1090,7 @@ export const suiteOptions: SuiteOption[] = [
 ];
 
 export const starterFoundation = {
-  title: "Five agents.",
-  titleAccent: "Ready on day one.",
+  title: "Five agents,",
+  titleAccent: "ready on day one.",
   lead: "Your named experts approve every draft.",
 };
