@@ -13872,6 +13872,21 @@
   box-shadow: 0 20px 44px -34px rgb(4 23 37 / 40%);
 }
 
+.gx2-lv-compare__card--shown::before {
+  position: absolute;
+  right: -46px;
+  bottom: -56px;
+  width: 168px;
+  height: 168px;
+  border: 1px solid #e2e9f1;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 18px #f4f8fc,
+    0 0 0 36px #f8fafc;
+  content: "";
+  pointer-events: none;
+}
+
 .gx2-lv-compare__card--proven {
   border: 1px solid rgb(255 255 255 / 14%);
   color: #fff;
@@ -15090,6 +15105,7 @@
 }
 
 .gx2-lv-pack__doc {
+  position: relative;
   display: grid;
   gap: 14px;
   align-content: space-between;
@@ -15102,6 +15118,36 @@
     radial-gradient(260px 180px at 100% 0%, rgb(240 194 75 / 14%) 0%, transparent 70%),
     linear-gradient(180deg, #ffffff, #f7faff);
   box-shadow: 0 24px 54px -38px rgb(4 23 37 / 55%);
+}
+
+.gx2-lv-pack__doc::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #f0c24b 0%, #f7d77a 48%, #1f5fd6 100%);
+  content: "";
+}
+
+.gx2-lv-pack__doc::after {
+  position: absolute;
+  right: -52px;
+  bottom: -52px;
+  width: 196px;
+  height: 196px;
+  border: 1px solid rgb(240 194 75 / 22%);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 18px rgb(240 194 75 / 5%),
+    0 0 0 38px rgb(240 194 75 / 4%);
+  content: "";
+  pointer-events: none;
+}
+
+.gx2-lv-pack__doc > * {
+  position: relative;
+  z-index: 1;
 }
 
 .gx2-lv-pack__doc header {

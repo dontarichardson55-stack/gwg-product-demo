@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { GwgLogo } from "../components/gwg/bits";
 import DemoRequestForm from "../components/DemoRequestForm";
+import { GUEST_TOUR_OPTIONS } from "../lib/guestTours";
 import {
   ApiClip,
   BaselineVisual,
@@ -47,6 +48,15 @@ import "@fontsource-variable/archivo";
 import "../gwg-next.css";
 
 const doorIcons = [Sparkles, Database, Blocks, Share2, Server];
+
+// The demo has no guest portal, so each guest walkthrough entry opens the
+// matching public demo surface instead of the platform's /guest?tour= links.
+const demoTourHref: Record<string, string> = {
+  classroom: "/guest",
+  learner: "/walkthrough?view=learning",
+  manager: "/walkthrough?view=people",
+  evidence: "/walkthrough?view=evidence",
+};
 
 function MegaMenu({
   group,
@@ -128,6 +138,41 @@ function MegaMenu({
         </a>
       </div>
     </div>
+  );
+}
+
+function GuestWalkthroughSection() {
+  return (
+    <section
+      className="gx2-band gx2-lean__guest"
+      id="guest-walkthrough"
+      aria-labelledby="gx2-guest-title"
+      data-reveal
+    >
+      <div className="gx2-shell">
+        <h2 id="gx2-guest-title">
+          See the work
+          <br />
+          <span>before you sign in.</span>
+        </h2>
+        <p className="gx2-guest__fine">
+          No account needed · No customer records · View-only walkthrough
+        </p>
+        <div className="gx2-lean__guestgrid">
+          {GUEST_TOUR_OPTIONS.map((tour) => (
+            <Link
+              key={tour.id}
+              className="gx2-lean__guestlink"
+              to={demoTourHref[tour.id] ?? "/walkthrough"}
+              aria-label={`Start the guest walkthrough: ${tour.label}`}
+            >
+              {tour.label}
+              <span aria-hidden="true">Start →</span>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -823,6 +868,7 @@ export default function Landing() {
             </div>
           </div>
         </section>
+        <GuestWalkthroughSection />
       </main>
 
       <footer className="gx2-foot">
