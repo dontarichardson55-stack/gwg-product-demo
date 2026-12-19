@@ -31,6 +31,7 @@ import {
   MomentumVisual,
   PersonalizeClip,
   RecordVisual,
+  StarterSuiteVisual,
   StudioVisual,
 } from "../components/gwg/LandingVisuals";
 import {
@@ -42,6 +43,9 @@ import {
   navGroups,
   pillars,
   principles,
+  starterAgents,
+  starterFoundation,
+  suiteUpgrades,
   type NavLink,
 } from "../data/gwgLandingData";
 import "@fontsource-variable/archivo";
@@ -686,6 +690,22 @@ export default function Landing() {
               <p>The suite is also a foundation you can build on.</p>
             </div>
             <LoopVisual items={pillars} compact />
+          </div>
+        </section>
+
+        <section id="agents" className="gx2-band" data-reveal>
+          <div className="gx2-shell">
+            <h2 id="gx2-agents-title">
+              {starterFoundation.title}
+              <br />
+              <span>{starterFoundation.titleAccent}</span>
+            </h2>
+            <p>{starterFoundation.lead}</p>
+            <StarterSuiteVisual
+              agents={starterAgents}
+              upgrades={suiteUpgrades}
+              rebuildNote={starterFoundation.rebuildNote}
+            />
           </div>
         </section>
 

@@ -52,6 +52,8 @@ import {
   type NewsItem,
   type PersonalizedLearner,
   type SolutionExample,
+  type StarterAgent,
+  type SuiteUpgrade,
 } from "../../data/gwgLandingData";
 
 type LoopItem = { n: string; id: string; title: string; body: string };
@@ -2934,6 +2936,62 @@ export function AgentBuildVisual({ build }: { build: AgentBuild }) {
         </span>
         <span className="gx2-viz__fine">Illustrative view</span>
       </VizFoot>
+    </div>
+  );
+}
+
+/* ==========================================================================
+   GWG starter agents and suite upgrades — five named agents on day one
+   ========================================================================== */
+
+const starterIcons = [GraduationCap, AudioLines, Target, FileText, Briefcase];
+
+/** Five GWG-branded starter agents plus the suite upgrades from GitHub sources. */
+export function StarterSuiteVisual({
+  agents,
+  upgrades,
+  rebuildNote,
+}: {
+  agents: readonly StarterAgent[];
+  upgrades: readonly SuiteUpgrade[];
+  rebuildNote: string;
+}) {
+  return (
+    <div
+      className="gx2-viz gx2-starter"
+      role="group"
+      aria-label="Five GWG starter agents and five suite upgrades"
+    >
+      <div className="gx2-starter__grid">
+        {agents.map((agent, index) => {
+          const Icon = starterIcons[index % starterIcons.length];
+          return (
+            <article className="gx2-starter__card" key={agent.id}>
+              <span className="gx2-starter__icon" aria-hidden="true">
+                <Icon size={16} strokeWidth={1.8} />
+              </span>
+              <b>{agent.name}</b>
+              <small>{agent.tagline}</small>
+              <span className="gx2-starter__value">{agent.buildValue}</span>
+            </article>
+          );
+        })}
+      </div>
+      <div className="gx2-starter__suite">
+        <span className="gx2-starter__suitelabel">Suite upgrades</span>
+        <ul>
+          {upgrades.map((upgrade) => (
+            <li key={upgrade.label}>
+              <Check size={11} strokeWidth={2.6} aria-hidden="true" />
+              {upgrade.label}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <p className="gx2-starter__note">
+        <ShieldCheck size={12} strokeWidth={1.9} aria-hidden="true" />
+        {rebuildNote}
+      </p>
     </div>
   );
 }

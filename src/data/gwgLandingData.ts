@@ -1006,3 +1006,98 @@ export const faqs: Faq[] = [
       "Build AI agents with approved tools, or run GWG in your network.",
   },
 ];
+
+export type StarterAgent = {
+  id: string;
+  name: string;
+  tagline: string;
+  buildValue: string;
+  source: string;
+  license: "MIT" | "Apache-2.0";
+};
+
+/** Five GWG-branded starter agents companies can install on day one. */
+export const starterAgents: StarterAgent[] = [
+  {
+    id: "curriculum-builder",
+    name: "GWG Forge",
+    tagline: "Curriculum drafts",
+    buildValue: "$380k",
+    source: "ANFAIA/SkillNet",
+    license: "Apache-2.0",
+  },
+  {
+    id: "practice-coach",
+    name: "GWG Coach",
+    tagline: "Role-play scoring",
+    buildValue: "$210k",
+    source: "minicoursegenerator/edu-role-play",
+    license: "MIT",
+  },
+  {
+    id: "skills-gap-analyst",
+    name: "GWG Pathfinder",
+    tagline: "Skill paths",
+    buildValue: "$160k",
+    source: "enpasos/skillpilot",
+    license: "Apache-2.0",
+  },
+  {
+    id: "knowledge-guide",
+    name: "GWG Atlas",
+    tagline: "Grounded answers",
+    buildValue: "$150k",
+    source: "ANFAIA/SkillNet",
+    license: "Apache-2.0",
+  },
+  {
+    id: "builder-copilot",
+    name: "GWG Companion",
+    tagline: "Company assistant",
+    buildValue: "$450k",
+    source: "LibreChat-AI/LibreChat",
+    license: "MIT",
+  },
+];
+
+export type SuiteUpgrade = {
+  label: string;
+  source: string;
+  license: "MIT" | "Apache-2.0";
+};
+
+/** Suite upgrades adapted from open-source sources. */
+export const suiteUpgrades: SuiteUpgrade[] = [
+  {
+    label: "Document intake",
+    source: "microsoft/markitdown",
+    license: "MIT",
+  },
+  {
+    label: "Cited research",
+    source: "langchain-ai/open_deep_research",
+    license: "MIT",
+  },
+  {
+    label: "Role-play export",
+    source: "minicoursegenerator/edu-role-play",
+    license: "MIT",
+  },
+  {
+    label: "Team chat workspace",
+    source: "LibreChat-AI/LibreChat",
+    license: "MIT",
+  },
+  {
+    label: "Worker supervision",
+    source: "microsoft/Sico",
+    license: "MIT",
+  },
+];
+
+export const starterFoundation = {
+  title: "Five agents.",
+  titleAccent: "Ready on day one.",
+  lead: "Start with five named assistants. Your experts approve every draft.",
+  rebuildNote: "Est. rebuild cost: $1.5M+.",
+};
