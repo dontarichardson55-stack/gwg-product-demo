@@ -74,7 +74,38 @@ const DEMO_BUILDER_PRESETS = [
     dual: true,
     botKind: "reviewer",
   },
+  {
+    id: "request-triage",
+    label: "Request triage flow",
+    role: "Request intake coordinator",
+    outcome: "A reviewed reply draft marked Draft Ready or Escalated, with a cited source. Nothing sends itself.",
+    tools: ["Review the grounded triage draft", "List the flow catalog", "Read the flow playbook", "Draft the workflow plan"],
+    modelProfile: "balanced",
+    gate: "0.85+ over 3 cases",
+    dual: false,
+    botKind: "custom",
+  },
+  {
+    id: "ops-reporting",
+    label: "Ops digest flow",
+    role: "Operations reporting analyst",
+    outcome: "A deterministic digest verdict with status, missing signals, alert candidate and a safe summary. A person decides whether to alert.",
+    tools: ["Evaluate structured digest signals"],
+    modelProfile: "balanced",
+    gate: "0.85+ over 3 cases",
+    dual: false,
+    botKind: "custom",
+  },
 ];
+
+const DEMO_FLOW_LIBRARY = [
+  ["GWG Dispatch", "Request triage · review result (Draft Ready or Escalated) plus a workflow plan draft"],
+  ["GWG Sentinel", "Incident triage · trigger rule and four-section runbook check plus a workflow plan draft"],
+  ["GWG Relay", "Access onboarding · trigger rule check and least-privilege checklist plus a workflow plan draft"],
+  ["GWG Steward", "Document intake · trigger rule check and required-field checklist plus a workflow plan draft"],
+  ["GWG Meter", "Ops digest · unavailable sources reported, age threshold, throttled alert candidate"],
+  ["GWG Warden", "Vendor review · trigger rule check and evidence checklist plus a workflow plan draft"],
+] as const;
 
 const DEMO_BUILDER_STEPS = [
   ["Start from one approved source", "One role, one task and one SOP. Structured fields only; no raw prompts."],
@@ -611,12 +642,12 @@ export function PlatformAdditions() {
           <div className="fw-panel__stats">
             <div className="fw-panel__stat">
               <span>Sample presets</span>
-              <b>4</b>
-              <small>From 6 platform presets</small>
+              <b>6</b>
+              <small>From 12 platform presets</small>
             </div>
             <div className="fw-panel__stat">
               <span>Allowed tools</span>
-              <b>11</b>
+              <b>17</b>
               <small>Read or draft only</small>
             </div>
             <div className="fw-panel__stat">
@@ -630,6 +661,27 @@ export function PlatformAdditions() {
               <small>Eval, then a second admin</small>
             </div>
           </div>
+
+          <section className="fw-panel__block">
+            <div className="fw-panel__block-head">
+              <div>
+                <span className="fw-mono">GWG Flow Library</span>
+                <h2>Ready flows: an agent, a workflow and a companion bot.</h2>
+              </div>
+              <span className="fw-panel__demo">Demo only</span>
+            </div>
+            <div className="fw-platform__list">
+              {DEMO_FLOW_LIBRARY.map(([name, detail]) => (
+                <div key={name} className="fw-platform__row">
+                  <div>
+                    <b>{name}</b>
+                    <span>{detail}</span>
+                  </div>
+                  <span className="fw-platform__pill">agent + workflow + bot</span>
+                </div>
+              ))}
+            </div>
+          </section>
 
           <section className="fw-panel__block">
             <div className="fw-panel__block-head">
@@ -763,7 +815,7 @@ export function PlatformAdditions() {
           </section>
 
           <p className="fw-panel__note">
-            Demo only. In the platform, the full guide and preview open to every approved member under Build agents.
+            Demo only. In the platform, the full guide and preview open to every approved member under Build agents, and the GWG Flow Library installs ready flows and shows the build guide for each one.
             A company admin can create draft agents, workflows, runbooks and optional bot drafts in one step; release
             still needs an evaluation and a second admin.
           </p>
