@@ -5839,6 +5839,7 @@
 }
 
 .fw-platform__field input,
+.fw-platform__field select,
 .fw-platform__field textarea,
 .fw-platform__row input {
   width: 100%;
@@ -5853,10 +5854,16 @@
 }
 
 .fw-platform__field input:focus,
+.fw-platform__field select:focus,
 .fw-platform__field textarea:focus,
 .fw-platform__row input:focus {
   outline: none;
   border-color: var(--fw-gold);
+}
+
+.fw-platform__field input[type="checkbox"] {
+  width: auto;
+  flex: 0 0 auto;
 }
 
 .fw-platform__rubric p {
