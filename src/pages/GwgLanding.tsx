@@ -43,9 +43,9 @@ import {
   navGroups,
   pillars,
   principles,
-  starterAgents,
+  flowBuilder,
+  flowCategories,
   starterFoundation,
-  suiteOptions,
   type NavLink,
 } from "../data/gwgLandingData";
 import "@fontsource-variable/archivo";
@@ -581,14 +581,14 @@ export default function Landing() {
                 GWG turns real work into <span>proof</span> of what people can do.
               </h1>
               <p className="gx2-hero__lead">
-                A comprehensive suite for workforce performance, and a foundation your company can
-                build on. Two connected engines turn your written standards into practice and signed
+                We built a comprehensive suite for workforce performance, and a foundation to build
+                on. Two connected engines turn your written standards into practice and signed
                 records.
               </p>
               <p className="gx2-hero__lead gx2-hero__lead--sub">
-                Use the suite, then build your own AI agents on the same proof rules.
-                GWG is workforce development infrastructure, not a course catalog and not a
-                replacement for the system you already run.
+                We put learning first: a fixed start, proof of what people can do. Build your own
+                agents and bots on the same rules. We are workforce development infrastructure — not
+                a course catalog or a replacement for your systems.
               </p>
               <div className="gx2-hero__actions">
                 <Link to={startHref} onClick={() => jumpTo("demo")} className="gx2-btn gx2-btn--signal">
@@ -675,8 +675,8 @@ export default function Landing() {
                 <span>actually shows.</span>
               </h2>
               <p>
-                A completion record shows what someone was shown. A signed GWG record shows what
-                they can do. A named expert reviews and signs it; no agent can change it.
+                A completion record shows what someone was shown. We prove what they can do: your
+                standard, a named expert's signature, no agent can change it.
               </p>
             </div>
             <CompareVisual compact />
@@ -706,8 +706,8 @@ export default function Landing() {
             </h2>
             <p>{starterFoundation.lead}</p>
             <StarterSuiteVisual
-              agents={starterAgents}
-              options={suiteOptions}
+              categories={flowCategories}
+              builder={flowBuilder}
             />
           </div>
         </section>
@@ -721,8 +721,8 @@ export default function Landing() {
                 <span>to your classroom.</span>
               </h2>
               <p>
-                Bring your procedure. GWG drafts video, audio, text and visual lessons.
-                Your named experts review, approve and sign off.
+                We turn your procedure into video, audio, text, drills and projects,
+                source-linked. Your named experts review, approve and sign off.
               </p>
               <StudioVisual compact />
             </div>
@@ -739,7 +739,8 @@ export default function Landing() {
                 <span>Ready to connect.</span>
               </h2>
               <p>
-                Documented APIs and open standards let approved tasks in and signed records out.
+                Our documented APIs and open standards move approved tasks in and signed records
+                out.
               </p>
               <p className="gx2-lean__note">Example connections.</p>
             </div>
@@ -798,8 +799,8 @@ export default function Landing() {
                 <span>each person.</span>
               </h2>
               <p>
-                A baseline check shows what someone knows and how they learn best. Next tasks
-                adapt, and one signed record tracks progress.
+                We set a baseline for what each person knows and how they learn best. Next tasks
+                adapt; one signed record tracks progress.
               </p>
             </div>
             <BaselineVisual compact />
@@ -815,7 +816,7 @@ export default function Landing() {
                 <span>the workday.</span>
               </h2>
               <p>
-                Practice arrives in your team's tools. GWG fits into the workday instead of
+                We bring practice into your team's tools, so learning fits the workday — not
                 another tab.
               </p>
             </div>
@@ -849,7 +850,7 @@ export default function Landing() {
               <span>for your security team.</span>
             </h2>
             <p>
-              Data stays separate. Access follows your role. Automation can look up or draft,
+              We keep data separate; access follows roles. Our automation can look up or draft —
               never sign or approve. Every signed record keeps its standard, evidence and
               signature.
             </p>

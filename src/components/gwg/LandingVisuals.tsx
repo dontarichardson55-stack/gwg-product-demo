@@ -51,8 +51,7 @@ import {
   type NewsItem,
   type PersonalizedLearner,
   type SolutionExample,
-  type StarterAgent,
-  type SuiteOption,
+  type FlowCategory,
 } from "../../data/gwgLandingData";
 
 type LoopItem = { n: string; id: string; title: string; body: string };
@@ -156,19 +155,19 @@ function MiniFlow({
   );
 }
 
-/** Classroom Studio clip: one written procedure becomes video, audio, text and visual lessons. */
+/** Classroom Studio clip: one written procedure becomes video, audio, text and drills. */
 export function ClassroomClip() {
   const formats = [
     { id: "video", name: "Video" },
     { id: "audio", name: "Audio" },
     { id: "text", name: "Text" },
-    { id: "visual", name: "Visual" },
+    { id: "drill", name: "Drill" },
   ];
   return (
     <div
       className="gx2-clip gx2-clip--classroom"
       role="img"
-      aria-label="Classroom Studio clip: a written procedure becomes video, audio, text and visual lessons; an expert approves and publishes them."
+      aria-label="Classroom Studio clip: a written procedure becomes video, audio, text and drills; an expert approves and publishes them."
     >
       <div className="gx2-clip__bar">
         <span>
@@ -226,7 +225,7 @@ export function ClassroomClip() {
                   <i />
                 </span>
               )}
-              {format.id === "visual" && (
+              {format.id === "drill" && (
                 <span className="gx2-cf__thumb is-visual" aria-hidden="true">
                   <span className="gx2-cf__board">
                     <i />
@@ -383,7 +382,7 @@ export function BuildStudioVisual() {
     <div
       className="gx2-clip gx2-clip--build"
       role="img"
-      aria-label="Build on GWG: build AI agents and assistants, ready flows, curriculum and classrooms, and practice paths by picking a preset, adding your source, getting expert approval, then releasing and recording every run."
+      aria-label="Build on GWG: build AI agents and bots, workflow and infrastructure helpers, curriculum and classrooms, and practice paths by picking a preset, adding your source, getting expert approval, then releasing and recording every run."
     >
       <div className="gx2-clip__bar">
         <span>
@@ -3165,49 +3164,49 @@ export function AgentBuildVisual({ build }: { build: AgentBuild }) {
 }
 
 /* ==========================================================================
-   GWG starter agents and additional options — five named agents on day one
+   GWG Flow Library — ready agents and bots for learning and operations
    ========================================================================== */
 
-const starterIcons = [GraduationCap, AudioLines, Target, FileText, Briefcase];
+const starterIcons = [GraduationCap, FileText, Network, ShieldCheck, Target];
 
-/** Five GWG-branded starter agents plus additional options from GitHub sources. */
+/** GWG Flow Library: ready agents grouped by category, plus build-your-own options. */
 export function StarterSuiteVisual({
-  agents,
-  options,
+  categories,
+  builder,
 }: {
-  agents: readonly StarterAgent[];
-  options: readonly SuiteOption[];
+  categories: readonly FlowCategory[];
+  builder: { label: string; options: readonly string[] };
 }) {
   return (
     <div
       className="gx2-viz gx2-starter"
       role="group"
-      aria-label="Five GWG starter agents with brief descriptions and five additional options"
+      aria-label="GWG Flow Library: 16 ready agents across learning, knowledge, workflow and infrastructure, governance, and planning, with 12 companion bots, plus build-your-own agents, bots and workflow helpers."
     >
       <div className="gx2-starter__grid">
-        {agents.map((agent, index) => {
+        {categories.map((category, index) => {
           const Icon = starterIcons[index % starterIcons.length];
           return (
-            <article className="gx2-starter__card" key={agent.id}>
+            <article className="gx2-starter__card" key={category.id}>
               <span className="gx2-starter__icon" aria-hidden="true">
                 <Icon size={16} strokeWidth={1.8} />
               </span>
               <span className="gx2-starter__state" aria-hidden="true">
                 <Check size={10} strokeWidth={3} />
               </span>
-              <b>{agent.name}</b>
-              <small>{agent.brief}</small>
+              <b>{category.label}</b>
+              <small>{category.agents.join(" · ")}</small>
             </article>
           );
         })}
       </div>
       <div className="gx2-starter__suite">
-        <span className="gx2-starter__suitelabel">Additional options</span>
+        <span className="gx2-starter__suitelabel">{builder.label}</span>
         <ul>
-          {options.map((option) => (
-            <li key={option.label}>
+          {builder.options.map((option) => (
+            <li key={option}>
               <Check size={11} strokeWidth={2.6} aria-hidden="true" />
-              {option.label}
+              {option}
             </li>
           ))}
         </ul>

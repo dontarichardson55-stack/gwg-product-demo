@@ -764,8 +764,8 @@ export type Principle = { n: string; title: string; body: string };
 export const principles: Principle[] = [
   {
     n: "01",
-    title: "Start with your work.",
-    body: "GWG starts with your written standards and real tasks, then turns them into practice.",
+    title: "Learning comes first.",
+    body: "We start with how people learn, then bring the work, the standards and the technology together.",
   },
   {
     n: "02",
@@ -868,11 +868,11 @@ export const buildOnGwg: {
   eyebrow: "Build on GWG",
   title: "A comprehensive suite.",
   titleAccent: "A foundation to build on.",
-  lead: "Build your own AI agents on approved tools, human approval and a dated record.",
+  lead: "Build your own agents, bots and helpers on approved tools, human approval and a dated record.",
   doors: [
     {
       n: "01",
-      title: "Build your own AI agents",
+      title: "Build your own agents and bots",
       body: "Approved tools, versioned releases.",
       tag: "Create",
     },
@@ -896,13 +896,13 @@ export const buildOnGwg: {
     },
     {
       n: "05",
-      title: "Run GWG in your own environment",
-      body: "Same rules on your network.",
+      title: "Host GWG in your own environment",
+      body: "Same rules, your network.",
       tag: "Own",
     },
   ],
   boundary:
-    "Automation may draft; people approve and a named reviewer signs. The fixed start and record stay intact.",
+    "Automation drafts; people approve and a named reviewer signs. The fixed start and record stay intact.",
 };
 
 export type BuildStudio = {
@@ -918,8 +918,8 @@ export const buildStudio: BuildStudio = {
   eyebrow: "Build on GWG",
   whatLabel: "What you can build",
   outputs: [
-    { label: "AI agents and assistants" },
-    { label: "Ready flows" },
+    { label: "AI agents and bots" },
+    { label: "Workflow & infrastructure helpers" },
     { label: "Curriculum and classrooms" },
     { label: "Practice paths" },
   ],
@@ -1023,99 +1023,69 @@ export type Faq = { question: string; answer: string };
 export const faqs: Faq[] = [
   {
     question: "Why does proficiency need a fixed starting point?",
-    answer: "Progress needs a clear start. GWG sets it first.",
+    answer: "Progress needs a clear start. We set it first.",
   },
   {
     question: "Can companies build on top of GWG?",
     answer:
-      "Yes. Build AI agents, ready flows and classrooms, or host GWG yourself.",
+      "Yes. Build your own agents, bots and workflows, or host GWG yourself.",
   },
 ];
 
-export type StarterAgent = {
+export type FlowCategory = {
   id: string;
-  name: string;
-  brief: string;
-  source: string;
-  license: "MIT" | "Apache-2.0";
-};
-
-/** Five GWG-branded starter agents companies can install on day one. */
-export const starterAgents: StarterAgent[] = [
-  {
-    id: "curriculum-builder",
-    name: "GWG Forge",
-    brief: "Turns written standards into course drafts.",
-    source: "ANFAIA/SkillNet",
-    license: "Apache-2.0",
-  },
-  {
-    id: "practice-coach",
-    name: "GWG Coach",
-    brief: "Runs and scores role-play drills.",
-    source: "minicoursegenerator/edu-role-play",
-    license: "MIT",
-  },
-  {
-    id: "skills-gap-analyst",
-    name: "GWG Pathfinder",
-    brief: "Builds skill paths in order.",
-    source: "enpasos/skillpilot",
-    license: "Apache-2.0",
-  },
-  {
-    id: "knowledge-guide",
-    name: "GWG Atlas",
-    brief: "Cites approved sources in answers.",
-    source: "ANFAIA/SkillNet",
-    license: "Apache-2.0",
-  },
-  {
-    id: "builder-copilot",
-    name: "GWG Companion",
-    brief: "Gives teams an assistant with approved tools.",
-    source: "LibreChat-AI/LibreChat",
-    license: "MIT",
-  },
-];
-
-export type SuiteOption = {
   label: string;
-  source: string;
-  license: "MIT" | "Apache-2.0";
+  agents: string[];
 };
 
-/** Additional suite options adapted from open-source sources. */
-export const suiteOptions: SuiteOption[] = [
+/**
+ * The GWG Flow Library: 16 ready flows across learning, knowledge, workflow
+ * and infrastructure, governance and planning. Every flow ships an agent and
+ * a workflow; 12 include a companion bot.
+ */
+export const flowCategories: FlowCategory[] = [
   {
-    label: "Document intake",
-    source: "microsoft/markitdown",
-    license: "MIT",
+    id: "learning",
+    label: "Learning",
+    agents: ["Forge", "Craft", "Coach", "Compass"],
   },
   {
-    label: "Cited research",
-    source: "langchain-ai/open_deep_research",
-    license: "MIT",
+    id: "knowledge",
+    label: "Knowledge",
+    agents: ["Atlas"],
   },
   {
-    label: "Role-play export",
-    source: "minicoursegenerator/edu-role-play",
-    license: "MIT",
+    id: "operations",
+    label: "Workflow & infrastructure",
+    agents: ["Dispatch", "Sentinel", "Relay", "Steward", "Meter", "Warden"],
   },
   {
-    label: "Team chat workspace",
-    source: "LibreChat-AI/LibreChat",
-    license: "MIT",
+    id: "governance",
+    label: "Governance",
+    agents: ["Verifier", "Ledger"],
   },
   {
-    label: "Worker supervision",
-    source: "microsoft/Sico",
-    license: "MIT",
+    id: "planning",
+    label: "Planning",
+    agents: ["Pathfinder", "Signal", "Companion"],
   },
 ];
+
+/** What teams build around the ready flows, from the same approved presets. */
+export const flowBuilder = {
+  label: "Build your own",
+  options: [
+    "Agents",
+    "Bots",
+    "Workflow helpers",
+    "12 presets",
+    "Sources",
+    "Expert approval",
+  ],
+};
 
 export const starterFoundation = {
-  title: "Five agents,",
+  title: "Agents and bots,",
   titleAccent: "ready on day one.",
-  lead: "Your named experts approve every draft.",
+  lead: "We ship 16 flows — 16 agents, 16 workflows, 12 companion bots — for learning first, workflow and infrastructure.",
 };
