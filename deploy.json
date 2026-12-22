@@ -6,6 +6,11 @@
       "name": "worker.js",
       "type": "esm",
       "path": "./worker.js"
+    },
+    {
+      "name": "shared/buildWalkthrough.js",
+      "type": "esm",
+      "path": "./shared/buildWalkthrough.js"
     }
   ],
   "assetsDirectory": "./dist",

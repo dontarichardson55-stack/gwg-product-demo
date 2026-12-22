@@ -171,7 +171,9 @@ function GuestWalkthroughSection() {
               aria-label={`Start the guest walkthrough: ${tour.label}`}
             >
               {tour.label}
-              <span aria-hidden="true">Start →</span>
+              <span className="gx2-lean__guestarrow" aria-hidden="true">
+                <ArrowRight size={14} strokeWidth={2} />
+              </span>
             </Link>
           ))}
         </div>

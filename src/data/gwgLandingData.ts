@@ -1023,8 +1023,7 @@ export type Faq = { question: string; answer: string };
 export const faqs: Faq[] = [
   {
     question: "Why does proficiency need a fixed starting point?",
-    answer:
-      "Progress needs a clear start. GWG sets it before practice.",
+    answer: "Progress needs a clear start. GWG sets it first.",
   },
   {
     question: "Can companies build on top of GWG?",
@@ -1046,35 +1045,35 @@ export const starterAgents: StarterAgent[] = [
   {
     id: "curriculum-builder",
     name: "GWG Forge",
-    brief: "Turns your written standards into reviewed course drafts.",
+    brief: "Turns written standards into course drafts.",
     source: "ANFAIA/SkillNet",
     license: "Apache-2.0",
   },
   {
     id: "practice-coach",
     name: "GWG Coach",
-    brief: "Runs role-play drills and scores each attempt.",
+    brief: "Runs and scores role-play drills.",
     source: "minicoursegenerator/edu-role-play",
     license: "MIT",
   },
   {
     id: "skills-gap-analyst",
     name: "GWG Pathfinder",
-    brief: "Builds skill paths in the right order.",
+    brief: "Builds skill paths in order.",
     source: "enpasos/skillpilot",
     license: "Apache-2.0",
   },
   {
     id: "knowledge-guide",
     name: "GWG Atlas",
-    brief: "Answers from approved sources with citations.",
+    brief: "Cites approved sources in answers.",
     source: "ANFAIA/SkillNet",
     license: "Apache-2.0",
   },
   {
     id: "builder-copilot",
     name: "GWG Companion",
-    brief: "Gives teams a company assistant with approved tools.",
+    brief: "Gives teams an assistant with approved tools.",
     source: "LibreChat-AI/LibreChat",
     license: "MIT",
   },

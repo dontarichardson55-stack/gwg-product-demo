@@ -158,6 +158,12 @@ function MiniFlow({
 
 /** Classroom Studio clip: one written procedure becomes video, audio, text and visual lessons. */
 export function ClassroomClip() {
+  const formats = [
+    { id: "video", name: "Video" },
+    { id: "audio", name: "Audio" },
+    { id: "text", name: "Text" },
+    { id: "visual", name: "Visual" },
+  ];
   return (
     <div
       className="gx2-clip gx2-clip--classroom"
@@ -185,47 +191,55 @@ export function ClassroomClip() {
           </span>
         </div>
         <div className="gx2-cf">
-          <div className="gx2-cf__card">
-            <span className="gx2-cf__thumb is-video" aria-hidden="true">
-              <span className="gx2-cf__play">
-                <Play size={10} strokeWidth={2.6} />
-              </span>
-              <span className="gx2-cf__track">
-                <i />
-                <i />
-                <i />
-              </span>
-            </span>
-            <span className="gx2-cf__name">Video</span>
-          </div>
-          <div className="gx2-cf__card">
-            <span className="gx2-cf__thumb is-audio" aria-hidden="true">
-              <svg viewBox="0 0 72 28" focusable="false">
-                <path d="M3 14h4l2-6 3 12 3-9 3 7 3-10 3 13 3-9 3 6 3-4 3 8 3-11 3 9 3-5 3 3h5" />
-              </svg>
-            </span>
-            <span className="gx2-cf__name">Audio</span>
-          </div>
-          <div className="gx2-cf__card">
-            <span className="gx2-cf__thumb is-text" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-              <i />
-            </span>
-            <span className="gx2-cf__name">Text</span>
-          </div>
-          <div className="gx2-cf__card">
-            <span className="gx2-cf__thumb is-visual" aria-hidden="true">
-              <span className="gx2-cf__board">
-                <i />
-                <i />
-                <i />
-                <i />
-              </span>
-            </span>
-            <span className="gx2-cf__name">Visual</span>
-          </div>
+          {formats.map((format) => (
+            <div className="gx2-cf__card" key={format.id}>
+              {format.id === "video" && (
+                <span className="gx2-cf__thumb is-video" aria-hidden="true">
+                  <span className="gx2-cf__scene" />
+                  <span className="gx2-cf__play">
+                    <Play size={10} strokeWidth={2.6} />
+                  </span>
+                  <span className="gx2-cf__track">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                </span>
+              )}
+              {format.id === "audio" && (
+                <span className="gx2-cf__thumb is-audio" aria-hidden="true">
+                  <svg viewBox="0 0 72 28" focusable="false">
+                    <path
+                      className="is-echo"
+                      d="M4 17h5l3-4 3 8 3-6 3 4 3-6 2 8 3-5 2 3 3-5 2 6"
+                    />
+                    <path d="M3 14h4l2-6 3 12 3-9 3 7 3-10 3 13 3-9 3 6 3-4 3 8 3-11 3 9 3-5 3 3h5" />
+                  </svg>
+                </span>
+              )}
+              {format.id === "text" && (
+                <span className="gx2-cf__thumb is-text" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                  <i />
+                  <i />
+                </span>
+              )}
+              {format.id === "visual" && (
+                <span className="gx2-cf__thumb is-visual" aria-hidden="true">
+                  <span className="gx2-cf__board">
+                    <i />
+                    <i />
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                </span>
+              )}
+              <span className="gx2-cf__name">{format.name}</span>
+            </div>
+          ))}
         </div>
         <div className="gx2-clip__status">
           <span className="gx2-clip__people" aria-hidden="true">
@@ -234,6 +248,12 @@ export function ClassroomClip() {
             <i />
           </span>
           <span>Approved</span>
+          <span className="gx2-clip__checks">
+            <i />
+            <i />
+            <i />
+            <i />
+          </span>
           <span className="gx2-clip__ok">
             <BadgeCheck size={12} strokeWidth={2} aria-hidden="true" />
             Published
@@ -250,7 +270,7 @@ export function ApiClip() {
     <div
       className="gx2-clip gx2-clip--apis"
       role="img"
-      aria-label="APIs clip: your systems exchange tasks and signed records with GWG through documented APIs, single sign-on and open standards."
+      aria-label="APIs clip: your systems exchange tasks and signed records with GWG through documented APIs, a signed payload, single sign-on and open standards."
     >
       <div className="gx2-clip__bar">
         <span>
@@ -277,6 +297,8 @@ export function ApiClip() {
           >
             <path d="M6 7h46m0 0-5-4m5 4-5 4" />
             <path d="M58 17H12m0 0 5-4m-5 4 5 4" />
+            <circle className="gx2-api__packet" cx="20" cy="7" r="2" />
+            <circle className="gx2-api__packet is-rev" cx="44" cy="17" r="2" />
           </svg>
           <span className="gx2-api__node is-gwg">
             <span className="gx2-api__glyph is-dark" aria-hidden="true">
@@ -289,13 +311,36 @@ export function ApiClip() {
           <div>
             <span className="gx2-api__verb is-in">IN</span>
             <code>Tasks</code>
+            <span className="gx2-api__pills">
+              <i />
+              <i />
+              <i />
+            </span>
             <svg className="gx2-api__dir" viewBox="0 0 20 8" focusable="false">
               <path d="M1 4h16m0 0-4-3m4 3-4 3" />
             </svg>
           </div>
+          <div className="gx2-api__fields">
+            <span>
+              <i />
+              <b />
+            </span>
+            <span>
+              <i />
+              <b />
+            </span>
+            <span>
+              <i />
+              <b />
+            </span>
+          </div>
           <div>
             <span className="gx2-api__verb is-out">OUT</span>
             <code>Records</code>
+            <span className="gx2-api__signed">
+              <BadgeCheck size={11} strokeWidth={2} />
+              Signed
+            </span>
             <svg
               className="gx2-api__dir is-rev"
               viewBox="0 0 20 8"
@@ -304,15 +349,22 @@ export function ApiClip() {
               <path d="M19 4H3m0 0 4-3M3 4l4 3" />
             </svg>
           </div>
-          <div className="gx2-api__res" aria-hidden="true">
+          <div className="gx2-api__res">
             <i />
-            <BadgeCheck size={11} strokeWidth={2} />
+            <Check size={11} strokeWidth={2.6} />
+            Verified
           </div>
         </div>
         <div className="gx2-clip__status gx2-clip__status--split">
           <span>
             <KeyRound size={11} strokeWidth={2} aria-hidden="true" />
             Single sign-on
+          </span>
+          <span className="gx2-clip__statusdots" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+            <i />
           </span>
           <span aria-hidden="true">
             <Globe size={11} strokeWidth={2} />
@@ -385,6 +437,18 @@ export function BaselineVisual({ compact = false }: { compact?: boolean } = {}) 
             <span className="gx2-lv-base__label">Baseline</span>
             <div className="gx2-lv-base__ring">
               <svg viewBox="0 0 120 120" aria-hidden="true">
+                <g className="gx2-lv-base__ticks">
+                  {Array.from({ length: 18 }).map((_, tick) => (
+                    <line
+                      key={tick}
+                      x1="60"
+                      y1="5"
+                      x2="60"
+                      y2="11"
+                      transform={`rotate(${tick * 20} 60 60)`}
+                    />
+                  ))}
+                </g>
                 <circle cx="60" cy="60" r="48" className="is-track" />
                 <circle cx="60" cy="60" r="48" className="is-value" />
               </svg>
@@ -398,7 +462,23 @@ export function BaselineVisual({ compact = false }: { compact?: boolean } = {}) 
               <path className="is-live" d="M0 60 C40 60 50 60 90 60 S150 44 220 44" />
               <circle cx="90" cy="60" r="5" />
               <circle cx="156" cy="48" r="5" />
+              <circle className="is-end" cx="220" cy="44" r="5" />
             </svg>
+            <span className="gx2-lv-base__pathcard" aria-hidden="true">
+              <span className="gx2-lv-base__pathhead">
+                <i />
+                <i />
+              </span>
+              <span className="gx2-lv-base__pathbar">
+                <i />
+              </span>
+              <span className="gx2-lv-base__pathsteps">
+                <i />
+                <i />
+                <i />
+                <i />
+              </span>
+            </span>
             <span className="gx2-lv-base__label">Path</span>
           </div>
           <div className="gx2-lv-base__col">
@@ -406,6 +486,11 @@ export function BaselineVisual({ compact = false }: { compact?: boolean } = {}) 
             <div className="gx2-lv-base__record">
               <BadgeCheck size={18} strokeWidth={1.9} aria-hidden="true" />
               <b>96</b>
+              <span className="gx2-lv-base__checks" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </span>
               <svg className="gx2-lv-base__sig" viewBox="0 0 80 18" aria-hidden="true">
                 <path d="M3 13 C12 3 18 16 26 9 S40 4 46 11 S58 15 66 6 S74 7 77 10" />
               </svg>
@@ -587,6 +672,15 @@ export function RecordVisual({ compact = false }: { compact?: boolean } = {}) {
       >
         <div className="gx2-lv-record__back" aria-hidden="true" />
         <article className="gx2-lv-record__sheet">
+          <svg
+            className="gx2-lv-record__mark"
+            viewBox="0 0 120 120"
+            aria-hidden="true"
+          >
+            <circle cx="60" cy="60" r="52" />
+            <circle cx="60" cy="60" r="40" />
+            <path d="M40 62l14 14 26-30" />
+          </svg>
           <header>
             <span className="gx2-lv-record__seal">
               <BadgeCheck size={17} strokeWidth={1.9} aria-hidden="true" />
@@ -604,13 +698,14 @@ export function RecordVisual({ compact = false }: { compact?: boolean } = {}) {
             <span className="gx2-lv-record__meter" aria-hidden="true">
               <i />
             </span>
+            <em className="gx2-lv-record__criteria">12/12</em>
           </div>
           <ul className="gx2-lv-record__checks" aria-hidden="true">
-            {[0, 1, 2, 3, 4].map((row) => (
+            {[0, 1, 2, 3, 4, 5].map((row) => (
               <li key={row}>
                 <Check size={11} strokeWidth={2.6} />
-                <i />
-                <i />
+                <i style={{ width: `${[92, 74, 84, 62, 88, 70][row]}%` }} />
+                <i style={{ width: `${[42, 58, 36, 50, 30, 46][row]}%` }} />
               </li>
             ))}
           </ul>
@@ -871,7 +966,7 @@ export function CompareVisual({ compact = false }: { compact?: boolean } = {}) {
       <div
         className="gx2-lv-compare"
         role="img"
-        aria-label="A completion record compared with a signed proof record that rises from 42 to 96"
+        aria-label="A completion record compared with a signed proof record that rises from 42 to 96 across 12 of 12 criteria"
       >
         <article className="gx2-lv-compare__card gx2-lv-compare__card--shown">
           <header>
@@ -882,18 +977,23 @@ export function CompareVisual({ compact = false }: { compact?: boolean } = {}) {
             <span className="gx2-lv-compare__badge">Completion</span>
           </header>
           <div className="gx2-lv-compare__sheet" aria-hidden="true">
-            {[0, 1, 2].map((row) => (
+            <div className="gx2-lv-compare__sheethead">
+              <i />
+              <i />
+              <i />
+            </div>
+            {[0, 1, 2, 3, 4].map((row) => (
               <div className="gx2-lv-compare__row" key={row}>
                 <span className="gx2-lv-compare__dot" />
                 <span>
-                  <b />
-                  <em />
+                  <b style={{ width: `${[86, 68, 78, 58, 72][row]}%` }} />
+                  <em style={{ width: `${[58, 44, 66, 40, 52][row]}%` }} />
                 </span>
                 <Check size={12} strokeWidth={2.4} />
               </div>
             ))}
             <div className="gx2-lv-compare__flat">
-              {[0, 1, 2, 3, 4].map((bar) => (
+              {[0, 1, 2, 3, 4, 5, 6].map((bar) => (
                 <i key={bar} />
               ))}
             </div>
@@ -902,6 +1002,11 @@ export function CompareVisual({ compact = false }: { compact?: boolean } = {}) {
             <span className="gx2-lv-compare__ghost">?</span>
             <span className="gx2-lv-compare__bar" aria-hidden="true">
               <i />
+            </span>
+            <span className="gx2-lv-compare__ticks" aria-hidden="true">
+              {[0, 1, 2, 3, 4].map((tick) => (
+                <i key={tick} />
+              ))}
             </span>
           </footer>
         </article>
@@ -916,13 +1021,29 @@ export function CompareVisual({ compact = false }: { compact?: boolean } = {}) {
             </span>
             <span className="gx2-lv-compare__badge">Proof</span>
           </header>
-          <div className="gx2-lv-compare__score">
-            <span>42</span>
-            <ArrowRight size={15} strokeWidth={2} aria-hidden="true" />
-            <b>96</b>
+          <div className="gx2-lv-compare__top">
+            <div className="gx2-lv-compare__score">
+              <span>42</span>
+              <ArrowRight size={15} strokeWidth={2} aria-hidden="true" />
+              <b>96</b>
+            </div>
+            <span className="gx2-lv-compare__criteria">12/12</span>
           </div>
           <div className="gx2-lv-compare__chart" aria-hidden="true">
             <svg viewBox="0 0 240 70" preserveAspectRatio="none">
+              <g className="gx2-lv-compare__grid">
+                <line x1="0" y1="16" x2="240" y2="16" />
+                <line x1="0" y1="34" x2="240" y2="34" />
+                <line x1="0" y1="52" x2="240" y2="52" />
+                <line x1="48" y1="0" x2="48" y2="70" />
+                <line x1="96" y1="0" x2="96" y2="70" />
+                <line x1="144" y1="0" x2="144" y2="70" />
+                <line x1="192" y1="0" x2="192" y2="70" />
+              </g>
+              <path
+                className="gx2-lv-compare__base"
+                d="M0 66 C40 65 80 63 120 60 S200 55 240 52"
+              />
               <path
                 className="gx2-lv-compare__area"
                 d="M0 62 C30 60 42 52 66 50 S104 44 128 34 S168 30 190 18 S220 10 240 6 L240 70 L0 70 Z"
@@ -931,6 +1052,9 @@ export function CompareVisual({ compact = false }: { compact?: boolean } = {}) {
                 className="gx2-lv-compare__line"
                 d="M0 62 C30 60 42 52 66 50 S104 44 128 34 S168 30 190 18 S220 10 240 6"
               />
+              <circle cx="66" cy="50" r="2.4" />
+              <circle cx="128" cy="34" r="2.4" />
+              <circle cx="190" cy="18" r="2.4" />
               <circle cx="240" cy="6" r="4" />
             </svg>
           </div>
@@ -938,6 +1062,11 @@ export function CompareVisual({ compact = false }: { compact?: boolean } = {}) {
             <svg className="gx2-lv-compare__sig" viewBox="0 0 120 34" aria-hidden="true">
               <path d="M4 24 C18 4 26 30 38 16 S58 6 66 20 S84 28 96 10 S110 12 116 18" />
             </svg>
+            <span className="gx2-lv-compare__verify" aria-hidden="true">
+              {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((cell) => (
+                <i key={cell} />
+              ))}
+            </span>
             <span className="gx2-lv-compare__seal" aria-hidden="true">
               <BadgeCheck size={15} strokeWidth={1.9} />
             </span>
@@ -1143,11 +1272,12 @@ export function LoopVisual({ items, compact = false }: { items: LoopItem[]; comp
   if (compact) {
     const icons = [Gauge, Target, Repeat2, BadgeCheck];
     const labels = ["Baseline", "Practice", "Support", "Proof"];
+    const values = ["42", "12m", "4m", "96"];
     return (
       <div
         className="gx2-lv-loop"
         role="img"
-        aria-label="One standard, four steps, one signed record: baseline, practice, support and proof"
+        aria-label="One standard, four steps, one signed record: baseline 42, practice 12 minutes, support 4 minutes and proof 96"
       >
         <div className="gx2-lv-loop__head">
           <span className="gx2-lv-loop__std">
@@ -1162,14 +1292,14 @@ export function LoopVisual({ items, compact = false }: { items: LoopItem[]; comp
         <div className="gx2-lv-loop__track">
           <svg
             className="gx2-lv-loop__path"
-            viewBox="0 0 800 150"
+            viewBox="0 0 800 180"
             preserveAspectRatio="none"
             aria-hidden="true"
           >
-            <path d="M40 58 H760" />
+            <path d="M40 44 H760" />
             <path
               className="is-return"
-              d="M760 58 C760 124 700 124 640 124 H160 C100 124 40 124 40 58"
+              d="M760 44 C760 142 700 142 640 142 H160 C100 142 40 142 40 44"
             />
           </svg>
           {items.map((item, index) => {
@@ -1180,12 +1310,41 @@ export function LoopVisual({ items, compact = false }: { items: LoopItem[]; comp
                   <Icon size={19} strokeWidth={1.9} aria-hidden="true" />
                 </span>
                 <b>{labels[index] ?? item.title}</b>
+                <span className="gx2-lv-loop__mini" aria-hidden="true">
+                  {index === 0 && (
+                    <>
+                      <i>
+                        <b style={{ width: "42%" }} />
+                      </i>
+                      <i>
+                        <b style={{ width: "84%" }} />
+                      </i>
+                    </>
+                  )}
+                  {index === 1 && (
+                    <>
+                      <i className="is-pill" />
+                      <i className="is-pill is-short" />
+                      <i className="is-pill" />
+                    </>
+                  )}
+                  {index === 2 && (
+                    <>
+                      <i className="is-bubble" />
+                      <i className="is-dot" />
+                    </>
+                  )}
+                  {index === 3 && (
+                    <ShieldCheck size={12} strokeWidth={2} />
+                  )}
+                </span>
+                <em className="gx2-lv-loop__value">{values[index]}</em>
               </div>
             );
           })}
         </div>
         <div className="gx2-lv-loop__foot" aria-hidden="true">
-          {[0, 1, 2, 3, 4].map((tick) => (
+          {[0, 1, 2, 3, 4, 5, 6].map((tick) => (
             <i key={tick} />
           ))}
         </div>
@@ -1282,7 +1441,10 @@ export function StudioVisual({ compact = false }: { compact?: boolean } = {}) {
             <span className="gx2-lv-pipe__orb">
               <Icon size={15} strokeWidth={1.9} aria-hidden="true" />
             </span>
-            <b>{label}</b>
+            <span className="gx2-lv-pipe__text">
+              <b>{label}</b>
+              <i className="gx2-lv-pipe__line" aria-hidden="true" />
+            </span>
             {index < steps.length - 1 && (
               <ArrowRight
                 className="gx2-lv-pipe__arrow"
@@ -1492,12 +1654,18 @@ const ledger = [
 
 /** Trust center: boundaries, role rights, control rules and the activity ledger. */
 export function GovernanceVisual({ items, compact = false }: { items: GovernanceItem[]; compact?: boolean }) {
-  if (compact)
+  if (compact) {
+    const access = [
+      [true, true, true, false],
+      [true, true, false, false],
+      [true, false, false, false],
+      [true, true, true, true],
+    ];
     return (
       <div
         className="gx2-lv-gov"
         role="img"
-        aria-label="Isolated company spaces, role access, draft-only automation and signed records"
+        aria-label="Isolated company spaces, role access across read, team, draft and sign, draft-only automation and signed records"
       >
         <div className="gx2-lv-gov__head">
           <span className="gx2-lv-gov__chip">
@@ -1510,18 +1678,37 @@ export function GovernanceVisual({ items, compact = false }: { items: Governance
           </span>
         </div>
         <div className="gx2-lv-gov__matrix" aria-hidden="true">
-          {[0, 1, 2, 3].map((row) => (
+          <div className="gx2-lv-gov__cols">
+            <i />
+            <i />
+            <b>Read</b>
+            <b>Team</b>
+            <b>Draft</b>
+            <b>Sign</b>
+          </div>
+          {access.map((cells, row) => (
             <div className="gx2-lv-gov__row" key={row}>
               <span className="gx2-lv-gov__avatar">
                 <UserCheck size={11} strokeWidth={2} />
               </span>
               <i />
-              <span className="gx2-lv-gov__cell is-on" />
-              <span className="gx2-lv-gov__cell" />
-              <span className="gx2-lv-gov__cell is-on" />
-              <span className="gx2-lv-gov__cell" />
+              {cells.map((on, cell) => (
+                <span
+                  className={`gx2-lv-gov__cell${on ? " is-on" : ""}`}
+                  key={cell}
+                />
+              ))}
             </div>
           ))}
+          <div className="gx2-lv-gov__trail">
+            {[0, 1, 2].map((row) => (
+              <span key={row}>
+                <i />
+                <b />
+                <em />
+              </span>
+            ))}
+          </div>
         </div>
         <div className="gx2-lv-gov__foot">
           <span className="gx2-lv-gov__chip">
@@ -1535,6 +1722,7 @@ export function GovernanceVisual({ items, compact = false }: { items: Governance
         </div>
       </div>
     );
+  }
   return (
     <div
       className="gx2-viz gx2-trust"
@@ -1684,16 +1872,32 @@ export function IntegrationsVisual({ items, compact = false }: { items: Integrat
           preserveAspectRatio="none"
           aria-hidden="true"
         >
+          <circle className="gx2-lv-hub__orbit" cx="260" cy="155" r="142" />
+          <circle className="gx2-lv-hub__orbit is-inner" cx="260" cy="155" r="96" />
           {shown.map((item, index) => {
             const angle = (-90 + index * 60) * (Math.PI / 180);
             const x = 260 + Math.cos(angle) * 196;
             const y = 155 + Math.sin(angle) * 118;
             const bend = index % 2 === 0 ? 18 : -18;
+            const qx = (260 + x) / 2 + bend;
+            const qy = (155 + y) / 2 - 12;
+            const t = 0.5;
+            const px =
+              (1 - t) ** 2 * 260 + 2 * (1 - t) * t * qx + t ** 2 * x;
+            const py =
+              (1 - t) ** 2 * 155 + 2 * (1 - t) * t * qy + t ** 2 * y;
             return (
-              <path
-                key={item.name}
-                d={`M260 155 Q ${(260 + x) / 2 + bend} ${(155 + y) / 2 - 12} ${x} ${y}`}
-              />
+              <g key={item.name}>
+                <path
+                  d={`M260 155 Q ${qx} ${qy} ${x} ${y}`}
+                />
+                <circle
+                  className="gx2-lv-hub__packet"
+                  cx={px}
+                  cy={py}
+                  r="2.6"
+                />
+              </g>
             );
           })}
         </svg>
@@ -2041,18 +2245,40 @@ export function MomentumVisual({ compact = false }: { compact?: boolean } = {}) 
         role="img"
         aria-label="Tasks, practice and proof stay in the flow of work"
       >
-        <svg
-          className="gx2-lv-pulse__line"
-          viewBox="0 0 640 140"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <path className="is-base" d="M0 70 H640" />
-          <path
-            className="is-live"
-            d="M0 70 H120 L142 70 L154 44 L168 96 L182 58 L196 70 H300 L322 70 L334 36 L348 102 L362 52 L376 70 H470 L492 70 L504 42 L518 94 L532 60 L546 70 H640"
-          />
-        </svg>
+        <div className="gx2-lv-pulse__stage">
+          <svg
+            className="gx2-lv-pulse__line"
+            viewBox="0 0 640 140"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <g className="gx2-lv-pulse__grid">
+              <line x1="0" y1="35" x2="640" y2="35" />
+              <line x1="0" y1="105" x2="640" y2="105" />
+              <line x1="160" y1="0" x2="160" y2="140" />
+              <line x1="320" y1="0" x2="320" y2="140" />
+              <line x1="480" y1="0" x2="480" y2="140" />
+              <line x1="640" y1="0" x2="640" y2="140" />
+            </g>
+            <path className="is-base" d="M0 70 H640" />
+            <path
+              className="is-live"
+              d="M0 70 H120 L142 70 L154 44 L168 96 L182 58 L196 70 H300 L322 70 L334 36 L348 102 L362 52 L376 70 H470 L492 70 L504 42 L518 94 L532 60 L546 70 H640"
+            />
+            <circle className="gx2-lv-pulse__dot" cx="154" cy="44" r="3.2" />
+            <circle className="gx2-lv-pulse__dot" cx="334" cy="36" r="3.2" />
+            <circle className="gx2-lv-pulse__dot" cx="504" cy="42" r="3.2" />
+          </svg>
+          <div className="gx2-lv-pulse__today" aria-hidden="true">
+            <span className="gx2-lv-pulse__todayhead">
+              <i />
+              <i />
+            </span>
+            <span className="gx2-lv-pulse__todaycheck">
+              <Check size={11} strokeWidth={2.8} />
+            </span>
+          </div>
+        </div>
         <div className="gx2-lv-pulse__nodes">
           {[
             { label: "Task", icon: Briefcase },
@@ -2065,6 +2291,15 @@ export function MomentumVisual({ compact = false }: { compact?: boolean } = {}) 
               </span>
               <b>{label}</b>
             </div>
+          ))}
+        </div>
+        <div className="gx2-lv-pulse__week" aria-hidden="true">
+          {[0, 1, 2, 3, 4].map((day) => (
+            <span key={day}>
+              <i />
+              <i />
+              <i />
+            </span>
           ))}
         </div>
       </div>
@@ -2957,6 +3192,9 @@ export function StarterSuiteVisual({
               <span className="gx2-starter__icon" aria-hidden="true">
                 <Icon size={16} strokeWidth={1.8} />
               </span>
+              <span className="gx2-starter__state" aria-hidden="true">
+                <Check size={10} strokeWidth={3} />
+              </span>
               <b>{agent.name}</b>
               <small>{agent.brief}</small>
             </article>
@@ -3018,17 +3256,23 @@ export function ComplianceVisual({ pack, compact = false }: { pack: string[]; co
               <ShieldCheck size={17} strokeWidth={1.9} aria-hidden="true" />
             </span>
             <b>Evidence pack</b>
+            <em className="gx2-lv-pack__version">v4.2</em>
           </header>
           <ul aria-hidden="true">
-            {[0, 1, 2, 3, 4].map((row) => (
+            {[0, 1, 2, 3, 4, 5, 6].map((row) => (
               <li key={row}>
                 <Check size={11} strokeWidth={2.6} />
-                <i />
+                <i style={{ width: `${[94, 78, 88, 68, 82, 60, 74][row]}%` }} />
               </li>
             ))}
           </ul>
           <footer>
             <span className="gx2-lv-pack__score">14/14</span>
+            <span className="gx2-lv-pack__qr" aria-hidden="true">
+              {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((cell) => (
+                <i key={cell} />
+              ))}
+            </span>
             <span className="gx2-lv-pack__ring" aria-hidden="true">
               <i>100%</i>
             </span>

@@ -31,9 +31,10 @@ learner data, password or token.
 The build walkthrough view reads a curated payload from
 `GET /api/build-walkthrough?track=<id>` (`overview`, `agents`, `flows`,
 `classrooms` or `practice`). The Worker serves read-only JSON, accepts no free
-text and reads no database. When the route is not reachable, such as a plain
-Vite dev server, the view uses the bundled copy in
-`src/data/buildWalkthrough.ts`.
+text and reads no database. The Worker and the view both import one shared
+source module, `shared/buildWalkthrough.js`, which is listed in
+`deploy.json`. When the route is not reachable, such as a plain Vite dev
+server, the view uses the same module as its fallback.
 
 ## Run and build
 

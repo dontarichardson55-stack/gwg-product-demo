@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { ArrowRight, Check, Download, X } from "lucide-react";
 import { Brand } from "./FieldworkBrand";
+import { ClassroomNarration } from "../components/gwg/ClassroomNarration";
 import { OriChat, type LearningStyle } from "./FieldworkOri";
 import {
   FIELDWORK_CASES,
@@ -317,6 +318,8 @@ function BriefingPanel({
       </div>
 
       <CasePacket caseFile={caseFile} />
+
+      <ClassroomNarration />
 
       <div className="fw-practice">
         <div className="fw-practice__head">

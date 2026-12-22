@@ -1,46 +1,16 @@
 /**
- * Bundled fallback for the read-only build walkthrough.
+ * Shared content for the read-only build walkthrough.
  *
- * The deployed demo serves this content from GET /api/build-walkthrough (see
- * demo/worker.js). When that route is not reachable, such as in a plain Vite
- * dev server, the walkthrough uses this copy. Keep both in step: the worker
- * test compares this payload with the worker response for every track.
+ * The demo Worker serves this payload from GET /api/build-walkthrough and the
+ * walkthrough view imports this same module for typing and as the fallback
+ * when the route is not reachable. Keep the content here only.
+ *
+ * Every track has four steps with an approval gate. The figures match the
+ * platform release: 12 presets (6 shown in the demo), 17 approved read-or-draft
+ * tools, 6 ready flows and 0 write tools.
  */
 
-export type WalkthroughTrack = { id: string; label: string; summary: string };
-export type WalkthroughStep = { n: string; title: string; detail: string; gate: string };
-export type WalkthroughStat = { label: string; value: string; note: string };
-export type WalkthroughBuild = {
-  id: string;
-  title: string;
-  summary: string;
-  meta: string;
-  gate: string;
-  view: string;
-};
-export type WalkthroughRelease = { n: string; label: string; detail: string };
-
-export type WalkthroughPayload = {
-  demo: boolean;
-  service: string;
-  version: string;
-  title: string;
-  subtitle: string;
-  notice: string;
-  track: string;
-  trackLabel: string;
-  trackSummary: string;
-  tracks: WalkthroughTrack[];
-  steps: WalkthroughStep[];
-  stats: WalkthroughStat[];
-  builds: WalkthroughBuild[];
-  release: WalkthroughRelease[];
-  limits: string[];
-};
-
-type TrackSource = WalkthroughTrack & { steps: Omit<WalkthroughStep, "n">[] };
-
-const TRACKS: TrackSource[] = [
+const TRACKS = [
   {
     id: "overview",
     label: "Overview",
@@ -183,14 +153,14 @@ const TRACKS: TrackSource[] = [
   },
 ];
 
-const STATS: WalkthroughStat[] = [
+const STATS = [
   { label: "Presets", value: "12", note: "6 shown in this demo" },
   { label: "Ready flows", value: "6", note: "Intake, triage and review" },
   { label: "Approved tools", value: "17", note: "Read or draft only" },
   { label: "Write tools", value: "0", note: "People approve writes" },
 ];
 
-const BUILDS: WalkthroughBuild[] = [
+const BUILDS = [
   {
     id: "agents",
     title: "AI agents and assistants",
@@ -236,7 +206,7 @@ const BUILDS: WalkthroughBuild[] = [
   },
 ];
 
-const RELEASE: WalkthroughRelease[] = [
+const RELEASE = [
   { n: "01", label: "Draft", detail: "Built from an approved preset and approved tools." },
   { n: "02", label: "Test", detail: "Named cases and a score gate before review." },
   { n: "03", label: "Second admin", detail: "A second administrator reviews the release." },
@@ -244,7 +214,7 @@ const RELEASE: WalkthroughRelease[] = [
   { n: "05", label: "Recorded", detail: "Every run keeps its version, evidence and signature." },
 ];
 
-const LIMITS: string[] = [
+const LIMITS = [
   "Curated, read-only examples: five fixed tracks and no free-text input.",
   "No account sign-in, no live agent runs and no tool calls.",
   "No writes, publishes, approvals or signatures.",
@@ -254,9 +224,13 @@ const LIMITS: string[] = [
 
 export const WALKTHROUGH_TRACK_IDS = TRACKS.map((track) => track.id);
 
-/** Return the bundled walkthrough payload for a track. Unknown tracks fall back to overview. */
-export function fallbackWalkthrough(trackId: string): WalkthroughPayload {
-  const track = TRACKS.find((item) => item.id === trackId) ?? TRACKS[0]!;
+/**
+ * Return the curated walkthrough payload for a track. Unknown tracks fall back
+ * to overview. Both the Worker route and the view call this one function.
+ */
+export function walkthroughPayload(trackId) {
+  const requested = typeof trackId === "string" ? trackId.toLowerCase() : "";
+  const track = TRACKS.find((item) => item.id === requested) ?? TRACKS[0];
   return {
     demo: true,
     service: "demo-worker",

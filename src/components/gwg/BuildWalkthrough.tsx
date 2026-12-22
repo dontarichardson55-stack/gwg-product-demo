@@ -8,7 +8,10 @@ import {
   RefreshCw,
   ShieldCheck,
 } from "lucide-react";
-import { fallbackWalkthrough, type WalkthroughPayload } from "../../data/buildWalkthrough";
+import {
+  walkthroughPayload,
+  type WalkthroughPayload,
+} from "../../../shared/buildWalkthrough.js";
 
 export type WalkthroughSection = "build" | "platform" | "studio" | "process";
 
@@ -38,20 +41,22 @@ function isWalkthroughPayload(value: unknown): value is WalkthroughPayload {
   );
 }
 
-type WalkthroughSource = "loading" | "service" | "bundled";
+type WalkthroughSource = "loading" | "service" | "shared";
 
 const SOURCE_LABELS: Record<WalkthroughSource, string> = {
   loading: "Loading",
   service: "Demo service",
-  bundled: "Bundled sample",
+  shared: "Shared sample",
 };
 
 /**
  * Guided walkthrough of what teams can build on GWG.
  *
  * The view reads the curated, read-only payload from GET /api/build-walkthrough
- * and falls back to the bundled copy of the same content when that route is
- * not available. It never calls a builder, a model or a record endpoint.
+ * and falls back to the same shared content module when that route is not
+ * available. The Worker and this view import one source:
+ * shared/buildWalkthrough.js. It never calls a builder, a model or a record
+ * endpoint.
  */
 export function BuildWalkthrough({
   onOpenSection,
@@ -60,7 +65,7 @@ export function BuildWalkthrough({
 }) {
   const [trackId, setTrackId] = useState("overview");
   const [payload, setPayload] = useState<WalkthroughPayload>(() =>
-    fallbackWalkthrough("overview"),
+    walkthroughPayload("overview"),
   );
   const [source, setSource] = useState<WalkthroughSource>("loading");
   const [stepIndex, setStepIndex] = useState(0);
@@ -90,8 +95,8 @@ export function BuildWalkthrough({
         setSource("service");
       } catch {
         if (!alive || controller.signal.aborted) return;
-        setPayload(fallbackWalkthrough(trackId));
-        setSource("bundled");
+        setPayload(walkthroughPayload(trackId));
+        setSource("shared");
       }
     })();
     return () => {
@@ -110,7 +115,7 @@ export function BuildWalkthrough({
     if (next === trackId) return;
     setTrackId(next);
     setStepIndex(0);
-    setPayload(fallbackWalkthrough(next));
+    setPayload(walkthroughPayload(next));
     setSource("loading");
   };
 
@@ -149,7 +154,7 @@ export function BuildWalkthrough({
           <span className={`fw-tour__source is-${source}`} role="status">
             {source === "service" ? (
               <Check />
-            ) : source === "bundled" ? (
+            ) : source === "shared" ? (
               <Layers />
             ) : (
               <RefreshCw />
@@ -362,8 +367,8 @@ export function BuildWalkthrough({
           <span>
             {source === "service"
               ? "Served by the demo Worker as read-only JSON. No database, no writes, no account data."
-              : source === "bundled"
-                ? "Bundled sample shown because the demo service was not reachable here."
+              : source === "shared"
+                ? "Shared sample shown because the demo service was not reachable here."
                 : "Checking the demo service…"}
           </span>
         </div>
