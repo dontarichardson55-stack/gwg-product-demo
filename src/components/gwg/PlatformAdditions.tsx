@@ -88,7 +88,7 @@ function parseManifest(xml: string): IntakeItem[] {
 }
 
 export function PlatformAdditions() {
-  const [tab, setTab] = useState<"author" | "intake">("author");
+  const [tab, setTab] = useState<"author" | "intake" | "trust">("author");
   const [draft, setDraft] = useState(EXAMPLE_DRAFT);
   const [drafts, setDrafts] = useState<Draft[]>([]);
   const [manifest, setManifest] = useState(SAMPLE_MANIFEST);
@@ -150,6 +150,7 @@ export function PlatformAdditions() {
         {[
           ["author", "Practice design"],
           ["intake", "Content intake"],
+          ["trust", "Trust and governance"],
         ].map(([key, label]) => (
           <button
             key={key}
@@ -366,6 +367,98 @@ export function PlatformAdditions() {
               ))}
             </div>
           </section>
+        </>
+      ) : null}
+
+      {tab === "trust" ? (
+        <>
+          <div className="fw-panel__stats">
+            <div className="fw-panel__stat">
+              <span>Questionnaire</span>
+              <b>26</b>
+              <small>CAIQ-Lite controls</small>
+            </div>
+            <div className="fw-panel__stat">
+              <span>Contract pack</span>
+              <b>5</b>
+              <small>MSA, DPA, BAA, SLA, NDA</small>
+            </div>
+            <div className="fw-panel__stat">
+              <span>Charter pillars</span>
+              <b>4</b>
+              <small>Checked live</small>
+            </div>
+            <div className="fw-panel__stat">
+              <span>OWASP readiness</span>
+              <b>7/10</b>
+              <small>Self-check, not a test</small>
+            </div>
+          </div>
+
+          <div className="fw-platform__list">
+            <div className="fw-platform__row">
+              <div>
+                <b>Vendor security questionnaire</b>
+                <span>
+                  26 answers drafted from live state · overrides kept separate with a required note · JSON export
+                </span>
+              </div>
+              <span className="fw-platform__pill is-approved">
+                <Check /> acknowledged
+              </span>
+            </div>
+            <div className="fw-platform__row">
+              <div>
+                <b>Contract pack</b>
+                <span>
+                  Versioned drafts · legal approval bound to the exact version digest · local sign-off with a SHA-256 chain
+                </span>
+              </div>
+              <span className="fw-platform__pill">local sign-off</span>
+            </div>
+            <div className="fw-platform__row">
+              <div>
+                <b>Responsible AI Charter</b>
+                <span>Fairness, privacy, transparency and accountability · live sweep against real records</span>
+              </div>
+              <span className="fw-platform__pill is-approved">
+                <Check /> 4 / 4 pass
+              </span>
+            </div>
+            <div className="fw-platform__row">
+              <div>
+                <b>SLA monitor</b>
+                <span>
+                  Availability 99.9% · p95 latency 500 ms · error rate 0.5% · data freshness 60 min · credits once per open breach
+                </span>
+              </div>
+              <span className="fw-platform__pill">measured from events</span>
+            </div>
+            <div className="fw-platform__row">
+              <div>
+                <b>Tenant controls</b>
+                <span>
+                  Data-region record · white-label branding · domain tokens stored as hashes · email templates · feature flags with
+                  kill switches and stable rollout buckets
+                </span>
+              </div>
+              <span className="fw-platform__pill">per company</span>
+            </div>
+            <div className="fw-platform__row">
+              <div>
+                <b>Pen-test readiness</b>
+                <span>
+                  GWG staff only · engagement scope · findings with 24h / 72h / 30d / 90d windows · readiness pack only
+                </span>
+              </div>
+              <span className="fw-platform__pill">staff only</span>
+            </div>
+          </div>
+
+          <p className="fw-panel__note">
+            Demo only. Figures and records are illustrative. In the platform, trust panels live in the Proof Center and read the
+            signed-in company&apos;s own live records; the pen-test readiness tab appears only for GWG platform staff.
+          </p>
         </>
       ) : null}
 
