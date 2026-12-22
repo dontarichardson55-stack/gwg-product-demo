@@ -79,7 +79,7 @@ const DEMO_BUILDER_PRESETS = [
 const DEMO_BUILDER_STEPS = [
   ["Start from one approved source", "One role, one task and one SOP. Structured fields only; no raw prompts."],
   ["Pick a preset, not a blank page", "Load the preset that matches the job; keep only the tools the job needs."],
-  ["Read the manifest before saving", "Check tools, model profile, approval policy, limits and eval gate."],
+  ["Read the manifest before you create", "Check tools, model profile, approval policy, limits and eval gate."],
   ["Keep a short runbook for people", "Purpose, inputs, tools, step order, boundaries and eval. Never loaded as a prompt."],
   ["Test in drafts, then record the score", "Meet the case count and score gate. The evaluator cannot approve the same version."],
   ["Second admin, activate, then watch runs", "No draft or bot signs, approves or publishes. Every run and approval is recorded."],
@@ -765,7 +765,7 @@ export function PlatformAdditions() {
           <p className="fw-panel__note">
             Demo only. In the platform, the full guide and preview open to every approved member under Build agents.
             A company admin can create draft agents, workflows, runbooks and optional bot drafts in one step; release
-            still needs an evaluation and a second admin in Agent starters.
+            still needs an evaluation and a second admin.
           </p>
         </>
       ) : null}
