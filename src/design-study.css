@@ -2478,6 +2478,67 @@
   grid-template-columns: 1fr;
 }
 
+.fw-audio__clips {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.fw-clip {
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  border: 1px solid var(--fw-line);
+  background: var(--fw-paper);
+  color: var(--fw-ink);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.fw-clip span {
+  color: var(--fw-muted);
+  font-family: var(--fw-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.fw-clip b {
+  font-family: var(--fw-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+.fw-clip:hover {
+  border-color: var(--fw-gold);
+}
+
+.fw-clip[aria-pressed="true"] {
+  border-color: var(--fw-ink);
+  background: var(--fw-ink);
+  color: var(--fw-chalk);
+}
+
+.fw-clip[aria-pressed="true"] span {
+  color: rgb(255 255 255 / 62%);
+}
+
+.fw-clip:focus-visible {
+  outline: 2px solid var(--fw-gold);
+  outline-offset: 2px;
+}
+
+.fw-audio__clip-title {
+  margin: 0 0 11px;
+  color: var(--fw-ink);
+  font-family: var(--fw-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 .fw-audio__voices {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2601,6 +2662,7 @@
 }
 
 @media (max-width: 640px) {
+  .fw-audio__clips,
   .fw-audio__voices {
     grid-template-columns: 1fr;
   }
