@@ -769,7 +769,7 @@ export const principles: Principle[] = [
   },
   {
     n: "02",
-    title: "One platform, built to extend.",
+    title: "Built to extend.",
     body: "Use the parts together, or start with what one team needs.",
   },
   {
@@ -868,8 +868,7 @@ export const buildOnGwg: {
   eyebrow: "Build on GWG",
   title: "A comprehensive suite.",
   titleAccent: "A foundation to build on.",
-  lead:
-    "GWG turns real work into proof of what people can do. Build your own AI agents on approved tools, human approval and a dated record.",
+  lead: "Build your own AI agents on approved tools, human approval and a dated record.",
   doors: [
     {
       n: "01",
@@ -904,6 +903,33 @@ export const buildOnGwg: {
   ],
   boundary:
     "Automation may draft; people approve and a named reviewer signs. The fixed start and record stay intact.",
+};
+
+export type BuildStudio = {
+  eyebrow: string;
+  whatLabel: string;
+  outputs: { label: string }[];
+  howLabel: string;
+  steps: { title: string }[];
+};
+
+/** What teams can build on GWG and the four steps that release it. */
+export const buildStudio: BuildStudio = {
+  eyebrow: "Build on GWG",
+  whatLabel: "What you can build",
+  outputs: [
+    { label: "AI agents and assistants" },
+    { label: "Ready flows" },
+    { label: "Curriculum and classrooms" },
+    { label: "Practice paths" },
+  ],
+  howLabel: "How you build",
+  steps: [
+    { title: "Pick a preset" },
+    { title: "Add your source" },
+    { title: "Experts approve" },
+    { title: "Release and record" },
+  ],
 };
 
 export type BuildStack = {
@@ -1003,7 +1029,7 @@ export const faqs: Faq[] = [
   {
     question: "Can companies build on top of GWG?",
     answer:
-      "Yes. Build AI agents with approved tools, or run GWG in your network.",
+      "Yes. Build AI agents, ready flows and classrooms, or host GWG yourself.",
   },
 ];
 

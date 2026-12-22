@@ -21,13 +21,11 @@ import {
   GraduationCap,
   KeyRound,
   Layers,
-  LayoutGrid,
   LineChart,
   ListChecks,
   LockKeyhole,
   MonitorPlay,
   Network,
-  Palette,
   Play,
   Presentation,
   Repeat2,
@@ -45,6 +43,7 @@ import {
   Zap,
 } from "lucide-react";
 import {
+  buildStudio,
   curriculumFormats,
   type AgentBuild,
   type BuildStack,
@@ -324,59 +323,49 @@ export function ApiClip() {
   );
 }
 
-/** Personalization clip: an organization workspace sits on top of the GWG foundation. */
-export function PersonalizeClip() {
+const buildOutputIcons = [Sparkles, ListChecks, GraduationCap, Target];
+
+/** Build studio clip: what a company can build on GWG and the four steps that release it. */
+export function BuildStudioVisual() {
   return (
     <div
-      className="gx2-clip gx2-clip--personal"
+      className="gx2-clip gx2-clip--build"
       role="img"
-      aria-label="Personalization clip: your own brand, tools and AI helpers sit on top of the GWG foundation of two engines, one record and controls."
+      aria-label="Build on GWG: build AI agents and assistants, ready flows, curriculum and classrooms, and practice paths by picking a preset, adding your source, getting expert approval, then releasing and recording every run."
     >
       <div className="gx2-clip__bar">
         <span>
           <i className="gx2-clip__mark" aria-hidden="true" />
-          Your workspace
+          <b>{buildStudio.eyebrow}</b>
         </span>
-        <span className="gx2-clip__tag">
-          <Sparkles size={10} strokeWidth={2} aria-hidden="true" />
-        </span>
+        <span className="gx2-clip__tag">Illustrative view</span>
       </div>
-      <div className="gx2-clip__body gx2-clip__body--personal">
-        <div className="gx2-per__layer">
-          <div className="gx2-per__org">
-            <span className="gx2-per__mark" aria-hidden="true">
-              <Building2 size={13} strokeWidth={2} />
-            </span>
-            <b>Your company</b>
-            <span className="gx2-per__swatch" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </span>
-          </div>
-          <div className="gx2-per__tiles">
-            <span>
-              <Palette size={12} strokeWidth={1.9} aria-hidden="true" />
-              Your brand
-            </span>
-            <span>
-              <LayoutGrid size={12} strokeWidth={1.9} aria-hidden="true" />
-              Your tools
-            </span>
-            <span>
-              <Sparkles size={12} strokeWidth={1.9} aria-hidden="true" />
-              Your AI helpers
-            </span>
+      <div className="gx2-clip__body gx2-clip__body--build">
+        <div className="gx2-bstudio__group">
+          <p className="gx2-bstudio__label">{buildStudio.whatLabel}</p>
+          <div className="gx2-bstudio__outputs">
+            {buildStudio.outputs.map((item, index) => {
+              const Icon = buildOutputIcons[index] ?? Sparkles;
+              return (
+                <span className="gx2-bstudio__output" key={item.label}>
+                  <span className="gx2-bstudio__icon" aria-hidden="true">
+                    <Icon size={13} strokeWidth={1.9} />
+                  </span>
+                  {item.label}
+                </span>
+              );
+            })}
           </div>
         </div>
-        <div className="gx2-per__bridge" aria-hidden="true">
-          <Layers size={11} strokeWidth={2} />
-        </div>
-        <div className="gx2-per__base">
-          <b>Foundation</b>
-          <span>Two engines</span>
-          <span>One record</span>
-          <span>Controls</span>
+        <div className="gx2-bstudio__group">
+          <p className="gx2-bstudio__label">{buildStudio.howLabel}</p>
+          <ol className="gx2-bstudio__steps">
+            {buildStudio.steps.map((step) => (
+              <li key={step.title}>
+                <b>{step.title}</b>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </div>

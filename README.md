@@ -19,13 +19,21 @@ is illustrative.
   card and a cited demo chat.
 - **`/walkthrough` — Studio.** An illustrative company workspace with people,
   programs, learning, practice, evidence, classroom studio, process tools, the
-  build layer and administration. `/dashboard` points to the same workspace.
+  build layer, a read-only build walkthrough and administration. `/dashboard`
+  points to the same workspace.
 - **`/auth`, `/content`, `/verify`** — Notices that explain why sign-in,
   content and verification are outside the public demo.
 
 The landing page has one call to action: request a demo. The form collects a
 work email, company, role family, team size and an optional note. It stores no
 learner data, password or token.
+
+The build walkthrough view reads a curated payload from
+`GET /api/build-walkthrough?track=<id>` (`overview`, `agents`, `flows`,
+`classrooms` or `practice`). The Worker serves read-only JSON, accepts no free
+text and reads no database. When the route is not reachable, such as a plain
+Vite dev server, the view uses the bundled copy in
+`src/data/buildWalkthrough.ts`.
 
 ## Run and build
 

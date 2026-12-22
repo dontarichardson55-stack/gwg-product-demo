@@ -22,6 +22,7 @@ import { GUEST_TOUR_OPTIONS } from "../lib/guestTours";
 import {
   ApiClip,
   BaselineVisual,
+  BuildStudioVisual,
   ClassroomClip,
   CompareVisual,
   ComplianceVisual,
@@ -29,7 +30,6 @@ import {
   IntegrationsVisual,
   LoopVisual,
   MomentumVisual,
-  PersonalizeClip,
   RecordVisual,
   StarterSuiteVisual,
   StudioVisual,
@@ -764,7 +764,7 @@ export default function Landing() {
                   <p>{buildOnGwg.boundary}</p>
                 </div>
               </div>
-              <PersonalizeClip />
+              <BuildStudioVisual />
             </div>
             <ul className="gx2-lv-doors">
               {buildOnGwg.doors.map((door, index) => {
@@ -867,7 +867,6 @@ export default function Landing() {
                   <br />
                   <span>See how it works.</span>
                 </h2>
-                <p>One role family is enough.</p>
               </div>
               <DemoRequestForm />
             </div>
@@ -903,7 +902,6 @@ export default function Landing() {
               <a href="#integrations" onClick={jump}>Connections</a>
               <a href="#build" onClick={jump}>Build on GWG</a>
               <a href="#governance" onClick={jump}>Controls</a>
-              <a href="#questions" onClick={jump}>Questions</a>
               <Link to={demoHref}>Sample workspace</Link>
               <Link to={startHref} onClick={() => jumpTo("demo")}>{startLabel}</Link>
             </div>

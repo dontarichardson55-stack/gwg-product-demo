@@ -1,5 +1,5 @@
 import { useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
-import { Check, Lock, Play, RefreshCw, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, Check, Lock, Play, RefreshCw, ShieldCheck, Sparkles } from "lucide-react";
 
 type BuildTab = "gateway" | "read" | "copilot" | "network" | "private";
 
@@ -102,7 +102,9 @@ const SERVICES = [
   },
 ];
 
-export function BuildOnGwgDemo() {
+export function BuildOnGwgDemo({
+  onOpenWalkthrough,
+}: { onOpenWalkthrough?: () => void } = {}) {
   const [tab, setTab] = useState<BuildTab>("gateway");
 
   // Gateway local state
@@ -335,6 +337,20 @@ export function BuildOnGwgDemo() {
           <b>18</b>
           <small>Off until an administrator turns them on</small>
         </div>
+      </div>
+
+      <div className="fw-tour-cta">
+        <div>
+          <span className="fw-mono">Guided walkthrough</span>
+          <b>See what your teams can build, step by step.</b>
+          <p>
+            Five tracks, four steps each and the release gates behind every launch. Limited,
+            read-only demo with no live runs.
+          </p>
+        </div>
+        <button className="fw-button" type="button" onClick={onOpenWalkthrough}>
+          Open the walkthrough <ArrowRight />
+        </button>
       </div>
 
       <div className="fw-platform__tabs" role="tablist" aria-label="Build on GWG">

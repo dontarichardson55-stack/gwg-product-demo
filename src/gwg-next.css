@@ -13360,159 +13360,6 @@
   color: var(--clip-blue);
 }
 
-/* Personalization clip */
-.gx2-lite .gx2-clip__body--personal {
-  gap: 0;
-}
-
-.gx2-lite .gx2-per__layer {
-  display: grid;
-  gap: 9px;
-  padding: 10px;
-  border: 1px solid #cfdcea;
-  border-radius: 12px;
-  background: #fff;
-  box-shadow: 0 14px 26px -22px rgb(8 38 63 / 55%);
-}
-
-.gx2-lite .gx2-per__org {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-}
-
-.gx2-lite .gx2-per__mark {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 26px;
-  height: 26px;
-  border-radius: 8px;
-  color: #fff;
-  background: linear-gradient(135deg, #2447c9, #1f7fd6);
-}
-
-.gx2-lite .gx2-per__org b {
-  overflow: hidden;
-  color: var(--clip-ink);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.gx2-lite .gx2-per__swatch {
-  display: inline-flex;
-  gap: 4px;
-  flex: none;
-  margin-left: auto;
-}
-
-.gx2-lite .gx2-per__swatch i {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #1f5fd6;
-}
-
-.gx2-lite .gx2-per__swatch i:nth-child(2) {
-  background: #18a58a;
-}
-
-.gx2-lite .gx2-per__swatch i:nth-child(3) {
-  background: #f0b23e;
-}
-
-.gx2-lite .gx2-per__tiles {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
-}
-
-.gx2-lite .gx2-per__tiles span {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  padding: 6px;
-  border: 1px solid #dbe5f0;
-  border-radius: 8px;
-  color: #243b55;
-  background: #f7fafd;
-  font-size: 9.5px;
-  font-weight: 650;
-  white-space: nowrap;
-}
-
-.gx2-lite .gx2-per__tiles svg {
-  flex: none;
-  color: var(--clip-blue);
-}
-
-.gx2-lite .gx2-per__bridge {
-  position: relative;
-  display: grid;
-  place-items: center;
-  height: 22px;
-  color: var(--clip-blue);
-}
-
-.gx2-lite .gx2-per__bridge::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 1px;
-  background: repeating-linear-gradient(180deg, #b9cde2 0 3px, transparent 3px 6px);
-}
-
-.gx2-lite .gx2-per__bridge svg {
-  position: relative;
-  box-sizing: content-box;
-  width: 11px;
-  height: 11px;
-  padding: 2px;
-  border: 1px solid #cfdcea;
-  border-radius: 50%;
-  background: #fff;
-}
-
-.gx2-lite .gx2-per__base {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 7px;
-  padding: 11px 12px;
-  border-radius: 12px;
-  color: #eaf2fa;
-  background:
-    radial-gradient(240px 120px at 100% 0%, rgb(36 71 201 / 40%) 0%, transparent 70%),
-    linear-gradient(135deg, #04182a 0%, #06283f 60%, #083651 100%);
-}
-
-.gx2-lite .gx2-per__base b {
-  margin-right: 2px;
-  color: #fff;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-}
-
-.gx2-lite .gx2-per__base span {
-  padding: 3px 7px;
-  border: 1px solid rgb(255 255 255 / 16%);
-  border-radius: 999px;
-  color: #cfe0f0;
-  background: rgb(255 255 255 / 7%);
-  font-size: 9px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
 @media (max-width: 920px) {
   .gx2-lite .gx2-lean__split {
     grid-template-columns: 1fr;
@@ -13566,16 +13413,6 @@
   .gx2-lite .gx2-api__swap {
     min-width: 16px;
     height: 20px;
-  }
-
-  .gx2-lite .gx2-per__tiles {
-    gap: 4px;
-  }
-
-  .gx2-lite .gx2-per__tiles span {
-    gap: 3px;
-    padding: 5px 3px;
-    font-size: 8.5px;
   }
 }
 
@@ -15357,6 +15194,128 @@
   font-size: 10px;
   font-style: normal;
   font-weight: 700;
+}
+
+/* ---------- Build studio: what you can build + how you build ------------- */
+
+.gx2-lite .gx2-clip__body--build {
+  gap: 14px;
+  padding: 14px;
+}
+
+.gx2-lite .gx2-bstudio__group {
+  display: grid;
+  gap: 7px;
+}
+
+.gx2-lite .gx2-clip p.gx2-bstudio__label {
+  margin: 0;
+  color: #44607a;
+  font-family: var(--gx2-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.gx2-lite .gx2-bstudio__outputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.gx2-lite .gx2-bstudio__output {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--clip-line);
+  border-radius: 11px;
+  color: var(--clip-ink);
+  background: #fbfdff;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.gx2-lite .gx2-bstudio__icon {
+  display: grid;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border-radius: 8px;
+  color: var(--clip-blue);
+  background: rgb(31 95 214 / 9%);
+}
+
+.gx2-lite .gx2-bstudio__steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  counter-reset: gx2-bstep;
+  list-style: none;
+}
+
+.gx2-lite .gx2-bstudio__steps li {
+  position: relative;
+  min-width: 0;
+  padding: 27px 8px 10px;
+  border: 1px solid var(--clip-line);
+  border-radius: 10px;
+  background: linear-gradient(180deg, #fbfdff, #f3f8fd);
+  counter-increment: gx2-bstep;
+}
+
+.gx2-lite .gx2-bstudio__steps li::before {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  color: var(--clip-blue);
+  font-family: var(--gx2-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  content: counter(gx2-bstep, decimal-leading-zero);
+}
+
+.gx2-lite .gx2-bstudio__steps li::after {
+  position: absolute;
+  top: 12px;
+  right: 9px;
+  width: 5px;
+  height: 5px;
+  border-top: 1.5px solid #9fb6cf;
+  border-right: 1.5px solid #9fb6cf;
+  content: "";
+  transform: rotate(45deg);
+}
+
+.gx2-lite .gx2-bstudio__steps li:last-child::after {
+  display: none;
+}
+
+.gx2-lite .gx2-bstudio__steps b {
+  display: block;
+  color: var(--clip-ink);
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+@media (max-width: 520px) {
+  .gx2-lite .gx2-bstudio__outputs {
+    grid-template-columns: 1fr;
+  }
+
+  .gx2-lite .gx2-bstudio__steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* ---------- Build doors + principles ------------------------------------- */

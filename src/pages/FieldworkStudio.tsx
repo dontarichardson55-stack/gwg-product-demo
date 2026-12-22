@@ -14,6 +14,7 @@ import { OriChat } from "./FieldworkOri";
 import { PlatformAdditions } from "../components/gwg/PlatformAdditions";
 import { ProcessToolsDemo } from "../components/gwg/ProcessToolsDemo";
 import { BuildOnGwgDemo } from "../components/gwg/BuildOnGwgDemo";
+import { BuildWalkthrough } from "../components/gwg/BuildWalkthrough";
 
 type StudioSection =
   | "overview"
@@ -25,6 +26,7 @@ type StudioSection =
   | "studio"
   | "process"
   | "build"
+  | "walkthrough"
   | "coach"
   | "documents"
   | "platform"
@@ -51,6 +53,7 @@ const navGroups: { label: string; items: NavItem[] }[] = [
       { id: "studio", label: "Classroom Studio", count: "04" },
       { id: "process", label: "Work tools", count: "05" },
       { id: "build", label: "Build on GWG", count: "05" },
+      { id: "walkthrough", label: "Build walkthrough" },
       { id: "coach", label: "Learning coach" },
       { id: "documents", label: "Documents & guides" },
       { id: "platform", label: "Platform additions", count: "02" },
@@ -153,7 +156,10 @@ type StudioPanel = {
   note?: string;
 };
 
-const studioPanels: Record<Exclude<StudioSection, "studio" | "platform" | "process" | "build">, StudioPanel> = {
+const studioPanels: Record<
+  Exclude<StudioSection, "studio" | "platform" | "process" | "build" | "walkthrough">,
+  StudioPanel
+> = {
   overview: {
     label: "Overview",
     kicker: "Workspace / Monday",
@@ -677,7 +683,7 @@ function StudioPanelView({
   onOpenStudio,
   onOpenClassroom,
 }: {
-  section: Exclude<StudioSection, "studio" | "platform" | "process" | "build">;
+  section: Exclude<StudioSection, "studio" | "platform" | "process" | "build" | "walkthrough">;
   onOpenStudio: () => void;
   onOpenClassroom: () => void;
 }) {
@@ -832,7 +838,11 @@ export function StudioStudy({ onScreen }: { onScreen: (next: "classroom" | "land
   }, [searchOpen]);
 
   const panel =
-    section === "studio" || section === "platform" || section === "process" || section === "build"
+    section === "studio" ||
+    section === "platform" ||
+    section === "process" ||
+    section === "build" ||
+    section === "walkthrough"
       ? null
       : studioPanels[section];
   const activeLabel =
@@ -842,7 +852,9 @@ export function StudioStudy({ onScreen }: { onScreen: (next: "classroom" | "land
         ? "Work tools"
         : section === "build"
           ? "Build on GWG"
-          : panel?.label ?? "Classroom Studio";
+          : section === "walkthrough"
+            ? "Build walkthrough"
+            : panel?.label ?? "Classroom Studio";
   const results = searchItems.filter((item) =>
     `${item.label} ${item.meta}`.toLowerCase().includes(searchQuery.trim().toLowerCase()),
   );
@@ -899,7 +911,13 @@ export function StudioStudy({ onScreen }: { onScreen: (next: "classroom" | "land
             <ChevronRight />
             <span>{activeLabel}</span>
             <ChevronRight />
-            <b>{section === "studio" ? "Quality check" : "Sample records"}</b>
+            <b>
+              {section === "studio"
+                ? "Quality check"
+                : section === "walkthrough"
+                  ? "Read-only tour"
+                  : "Sample records"}
+            </b>
           </div>
           <div className="fw-studio__tools">
             <button
@@ -964,7 +982,9 @@ export function StudioStudy({ onScreen }: { onScreen: (next: "classroom" | "land
         ) : section === "process" ? (
           <ProcessToolsDemo />
         ) : section === "build" ? (
-          <BuildOnGwgDemo />
+          <BuildOnGwgDemo onOpenWalkthrough={() => setSection("walkthrough")} />
+        ) : section === "walkthrough" ? (
+          <BuildWalkthrough onOpenSection={(next) => setSection(next)} />
         ) : section === "platform" ? (
           <PlatformAdditions />
         ) : (
