@@ -816,7 +816,7 @@ export default function Landing() {
                 <span>the workday.</span>
               </h2>
               <p>
-                We bring practice into your team's tools, so learning fits the workday — not
+                We bring practice into your team's tools. Learning fits the workday — not
                 another tab.
               </p>
             </div>
@@ -832,6 +832,7 @@ export default function Landing() {
                 <br />
                 <span>works differently.</span>
               </h2>
+              <p>Ready on day one. Proof, not completion.</p>
               <ul className="gx2-lv-principles">
                 {principles.map((principle) => (
                   <li key={principle.n}>{principle.title}</li>
@@ -850,7 +851,7 @@ export default function Landing() {
               <span>and evidence.</span>
             </h2>
             <p>
-              We keep data separate; access follows roles. Our automation can look up or draft —
+              We keep data separate; access follows roles. Automation can look up or draft —
               never sign or approve. Every signed record keeps its standard, evidence and
               signature.
             </p>

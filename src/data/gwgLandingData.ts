@@ -868,7 +868,7 @@ export const buildOnGwg: {
   eyebrow: "Build on GWG",
   title: "One agent platform.",
   titleAccent: "A foundation to build on.",
-  lead: "Extend our agents, or build your own on the same platform: approved tools, human approval, dated records.",
+  lead: "Extend our agents, or build your own on the same platform: 17 approved tools, human approval, dated records.",
   doors: [
     {
       n: "01",
@@ -891,7 +891,7 @@ export const buildOnGwg: {
     {
       n: "04",
       title: "Share in a reviewed directory",
-      body: "Paths and helpers.",
+      body: "Reviewed paths and helpers.",
       tag: "Share",
     },
     {
@@ -1088,5 +1088,5 @@ export const flowBuilder = {
 export const starterFoundation = {
   title: "Your agent workforce,",
   titleAccent: "ready on day one.",
-  lead: "We ship 16 agents, 16 workflows and 12 companion bots for learning first, work and infrastructure. Adopt, extend, or build your own.",
+  lead: "Learning first, with senior operations and assurance review: 16 agents, 16 workflows and 12 companion bots. Adopt, extend, or build your own.",
 };
