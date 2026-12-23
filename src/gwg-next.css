@@ -12661,6 +12661,10 @@
   box-shadow: 0 14px 30px -22px rgb(8 38 63 / 55%);
 }
 
+.gx2-lite .gx2-agents__more {
+  margin: 2px 0 20px;
+}
+
 .gx2-lite .gx2-starter {
   background:
     radial-gradient(520px 260px at 100% 0%, rgb(31 95 214 / 6%) 0%, transparent 70%),

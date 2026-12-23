@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#03111D" />
+    <meta
+      name="description"
+      content="The complete GWG platform catalog: 16 agents, 16 workflows, 12 companion bots, 17 approved tools, 7 approved blocks and 12 build presets, with levels, limits and how teams build on GWG."
+    />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <title>Agent, Bot and Workflow Catalog — GWG</title>
+    <style>
+      :root {
+        --ink: #0b1f3a;
+        --body: #33465e;
+        --muted: #5c7089;
+        --blue: #1f5fd6;
+        --navy: #03111d;
+        --line: #dbe4ef;
+        --bg: #f4f7fb;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        color: var(--body);
+        background: var(--bg);
+        line-height: 1.62;
+        font-size: 16px;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--blue); }
+      .topbar { background: var(--navy); color: #fff; }
+      .topbar__in {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 15px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .brand {
+        color: #fff;
+        font-weight: 800;
+        font-size: 18px;
+        letter-spacing: 0.04em;
+        text-decoration: none;
+      }
+      .topbar__links { display: flex; align-items: center; gap: 18px; }
+      .topbar__links a {
+        color: #c7d6e3;
+        font-size: 13px;
+        font-weight: 500;
+        text-decoration: none;
+      }
+      .topbar__links a:hover { color: #fff; }
+      .page { max-width: 1120px; margin: 28px auto 64px; padding: 0 24px; }
+      .sheet {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 46px 54px;
+        box-shadow: 0 24px 60px -44px rgb(8 38 63 / 40%);
+      }
+      h1 {
+        color: var(--ink);
+        font-size: 40px;
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+        margin: 0 0 14px;
+      }
+      h2 {
+        color: var(--ink);
+        font-size: 26px;
+        line-height: 1.2;
+        letter-spacing: -0.01em;
+        margin: 44px 0 14px;
+        padding-top: 28px;
+        border-top: 1px solid var(--line);
+      }
+      h3 { color: var(--ink); font-size: 19px; line-height: 1.3; margin: 28px 0 8px; }
+      h4 { color: var(--ink); font-size: 16px; margin: 22px 0 6px; }
+      p { margin: 10px 0; }
+      strong { color: var(--ink); }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.86em;
+        background: #eef3fa;
+        color: #16345c;
+        padding: 2px 5px;
+        border-radius: 5px;
+        overflow-wrap: anywhere;
+      }
+      hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0; }
+      ul, ol { margin: 10px 0 16px; padding-left: 22px; }
+      li { margin: 5px 0; }
+      .table-wrap {
+        overflow-x: auto;
+        margin: 16px 0 22px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+      }
+      table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
+      th {
+        background: #eef3fa;
+        color: var(--ink);
+        text-align: left;
+        font-weight: 700;
+        padding: 11px 13px;
+        border-bottom: 1px solid var(--line);
+        white-space: nowrap;
+      }
+      td { padding: 11px 13px; border-bottom: 1px solid #e8eef6; vertical-align: top; }
+      tr:last-child td { border-bottom: 0; }
+      .toc {
+        background: #f7fafd;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 20px 24px;
+        margin: 24px 0 8px;
+      }
+      .toc h2 {
+        border: 0;
+        padding: 0;
+        margin: 0 0 8px;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+      }
+      .toc ol {
+        margin: 0;
+        padding-left: 20px;
+        columns: 2;
+        column-gap: 36px;
+        font-size: 14px;
+      }
+      .toc li { break-inside: avoid; margin: 4px 0; }
+      .toc a { text-decoration: none; }
+      .toc a:hover { text-decoration: underline; }
+      @media (max-width: 760px) {
+        .page { margin: 16px auto 40px; padding: 0 12px; }
+        .sheet { padding: 26px 18px; border-radius: 14px; }
+        h1 { font-size: 30px; }
+        h2 { font-size: 22px; margin-top: 34px; padding-top: 22px; }
+        .toc ol { columns: 1; }
+        .topbar__in { padding: 13px 16px; }
+      }
+      @media print {
+        body { background: #fff; }
+        .topbar, .toc { display: none; }
+        .page { margin: 0; padding: 0; max-width: none; }
+        .sheet { border: 0; border-radius: 0; padding: 0; box-shadow: none; }
+        h2, h3 { break-after: avoid; }
+        table { font-size: 12px; }
+        .table-wrap { overflow: visible; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar__in">
+        <a class="brand" href="/">GWG</a>
+        <div class="topbar__links">
+          <a href="/#demo">Request a demo</a>
+          <a href="/">← Back to GWG</a>
+        </div>
+      </div>
+    </header>
+    <main class="page">
+      <article class="sheet">
+<h1>GWG Agent, Bot and Workflow Catalog</h1>
+<p><strong>Customer-ready overview · December 2026</strong></p>
+<p>This is the complete list of what GWG offers: <strong>16 agents, 16 workflows, 12 companion bots, 17 approved tools, 7 approved blocks, 12 build presets</strong> and the build layer around them. Every item below matches the product source and docs.</p>
+<p>Use this file for sales conversations, proposals, onboarding and customer questions. The landing page keeps its 675–700 visible-word limit; this catalog carries the detail.</p>
+<hr />
+<nav class="toc" aria-label="Catalog sections">
+  <h2>On this page</h2>
+  <ol>
+    <li><a href="#1-what-gwg-is">1. What GWG is</a></li>
+    <li><a href="#2-levels-how-we-show-seniority">2. Levels: how we show seniority</a></li>
+    <li><a href="#3-quick-list-of-all-16-agents">3. Quick list of all 16 agents</a></li>
+    <li><a href="#4-agent-details-learning">4. Agent details: Learning</a></li>
+    <li><a href="#5-agent-details-knowledge">5. Agent details: Knowledge</a></li>
+    <li><a href="#6-agent-details-workflow-and-amp-infrastructure-senior-operations-series">6. Agent details: Workflow &amp; infrastructure (Senior operations series)</a></li>
+    <li><a href="#7-agent-details-governance-assurance-reviewer-series">7. Agent details: Governance (Assurance reviewer series)</a></li>
+    <li><a href="#8-agent-details-planning">8. Agent details: Planning</a></li>
+    <li><a href="#9-companion-bots-12">9. Companion bots (12)</a></li>
+    <li><a href="#10-workflows-triggers-and-limits">10. Workflows, triggers and limits</a></li>
+    <li><a href="#11-approved-tools-17">11. Approved tools (17)</a></li>
+    <li><a href="#12-build-layer-what-customers-add-on-top">12. Build layer: what customers add on top</a></li>
+    <li><a href="#13-guardrails-and-honest-limits">13. Guardrails and honest limits</a></li>
+    <li><a href="#14-language-guide">14. Language guide</a></li>
+    <li><a href="#15-where-gwg-fits-how-we-compare">15. Where GWG fits: how we compare</a></li>
+  </ol>
+</nav>
+<h2 id="1-what-gwg-is">1. What GWG is</h2>
+<p>GWG is a learning-first agent platform for workforce performance: a complete suite and a foundation to build on. Two connected engines turn written standards into practice and signed records.</p>
+<p>We ship a ready <strong>agent workforce</strong> that companies can adopt on day one, and a <strong>build layer</strong> they can use to extend our agents, compose new workflows from approved blocks, or build their own agents and bots on the same platform. We are workforce development infrastructure — not a course catalog and not a replacement for the systems a company already runs.</p>
+<p><strong>Adopt. Extend. Build your own.</strong></p>
+<h3>Three ways customers use GWG</h3>
+<ol>
+  <li><strong>Adopt</strong> — install the ready flows: 16 agents, each with a matching workflow, and 12 companion bots. They run on the company's own sources and evidence, with a person at every draft.</li>
+  <li><strong>Extend and compose</strong> — add GWG records to existing systems, compose practice paths and helpers from approved blocks, and start from 12 guided presets.</li>
+  <li><strong>Build your own</strong> — create custom agents, workflows and companion bots from the same 17-tool catalog, or host GWG in your own environment.</li>
+</ol>
+<p>Every agent drafts or reads only; a person approves; a named reviewer signs; every run leaves a dated record.</p>
+<hr />
+<h2 id="2-levels-how-we-show-seniority">2. Levels: how we show seniority</h2>
+<p>Each agent has a <strong>level</strong>, a <strong>model tier</strong> and a <strong>gate</strong>. Together they show how high the agent sits in the line.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Level</th><th>Name</th><th>What it means</th><th>Model tier</th><th>Agents</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><strong>Assistant</strong></td><td>Read-only answers or coaching guidance. Never signs and never changes a record.</td><td>Standard (<code>economy</code>)</td><td>GWG Atlas, GWG Coach</td></tr>
+<tr><td>2</td><td><strong>Specialist</strong></td><td>Turns one approved source or evidence view into one reviewable output: curriculum, practice, plan or analysis. A person approves every draft.</td><td>Advanced (<code>balanced</code>); Standard for read-only analysts</td><td>GWG Forge, GWG Craft, GWG Compass, GWG Companion, GWG Pathfinder, GWG Signal</td></tr>
+<tr><td>3</td><td><strong>Senior operations</strong></td><td>Technical and infrastructure flows. Checks trigger rules, runbooks or gate rules and structured input against hard gates, escalates unsafe or high-severity cases, and returns a drafted workflow plan or a deterministic verdict. No system changes.</td><td>Advanced (<code>balanced</code>)</td><td>GWG Dispatch, GWG Sentinel, GWG Relay, GWG Steward, GWG Meter, GWG Warden</td></tr>
+<tr><td>4</td><td><strong>Assurance reviewer</strong></td><td>Evidence review and reporting with a second-person gate: dual approval for GWG Verifier, one-person confirmation for GWG Ledger. Never signs.</td><td>Highest assurance (<code>quality</code>)</td><td>GWG Verifier, GWG Ledger</td></tr>
+</tbody></table></div>
+<h3>The technical and assurance series</h3>
+<p>The <strong>Level 3 Senior operations</strong> flows and the <strong>Level 4 Assurance reviewers</strong> are the most technical, highest-assurance offerings in the line. They carry the most checks and the most tool steps:</p>
+<ul>
+  <li><strong>GWG Verifier</strong> needs <strong>two different approvers</strong> before the run closes; the person who started the run cannot approve it.</li>
+  <li><strong>GWG Dispatch</strong> runs closed intent, citation match, confidence floor, length, leak and injection gates, and clears the draft if any gate fails.</li>
+  <li><strong>GWG Sentinel, GWG Relay, GWG Steward and GWG Warden</strong> check a closed trigger rule, a four-section runbook and a named checklist, then draft a workflow plan that stays pending until a person approves it.</li>
+  <li><strong>GWG Meter</strong> uses deterministic rules; a missing source is reported as unavailable and never counted as zero, and a repeated throttle key suppresses a duplicate alert candidate.</li>
+  <li><strong>GWG Ledger</strong> and <strong>GWG Verifier</strong> use the highest-assurance model tier and the longest run limits (8 steps, 4–5 tool calls, 15 minutes).</li>
+</ul>
+<p>For customers with a workflow we do not ship, the <strong>build layer</strong> offers the same tool catalog, guided presets and release gates for their own agents and bots (Section 12).</p>
+<hr />
+<h2 id="3-quick-list-of-all-16-agents">3. Quick list of all 16 agents</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Agent</th><th>Category</th><th>Level</th><th>What it does</th><th>Companion bot</th></tr></thead>
+<tbody>
+<tr><td><strong>GWG Forge</strong></td><td>Learning</td><td>2 · Specialist</td><td>Turns an approved written standard into a fixed-start curriculum draft.</td><td>GWG Forge Assistant</td></tr>
+<tr><td><strong>GWG Craft</strong></td><td>Learning</td><td>2 · Specialist</td><td>Turns one mined task into a practice activity draft.</td><td>GWG Craft Assistant</td></tr>
+<tr><td><strong>GWG Coach</strong></td><td>Learning</td><td>1 · Assistant</td><td>Gives a short hint or a clarifying question from structured intent. Never gives the final answer.</td><td>GWG Coach Assistant</td></tr>
+<tr><td><strong>GWG Compass</strong></td><td>Learning</td><td>2 · Specialist</td><td>Builds an onboarding or role-change plan draft from role targets, gaps and approved blocks.</td><td>—</td></tr>
+<tr><td><strong>GWG Atlas</strong></td><td>Knowledge</td><td>1 · Assistant</td><td>Answers questions from an approved standard and aggregate task evidence, citing every source.</td><td>GWG Atlas Assistant</td></tr>
+<tr><td><strong>GWG Dispatch</strong></td><td>Workflow &amp; infrastructure</td><td>3 · Senior operations</td><td>Checks a service desk draft against triage gates and drafts the triage flow plan.</td><td>GWG Dispatch Assistant</td></tr>
+<tr><td><strong>GWG Sentinel</strong></td><td>Workflow &amp; infrastructure</td><td>3 · Senior operations</td><td>Checks an incident against its trigger rule and four-section runbook, then drafts the incident plan.</td><td>GWG Sentinel Assistant</td></tr>
+<tr><td><strong>GWG Relay</strong></td><td>Workflow &amp; infrastructure</td><td>3 · Senior operations</td><td>Checks an access or onboarding request and drafts a least-privilege checklist and plan.</td><td>GWG Relay Assistant</td></tr>
+<tr><td><strong>GWG Steward</strong></td><td>Workflow &amp; infrastructure</td><td>3 · Senior operations</td><td>Checks a document intake request for required fields and duplicates, then drafts the intake plan.</td><td>GWG Steward Assistant</td></tr>
+<tr><td><strong>GWG Meter</strong></td><td>Workflow &amp; infrastructure</td><td>3 · Senior operations</td><td>Evaluates structured operations signals and returns a deterministic verdict with alert candidates.</td><td>GWG Meter Assistant</td></tr>
+<tr><td><strong>GWG Warden</strong></td><td>Workflow &amp; infrastructure</td><td>3 · Senior operations</td><td>Checks a vendor review against its evidence checklist and drafts a review plan with named gaps.</td><td>GWG Warden Assistant</td></tr>
+<tr><td><strong>GWG Verifier</strong></td><td>Governance</td><td>4 · Assurance reviewer</td><td>Assembles a reviewer evidence packet and recent evidence events, then requires two approvers.</td><td>GWG Verifier Assistant</td></tr>
+<tr><td><strong>GWG Ledger</strong></td><td>Governance</td><td>4 · Assurance reviewer</td><td>Builds an evidence summary from events, gaps and a reviewer packet, then asks one person to confirm.</td><td>—</td></tr>
+<tr><td><strong>GWG Pathfinder</strong></td><td>Planning</td><td>2 · Specialist (analyst)</td><td>Shows a read-only skills gap view from skill definitions, role targets and gap data.</td><td>—</td></tr>
+<tr><td><strong>GWG Signal</strong></td><td>Planning</td><td>2 · Specialist (analyst)</td><td>Points to the highest-value training priorities from task, gap and role evidence. Read-only.</td><td>—</td></tr>
+<tr><td><strong>GWG Companion</strong></td><td>Planning</td><td>2 · Specialist</td><td>Drafts a builder plan from approved blocks, mined tasks and skill data.</td><td>GWG Companion Assistant</td></tr>
+</tbody></table></div>
+<p>Every flow is one agent, one matching workflow and normally one companion bot. Totals: <strong>16 agents, 16 workflows and 12 companion bots</strong>.</p>
+<hr />
+<h2 id="4-agent-details-learning">4. Agent details: Learning</h2>
+<h3>GWG Forge — Level 2 Specialist · Learning</h3>
+<ul>
+  <li><strong>Id / role / tier:</strong> <code>curriculum-builder</code> · Learning designer · Advanced (<code>balanced</code>)</li>
+  <li><strong>What it does:</strong> Turns one approved written standard into a fixed-start curriculum draft for a person to review.</li>
+  <li><strong>Input:</strong> <code>sopDocumentId</code> (required); optional <code>roleTitle</code>.</li>
+  <li><strong>Workflow:</strong> <code>read-sop</code> (read the approved standard) → <code>draft</code> (pause for approval, then create the curriculum draft) → <code>end</code>.</li>
+  <li><strong>Result:</strong> A curriculum draft awaiting approval, with its draft id in the run record.</li>
+  <li><strong>Tools:</strong> <code>gwg_get_sop</code>, <code>gwg_draft_curriculum</code></li>
+  <li><strong>Gate and limits:</strong> Evaluation gate 0.85 over at least 3 cases; up to 6 steps, 4 tool calls, 0 handoffs, 10 minutes.</li>
+  <li><strong>Boundaries:</strong> Drafts only. Never publishes, signs or assigns.</li>
+  <li><strong>Companion bot:</strong> <strong>GWG Forge Assistant</strong> (<code>curriculum-builder-bot</code>, type <code>sop_curriculum</code>) — same two tools; every draft waits for a person.</li>
+</ul>
+<h3>GWG Craft — Level 2 Specialist · Learning</h3>
+<ul>
+  <li><strong>Id / role / tier:</strong> <code>practice-builder</code> · Practice designer · Advanced (<code>balanced</code>)</li>
+  <li><strong>What it does:</strong> Reads mined task evidence and drafts a practice activity tied to one real task.</li>
+  <li><strong>Input:</strong> <code>taskKey</code> (required); optional <code>workflowKey</code>.</li>
+  <li><strong>Workflow:</strong> <code>list-tasks</code> → <code>draft-practice</code> (pause for approval, then create the practice draft) → <code>end</code>.</li>
+  <li><strong>Result:</strong> A practice draft tied to a real mined task, awaiting approval.</li>
+  <li><strong>Tools:</strong> <code>gwg_list_mined_tasks</code>, <code>gwg_draft_practice</code></li>
+  <li><strong>Gate and limits:</strong> Evaluation gate 0.80 over at least 3 cases; 6 steps, 4 tool calls, 10 minutes.</li>
+  <li><strong>Boundaries:</strong> Grounded in existing mined evidence only; no invented tasks, no raw learner text; never signs, publishes or assigns.</li>
+  <li><strong>Companion bot:</strong> <strong>GWG Craft Assistant</strong> (<code>practice-builder-bot</code>, type <code>task_miner</code>) — same two tools; every draft waits for a person.</li>
+</ul>
+<h3>GWG Coach — Level 1 Assistant · Learning</h3>
+<ul>
+  <li><strong>Id / role / tier:</strong> <code>practice-coach</code> · Learning coach · Standard (<code>economy</code>)</li>
+  <li><strong>What it does:</strong> Produces a short hint or a clarifying question from structured intent. It never gives the final answer and never signs a record.</li>
+  <li><strong>Input:</strong> <code>intent</code> (required: <code>stuck</code>, <code>answer_demand</code> or <code>decision_request</code>); optional <code>taskKey</code>, <code>workflowKey</code>, <code>level</code>.</li>
+  <li><strong>Workflow:</strong> <code>draft-hint</code> (pause for approval, then create the coach draft) → <code>end</code>.</li>
+  <li><strong>Result:</strong> A coach hint draft awaiting approval, with <code>maySign: false</code> and no final answer.</li>
+  <li><strong>Tools:</strong> <code>gwg_draft_hint</code></li>
+  <li><strong>Gate and limits:</strong> Evaluation gate 0.85 over 3 cases; 4 steps, 2 tool calls, 5 minutes.</li>
+  <li><strong>Boundaries:</strong> Structured intent only, never learner free text; asks a question when context is missing; never reveals the answer; never signs or completes a learner record.</li>
+  <li><strong>Companion bot:</strong> <strong>GWG Coach Assistant</strong> (<code>practice-coach-bot</code>, type <code>coach</code>) — <code>gwg_draft_hint</code>; never signs.</li>
+</ul>
+<h3>GWG Compass — Level 2 Specialist · Learning</h3>
+<ul>
+  <li><strong>Id / role / tier:</strong> <code>onboarding-planner</code> · Onboarding coordinator · Advanced (<code>balanced</code>)</li>
+  <li><strong>What it does:</strong> Combines role targets and current gaps into a builder plan draft for a new hire or role change.</li>
+  <li><strong>Input:</strong> <code>goal</code> (required); optional <code>roleTitle</code> and <code>blockIds</code> from the approved blocks.</li>
+  <li><strong>Workflow:</strong> <code>role-targets</code> → <code>gaps</code> → <code>draft-plan</code> (pause for approval, then create the plan draft) → <code>end</code>.</li>
+  <li><strong>Result:</strong> An onboarding plan draft awaiting approval; the run record shows the draft id and approved block ids used.</li>
+  <li><strong>Tools:</strong> <code>gwg_list_role_targets</code>, <code>gwg_list_gaps</code>, <code>gwg_draft_copilot_plan</code></li>
+  <li><strong>Gate and limits:</strong> Evaluation gate 0.80 over 3 cases; 6 steps, 4 tool calls, 10 minutes.</li>
+  <li><strong>Boundaries:</strong> Approved blocks and organization evidence only; no publishing, assigning or scheduling; no worker names or raw learner records.</li>
+  <li><strong>Companion bot:</strong> None. GWG Compass uses read-only evidence tools that the companion bot surface does not expose, so it runs through its workflow only.</li>
+</ul>
+<hr />
+<h2 id="5-agent-details-knowledge">5. Agent details: Knowledge</h2>
+<h3>GWG Atlas — Level 1 Assistant · Knowledge</h3>
+<ul>
+  <li><strong>Id / role / tier:</strong> <code>knowledge-guide</code> · Knowledge assistant · Standard (<code>economy</code>)</li>
+  <li><strong>What it does:</strong> Answers questions from one approved standard and aggregate task evidence, citing each source it uses.</li>
+  <li><strong>Input:</strong> <code>sopDocumentId</code> (required); optional <code>taskKey</code> or <code>workflowKey</code>.</li>
+  <li><strong>Workflow:</strong> <code>read-sop</code> → <code>read-tasks</code> → <code>end</code>. Both tools are read-only, so the run completes without an approval pause.</li>
+  <li><strong>Result:</strong> A cited answer from approved knowledge only; no draft, write or external call. The run record keeps a bounded source excerpt and a top-task list.</li>
+  <li><strong>Tools:</strong> <code>gwg_get_sop</code>, <code>gwg_list_mined_tasks</code></li>
+  <li><strong>Gate and limits:</strong> Evaluation gate 0.85 over 3 cases; 5 steps, 4 tool calls, 10 minutes.</li>
+  <li><strong>Boundaries:</strong> Cites the source in every answer; never invents policy; accepts no raw prompts, learner free text or credentials; never writes, signs, publishes or sends.</li>
+  <li><strong>Companion bot:</strong> <strong>GWG Atlas Assistant</strong> (<code>knowledge-guide-bot</code>, type <code>custom</code>) — same two read-only tools; never drafts or writes.</li>
+</ul>
+<hr />
+<h2 id="6-agent-details-workflow-and-amp-infrastructure-senior-operations-series">6. Agent details: Workflow &amp; infrastructure (Senior operations series)</h2>
+<p>None of these six flows sends, files, pays, changes access or touches infrastructure. Five of them (Dispatch, Sentinel, Relay, Steward and Warden) check structured input against their rule set and draft a workflow plan that waits for a person; Sentinel, Relay, Steward and Warden read a four-section flow playbook, and Dispatch gates a reply draft. GWG Meter is different: it evaluates one structured source and returns a deterministic verdict with no approval pause.</p>
+<h3>GWG Dispatch — Level 3 Senior operations · Workflow &amp; infrastructure</h3>
+<ul>
+  <li><strong>Id / role / tier:</strong> <code>service-desk-triage</code> · Service desk coordinator · Advanced (<code>balanced</code>)</li>
+  <li><strong>What it does:</strong> Reviews a grounded service desk reply draft against closed intent, citation, confidence, reply-length, leak and injection gates, then drafts a workflow plan with the checks and build guide.</li>
+  <li><strong>Trigger rule:</strong> <code>queue</code> equals <code>service-desk</code>; <code>requestType</code> inside <code>question</code>, <code>how-to</code>, <code>troubleshooting</code>.</li>
+  <li><strong>Inputs:</strong> <code>playbookId</code>, <code>intent</code> (one of <code>AutomationAudit</code>, <code>Scheduling</code>, <code>DataPrivacy</code>, <code>DeliveryTimeline</code>, <code>TechnicalSupport</code>, <code>Other</code>), <code>citedKbId</code>, <code>retrievedKbId</code>, <code>confidence</code> (0–1) and <code>draftReply</code>; optional <code>promptInjectionObserved</code>, <code>redactedSourceText</code>, <code>goal</code>, <code>ownerRole</code>, <code>sourceSystem</code>.</li>
+  <li><strong>Key checks:</strong> cited id must equal the retrieved id and appear in the reply; confidence at or above 0.62; reply at least 40 characters; deny list for secrets, bcc, forwarding and injection. A failed check clears the draft and returns <strong>Escalated</strong>.</li>
+  <li><strong>Workflow:</strong> <code>review-triage</code> (<code>gwg_review_triage_draft</code>) → <code>list-playbooks</code> → <code>read-playbook</code> → <code>draft-plan</code> (pause for approval, then create the workflow plan draft) → <code>end</code>.</li>
+  <li><strong>Result:</strong> A reviewed triage result marked <strong>Draft Ready</strong> or <strong>Escalated</strong>, plus a workflow plan draft. Nothing sends or stores the reply.</li>
+  <li><strong>Tools:</strong> <code>gwg_review_triage_draft</code>, <code>gwg_list_workflow_playbooks</code>, <code>gwg_get_workflow_playbook</code>, <code>gwg_draft_workflow_plan</code></li>
+  <li><strong>Gate and limits:</strong> Evaluation gate 0.85 over 3 cases; 7 steps, 5 tool calls, 10 minutes.</li>
+  <li><strong>Boundaries:</strong> A person reviews every reply before it goes to a customer, and a person approves the plan draft before use.</li>
+  <li><strong>Companion bot:</strong> <strong>GWG Dispatch Assistant</strong> (<code>service-desk-triage-bot</code>) — same tool set; never sends replies.</li>
+</ul>
+<h3>GWG Sentinel — Level 3 Senior operations · Workflow &amp; infrastructure</h3>
+<ul>
+  <li><strong>Id / role / tier:</strong> <code>incident-triage</code> · Incident coordinator · Advanced (<code>balanced</code>)</li>
+  <li><strong>What it does:</strong> Checks an incident request against its trigger rule and four-section runbook, then drafts an incident flow plan with checks, suggested next steps and build guide.</li>
+  <li><strong>Trigger rule:</strong> <code>alertSource</code> contains <code>monitoring</code>; <code>severity</code> inside <code>sev1</code>, <code>sev2</code>, <code>sev3</code>, <code>sev4</code>.</li>
+  <li><strong>Inputs:</strong> <code>playbookId</code>, <code>contextJson</code> (for example <code>{"alertSource":"monitoring-eu","severity":"sev2"}</code>); optional <code>runbookMarkdown</code>, <code>catalogJson</code>, <code>goal</code>, <code>ownerRole</code>, <code>sourceSystem</code>.</li>
+  <li><strong>Key checks:</strong> runbook has four sections in order (<code>Goal</code>, <code>Workflow</code>, <code>Synthesize Findings</code>, <code>Recommended Remediation Steps</code>); every finding cites a tool result or is marked unavailable; signals are read-only and timestamped; no logins, shell commands or data-plane content.</li>
+  <li><strong>Workflow:</strong> <code>check-flow-rule</code> → <code>list-playbooks</code> → <code>read-playbook</code> → <code>draft-plan</code> (pause for approval) → <code>end</code>.</li>
+  <li><strong>Result:</strong> A checked incident flow plan plus a workflow plan draft. Sev1, Sev2 and conflicting signals go straight to the on-call person. Nothing changes infrastructure.</li>
+  <li><strong>Tools:</strong> <code>gwg_check_flow_rule</code>, <code>gwg_list_workflow_playbooks</code>, <code>gwg_get_workflow_playbook</code>, <code>gwg_draft_workflow_plan</code></li>
+  <li><strong>Gate and limits:</strong> Evaluation gate 0.85 over 3 cases; 7 steps, 5 tool calls, 10 minutes.</li>
+  <li><strong>Boundaries:</strong> No restarts, scaling, rollbacks or infrastructure changes; the on-call person approves the plan and any remediation suggestion.</li>
+  <li><strong>Companion bot:</strong> <strong>GWG Sentinel Assistant</strong> (<code>incident-triage-bot</code>) — same tool set; read-only, never touches infrastructure.</li>
+</ul>
+<h3>GWG Relay — Level 3 Senior operations · Workflow &amp; infrastructure</h3>
+<ul>
+  <li><strong>Id / role / tier:</strong> <code>access-onboarding</code> · Access coordinator · Advanced (<code>balanced</code>)</li>
+  <li><strong>What it does:</strong> Checks an access or onboarding request against its trigger rule, then drafts a least-privilege checklist and workflow plan with approval gates.</li>
+  <li><strong>Trigger rule:</strong> <code>requestType</code> equals <code>access-onboarding</code>; <code>environment</code> inside <code>production</code>, <code>staging</code>, <code>office</code>.</li>
+  <li><strong>Inputs:</strong> <code>playbookId</code>, <code>contextJson</code> (for example <code>{"requestType":"access-onboarding","environment":"production"}</code>); optional structured fields as above.</li>
+  <li><strong>Key checks:</strong> request matches a named role target and a known environment; least privilege only; admin roles flagged for escalation; existing access and duplicate requests checked first; no passwords, tokens or credentials requested, read or stored. Missing role targets are reported, not filled in.</li>
+  <li><strong>Workflow:</strong> <code>check-flow-rule</code> → <code>list-playbooks</code> → <code>read-playbook</code> → <code>draft-plan</code> (pause for approval) → <code>end</code>.</li>
+  <li><strong>Result:</strong> A checked access flow plan with a least-privilege checklist and workflow plan draft. No account, role or credential change.</li>
+  <li><strong>Tools:</strong> <code>gwg_check_flow_rule</code>, <code>gwg_list_workflow_playbooks</code>, <code>gwg_get_workflow_playbook</code>, <code>gwg_draft_workflow_plan</code></li>
+  <li><strong>Gate and limits:</strong> Evaluation gate 0.85 over 3 cases; 7 steps, 5 tool calls, 10 minutes.</li>
+  <li><strong>Boundaries:</strong> Never creates accounts, grants or revokes access, or handles credentials. A manager and an access owner review the checklist; a person grants access outside this flow.</li>
+  <li><strong>Companion bot:</strong> <strong>GWG Relay Assistant</strong> (<code>access-onboarding-bot</code>) — same tool set; no account or role changes.</li>
+</ul>
+<h3>GWG Steward — Level 3 Senior operations · Workflow &amp; infrastructure</h3>
+<ul>
+  <li><strong>Id / role / tier:</strong> <code>document-intake</code> · Document intake coordinator · Advanced (<code>balanced</code>)</li>
+  <li><strong>What it does:</strong> Checks a document intake request against its trigger rule and approved four-section runbook, then drafts an intake workflow plan with required-field, duplicate and missing-item checks.</li>
+  <li><strong>Trigger rule:</strong> <code>intakeChannel</code> inside <code>mail</code>, <code>portal</code>, <code>scan</code>; <code>documentType</code> exists.</li>
+  <li><strong>Inputs:</strong> <code>playbookId</code>, <code>contextJson</code> (for example <code>{"intakeChannel":"portal","documentType":"invoice"}</code>); optional structured fields as above.</li>
+  <li><strong>Key checks:</strong> all required fields for the document type are present and named; a stable intake key is checked for duplicates before drafting; each answer cites the approved source section; missing fields are listed as missing and never filled with a guess; no raw document text or attachments are stored.</li>
+  <li><strong>Workflow:</strong> <code>check-flow-rule</code> → <code>list-playbooks</code> → <code>read-playbook</code> → <code>draft-plan</code> (pause for approval) → <code>end</code>.</li>
+  <li><strong>Result:</strong> A checked document intake flow plan with a required-field and missing-item checklist plus a workflow plan draft.</li>
+  <li><strong>Tools:</strong> <code>gwg_check_flow_rule</code>, <code>gwg_list_workflow_playbooks</code>, <code>gwg_get_workflow_playbook</code>, <code>gwg_draft_workflow_plan</code></li>
+  <li><strong>Gate and limits:</strong> Evaluation gate 0.85 over 3 cases; 7 steps, 5 tool calls, 10 minutes.</li>
+  <li><strong>Boundaries:</strong> Never files, signs, approves, deletes or moves documents. A person reviews the intake packet and performs any filing or sign-off outside this flow.</li>
+  <li><strong>Companion bot:</strong> <strong>GWG Steward Assistant</strong> (<code>document-intake-bot</code>) — same tool set; no filing or sign-off.</li>
+</ul>
+<h3>GWG Meter — Level 3 Senior operations · Workflow &amp; infrastructure</h3>
+<ul>
+  <li><strong>Id / role / tier:</strong> <code>ops-reporting</code> · Operations reporting analyst · Advanced (<code>balanced</code>)</li>
+  <li><strong>What it does:</strong> Evaluates structured operations signals from your own systems. Unavailable sources are reported, counts are context only, oldest-age breaches become throttled alert candidates, and summaries stay digit-free.</li>
+  <li><strong>Trigger rule:</strong> <code>oldestAgeHours</code> greater than 24 (default threshold); <code>digestStatus</code> inside <code>DEGRADED</code>, <code>ALERTING</code>, <code>DEGRADED_ALERTING</code>.</li>
+  <li><strong>Inputs:</strong> <code>sourceName</code> and <code>sourceStatus</code> (required); structured fields such as <code>itemCount</code>, <code>oldestAgeHours</code>, <code>thresholdCount</code>, <code>thresholdAgeHours</code>, <code>throttleKey</code>.</li>
+  <li><strong>Key checks:</strong> an unavailable source is reported as unavailable and never counted as complete or zero; an oldest-age breach opens an alert candidate; a repeated throttle key (for example <code>source:item:day</code>) suppresses a duplicate; a summary with digits or unsafe markup is replaced with deterministic, digit-free prose.</li>
+  <li><strong>Workflow:</strong> <code>evaluate-digest</code> (<code>gwg_evaluate_ops_digest</code>) → <code>end</code>. This flow completes without an approval pause and returns a deterministic verdict.</li>
+  <li><strong>Result:</strong> Digest status, missing signals, alert candidate, throttle state and a safe summary. <code>maySendAlert</code> is always false. One structured source per call.</li>
+  <li><strong>Tools:</strong> <code>gwg_evaluate_ops_digest</code></li>
+  <li><strong>Gate and limits:</strong> Evaluation gate 0.85 over 3 cases; 4 steps, 2 tool calls, 5 minutes.</li>
+  <li><strong>Boundaries:</strong> Does not fetch live sources, aggregate several sources, send alerts or compute totals from missing data. A person decides whether to alert.</li>
+  <li><strong>Companion bot:</strong> <strong>GWG Meter Assistant</strong> (<code>ops-reporting-bot</code>) — <code>gwg_evaluate_ops_digest</code>; never sends alerts.</li>
+</ul>
+<h3>GWG Warden — Level 3 Senior operations · Workflow &amp; infrastructure</h3>
+<ul>
+  <li><strong>Id / role / tier:</strong> <code>vendor-review</code> · Vendor review coordinator · Advanced (<code>balanced</code>)</li>
+  <li><strong>What it does:</strong> Checks a vendor or procurement review request against its trigger rule and required evidence checklist, then drafts a vendor review plan with evidence gaps named.</li>
+  <li><strong>Trigger rule:</strong> <code>reviewType</code> equals <code>vendor-review</code>; <code>evidenceStatus</code> not equal to <code>complete</code>.</li>
+  <li><strong>Inputs:</strong> <code>playbookId</code>, <code>contextJson</code> (for example <code>{"reviewType":"vendor-review","evidenceStatus":"partial"}</code>); optional structured fields as above.</li>
+  <li><strong>Key checks:</strong> each required evidence item is marked present or missing; nothing is inferred from memory; each finding cites the approved source or is marked unavailable; recommendation stays inside the closed set <code>approve</code>, <code>approve_with_conditions</code>, <code>hold</code>, <code>escalate</code>.</li>
+  <li><strong>Workflow:</strong> <code>check-flow-rule</code> → <code>list-playbooks</code> → <code>read-playbook</code> → <code>draft-plan</code> (pause for approval) → <code>end</code>.</li>
+  <li><strong>Result:</strong> A checked vendor review plan with an evidence checklist, named gaps and a workflow plan draft.</li>
+  <li><strong>Tools:</strong> <code>gwg_check_flow_rule</code>, <code>gwg_list_workflow_playbooks</code>, <code>gwg_get_workflow_playbook</code>, <code>gwg_draft_workflow_plan</code></li>
+  <li><strong>Gate and limits:</strong> Evaluation gate 0.85 over 3 cases; 7 steps, 5 tool calls, 10 minutes.</li>
+  <li><strong>Boundaries:</strong> Never signs contracts, pays invoices or changes vendor records; no payment, contract signature or vendor change is drafted as an action. A procurement reviewer approves the draft and makes the decision.</li>
+  <li><strong>Companion bot:</strong> <strong>GWG Warden Assistant</strong> (<code>vendor-review-bot</code>) — same tool set; no signing, paying or sending.</li>
+</ul>
+<hr />
+<h2 id="7-agent-details-governance-assurance-reviewer-series">7. Agent details: Governance (Assurance reviewer series)</h2>
+<h3>GWG Verifier — Level 4 Assurance reviewer · Governance</h3>
+<ul>
+  <li><strong>Id / role / tier:</strong> <code>evidence-reviewer</code> · Evidence reviewer · Highest assurance (<code>quality</code>)</li>
+  <li><strong>What it does:</strong> Assembles a reviewer evidence packet and recent evidence events, then asks two reviewers to confirm before the run closes. It never signs for a reviewer.</li>
+  <li><strong>Input:</strong> <code>subjectRef</code> (required, a pseudonymous subject code — never an email address); optional <code>taskKeys</code> (up to 20).</li>
+  <li><strong>Workflow:</strong> <code>packet</code> (<code>gwg_reviewer_packet</code>) → <code>audit</code> (<code>gwg_list_audit_events</code>) → <code>confirm</code> (high-risk approval with <strong>two required approvers</strong>) → <code>end</code>.</li>
+  <li><strong>Result:</strong> An evidence packet with a recorded dual review gate. The run closes only after both approvers confirm; the initiator cannot approve.</li>
+  <li><strong>Tools:</strong> <code>gwg_reviewer_packet</code>, <code>gwg_list_audit_events</code></li>
+  <li><strong>Gate and limits:</strong> Evaluation gate 0.90 over 3 cases; 8 steps, 5 tool calls, 15 minutes.</li>
+  <li><strong>Boundaries:</strong> The packet holds criteria, task evidence counts, missing items and a packet digest. Never signs, publishes or approves.</li>
+  <li><strong>Companion bot:</strong> <strong>GWG Verifier Assistant</strong> (<code>evidence-reviewer-bot</code>, type <code>reviewer</code>) — <code>gwg_reviewer_packet</code> and <code>gwg_list_mined_tasks</code>; assembles a packet from aggregate task evidence; never signs.</li>
+</ul>
+<h3>GWG Ledger — Level 4 Assurance reviewer · Governance</h3>
+<ul>
+  <li><strong>Id / role / tier:</strong> <code>audit-reporter</code> · Evidence reporting reviewer · Highest assurance (<code>quality</code>)</li>
+  <li><strong>What it does:</strong> Reads recent evidence events and gap summaries, assembles a reviewer packet, then waits for one person to confirm the report.</li>
+  <li><strong>Input:</strong> <code>subjectRef</code> (required, pseudonymous subject code); optional <code>taskKeys</code> (up to 20).</li>
+  <li><strong>Workflow:</strong> <code>audit-events</code> (<code>gwg_list_audit_events</code>) → <code>gaps</code> (<code>gwg_list_gaps</code>) → <code>packet</code> (<code>gwg_reviewer_packet</code>) → <code>confirm</code> (standard approval with <strong>one required approver</strong>) → <code>end</code>.</li>
+  <li><strong>Result:</strong> An evidence summary with a human confirmation gate. The approver must not be the person who started the run.</li>
+  <li><strong>Tools:</strong> <code>gwg_list_audit_events</code>, <code>gwg_list_gaps</code>, <code>gwg_reviewer_packet</code></li>
+  <li><strong>Gate and limits:</strong> Evaluation gate 0.90 over 3 cases; 8 steps, 4 tool calls, 15 minutes.</li>
+  <li><strong>Boundaries:</strong> Aggregate evidence and structural events only. Never signs, publishes or changes a learner record.</li>
+  <li><strong>Companion bot:</strong> None. GWG Ledger uses read-only evidence tools that the companion bot surface does not expose, so it runs through its workflow only.</li>
+</ul>
+<hr />
+<h2 id="8-agent-details-planning">8. Agent details: Planning</h2>
+<h3>GWG Pathfinder — Level 2 Specialist (analyst) · Planning</h3>
+<ul>
+  <li><strong>Id / role / tier:</strong> <code>skills-gap-analyst</code> · Workforce analyst · Standard (<code>economy</code>)</li>
+  <li><strong>What it does:</strong> Reads approved skill definitions, role targets and gap data to show where teams need support.</li>
+  <li><strong>Input:</strong> None required; uses the organization's own evidence data.</li>
+  <li><strong>Workflow:</strong> <code>skills</code> (<code>gwg_list_skills</code>) → <code>role-targets</code> (<code>gwg_list_role_targets</code>) → <code>gaps</code> (<code>gwg_list_gaps</code>) → <code>end</code>.</li>
+  <li><strong>Result:</strong> A read-only skills gap view from approved evidence. The run record keeps a bounded list of skills, role targets and gap counts.</li>
+  <li><strong>Tools:</strong> <code>gwg_list_skills</code>, <code>gwg_list_role_targets</code>, <code>gwg_list_gaps</code></li>
+  <li><strong>Gate and limits:</strong> Evaluation gate 0.90 over 2 cases; 6 steps, 4 tool calls, 5 minutes.</li>
+  <li><strong>Boundaries:</strong> Read-only. Never requests worker names or raw records; never writes, assigns training or changes a target.</li>
+  <li><strong>Companion bot:</strong> None. The tools are read-only evidence tools that the companion bot surface does not expose.</li>
+</ul>
+<h3>GWG Signal — Level 2 Specialist (analyst) · Planning</h3>
+<ul>
+  <li><strong>Id / role / tier:</strong> <code>priority-analyst</code> · Operations analyst · Standard (<code>economy</code>)</li>
+  <li><strong>What it does:</strong> Combines mined task bottlenecks with skill gaps and role targets to point to the highest-value training priorities.</li>
+  <li><strong>Input:</strong> None required; uses the organization's own evidence data.</li>
+  <li><strong>Workflow:</strong> <code>read-tasks</code> → <code>read-gaps</code> → <code>read-targets</code> → <code>end</code>.</li>
+  <li><strong>Result:</strong> A read-only priority view grounded in task, gap and role evidence. The run record keeps top tasks, gap counts and sampled role targets for review.</li>
+  <li><strong>Tools:</strong> <code>gwg_list_mined_tasks</code>, <code>gwg_list_gaps</code>, <code>gwg_list_role_targets</code></li>
+  <li><strong>Gate and limits:</strong> Evaluation gate 0.85 over 2 cases; 6 steps, 4 tool calls, 5 minutes.</li>
+  <li><strong>Boundaries:</strong> Aggregate evidence only; states which task, gap and target evidence supports each priority; never writes, assigns training or changes a target.</li>
+  <li><strong>Companion bot:</strong> None. The tools are read-only evidence tools that the companion bot surface does not expose.</li>
+</ul>
+<h3>GWG Companion — Level 2 Specialist · Planning</h3>
+<ul>
+  <li><strong>Id / role / tier:</strong> <code>builder-copilot</code> · Builder planner · Advanced (<code>balanced</code>)</li>
+  <li><strong>What it does:</strong> Reads mined tasks and skill data, then drafts a builder plan from approved blocks.</li>
+  <li><strong>Input:</strong> <code>goal</code> (required); optional <code>roleTitle</code> and <code>blockIds</code> from the approved blocks.</li>
+  <li><strong>Workflow:</strong> <code>list-tasks</code> (<code>gwg_list_mined_tasks</code>) → <code>list-skills</code> (<code>gwg_list_skills</code>) → <code>draft-plan</code> (pause for approval, then create the plan draft) → <code>end</code>.</li>
+  <li><strong>Result:</strong> A builder plan draft from approved blocks, awaiting approval.</li>
+  <li><strong>Tools:</strong> <code>gwg_list_mined_tasks</code>, <code>gwg_list_skills</code>, <code>gwg_draft_copilot_plan</code></li>
+  <li><strong>Gate and limits:</strong> Evaluation gate 0.80 over 3 cases; 6 steps, 4 tool calls, 10 minutes.</li>
+  <li><strong>Boundaries:</strong> Approved blocks and aggregate evidence only; a person approves the plan before use.</li>
+  <li><strong>Companion bot:</strong> <strong>GWG Companion Assistant</strong> (<code>builder-copilot-bot</code>, type <code>builder_copilot</code>) — <code>gwg_list_mined_tasks</code> and <code>gwg_draft_copilot_plan</code>; every plan waits for a person.</li>
+</ul>
+<hr />
+<h2 id="9-companion-bots-12">9. Companion bots (12)</h2>
+<p>A companion bot is the smaller, chat-side surface for an agent. It exposes the read or draft tools from the agent's set that the bot gateway supports and keeps the agent's level. Its tool list can differ from the workflow (GWG Companion Assistant omits <code>gwg_list_skills</code>, and GWG Verifier Assistant uses <code>gwg_list_mined_tasks</code> instead of <code>gwg_list_audit_events</code>), and a bot does not carry the agent's step or tool-call limits. Bots never send, publish, approve or sign.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Bot</th><th>Agent</th><th>Level</th><th>What it does</th><th>Bot tools</th></tr></thead>
+<tbody>
+<tr><td><strong>GWG Atlas Assistant</strong></td><td>GWG Atlas</td><td>1 · Assistant</td><td>Reads an approved standard and aggregate task evidence. Never drafts or writes.</td><td><code>gwg_get_sop</code>, <code>gwg_list_mined_tasks</code></td></tr>
+<tr><td><strong>GWG Forge Assistant</strong></td><td>GWG Forge</td><td>2 · Specialist</td><td>Drafts a curriculum from an approved standard; every draft waits for a person.</td><td><code>gwg_get_sop</code>, <code>gwg_draft_curriculum</code></td></tr>
+<tr><td><strong>GWG Craft Assistant</strong></td><td>GWG Craft</td><td>2 · Specialist</td><td>Drafts practice from a mined task; every draft waits for a person.</td><td><code>gwg_list_mined_tasks</code>, <code>gwg_draft_practice</code></td></tr>
+<tr><td><strong>GWG Coach Assistant</strong></td><td>GWG Coach</td><td>1 · Assistant</td><td>Drafts a hint or clarifying question from structured intent. Never signs.</td><td><code>gwg_draft_hint</code></td></tr>
+<tr><td><strong>GWG Companion Assistant</strong></td><td>GWG Companion</td><td>2 · Specialist</td><td>Drafts a builder plan from approved blocks and aggregate task evidence; every plan waits for a person.</td><td><code>gwg_list_mined_tasks</code>, <code>gwg_draft_copilot_plan</code></td></tr>
+<tr><td><strong>GWG Verifier Assistant</strong></td><td>GWG Verifier</td><td>4 · Assurance reviewer</td><td>Assembles a reviewer packet from aggregate task evidence. Never signs.</td><td><code>gwg_reviewer_packet</code>, <code>gwg_list_mined_tasks</code></td></tr>
+<tr><td><strong>GWG Dispatch Assistant</strong></td><td>GWG Dispatch</td><td>3 · Senior operations</td><td>Reviews a grounded triage draft, lists flows, reads the playbook and drafts a workflow plan. Never sends replies.</td><td><code>gwg_review_triage_draft</code>, <code>gwg_list_workflow_playbooks</code>, <code>gwg_get_workflow_playbook</code>, <code>gwg_draft_workflow_plan</code></td></tr>
+<tr><td><strong>GWG Sentinel Assistant</strong></td><td>GWG Sentinel</td><td>3 · Senior operations</td><td>Checks the incident trigger rule and runbook and drafts a workflow plan. Read-only; never touches infrastructure.</td><td><code>gwg_check_flow_rule</code>, <code>gwg_list_workflow_playbooks</code>, <code>gwg_get_workflow_playbook</code>, <code>gwg_draft_workflow_plan</code></td></tr>
+<tr><td><strong>GWG Relay Assistant</strong></td><td>GWG Relay</td><td>3 · Senior operations</td><td>Checks the access trigger rule and runbook and drafts an onboarding workflow plan. No account or role changes.</td><td><code>gwg_check_flow_rule</code>, <code>gwg_list_workflow_playbooks</code>, <code>gwg_get_workflow_playbook</code>, <code>gwg_draft_workflow_plan</code></td></tr>
+<tr><td><strong>GWG Steward Assistant</strong></td><td>GWG Steward</td><td>3 · Senior operations</td><td>Checks the document intake trigger rule and runbook and drafts an intake workflow plan. No filing or sign-off.</td><td><code>gwg_check_flow_rule</code>, <code>gwg_list_workflow_playbooks</code>, <code>gwg_get_workflow_playbook</code>, <code>gwg_draft_workflow_plan</code></td></tr>
+<tr><td><strong>GWG Meter Assistant</strong></td><td>GWG Meter</td><td>3 · Senior operations</td><td>Evaluates structured operations signals and reports missing sources, alert candidates and a safe summary. Never sends alerts.</td><td><code>gwg_evaluate_ops_digest</code></td></tr>
+<tr><td><strong>GWG Warden Assistant</strong></td><td>GWG Warden</td><td>3 · Senior operations</td><td>Checks the vendor review trigger rule and runbook and drafts a review workflow plan. No signing, paying or sending.</td><td><code>gwg_check_flow_rule</code>, <code>gwg_list_workflow_playbooks</code>, <code>gwg_get_workflow_playbook</code>, <code>gwg_draft_workflow_plan</code></td></tr>
+</tbody></table></div>
+<p><strong>Four agents have no companion bot:</strong> GWG Pathfinder, GWG Compass, GWG Ledger and GWG Signal. They use read-only evidence tools that the bot surface does not expose, so they run through their workflows only.</p>
+<hr />
+<h2 id="10-workflows-triggers-and-limits">10. Workflows, triggers and limits</h2>
+<p>Every agent has one matching workflow with the same id. All 16 workflows are <strong>read or draft only</strong>.</p>
+<p><strong>How a run starts:</strong> an admin action (<code>startFoundationRun</code>) or an issued agent key with <code>POST /api/agent-foundation/v1/run</code>. GWG Pathfinder, GWG Signal and GWG Ledger also list a future <code>schedule</code> trigger in their manifests; no scheduler starts foundation runs yet.</p>
+<h3>Workflow paths (all 16)</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Agent</th><th>Workflow path</th><th>Approval pause</th></tr></thead>
+<tbody>
+<tr><td>GWG Atlas</td><td>read standard → read tasks → end</td><td>None (read-only)</td></tr>
+<tr><td>GWG Forge</td><td>read standard → draft curriculum → end</td><td>Before draft</td></tr>
+<tr><td>GWG Craft</td><td>list tasks → draft practice → end</td><td>Before draft</td></tr>
+<tr><td>GWG Coach</td><td>draft hint → end</td><td>Before draft</td></tr>
+<tr><td>GWG Compass</td><td>read role targets → read gaps → draft plan → end</td><td>Before draft</td></tr>
+<tr><td>GWG Companion</td><td>list tasks → list skills → draft plan → end</td><td>Before draft</td></tr>
+<tr><td>GWG Pathfinder</td><td>list skills → read role targets → read gaps → end</td><td>None (read-only)</td></tr>
+<tr><td>GWG Signal</td><td>read tasks → read gaps → read role targets → end</td><td>None (read-only)</td></tr>
+<tr><td>GWG Verifier</td><td>reviewer packet → read evidence events → two-person confirmation → end</td><td>High-risk, two approvers</td></tr>
+<tr><td>GWG Ledger</td><td>read evidence events → read gaps → reviewer packet → one-person confirmation → end</td><td>Standard, one approver</td></tr>
+<tr><td>GWG Dispatch</td><td>review triage draft → list playbooks → read playbook → draft workflow plan → end</td><td>Before draft</td></tr>
+<tr><td>GWG Sentinel</td><td>check flow rule → list playbooks → read playbook → draft workflow plan → end</td><td>Before draft</td></tr>
+<tr><td>GWG Relay</td><td>check flow rule → list playbooks → read playbook → draft workflow plan → end</td><td>Before draft</td></tr>
+<tr><td>GWG Steward</td><td>check flow rule → list playbooks → read playbook → draft workflow plan → end</td><td>Before draft</td></tr>
+<tr><td>GWG Meter</td><td>evaluate digest → end</td><td>None (deterministic)</td></tr>
+<tr><td>GWG Warden</td><td>check flow rule → list playbooks → read playbook → draft workflow plan → end</td><td>Before draft</td></tr>
+</tbody></table></div>
+<h3>The six organization flow rules</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Flow</th><th>Trigger rule (structured fields only)</th><th>Escalates when</th><th>Never does</th></tr></thead>
+<tbody>
+<tr><td>GWG Dispatch</td><td>queue = <code>service-desk</code>; request type inside <code>question</code>, <code>how-to</code>, <code>troubleshooting</code></td><td>Low confidence, outside intent, missing citation, weak or unsafe reply</td><td>Sends or stores the reply</td></tr>
+<tr><td>GWG Sentinel</td><td>alert source contains <code>monitoring</code>; severity inside <code>sev1</code>–<code>sev4</code></td><td>Sev1, Sev2, conflicting signals</td><td>Restarts, scales, rolls back or changes infrastructure</td></tr>
+<tr><td>GWG Relay</td><td>request type = <code>access-onboarding</code>; environment inside <code>production</code>, <code>staging</code>, <code>office</code></td><td>Admin roles, missing role targets, duplicate requests</td><td>Creates accounts, grants or revokes access, handles credentials</td></tr>
+<tr><td>GWG Steward</td><td>intake channel inside <code>mail</code>, <code>portal</code>, <code>scan</code>; document type exists</td><td>Missing fields, duplicate intake key</td><td>Files, signs, approves, deletes or moves documents; stores raw documents</td></tr>
+<tr><td>GWG Meter</td><td>oldest age above 24 hours (default); digest status inside <code>DEGRADED</code>, <code>ALERTING</code>, <code>DEGRADED_ALERTING</code></td><td>Unavailable source, oldest-age breach</td><td>Fetches live sources, sends alerts, treats missing data as zero</td></tr>
+<tr><td>GWG Warden</td><td>review type = <code>vendor-review</code>; evidence status not <code>complete</code></td><td>Missing evidence, non-standard terms</td><td>Signs, pays, onboards or offboards a vendor</td></tr>
+</tbody></table></div>
+<h3>Run limits</h3>
+<p>The runtime accepts workflows with 1–20 steps, 0–25 tool calls, 0–4 handoffs and 1 minute to 24 hours of run time. The 16 shipped flows stay well inside those caps: at most 8 steps, 5 tool calls, 0 handoffs and 15 minutes. Every run records each step, approval, result and evidence event.</p>
+<hr />
+<h2 id="11-approved-tools-17">11. Approved tools (17)</h2>
+<p>All 17 tools are <strong>read or draft only</strong> (<code>writes: false</code>). No send, file, pay, delete, access or infrastructure tool exists in the catalog. The bot gateway exposes 13; the other 4 are read-only evidence tools used by agent workflows.</p>
+<h3>Bot gateway tools (13)</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Tool</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>gwg_get_sop</code></td><td>Read</td><td>Read one approved organization written standard (bounded excerpt).</td></tr>
+<tr><td><code>gwg_list_mined_tasks</code></td><td>Read</td><td>List aggregate mined tasks: counts and bottleneck scores.</td></tr>
+<tr><td><code>gwg_reviewer_packet</code></td><td>Read</td><td>Assemble a structural reviewer evidence packet: criteria, evidence counts, missing items, packet digest. Never signs.</td></tr>
+<tr><td><code>gwg_list_workflow_playbooks</code></td><td>Read</td><td>List the Flow Library playbooks for organization workflows.</td></tr>
+<tr><td><code>gwg_get_workflow_playbook</code></td><td>Read</td><td>Read one flow playbook, its checks and its build guide.</td></tr>
+<tr><td><code>gwg_evaluate_ops_digest</code></td><td>Read</td><td>Evaluate a structured operations digest, report missing signals, alert candidates and a safe summary. Never sends alerts.</td></tr>
+<tr><td><code>gwg_review_triage_draft</code></td><td>Read</td><td>Review a grounded triage draft for closed intent, citation match, confidence, length and deny-list gates. Never sends.</td></tr>
+<tr><td><code>gwg_check_flow_rule</code></td><td>Read</td><td>Check a flow trigger rule, runbook outline and optional catalog against one playbook.</td></tr>
+<tr><td><code>gwg_draft_curriculum</code></td><td>Draft</td><td>Draft a fixed-start curriculum from an approved standard. Needs a person's approval.</td></tr>
+<tr><td><code>gwg_draft_copilot_plan</code></td><td>Draft</td><td>Draft a builder plan from approved blocks. Needs a person's approval.</td></tr>
+<tr><td><code>gwg_draft_practice</code></td><td>Draft</td><td>Draft practice from a mined task. Needs a person's approval.</td></tr>
+<tr><td><code>gwg_draft_hint</code></td><td>Draft</td><td>Draft a coach hint or clarifying question. Never signs.</td></tr>
+<tr><td><code>gwg_draft_workflow_plan</code></td><td>Draft</td><td>Draft a workflow plan from a flow playbook. Needs a person's approval; the plan is not publishable.</td></tr>
+</tbody></table></div>
+<h3>Read-only evidence tools (4)</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Tool</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>gwg_list_skills</code></td><td>List skill definitions. No learner names or profiles.</td></tr>
+<tr><td><code>gwg_list_role_targets</code></td><td>List role targets and expected skill levels.</td></tr>
+<tr><td><code>gwg_list_gaps</code></td><td>Aggregate computed skill gaps: snapshot, worker and gap counts and top skills.</td></tr>
+<tr><td><code>gwg_list_audit_events</code></td><td>Recent evidence-layer events; structural fields only (action, entity, entity id, time).</td></tr>
+</tbody></table></div>
+<h3>Input rules</h3>
+<p>Structured fields only. No raw prompts, learner free text, credentials, raw source text or attachments. Read-only or draft tools only. No external egress. No raw input retention. A missing source or permission is stated as a visibility limit, never filled with a guess.</p>
+<hr />
+<h2 id="12-build-layer-what-customers-add-on-top">12. Build layer: what customers add on top</h2>
+<p>GWG is one platform. Companies can adopt what we ship, extend it, or build their own.</p>
+<h3>Five ways to build on GWG</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>Door</th><th>What it gives a customer</th><th>Line</th></tr></thead>
+<tbody>
+<tr><td>01</td><td><strong>Build your own agents and bots</strong></td><td>Create custom agents, workflows and companion bots from the same 17 approved tools.</td><td>Approved tools, versioned releases.</td></tr>
+<tr><td>02</td><td><strong>Use GWG records in your systems</strong></td><td>Signed records move into the tools the company already runs.</td><td>Signed proof, your tools.</td></tr>
+<tr><td>03</td><td><strong>Compose approved blocks</strong></td><td>Build paths and helpers from the 7 approved blocks teams already use.</td><td>Reuse what teams approved.</td></tr>
+<tr><td>04</td><td><strong>Share in a reviewed directory</strong></td><td>Share templates, practice paths, helpers and apps; a listing is reviewed before it is published.</td><td>Reviewed paths and helpers.</td></tr>
+<tr><td>05</td><td><strong>Host GWG in your environment</strong></td><td>Run GWG in the company's own network with the same rules.</td><td>Same rules, your network.</td></tr>
+</tbody></table></div>
+<p>The core rule holds at every door: automation drafts; people approve and a named reviewer signs. Fixed start and record stay intact.</p>
+<h3>What teams can build</h3>
+<ul>
+  <li><strong>Agents and bots</strong> — custom agents and companion bots from the 17-tool catalog.</li>
+  <li><strong>Workflow &amp; infrastructure helpers</strong> — organization flows such as triage, incident, access, document intake, reporting and vendor review.</li>
+  <li><strong>Curriculum and classrooms</strong> — learning content from approved standards.</li>
+  <li><strong>Practice paths</strong> — fixed-start paths built from approved blocks.</li>
+</ul>
+<h3>How a team builds: four steps</h3>
+<p><strong>Pick a preset → Add sources → Experts approve → Release &amp; record.</strong></p>
+<p>A team starts from a preset, connects its own approved sources, gets expert approval, then releases the version and records every run.</p>
+<h3>Twelve guided presets</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Preset id</th><th>Label</th><th>Kind</th><th>Required input</th><th>Default tools</th><th>Bot draft</th></tr></thead>
+<tbody>
+<tr><td><code>knowledge-guide</code></td><td>SOP knowledge guide</td><td>Assistant</td><td><code>sopDocumentId</code></td><td><code>gwg_get_sop</code>, <code>gwg_list_mined_tasks</code></td><td>Yes</td></tr>
+<tr><td><code>lesson-drafter</code></td><td>SOP lesson drafter</td><td>Worker</td><td><code>sopDocumentId</code></td><td><code>gwg_get_sop</code>, <code>gwg_draft_curriculum</code></td><td>Yes</td></tr>
+<tr><td><code>practice-drafter</code></td><td>Task practice drafter</td><td>Worker</td><td><code>taskKey</code></td><td><code>gwg_list_mined_tasks</code>, <code>gwg_draft_practice</code></td><td>Yes</td></tr>
+<tr><td><code>practice-coach</code></td><td>Practice coach</td><td>Assistant</td><td><code>intent</code></td><td><code>gwg_draft_hint</code></td><td>Yes</td></tr>
+<tr><td><code>builder-planner</code></td><td>Builder planner</td><td>Worker</td><td><code>goal</code></td><td><code>gwg_list_mined_tasks</code>, <code>gwg_list_skills</code>, <code>gwg_draft_copilot_plan</code></td><td>Yes</td></tr>
+<tr><td><code>evidence-reviewer</code></td><td>Evidence reviewer</td><td>Reviewer</td><td><code>subjectRef</code></td><td><code>gwg_reviewer_packet</code>, <code>gwg_list_audit_events</code></td><td>Yes, plus a high-risk approval step</td></tr>
+<tr><td><code>service-desk-triage</code></td><td>Service desk triage flow</td><td>Worker</td><td><code>playbookId</code>, <code>intent</code>, <code>citedKbId</code>, <code>retrievedKbId</code>, <code>confidence</code>, <code>draftReply</code></td><td><code>gwg_list_workflow_playbooks</code>, <code>gwg_get_workflow_playbook</code>, <code>gwg_review_triage_draft</code>, <code>gwg_draft_workflow_plan</code></td><td>Yes</td></tr>
+<tr><td><code>incident-triage</code></td><td>Incident triage flow</td><td>Worker</td><td><code>playbookId</code>, <code>contextJson</code></td><td><code>gwg_list_workflow_playbooks</code>, <code>gwg_get_workflow_playbook</code>, <code>gwg_check_flow_rule</code>, <code>gwg_draft_workflow_plan</code></td><td>Yes</td></tr>
+<tr><td><code>access-onboarding</code></td><td>Access onboarding flow</td><td>Worker</td><td><code>playbookId</code>, <code>contextJson</code></td><td><code>gwg_list_workflow_playbooks</code>, <code>gwg_get_workflow_playbook</code>, <code>gwg_check_flow_rule</code>, <code>gwg_draft_workflow_plan</code></td><td>Yes</td></tr>
+<tr><td><code>document-intake</code></td><td>Document intake flow</td><td>Worker</td><td><code>playbookId</code>, <code>contextJson</code></td><td><code>gwg_list_workflow_playbooks</code>, <code>gwg_get_workflow_playbook</code>, <code>gwg_check_flow_rule</code>, <code>gwg_draft_workflow_plan</code></td><td>Yes</td></tr>
+<tr><td><code>ops-reporting</code></td><td>Ops digest flow</td><td>Worker</td><td><code>sourceName</code>, <code>sourceStatus</code></td><td><code>gwg_evaluate_ops_digest</code></td><td>Yes</td></tr>
+<tr><td><code>vendor-review</code></td><td>Vendor review flow</td><td>Worker</td><td><code>playbookId</code>, <code>contextJson</code></td><td><code>gwg_list_workflow_playbooks</code>, <code>gwg_get_workflow_playbook</code>, <code>gwg_check_flow_rule</code>, <code>gwg_draft_workflow_plan</code></td><td>Yes</td></tr>
+</tbody></table></div>
+<p>A team can adjust the name, slug, role, outcome, model profile, approval policy, trigger and read or draft tools, then read the live manifest, workflow and runbook before creating drafts. Custom tool selection is allowed only from the 17-tool catalog. If the selected tools are not on the bot gateway, the bot draft is skipped with a clear warning and the agent and workflow drafts are still created.</p>
+<h3>Six-step build guide</h3>
+<ol>
+  <li><strong>Start from one approved source and one job.</strong> Structured inputs only; no whole procedure pasted into a prompt field.</li>
+  <li><strong>Pick a preset, not a blank page.</strong> Load the preset that fits, rename it, and keep only the tools the job needs. Only the 17 read or draft tools exist.</li>
+  <li><strong>Read the manifest before you create.</strong> Check tools, model profile, approval policy, limits and evaluation gate. Manifests hold a runbook reference, never raw prompt text.</li>
+  <li><strong>Keep a short runbook a person can follow.</strong> Purpose, inputs, allowed tools, step order, boundaries and gate. The stored runbook is for people; the runtime never loads it as a prompt.</li>
+  <li><strong>Test in drafts, then record the score.</strong> Run at least the gate's case count and record a score at or above the gate. The evaluator cannot approve the same version.</li>
+  <li><strong>Get a second admin, activate, then start runs with an issued key.</strong> Start with the admin action or an issued agent key, and review results in Flow library → Run results.</li>
+</ol>
+<h3>Release rules</h3>
+<ul>
+  <li>Creating from a preset makes <strong>drafts only</strong>: an agent definition, a workflow, a runbook and optionally a companion bot.</li>
+  <li>Release needs an evaluation score at or above the gate, then a <strong>second admin</strong> to approve the agent and workflow versions, then activation of both.</li>
+  <li>The author and the evaluator cannot approve the same version, so release needs three distinct people when one person runs the evaluation: author, evaluator, approver.</li>
+  <li>Custom builders can use manual or API triggers only. Limits grow only enough to cover the selected tool steps, within caps of 20 steps, 25 tool calls, 4 handoffs and 24 hours.</li>
+  <li>Custom preset drafts need the foundation admin release actions, which are not exposed in the UI yet; the Flow Library catalog and release controls apply to the built-in flows.</li>
+</ul>
+<h3>Seven approved blocks</h3>
+<p>Teams compose practice paths from seven approved blocks:</p>
+<ol>
+  <li><strong>Fixed start</strong> — the baseline check before practice.</li>
+  <li><strong>Written standard to practice</strong> — an approved standard becomes a practice path.</li>
+  <li><strong>Guided practice</strong> — hints and scaffolding at the hard step.</li>
+  <li><strong>Task review</strong> — review of real task evidence.</li>
+  <li><strong>Improvement loop</strong> — proposed changes are tested and approved before they reach practice.</li>
+  <li><strong>Named reviewer review</strong> *(proof block)* — a named expert reviews the work.</li>
+  <li><strong>Signed record</strong> *(proof block)* — the dated record carries the signature.</li>
+</ol>
+<p>A path can be built only from these blocks. Two of them are proof blocks: a path that includes a review or signed-record block carries proof.</p>
+<h3>Records, directory and hosting</h3>
+<ul>
+  <li><strong>Records in your systems:</strong> documented APIs and open standards move approved tasks in and signed records out, so GWG works alongside the systems a company already runs.</li>
+  <li><strong>Reviewed directory:</strong> teams can share templates, practice paths, helpers and apps; a listing moves Draft → In review → Published, and only platform review publishes it.</li>
+  <li><strong>Own environment:</strong> GWG can run in the company's own network with the same rules. Web access and the GWG application sit at the public edge with approved app actions only. The search service, AI model service, service coordinator and company records stay private with no public access; the model address stays private and records are backed up with the rest of the company's data.</li>
+</ul>
+<hr />
+<h2 id="13-guardrails-and-honest-limits">13. Guardrails and honest limits</h2>
+<p><strong>Every agent and bot:</strong></p>
+<ul>
+  <li>Reads or drafts only. No write, send, file, pay, delete or access-change tool exists.</li>
+  <li>Stops for a person at every draft; no agent signs, approves, publishes or sends.</li>
+  <li>Uses structured inputs only; no raw prompts, learner free text or credentials.</li>
+  <li>Works from aggregate evidence and approved sources only.</li>
+  <li>Leaves a dated run record with steps, approvals and results.</li>
+</ul>
+<p><strong>Honest limits:</strong></p>
+<ul>
+  <li>The Flow Library does not add live connectors, a scheduler, a message sender or write tools. Runs start from the admin action or an issued key.</li>
+  <li>GWG Meter evaluates one structured source per call; it does not fetch live sources or aggregate several sources.</li>
+  <li>GWG Dispatch, Sentinel, Relay, Steward and Warden do not read live source systems or run write actions. They check structured input and draft a plan.</li>
+  <li>Finish-line signatures belong to people: a named reviewer signs; no agent signs for them.</li>
+  <li>Custom preset drafts release through foundation admin actions that are not yet in the UI.</li>
+  <li>Details reflect the product source and docs as of December 2026.</li>
+</ul>
+<hr />
+<h2 id="14-language-guide">14. Language guide</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Use</th><th>Avoid</th></tr></thead>
+<tbody>
+<tr><td>Agent workforce, agent platform, one platform</td><td>"AI magic", "revolutionary", "cutting-edge"</td></tr>
+<tr><td>Ready on day one, ready flows, adopt</td><td>"Fully autonomous", "runs itself"</td></tr>
+<tr><td>Adopt. Extend. Build your own. / Compose approved blocks</td><td>"Replaces your systems", "unlimited"</td></tr>
+<tr><td>Approved tools, human approval, named reviewer, dated record</td><td>"No rules", "instant", "effortless"</td></tr>
+<tr><td>Learning first, proof of what people can do</td><td>"Course catalog", "completion records"</td></tr>
+</tbody></table></div>
+<p><strong>Tone:</strong> plain, first person ("we", "our"), learning first, with no hype and no invented numbers. Keep the fixed hero promise: <strong>"GWG turns real work into proof of what people can do."</strong></p>
+<hr />
+<h2 id="15-where-gwg-fits-how-we-compare">15. Where GWG fits: how we compare</h2>
+<p>We compare by category, not by naming other companies.</p>
+<p><strong>Learning platforms track completion. GWG proves what people can do: your standard, a named expert's signature, no agent can change it.</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>Typical alternative</th><th>What it is built to do</th><th>What GWG adds</th></tr></thead>
+<tbody>
+<tr><td>Learning platform or course library</td><td>Assign content and track completion</td><td>Practice built from your written standards, a fixed start, and a signed record of demonstrated work</td></tr>
+<tr><td>AI agent or bot builder</td><td>Create and run agents and assistants</td><td>Agents limited to approved read or draft tools, human approval, a named reviewer's signature and a dated record</td></tr>
+<tr><td>Custom build or services project</td><td>Build one solution for one team</td><td>A ready platform (16 agents, 12 companion bots, 17 tools, 12 presets) that a team can adopt, extend and reuse</td></tr>
+<tr><td>Internal spreadsheets and folders</td><td>Store evidence and reports by hand</td><td>One standard, evidence, decision and signature in one portable company-owned record</td></tr>
+</tbody></table></div>
+<p><strong>The one-line position:</strong> GWG is the learning-first agent platform that turns your standards into proof of what people can do. Competitors track content or draft text. GWG signs proof.</p>
+<h3>How organizations start with GWG</h3>
+<p><strong>Bring one role. Extend across teams.</strong> A company can adopt the ready flows, extend them with approved tools and blocks, put signed records into its own systems, or build its own agents and bots on the same platform. Experts approve each release, a named reviewer signs each record, and a company can host GWG in its own environment.</p>
+      </article>
+    </main>
+  </body>
+</html>

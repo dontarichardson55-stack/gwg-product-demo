@@ -168,7 +168,7 @@ export const problems: Problem[] = [
   {
     n: "01",
     tag: "Consistency",
-    title: "Every site rebuilds the same training.",
+    title: "Every site starts the same training from zero.",
     body: "When each site writes its own path, quality drifts and time is wasted. GWG gives every team the same standard, the same tools and one shared record from day one.",
   },
   {
@@ -204,7 +204,7 @@ export const problems: Problem[] = [
   {
     n: "07",
     tag: "Build",
-    title: "Building from zero adds cost and risk.",
+    title: "Building from zero adds delay and risk.",
     body: "You do not have to start from zero. GWG supplies the engines, the record and the controls, and your team adds the tools, AI helpers and connections your business needs.",
   },
   {
@@ -902,7 +902,7 @@ export const buildOnGwg: {
     },
   ],
   boundary:
-    "Automation drafts; people approve and a named reviewer signs. The fixed start and record stay intact.",
+    "Automation drafts; people approve and a named reviewer signs. Fixed start and record stay intact.",
 };
 
 export type BuildStudio = {
@@ -983,7 +983,7 @@ export type AgentBuild = {
 export const agentBuild: AgentBuild = {
   eyebrow: "Agents, tools and a trusted base",
   title: "Personalize the platform with your own agents.",
-  titleAccent: "Skip the cost of building the base.",
+  titleAccent: "Skip building the base from zero.",
   lead:
     "You do not have to build a workforce platform from zero. GWG already provides the learning engine, the work engine, the Classroom, the controls, the connections and the dated proof record. Your team adds its own AI agents, assistants and tools on top to shape the platform around your organization. Underneath, GWG keeps state-of-the-art technology, a teaching method built for real work and isolated company hosting running, maintained and up to date.",
   layers: [

@@ -705,6 +705,12 @@ export default function Landing() {
               <span>{starterFoundation.titleAccent}</span>
             </h2>
             <p>{starterFoundation.lead}</p>
+            <p className="gx2-agents__more">
+              <a href="/agent-catalog.html" className="gx2-link">
+                Full agent, bot and tool catalog
+                <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
+              </a>
+            </p>
             <StarterSuiteVisual
               categories={flowCategories}
               builder={flowBuilder}
@@ -739,7 +745,7 @@ export default function Landing() {
                 <span>Ready to connect.</span>
               </h2>
               <p>
-                Our documented APIs and open standards move approved tasks in and signed records
+                Documented APIs and open standards move approved tasks in and signed records
                 out.
               </p>
               <p className="gx2-lean__note">Example connections.</p>
@@ -799,8 +805,8 @@ export default function Landing() {
                 <span>each person.</span>
               </h2>
               <p>
-                We set a baseline for what each person knows and how they learn best. Next tasks
-                adapt; one signed record tracks progress.
+                We set a baseline for what each person knows and how they learn best. Tasks adapt;
+                one signed record tracks progress.
               </p>
             </div>
             <BaselineVisual compact />
@@ -851,9 +857,8 @@ export default function Landing() {
               <span>and evidence.</span>
             </h2>
             <p>
-              We keep data separate; access follows roles. Automation can look up or draft —
-              never sign or approve. Every signed record keeps its standard, evidence and
-              signature.
+              Data stays separate; access follows roles. Automation can look up or draft —
+              never sign or approve. Each record keeps its standard, evidence and signature.
             </p>
             <div className="gx2-lean__minis gx2-lv-govgrid">
               <GovernanceVisual items={governance} compact />
