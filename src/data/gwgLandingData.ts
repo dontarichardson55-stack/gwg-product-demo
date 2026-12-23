@@ -758,7 +758,7 @@ export const interoperability: {
 };
 
 export const suiteNote =
-  "GWG is a comprehensive suite that turns real work into proof of what people can do, and gives your company a foundation to build on. It works alongside the systems you already run.";
+  "GWG is a learning-first agent platform for workforce performance: a complete suite that turns real work into proof of what people can do, and gives your company a foundation to build on. It works alongside the systems you already run.";
 
 export type Principle = { n: string; title: string; body: string };
 export const principles: Principle[] = [
@@ -1024,7 +1024,7 @@ export const faqs: Faq[] = [
   {
     question: "Why GWG?",
     answer:
-      "Learning platforms track completion. Most AI tools stop at drafts. GWG proves what people can do: your standard, a named expert's signature, no agent can change it.",
+      "Learning platforms track completion. GWG proves what people can do: your standard, a named expert's signature, no agent can change it.",
   },
   {
     question: "Can companies build on top of GWG?",
