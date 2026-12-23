@@ -36,6 +36,7 @@ import {
 } from "../components/gwg/LandingVisuals";
 import {
   buildOnGwg,
+  compareLine,
   compliance,
   faqs,
   governance,
@@ -674,10 +675,7 @@ export default function Landing() {
                 <br />
                 <span>actually shows.</span>
               </h2>
-              <p>
-                Learning platforms track completion. GWG proves what people can do: your standard, a
-                named expert's signature, no agent can change it.
-              </p>
+              <p>{compareLine}</p>
             </div>
             <CompareVisual compact />
           </div>
@@ -790,7 +788,7 @@ export default function Landing() {
               })}
             </ul>
             <Link to="/walkthrough?view=build" className="gx2-btn gx2-btn--outline gx2-lv-doors__cta">
-              Explore build options
+              Build options
               <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
             </Link>
           </div>
@@ -805,8 +803,8 @@ export default function Landing() {
                 <span>each person.</span>
               </h2>
               <p>
-                We set a baseline for what each person knows and how they learn best. Tasks adapt;
-                one signed record tracks progress.
+                We measure what each person knows and how they learn best. Tasks adapt; one signed
+                record tracks progress.
               </p>
             </div>
             <BaselineVisual compact />
@@ -822,8 +820,7 @@ export default function Landing() {
                 <span>the workday.</span>
               </h2>
               <p>
-                We bring practice into your team's tools. Learning fits the workday — not
-                another tab.
+                We bring practice into your team's tools — not another tab.
               </p>
             </div>
             <MomentumVisual compact />
@@ -857,8 +854,8 @@ export default function Landing() {
               <span>and evidence.</span>
             </h2>
             <p>
-              Data stays separate; access follows roles. Automation can look up or draft —
-              never sign or approve. Each record keeps its standard, evidence and signature.
+              Data stays separate; access follows roles. Automation looks up or drafts — never
+              signs or approves. Each record keeps its standard, evidence and signature.
             </p>
             <div className="gx2-lean__minis gx2-lv-govgrid">
               <GovernanceVisual items={governance} compact />
@@ -914,7 +911,7 @@ export default function Landing() {
               <Link to={demoHref}>Sample workspace</Link>
               <Link to={startHref} onClick={() => jumpTo("demo")}>{startLabel}</Link>
             </div>
-            <p className="gx2-lean__fine">© 2026 GWG. Illustrative views only.</p>
+            <p className="gx2-lean__fine">© 2026 GWG.</p>
           </div>
         </div>
       </footer>

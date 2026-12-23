@@ -104,7 +104,7 @@ export default function DemoRequestForm() {
           />
         </label>
         <label htmlFor="demo-seats">
-          Approx. team size
+          Team size
           <input
             id="demo-seats"
             name="seats"

@@ -15,6 +15,13 @@ export type NavGroup = {
 /** The fixed public promise. Both landing pages lead with this sentence. */
 export const heroPromise = "GWG turns real work into proof of what people can do.";
 
+/**
+ * The approved competitor contrast. The compare section and the FAQ share this
+ * one line so the landing pages, the FAQ and the catalog stay in step.
+ */
+export const compareLine =
+  "Learning platforms track completion. AI agent builders automate tasks. Spreadsheets store evidence by hand. GWG proves what people can do: your standard, a named expert's signature, no agent can change it.";
+
 export const navGroups: NavGroup[] = [
   {
     id: "platform",
@@ -915,7 +922,7 @@ export type BuildStudio = {
 
 /** What teams can build on GWG and the four steps that release it. */
 export const buildStudio: BuildStudio = {
-  eyebrow: "Build on GWG",
+  eyebrow: "Build studio",
   whatLabel: "What you can build",
   outputs: [
     { label: "Agents and bots" },
@@ -1023,8 +1030,7 @@ export type Faq = { question: string; answer: string };
 export const faqs: Faq[] = [
   {
     question: "Why GWG?",
-    answer:
-      "Learning platforms track completion. GWG proves what people can do: your standard, a named expert's signature, no agent can change it.",
+    answer: compareLine,
   },
   {
     question: "Can companies build on top of GWG?",
@@ -1088,5 +1094,5 @@ export const flowBuilder = {
 export const starterFoundation = {
   title: "Your agent workforce,",
   titleAccent: "ready on day one.",
-  lead: "Learning first, with senior operations and assurance review: 16 agents, 16 workflows and 12 companion bots. Adopt, extend, or build your own.",
+  lead: "Learning first, with senior operations and assurance review: 16 agents, 16 workflows and 12 companion bots.",
 };
