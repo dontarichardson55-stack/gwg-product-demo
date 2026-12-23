@@ -586,9 +586,9 @@ export default function Landing() {
                 records.
               </p>
               <p className="gx2-hero__lead gx2-hero__lead--sub">
-                We put learning first: a fixed start, proof of what people can do. Build your own
-                agents and bots on the same rules. We are workforce development infrastructure — not
-                a course catalog or a replacement for your systems.
+                We put learning first: a fixed start, proof of what people can do. Adopt our agents,
+                extend them, or build your own on the same platform. We are workforce development
+                infrastructure — not a course catalog or a replacement for your systems.
               </p>
               <div className="gx2-hero__actions">
                 <Link to={startHref} onClick={() => jumpTo("demo")} className="gx2-btn gx2-btn--signal">
@@ -845,9 +845,9 @@ export default function Landing() {
         <section id="governance" className="gx2-band" data-reveal>
           <div className="gx2-shell">
             <h2>
-              Controls and evidence
+              Enterprise controls
               <br />
-              <span>for your security team.</span>
+              <span>and evidence.</span>
             </h2>
             <p>
               We keep data separate; access follows roles. Our automation can look up or draft —

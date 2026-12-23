@@ -866,9 +866,9 @@ export const buildOnGwg: {
   boundary: string;
 } = {
   eyebrow: "Build on GWG",
-  title: "A comprehensive suite.",
+  title: "One agent platform.",
   titleAccent: "A foundation to build on.",
-  lead: "Build your own agents, bots and helpers on approved tools, human approval and a dated record.",
+  lead: "Extend our agents, or build your own on the same platform: approved tools, human approval, dated records.",
   doors: [
     {
       n: "01",
@@ -879,13 +879,13 @@ export const buildOnGwg: {
     {
       n: "02",
       title: "Use GWG records in your systems",
-      body: "Signed records in your tools.",
+      body: "Signed proof, your tools.",
       tag: "Use",
     },
     {
       n: "03",
-      title: "Build with approved blocks",
-      body: "Reuse blocks your teams approved.",
+      title: "Compose approved blocks",
+      body: "Reuse what teams approved.",
       tag: "Build",
     },
     {
@@ -896,7 +896,7 @@ export const buildOnGwg: {
     },
     {
       n: "05",
-      title: "Host GWG in your own environment",
+      title: "Host GWG in your environment",
       body: "Same rules, your network.",
       tag: "Own",
     },
@@ -918,7 +918,7 @@ export const buildStudio: BuildStudio = {
   eyebrow: "Build on GWG",
   whatLabel: "What you can build",
   outputs: [
-    { label: "AI agents and bots" },
+    { label: "Agents and bots" },
     { label: "Workflow & infrastructure helpers" },
     { label: "Curriculum and classrooms" },
     { label: "Practice paths" },
@@ -926,7 +926,7 @@ export const buildStudio: BuildStudio = {
   howLabel: "How you build",
   steps: [
     { title: "Pick a preset" },
-    { title: "Add your source" },
+    { title: "Add sources" },
     { title: "Experts approve" },
     { title: "Release and record" },
   ],
@@ -1085,7 +1085,7 @@ export const flowBuilder = {
 };
 
 export const starterFoundation = {
-  title: "Agents and bots,",
+  title: "Your agent workforce,",
   titleAccent: "ready on day one.",
-  lead: "We ship 16 flows — 16 agents, 16 workflows, 12 companion bots — for learning first, workflow and infrastructure.",
+  lead: "We ship 16 agents, 16 workflows and 12 companion bots for learning first, work and infrastructure. Adopt, adapt, or build your own.",
 };

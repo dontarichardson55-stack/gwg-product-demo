@@ -382,7 +382,7 @@ export function BuildStudioVisual() {
     <div
       className="gx2-clip gx2-clip--build"
       role="img"
-      aria-label="Build on GWG: build AI agents and bots, workflow and infrastructure helpers, curriculum and classrooms, and practice paths by picking a preset, adding your source, getting expert approval, then releasing and recording every run."
+      aria-label="Build on GWG: build agents and bots, workflow and infrastructure helpers, curriculum and classrooms, and practice paths by picking a preset, adding sources, getting expert approval, then releasing and recording every run."
     >
       <div className="gx2-clip__bar">
         <span>
