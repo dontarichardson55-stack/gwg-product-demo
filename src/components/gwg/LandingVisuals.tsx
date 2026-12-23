@@ -389,7 +389,6 @@ export function BuildStudioVisual() {
           <i className="gx2-clip__mark" aria-hidden="true" />
           <b>{buildStudio.eyebrow}</b>
         </span>
-        <span className="gx2-clip__tag">Illustrative view</span>
       </div>
       <div className="gx2-clip__body gx2-clip__body--build">
         <div className="gx2-bstudio__group">

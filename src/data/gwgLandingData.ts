@@ -891,7 +891,7 @@ export const buildOnGwg: {
     {
       n: "04",
       title: "Share in a reviewed directory",
-      body: "Share paths and helpers.",
+      body: "Paths and helpers.",
       tag: "Share",
     },
     {
@@ -920,7 +920,7 @@ export const buildStudio: BuildStudio = {
   outputs: [
     { label: "Agents and bots" },
     { label: "Workflow & infrastructure helpers" },
-    { label: "Curriculum and classrooms" },
+    { label: "Curriculum & classrooms" },
     { label: "Practice paths" },
   ],
   howLabel: "How you build",
@@ -928,7 +928,7 @@ export const buildStudio: BuildStudio = {
     { title: "Pick a preset" },
     { title: "Add sources" },
     { title: "Experts approve" },
-    { title: "Release and record" },
+    { title: "Release & record" },
   ],
 };
 
@@ -1022,8 +1022,9 @@ export const agentBuild: AgentBuild = {
 export type Faq = { question: string; answer: string };
 export const faqs: Faq[] = [
   {
-    question: "Why does proficiency need a fixed starting point?",
-    answer: "Progress needs a clear start. We set it first.",
+    question: "Why GWG?",
+    answer:
+      "Learning platforms track completion. Most AI tools stop at drafts. GWG proves what people can do: your standard, a named expert's signature, no agent can change it.",
   },
   {
     question: "Can companies build on top of GWG?",
@@ -1087,5 +1088,5 @@ export const flowBuilder = {
 export const starterFoundation = {
   title: "Your agent workforce,",
   titleAccent: "ready on day one.",
-  lead: "We ship 16 agents, 16 workflows and 12 companion bots for learning first, work and infrastructure. Adopt, adapt, or build your own.",
+  lead: "We ship 16 agents, 16 workflows and 12 companion bots for learning first, work and infrastructure. Adopt, extend, or build your own.",
 };

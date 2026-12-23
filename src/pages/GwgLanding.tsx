@@ -581,14 +581,14 @@ export default function Landing() {
                 GWG turns real work into <span>proof</span> of what people can do.
               </h1>
               <p className="gx2-hero__lead">
-                We built a comprehensive suite for workforce performance, and a foundation to build
-                on. Two connected engines turn your written standards into practice and signed
-                records.
+                We are a learning-first agent platform for workforce performance: a complete suite
+                and a foundation to build on. Two connected engines turn your written standards into
+                practice and signed records.
               </p>
               <p className="gx2-hero__lead gx2-hero__lead--sub">
-                We put learning first: a fixed start, proof of what people can do. Adopt our agents,
-                extend them, or build your own on the same platform. We are workforce development
-                infrastructure — not a course catalog or a replacement for your systems.
+                Fixed start. Not a fixed course. Adopt our agents, extend them, or build your own on
+                the same platform. We are workforce development infrastructure — not a course catalog
+                or a replacement for your systems.
               </p>
               <div className="gx2-hero__actions">
                 <Link to={startHref} onClick={() => jumpTo("demo")} className="gx2-btn gx2-btn--signal">
@@ -675,8 +675,8 @@ export default function Landing() {
                 <span>actually shows.</span>
               </h2>
               <p>
-                A completion record shows what someone was shown. We prove what they can do: your
-                standard, a named expert's signature, no agent can change it.
+                Learning platforms track completion. GWG proves what people can do: your standard, a
+                named expert's signature, no agent can change it.
               </p>
             </div>
             <CompareVisual compact />
@@ -691,7 +691,7 @@ export default function Landing() {
                 <br />
                 <span>Proven at work.</span>
               </h2>
-              <p>One suite for learning, work and signed proof.</p>
+              <p>Ready agents, one standard, proof you own.</p>
             </div>
             <LoopVisual items={pillars} compact />
           </div>
@@ -828,9 +828,9 @@ export default function Landing() {
           <div className="gx2-shell gx2-lean__split gx2-lean__split--even gx2-lean__split--center">
             <div className="gx2-lean__copy">
               <h2>
-                Principles behind
+                Why GWG
                 <br />
-                <span>every signed record.</span>
+                <span>works differently.</span>
               </h2>
               <ul className="gx2-lv-principles">
                 {principles.map((principle) => (
@@ -868,7 +868,7 @@ export default function Landing() {
                 <h2 id="gx2-demo-title">
                   Bring one role.
                   <br />
-                  <span>See how it works.</span>
+                  <span>Extend across teams.</span>
                 </h2>
               </div>
               <DemoRequestForm />
