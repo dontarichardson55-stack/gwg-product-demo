@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight, Pause, Play, RotateCcw } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { ClassroomSession } from "@/data/guestSample";
@@ -9,30 +9,23 @@ import {
   DIVISION_SHORT,
   type Division,
 } from "@/data/guestSample";
+import {
+  CLASSROOM_TOUR_NARRATOR,
+  classroomTourLineFile,
+} from "@/data/classroomTourNarration";
 
 const DIVISIONS: Division[] = ["TEAM_A", "TEAM_B", "TEAM_C", "TEAM_D"];
-
-function preferredEnglishVoice(): SpeechSynthesisVoice | null {
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) return null;
-  try {
-    const voices = window.speechSynthesis.getVoices();
-    return (
-      voices.find((voice) => /^en(-|_)/i.test(voice.lang) && voice.localService) ??
-      voices.find((voice) => /^en(-|_)/i.test(voice.lang)) ??
-      null
-    );
-  } catch {
-    return null;
-  }
-}
+const BASE = import.meta.env.BASE_URL || "/";
 
 /**
  * Interactive Virtual Classroom.
  *
  * Three local interactions on illustrative data using one general quality-check
- * example across four sample teams: drive the deck, play the audio narration with a synced
- * transcript, and mark the practice board. Everything is component state — no
- * requests, no persistence, and nothing from a real company system.
+ * example across four sample teams: drive the deck, play the neural narration
+ * with a synced transcript, and mark the practice board. Each narration line is
+ * a pre-generated MP3 from the GWG media worker's local neural voice (Clear
+ * preset); no browser speech synthesis is used. Everything is component state —
+ * no persistence, and nothing from a real company system.
  */
 export default function ClassroomTour() {
   const [division, setDivision] = useState<Division>("TEAM_A");
@@ -43,87 +36,41 @@ export default function ClassroomTour() {
   const [spoken, setSpoken] = useState(0);
   const [revealed, setRevealed] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [audioError, setAudioError] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const total = session.slides.length;
   const slide = session.slides[slideIndex];
   const finished = spoken >= slide.narration.length;
-  const speechSupported = typeof window !== "undefined" && "speechSynthesis" in window;
+  const lineIndex = Math.min(spoken, slide.narration.length - 1);
+  const lineSrc = `${BASE}${classroomTourLineFile(session.division, slide.n, lineIndex)}`;
 
-  // Voices load asynchronously in several browsers; asking for them on mount
-  // means the first Play click usually has the English voice ready.
-  useEffect(() => {
-    if (!speechSupported) return;
-    const load = () => {
-      window.speechSynthesis.getVoices();
-    };
-    load();
-    window.speechSynthesis.addEventListener("voiceschanged", load);
-    return () => window.speechSynthesis.removeEventListener("voiceschanged", load);
-  }, [speechSupported]);
-
-  // Speak each line in an English voice and reveal it as it starts. A missing
-  // voice, a failed utterance or a voice that never ends falls back to a timer
-  // or a watchdog so the transcript can never stall.
+  // Play the current line clip and reveal its text. When the clip ends, advance
+  // to the next line; the next effect run plays that clip. A missing or broken
+  // clip stops playback and shows the full transcript instead of stalling.
   useEffect(() => {
     if (!playing) return;
     if (spoken >= slide.narration.length) {
       setPlaying(false);
       return;
     }
-
-    const line = slide.narration[spoken];
-    const voice = speechSupported ? preferredEnglishVoice() : null;
+    const audio = audioRef.current;
+    if (!audio) return;
     let cancelled = false;
-    let settled = false;
-    let fallback: number | undefined;
-    let watchdog: number | undefined;
     setRevealed(spoken + 1);
-
-    const clearTimers = () => {
-      window.clearTimeout(fallback);
-      window.clearTimeout(watchdog);
-    };
-    const advance = () => {
-      if (!cancelled) setSpoken((count) => count + 1);
-    };
-    const finishLine = () => {
-      if (cancelled || settled) return;
-      settled = true;
-      clearTimers();
-      advance();
-    };
-    const useFallback = () => {
-      if (cancelled || settled) return;
-      clearTimeout(watchdog);
-      fallback = window.setTimeout(finishLine, 1800);
-    };
-
-    if (voice) {
-      try {
-        const utterance = new SpeechSynthesisUtterance(line);
-        utterance.voice = voice;
-        utterance.lang = voice.lang || "en-US";
-        utterance.rate = 0.98;
-        utterance.onend = finishLine;
-        utterance.onerror = useFallback;
-        watchdog = window.setTimeout(
-          finishLine,
-          Math.min(12000, Math.max(5000, line.length * 90 + 2500)),
-        );
-        window.speechSynthesis.speak(utterance);
-      } catch {
-        useFallback();
-      }
-    } else {
-      useFallback();
-    }
-
+    setAudioError(false);
+    if (audio.error) audio.load();
+    void audio.play().catch(() => {
+      if (cancelled) return;
+      setPlaying(false);
+      setRevealed(slide.narration.length);
+      setAudioError(true);
+    });
     return () => {
       cancelled = true;
-      clearTimers();
-      if (speechSupported) window.speechSynthesis.cancel();
+      audio.pause();
     };
-  }, [playing, spoken, slide, speechSupported]);
+  }, [playing, spoken, slide]);
 
   const selectDivision = (next: Division) => {
     setDivision(next);
@@ -132,6 +79,7 @@ export default function ClassroomTour() {
     setSpoken(0);
     setRevealed(0);
     setPlaying(false);
+    setAudioError(false);
   };
 
   const goTo = (next: number) => {
@@ -139,6 +87,7 @@ export default function ClassroomTour() {
     setSpoken(0);
     setRevealed(0);
     setPlaying(false);
+    setAudioError(false);
   };
 
   const play = () => {
@@ -146,6 +95,7 @@ export default function ClassroomTour() {
       setSpoken(0);
       setRevealed(0);
     }
+    setAudioError(false);
     setPlaying(true);
   };
 
@@ -153,6 +103,7 @@ export default function ClassroomTour() {
     setSpoken(0);
     setRevealed(0);
     setPlaying(false);
+    setAudioError(false);
   };
 
   const toggleMark = (id: string) => {
@@ -274,10 +225,23 @@ export default function ClassroomTour() {
       </div>
 
       <div className="rounded-xl border border-border/70 bg-card p-4">
+        <audio
+          key={`${session.division}-${slide.n}-${spoken}`}
+          ref={audioRef}
+          src={lineSrc}
+          preload="none"
+          aria-hidden="true"
+          onEnded={() => setSpoken((count) => count + 1)}
+          onError={() => {
+            setPlaying(false);
+            setRevealed(slide.narration.length);
+            setAudioError(true);
+          }}
+        />
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
             <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground">
-              Slide narration · audio + transcript
+              Slide narration · GWG narrator voice + transcript
             </span>
             <p className="mt-1 text-xs text-muted-foreground">
               {revealed} of {slide.narration.length} lines
@@ -327,6 +291,15 @@ export default function ClassroomTour() {
             </li>
           ))}
         </ul>
+        {audioError ? (
+          <p role="status" className="mt-3 text-[11px] leading-5 text-destructive">
+            The narration audio could not load for this slide. All lines are shown above.
+          </p>
+        ) : (
+          <p className="mt-3 font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground/70">
+            Neural narration · GWG voice {CLASSROOM_TOUR_NARRATOR.label} · generated locally
+          </p>
+        )}
       </div>
 
       <div className="rounded-xl border border-border/70 bg-background p-4">
