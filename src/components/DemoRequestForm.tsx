@@ -73,7 +73,7 @@ export default function DemoRequestForm() {
             maxLength={200}
             value={email}
             onChange={(event) => setEmail(event.target.value)}
-            placeholder="you@company.com"
+            placeholder="Your work email"
           />
         </label>
         <label htmlFor="demo-org">

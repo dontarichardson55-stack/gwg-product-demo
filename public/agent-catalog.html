@@ -561,6 +561,9 @@
 <hr />
 <h2 id="12-build-layer-what-customers-add-on-top">12. Build layer: what customers add on top</h2>
 <p>GWG is one platform. Companies can adopt what we ship, extend it, or build their own.</p>
+<h3>Optional add-ons</h3>
+<p>Add-ons are optional extras under Build on GWG. They are off by default: the standard suite includes only the ten core flows, and an organization chooses an add-on by name. Add-ons install as drafts and use the same 17 read-or-draft tools and release gates. The core learning-first flows do not depend on them.</p>
+<p>The first add-on is the <strong>IT operations add-on</strong>: six read-or-draft flows for service desk, incidents, access, document intake, operations reporting and vendor review (GWG Dispatch, Sentinel, Relay, Steward, Meter and Warden). GWG stays learning-first; an organization chooses this add-on only if it also runs IT operations work. Install it from Flow library → Optional add-ons as drafts, then evaluate, approve and activate like any other flow.</p>
 <h3>Five ways to build on GWG</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>Door</th><th>What it gives a customer</th><th>Line</th></tr></thead>
@@ -648,6 +651,7 @@
 <p><strong>Honest limits:</strong></p>
 <ul>
   <li>The Flow Library does not add live connectors, a scheduler, a message sender or write tools. Runs start from the admin action or an issued key.</li>
+  <li>The IT operations add-on is optional and off by default. It uses the same read-or-draft tools and release gates as the core flows and adds no infrastructure, access, send or write action.</li>
   <li>GWG Meter evaluates one structured source per call; it does not fetch live sources or aggregate several sources.</li>
   <li>GWG Dispatch, Sentinel, Relay, Steward and Warden do not read live source systems or run write actions. They check structured input and draft a plan.</li>
   <li>Finish-line signatures belong to people: a named reviewer signs; no agent signs for them.</li>
