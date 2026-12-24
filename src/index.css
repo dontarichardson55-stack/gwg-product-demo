@@ -316,6 +316,14 @@
     box-shadow: 0 22px 50px -42px color-mix(in oklab, var(--navy) 80%, transparent);
   }
 
+  .gwg-workspace-v2 .workspace-sidebar .workspace-sidebar-kicker {
+    color: color-mix(in oklab, white 60%, var(--navy));
+  }
+
+  .gwg-workspace-v2 .workspace-sidebar .workspace-sidebar-name {
+    color: white;
+  }
+
   .gwg-workspace-v2 .workspace-sidebar nav a {
     color: color-mix(in oklab, white 70%, var(--navy));
   }
@@ -338,7 +346,7 @@
   }
 
   .gwg-workspace-v2 .workspace-sidebar .workspace-nav-label {
-    color: color-mix(in oklab, white 47%, var(--navy));
+    color: color-mix(in oklab, white 62%, var(--navy));
   }
 
   .gwg-workspace-v2 .workspace-sidebar .workspace-nav-label:not(:first-child) {
