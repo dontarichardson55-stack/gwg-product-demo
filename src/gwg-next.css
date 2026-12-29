@@ -12387,7 +12387,8 @@
 }
 
 .gx2-lite section[id] {
-  scroll-margin-top: 84px;
+  /* The shared html scroll-padding-top (5rem) already clears the sticky header. */
+  scroll-margin-top: 0;
 }
 
 .gx2-lite .gx2-lean__minis {
