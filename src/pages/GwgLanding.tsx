@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -19,6 +19,11 @@ import {
 import { GwgLogo } from "../components/gwg/bits";
 import DemoRequestForm from "../components/DemoRequestForm";
 import { GUEST_TOUR_OPTIONS } from "../lib/guestTours";
+import {
+  SecondWorkforceSection,
+  TwoChartsSection,
+  WorldOfWorkersSection,
+} from "../components/gwg/ProofCrewLanding";
 import {
   ApiClip,
   BaselineVisual,
@@ -51,6 +56,7 @@ import {
 } from "../data/gwgLandingData";
 import "@fontsource-variable/archivo";
 import "../gwg-next.css";
+import "../gwg-workforce.css";
 
 const doorIcons = [Sparkles, Database, Blocks, Share2, Server];
 
@@ -161,7 +167,7 @@ function GuestWalkthroughSection() {
           <span>before you sign in.</span>
         </h2>
         <p className="gx2-guest__fine">
-          No account needed · No customer records · View-only walkthrough
+          No account needed · No customer records · No credentials or configuration shown
         </p>
         <div className="gx2-lean__guestgrid">
           {GUEST_TOUR_OPTIONS.map((tour) => (
@@ -184,6 +190,7 @@ function GuestWalkthroughSection() {
 }
 
 export default function Landing() {
+  const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
   const [openNav, setOpenNav] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -377,6 +384,7 @@ export default function Landing() {
     setOpenNav(null);
     setMenuOpen(false);
     if (link.href.startsWith("#")) jumpTo(link.href.slice(1));
+    else if (link.href.startsWith("/")) navigate(link.href);
     if (trigger)
       requestAnimationFrame(() => trigger.focus({ preventScroll: true }));
   }
@@ -681,6 +689,12 @@ export default function Landing() {
           </div>
         </section>
 
+        <WorldOfWorkersSection />
+
+        <SecondWorkforceSection />
+
+        <TwoChartsSection />
+
         <section id="suite" className="gx2-band" data-reveal>
           <div className="gx2-shell gx2-lean__split gx2-lean__split--wide gx2-lean__split--center">
             <div className="gx2-lean__copy">
@@ -903,11 +917,16 @@ export default function Landing() {
           <div className="gx2-lean__footrow">
             <strong>GWG</strong>
             <div className="gx2-lean__footlinks">
+              <a href="#crew" onClick={jump}>World of Workers</a>
+              <a href="#second" onClick={jump}>Second workforce</a>
+              <a href="#workforce" onClick={jump}>Two charts</a>
               <a href="#suite" onClick={jump}>Suite</a>
               <a href="#studio" onClick={jump}>Studio</a>
               <a href="#integrations" onClick={jump}>Connections</a>
               <a href="#build" onClick={jump}>Build on GWG</a>
               <a href="#governance" onClick={jump}>Controls</a>
+              <Link to="/my-workers">My Workers</Link>
+              <Link to="/workforce-map">Workforce Map</Link>
               <Link to={demoHref}>Sample workspace</Link>
               <Link to={startHref} onClick={() => jumpTo("demo")}>{startLabel}</Link>
             </div>

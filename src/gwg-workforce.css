@@ -1,0 +1,1374 @@
+/* ==========================================================================
+   Wildwork, the second workforce and One workforce, two charts — landing art
+   Loaded after gwg-next.css. Every rule is scoped under .gx2 so workspace
+   styles are untouched.
+   ========================================================================== */
+
+/* ---------- Band backgrounds ---------- */
+
+.gx2.gx2-lite section.gx2-crew-band {
+  padding: 62px 0 60px;
+  border-top: 1px solid #eadfc8;
+  background:
+    radial-gradient(880px 420px at 6% 0%, rgb(255 193 94 / 30%) 0%, transparent 62%),
+    radial-gradient(760px 380px at 97% 6%, rgb(255 157 194 / 24%) 0%, transparent 64%),
+    radial-gradient(820px 420px at 8% 96%, rgb(79 216 188 / 22%) 0%, transparent 64%),
+    radial-gradient(720px 380px at 94% 92%, rgb(180 155 255 / 24%) 0%, transparent 64%),
+    linear-gradient(180deg, #fff8e8 0%, #f5f8ff 54%, #eefaf4 100%);
+}
+
+.gx2.gx2-lite section.gx2-second-band {
+  padding: 70px 0 66px;
+  border-top: 1px solid rgb(18 34 74 / 18%);
+  color: #eaf2ff;
+  background:
+    radial-gradient(760px 380px at 10% 0%, rgb(43 111 224 / 36%) 0%, transparent 62%),
+    radial-gradient(680px 360px at 94% 6%, rgb(20 184 166 / 26%) 0%, transparent 64%),
+    radial-gradient(640px 380px at 78% 100%, rgb(124 92 255 / 28%) 0%, transparent 64%),
+    radial-gradient(rgb(255 255 255 / 8%) 1px, transparent 1.3px),
+    linear-gradient(160deg, #07162f 0%, #0b2342 52%, #0a2a3a 100%);
+  background-size: auto, auto, auto, 46px 46px, auto;
+}
+
+.gx2.gx2-lite section.gx2-chart-band {
+  padding: 62px 0 60px;
+  border-top: 1px solid #e2e9f1;
+  background:
+    radial-gradient(760px 340px at 96% 0%, rgb(36 71 201 / 10%) 0%, transparent 62%),
+    #f5f8fb;
+}
+
+.gx2.gx2-lite .gx2-crew-band .gx2-shell,
+.gx2.gx2-lite .gx2-second-band .gx2-shell,
+.gx2.gx2-lite .gx2-chart-band .gx2-shell {
+  display: grid;
+  gap: 26px;
+}
+
+/* ---------- Shared headings ---------- */
+
+.gx2 .gx2-crew__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 12px;
+  color: #8a6412;
+  font-family: var(--gx2-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.gx2 .gx2-crew__eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: #d9a72e;
+}
+
+.gx2 .gx2-crew__eyebrow--blue {
+  color: #1f5fd6;
+}
+
+.gx2 .gx2-crew__eyebrow--blue::before {
+  background: #1f5fd6;
+}
+
+.gx2 .gx2-crew__eyebrow--star {
+  color: #ffe07a;
+}
+
+.gx2 .gx2-crew__eyebrow--star::before {
+  background: #ffe07a;
+}
+
+.gx2.gx2-lite .gx2-crew-band h2,
+.gx2.gx2-lite .gx2-chart-band h2 {
+  margin: 0;
+  color: #0b1f3a;
+  font-family: "Archivo Variable", Archivo, var(--gx2-sans);
+  font-size: clamp(30px, 3.4vw, 44px);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+
+.gx2.gx2-lite .gx2-crew-band h2 span {
+  color: #b0741a;
+}
+
+.gx2.gx2-lite .gx2-second-band h2 {
+  max-width: 980px;
+  margin: 0;
+  color: #fff;
+  font-family: "Archivo Variable", Archivo, var(--gx2-sans);
+  font-size: clamp(28px, 3.5vw, 46px);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+}
+
+/* ---------- World of Workers: heading ---------- */
+
+.gx2 .gx2-crew__head {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: end;
+  gap: 18px 40px;
+}
+
+.gx2 .gx2-crew__intro {
+  display: grid;
+  gap: 8px;
+}
+
+.gx2.gx2-lite .gx2-crew__intro p {
+  max-width: 650px;
+  margin: 0;
+  color: #3d4c60;
+  font-size: 15px;
+  line-height: 1.62;
+}
+
+.gx2.gx2-lite .gx2-crew__intro .gx2-crew__note {
+  color: #735f36;
+  font-family: var(--gx2-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  line-height: 1.62;
+}
+
+/* ---------- Wildwork map ---------- */
+
+.gx2 .gx2-worldmap {
+  position: relative;
+  overflow: hidden;
+  padding: 20px 20px 14px;
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: 26px;
+  color: #fff;
+  background:
+    radial-gradient(720px 300px at 14% 0%, #1b3e8a 0%, transparent 62%),
+    radial-gradient(620px 280px at 90% 100%, #0c5c5a 0%, transparent 62%),
+    linear-gradient(140deg, #101c4a 0%, #0d2c49 55%, #103f4a 100%);
+  box-shadow: 0 32px 60px -42px rgb(7 23 48 / 80%);
+}
+
+.gx2 .gx2-worldmap__sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.gx2 .gx2-worldmap__aurora {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.gx2 .gx2-worldmap__aurora--a {
+  left: -6%;
+  top: -70%;
+  width: 58%;
+  height: 260%;
+  background: radial-gradient(closest-side, rgb(79 216 188 / 52%) 0%, transparent 72%);
+  transform: rotate(-8deg);
+}
+
+.gx2 .gx2-worldmap__aurora--b {
+  right: -4%;
+  top: -40%;
+  width: 46%;
+  height: 210%;
+  background: radial-gradient(closest-side, rgb(180 155 255 / 46%) 0%, transparent 72%);
+  transform: rotate(6deg);
+}
+
+.gx2 .gx2-worldmap__planet {
+  position: absolute;
+  right: 6.5%;
+  top: 11%;
+  width: 54px;
+  height: 54px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 34% 30%, #fff2c9 0%, #ffb67f 42%, #ff8fb8 72%, #7c5cff 100%);
+  box-shadow: 0 0 34px rgb(255 157 194 / 55%);
+  opacity: 0.95;
+}
+
+.gx2 .gx2-worldmap__planet::after {
+  content: "";
+  position: absolute;
+  left: -16px;
+  right: -16px;
+  top: 21px;
+  height: 12px;
+  border: 2px solid rgb(255 255 255 / 55%);
+  border-radius: 50%;
+  transform: rotate(-16deg);
+}
+
+.gx2 .gx2-worldmap__orbits {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.gx2 .gx2-worldmap__orbits path {
+  fill: none;
+  stroke: rgb(255 255 255 / 36%);
+  stroke-width: 2;
+  stroke-dasharray: 2 11;
+  stroke-linecap: round;
+}
+
+.gx2 .gx2-worldmap__orbits path + path {
+  stroke: rgb(255 224 122 / 46%);
+  stroke-dasharray: 1 13;
+}
+
+.gx2 .gx2-worldmap__star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 999px;
+  background: #fff;
+  opacity: 0.7;
+}
+
+.gx2 .gx2-worldmap__star--1 {
+  opacity: 0.5;
+}
+
+.gx2 .gx2-worldmap__star--2 {
+  width: 3px;
+  height: 3px;
+  opacity: 0.85;
+  box-shadow: 0 0 8px rgb(255 255 255 / 80%);
+}
+
+.gx2 .gx2-worldmap__star--3 {
+  width: 1.5px;
+  height: 1.5px;
+  opacity: 0.45;
+}
+
+.gx2 .gx2-worldmap__star--4 {
+  width: 2.5px;
+  height: 2.5px;
+  background: #ffe07a;
+  opacity: 0.75;
+  box-shadow: 0 0 8px rgb(255 224 122 / 80%);
+}
+
+.gx2 .gx2-worldmap__realms {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 6px;
+  align-items: start;
+  margin: 0;
+  padding: 10px 0 4px;
+  list-style: none;
+  text-align: center;
+}
+
+.gx2 .gx2-worldmap__realm {
+  min-width: 0;
+}
+
+.gx2 .gx2-worldmap__orb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto;
+  border: 2px solid rgb(255 255 255 / 62%);
+  border-radius: 999px;
+  color: #0b1f3a;
+  background: radial-gradient(circle at 32% 28%, #fff 0%, var(--orb-1, #fff1c2) 36%, var(--orb-2, #ffc15e) 100%);
+  box-shadow: 0 12px 22px -10px rgb(0 0 0 / 65%);
+  transition: transform 180ms ease;
+}
+
+.gx2 .gx2-worldmap__realm:hover .gx2-worldmap__orb {
+  transform: translateY(-3px) scale(1.05);
+}
+
+.gx2 .gx2-worldmap__orb .gx2-glyph {
+  width: 24px;
+  height: 24px;
+  color: var(--orb-accent, #8f5300);
+}
+
+.gx2 .gx2-worldmap__label {
+  display: block;
+  margin-top: 7px;
+  color: #eaf3ff;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  line-height: 1.28;
+}
+
+.gx2.gx2-lite .gx2-worldmap .gx2-worldmap__legend {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 4px 2px 0;
+  color: #dbe9fb;
+  font-family: var(--gx2-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.13em;
+  line-height: 1.4;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.gx2.gx2-lite .gx2-worldmap .gx2-worldmap__legend b {
+  color: #ffe07a;
+  font-weight: 700;
+}
+
+/* ---------- Wildwork realms: ten character cards ---------- */
+
+.gx2 .gx2-crew__grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gx2 .gx2-crew__card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid rgb(18 34 74 / 10%);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 2px 0 rgb(18 34 74 / 4%);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+.gx2 .gx2-crew__card:hover {
+  transform: translateY(-4px);
+  border-color: var(--card-accent, #d9b24b);
+  box-shadow: 0 24px 40px -26px rgb(18 34 74 / 50%);
+}
+
+.gx2 .gx2-crew__stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: hidden;
+  padding: 10px 13px 12px;
+  color: var(--card-ink, #0b1f3a);
+  background: linear-gradient(170deg, var(--card-sky1, #fff1c2) 0%, var(--card-sky2, #ffc15e) 100%);
+}
+
+.gx2 .gx2-crew__stage::before {
+  content: "";
+  position: absolute;
+  left: -14%;
+  right: -14%;
+  bottom: -44px;
+  height: 88px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 24%);
+  pointer-events: none;
+}
+
+.gx2 .gx2-crew__stage::after {
+  content: "";
+  position: absolute;
+  right: -12px;
+  top: -16px;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 22%);
+  pointer-events: none;
+}
+
+.gx2 .gx2-crew__stage > * {
+  position: relative;
+  z-index: 1;
+}
+
+.gx2 .gx2-crew__stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.gx2 .gx2-crew__dim {
+  font-family: var(--gx2-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  opacity: 0.82;
+}
+
+.gx2 .gx2-crew__stage .gx2-glyph {
+  width: 22px;
+  height: 22px;
+  opacity: 0.9;
+}
+
+.gx2 .gx2-crew__planet {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 4px 0 2px;
+}
+
+.gx2 .gx2-crew__orbit {
+  position: absolute;
+  width: 104px;
+  height: 34px;
+  border: 1.6px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.32;
+  transform: rotate(-15deg);
+}
+
+.gx2 .gx2-crew__planet > svg {
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 8px 14px rgb(11 23 48 / 28%));
+}
+
+.gx2 .gx2-crew__stage-foot {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.gx2 .gx2-crew__realm {
+  display: block;
+  color: var(--card-ink, #0b1f3a);
+  font-size: 15.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+
+.gx2 .gx2-crew__species {
+  display: block;
+  font-family: var(--gx2-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  opacity: 0.86;
+}
+
+.gx2.gx2-lite .gx2-crew__setting {
+  margin: 4px 0 0;
+  font-size: 11px;
+  line-height: 1.42;
+  opacity: 0.92;
+}
+
+.gx2 .gx2-crew__id {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  padding: 12px 14px 0;
+}
+
+.gx2 .gx2-crew__name {
+  color: #0b1f3a;
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.gx2 .gx2-crew__role {
+  color: var(--card-accent, #1f5fd6);
+  font-family: var(--gx2-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  line-height: 1.45;
+  text-transform: uppercase;
+}
+
+.gx2.gx2-lite .gx2-crew__job {
+  margin: 8px 14px 0;
+  color: #3b4a5f;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.gx2.gx2-lite .gx2-crew__gift {
+  margin: 10px 14px 0;
+  padding: 9px 0 12px;
+  border-top: 1px dashed rgb(18 34 74 / 14%);
+  color: #3d4c60;
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.gx2 .gx2-crew__gift b {
+  margin-right: 6px;
+  color: var(--card-accent, #1f5fd6);
+  font-family: var(--gx2-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.gx2 .gx2-crew__tag {
+  align-self: flex-start;
+  margin: auto 14px 14px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: #fff;
+  background: var(--card-accent, #12224a);
+  font-size: 10.5px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+}
+
+/* ---------- Wildwork: how the crew ties in ---------- */
+
+.gx2 .gx2-crew__flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gx2 .gx2-crew__flow li {
+  padding: 18px 18px 20px;
+  border: 1px solid rgb(18 34 74 / 12%);
+  border-radius: 18px;
+  background: rgb(255 255 255 / 72%);
+}
+
+.gx2 .gx2-crew__flow li > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-bottom: 10px;
+  border-radius: 999px;
+  color: #ffe07a;
+  background: #12224a;
+  font-family: var(--gx2-mono);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.gx2 .gx2-crew__flow b {
+  display: block;
+  margin-bottom: 6px;
+  color: #0b1f3a;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.28;
+}
+
+.gx2.gx2-lite .gx2-crew__flow p {
+  margin: 0;
+  color: #3f4f65;
+  font-size: 13px;
+  line-height: 1.58;
+}
+
+/* ---------- Wildwork: for you / your team / your organization ---------- */
+
+.gx2 .gx2-crew__for {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.gx2 .gx2-crew__forcard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 20px 20px;
+  border: 1px solid #12224a;
+  border-radius: 20px;
+  color: #fff;
+  background:
+    radial-gradient(320px 160px at 100% 0%, rgb(36 71 201 / 40%) 0%, transparent 70%),
+    linear-gradient(155deg, #12224a 0%, #0d1a38 100%);
+  text-decoration: none;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.gx2 .gx2-crew__forcard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 36px -22px rgb(11 23 48 / 70%);
+}
+
+.gx2 .gx2-crew__forcard:focus-visible {
+  outline-color: var(--gx2-signal);
+}
+
+.gx2 .gx2-crew__forcard small {
+  color: #ffe07a;
+  font-family: var(--gx2-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.gx2 .gx2-crew__forcard b {
+  color: #fff;
+  font-size: 18px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.gx2.gx2-lite .gx2-crew__forcard p {
+  margin: 0;
+  color: #cddaea;
+  font-size: 13px;
+  line-height: 1.58;
+}
+
+.gx2 .gx2-crew__forcta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 8px;
+  color: #ffe07a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.gx2 .gx2-crew__forcard svg {
+  transition: transform 160ms ease;
+}
+
+.gx2 .gx2-crew__forcard:hover svg {
+  transform: translateX(3px);
+}
+
+/* ---------- Build a second workforce ---------- */
+
+.gx2 .gx2-second__head {
+  display: grid;
+  gap: 14px;
+}
+
+.gx2.gx2-lite .gx2-second__lead {
+  max-width: 800px;
+  margin: 0;
+  color: #c9dcee;
+  font-size: 16px;
+  line-height: 1.62;
+}
+
+.gx2 .gx2-second__cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.gx2 .gx2-second__card {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  min-width: 0;
+  padding: 20px 20px 22px;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 20px;
+  background: rgb(255 255 255 / 6%);
+}
+
+.gx2 .gx2-second__art {
+  display: inline-flex;
+  width: fit-content;
+  margin-bottom: 4px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 9%);
+}
+
+.gx2 .gx2-second__n {
+  color: #8ab4ff;
+  font-family: var(--gx2-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.gx2.gx2-lite .gx2-second__card h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.gx2.gx2-lite .gx2-second__card p {
+  margin: 0;
+  color: #c3d5e8;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.gx2 .gx2-second__split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 16px;
+}
+
+.gx2 .gx2-second__flow {
+  padding: 24px;
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgb(36 71 201 / 42%) 0%, rgb(20 184 166 / 24%) 100%);
+}
+
+.gx2 .gx2-second__next {
+  display: block;
+  margin-bottom: 10px;
+  color: #ffe07a;
+  font-family: var(--gx2-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.gx2.gx2-lite .gx2-second__flow-main {
+  margin: 0;
+  color: #fff;
+  font-size: 16.5px;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.gx2.gx2-lite .gx2-second__handback {
+  margin: 14px 0 0;
+  color: #ffe07a;
+  font-family: "Archivo Variable", Archivo, var(--gx2-sans);
+  font-size: clamp(20px, 2.2vw, 27px);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.14;
+}
+
+.gx2 .gx2-second__cost {
+  display: grid;
+  gap: 10px;
+  align-content: center;
+  padding: 24px;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 22px;
+  background: rgb(255 255 255 / 7%);
+}
+
+.gx2 .gx2-second__cost small,
+.gx2 .gx2-second__now small {
+  color: #8ab4ff;
+  font-family: var(--gx2-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.gx2 .gx2-second__now small {
+  color: #ffe07a;
+}
+
+.gx2 .gx2-second__cost b {
+  color: #fff;
+  font-family: "Archivo Variable", Archivo, var(--gx2-sans);
+  font-size: clamp(20px, 2.1vw, 27px);
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  line-height: 1.14;
+}
+
+.gx2.gx2-lite .gx2-second__cost p {
+  margin: 0;
+  color: #c3d5e8;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.gx2 .gx2-second__now {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px 22px;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 20px;
+  background: rgb(4 14 30 / 54%);
+}
+
+.gx2.gx2-lite .gx2-second__now p {
+  max-width: 660px;
+  margin: 6px 0 0;
+  color: #d6e4f3;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.gx2 .gx2-second__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.gx2 .gx2-btn--ghostlight {
+  border-color: rgb(255 255 255 / 42%);
+  color: #fff;
+  background: transparent;
+}
+
+.gx2 .gx2-btn--ghostlight:hover {
+  background: rgb(255 255 255 / 12%);
+  transform: translateY(-1px);
+}
+
+/* ---------- One workforce, two charts ---------- */
+
+.gx2 .gx2-chart__copy {
+  display: grid;
+  gap: 8px;
+  max-width: 860px;
+}
+
+.gx2.gx2-lite .gx2-chart__copy p {
+  max-width: 780px;
+  margin: 0;
+  color: #33445c;
+  font-size: 15px;
+  line-height: 1.62;
+}
+
+.gx2 .gx2-charts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: stretch;
+}
+
+.gx2 .gx2-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #d7e2ee;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 22px 44px -38px rgb(5 23 37 / 50%);
+}
+
+.gx2 .gx2-chart__head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #0b1f3a;
+  font-size: 14px;
+  font-weight: 750;
+  letter-spacing: -0.015em;
+}
+
+.gx2 .gx2-chart__head > svg {
+  margin-left: auto;
+}
+
+.gx2 .gx2-chart__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #2447c9;
+}
+
+.gx2 .gx2-chart__dot--agents {
+  background: #14b8a6;
+}
+
+.gx2.gx2-lite .gx2-chart__sub {
+  margin: 0;
+  color: #56687c;
+  font-family: var(--gx2-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.gx2 .gx2-chart__rows {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gx2 .gx2-chart__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #e3ebf3;
+  border-radius: 14px;
+  background: #fbfdff;
+}
+
+.gx2 .gx2-chart__initials {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  color: #fff;
+  background: #1f5fd6;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.gx2 .gx2-chart__who {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.gx2 .gx2-chart__who b {
+  overflow: hidden;
+  color: #0b1f3a;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gx2 .gx2-chart__who small {
+  overflow: hidden;
+  color: #56687c;
+  font-size: 11px;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gx2 .gx2-chart__state {
+  display: grid;
+  justify-items: end;
+  gap: 3px;
+  flex: none;
+  text-align: right;
+}
+
+.gx2 .gx2-chart__pill {
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.gx2 .gx2-chart__pill--done {
+  color: #0f5132;
+  background: #d9f2e3;
+}
+
+.gx2 .gx2-chart__pill--active {
+  color: #1c3f94;
+  background: #dde8ff;
+}
+
+.gx2 .gx2-chart__pill--review {
+  color: #7a4a0b;
+  background: #ffedc9;
+}
+
+.gx2 .gx2-chart__pill--run {
+  color: #0d5f57;
+  background: #d6f5f1;
+}
+
+.gx2 .gx2-chart__state small {
+  color: #56687c;
+  font-size: 10px;
+  line-height: 1.3;
+}
+
+/* ---------- The bridge + coordination scorecard ---------- */
+
+.gx2 .gx2-chart__bridge {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: center;
+  padding: 22px;
+  border-radius: 20px;
+  color: #fff;
+  background:
+    radial-gradient(520px 240px at 88% 0%, rgb(36 71 201 / 34%) 0%, transparent 68%),
+    linear-gradient(135deg, #071d31 0%, #0c2c49 100%);
+}
+
+.gx2.gx2-lite .gx2-chart__bridge .gx2-chart__kicker {
+  margin: 0 0 6px;
+  color: #8ab4ff;
+  font-family: var(--gx2-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.gx2.gx2-lite .gx2-chart__bridge h3 {
+  margin: 0 0 8px;
+  color: #fff;
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.gx2.gx2-lite .gx2-chart__bridge p {
+  max-width: 560px;
+  margin: 0;
+  color: #c9dcee;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.gx2 .gx2-score {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  align-content: center;
+}
+
+.gx2 .gx2-score__head {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 2px;
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.gx2 .gx2-score__tile {
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 12px;
+  background: rgb(255 255 255 / 6%);
+}
+
+.gx2 .gx2-score__tile small {
+  display: block;
+  color: #b3c8dc;
+  font-family: var(--gx2-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.gx2 .gx2-score__tile b {
+  display: block;
+  margin: 3px 0 4px;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.gx2 .gx2-score__tile b.is-missing {
+  color: #ffd97a;
+}
+
+.gx2 .gx2-score__tile span {
+  display: block;
+  color: #b9cde0;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+/* ---------- Rules + actions ---------- */
+
+.gx2 .gx2-chart__rules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.gx2 .gx2-chart__rule {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 15px 7px 8px;
+  border: 1px solid #d7e2ee;
+  border-radius: 999px;
+  color: #263a52;
+  background: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.gx2 .gx2-chart__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.gx2 .gx2-btn--ink {
+  border-color: #0b1f3a;
+  color: #fff;
+  background: #0b1f3a;
+}
+
+.gx2 .gx2-btn--ink:hover {
+  background: #14325a;
+  transform: translateY(-1px);
+}
+
+.gx2.gx2-lite .gx2-chart__fine {
+  margin: 0 0 0 4px;
+  color: #56687c;
+  font-family: var(--gx2-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1080px) {
+  .gx2 .gx2-crew__head {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .gx2 .gx2-crew__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .gx2 .gx2-crew__flow,
+  .gx2 .gx2-crew__for {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gx2 .gx2-worldmap__realms {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px 8px;
+    padding: 14px 4px 6px;
+  }
+}
+
+@media (max-width: 880px) {
+  .gx2 .gx2-charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gx2 .gx2-chart__bridge {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .gx2 .gx2-second__cards,
+  .gx2 .gx2-second__split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .gx2.gx2-lite section.gx2-crew-band,
+  .gx2.gx2-lite section.gx2-second-band,
+  .gx2.gx2-lite section.gx2-chart-band {
+    padding: 44px 0 42px;
+  }
+
+  .gx2 .gx2-worldmap {
+    padding: 14px 12px 10px;
+    border-radius: 20px;
+  }
+
+  .gx2 .gx2-worldmap__realms {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px 4px;
+  }
+
+  .gx2 .gx2-worldmap__orb {
+    width: 46px;
+    height: 46px;
+  }
+
+  .gx2 .gx2-worldmap__orb .gx2-glyph {
+    width: 20px;
+    height: 20px;
+  }
+
+  .gx2 .gx2-worldmap__label {
+    font-size: 9px;
+    line-height: 1.25;
+  }
+
+  .gx2 .gx2-worldmap__planet {
+    right: 8%;
+    top: 6%;
+    width: 36px;
+    height: 36px;
+  }
+
+  .gx2 .gx2-worldmap__planet::after {
+    left: -10px;
+    right: -10px;
+    top: 14px;
+    height: 8px;
+  }
+
+  .gx2 .gx2-crew__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .gx2 .gx2-crew__card {
+    border-radius: 18px;
+  }
+
+  .gx2 .gx2-crew__stage {
+    padding: 9px 10px 10px;
+  }
+
+  .gx2 .gx2-crew__planet > svg {
+    width: 62px;
+    height: 62px;
+  }
+
+  .gx2 .gx2-crew__orbit {
+    width: 86px;
+    height: 28px;
+  }
+
+  .gx2 .gx2-crew__realm {
+    font-size: 14px;
+  }
+
+  .gx2 .gx2-crew__id {
+    padding: 10px 11px 0;
+  }
+
+  .gx2 .gx2-crew__name {
+    font-size: 15.5px;
+  }
+
+  .gx2.gx2-lite .gx2-crew__job {
+    margin: 7px 11px 0;
+    font-size: 12px;
+  }
+
+  .gx2.gx2-lite .gx2-crew__gift {
+    margin: 9px 11px 0;
+    padding: 8px 0 11px;
+    font-size: 11px;
+  }
+
+  .gx2 .gx2-crew__tag {
+    margin: auto 11px 12px;
+    font-size: 10px;
+  }
+
+  .gx2 .gx2-second__flow,
+  .gx2 .gx2-second__cost {
+    padding: 18px;
+  }
+
+  .gx2 .gx2-second__now {
+    padding: 18px;
+  }
+
+  .gx2 .gx2-second__actions .gx2-btn {
+    width: 100%;
+  }
+
+  .gx2 .gx2-chart__row {
+    flex-wrap: wrap;
+  }
+
+  .gx2 .gx2-chart__state {
+    justify-items: start;
+    padding-left: 44px;
+    text-align: left;
+  }
+
+  .gx2 .gx2-score {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gx2 .gx2-chart__actions .gx2-btn {
+    width: 100%;
+  }
+
+  .gx2.gx2-lite .gx2-chart__fine {
+    margin: 4px 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gx2 .gx2-crew__card,
+  .gx2 .gx2-crew__forcard,
+  .gx2 .gx2-worldmap__orb,
+  .gx2 .gx2-btn--ink,
+  .gx2 .gx2-btn--ghostlight {
+    transition: none;
+  }
+
+  .gx2 .gx2-crew__card:hover,
+  .gx2 .gx2-crew__forcard:hover,
+  .gx2 .gx2-worldmap__realm:hover .gx2-worldmap__orb,
+  .gx2 .gx2-btn--ink:hover,
+  .gx2 .gx2-btn--ghostlight:hover {
+    transform: none;
+  }
+}

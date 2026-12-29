@@ -60,6 +60,24 @@ export const navGroups: NavGroup[] = [
     },
   },
   {
+    id: "workforce",
+    label: "Workforce",
+    links: [
+      { label: "World of Workers", note: "Wildwork: ten realms, ten foundation characters", href: "#crew" },
+      { label: "Build a second workforce", note: "The competitive advantage: people and agents working together", href: "#second" },
+      { label: "One workforce, two charts", note: "People, agents and the handoffs between them", href: "#workforce" },
+      { label: "My Workers", note: "Name and restyle your own worker", href: "/my-workers" },
+      { label: "Workforce Map", note: "A read-only map of people, agents and handoffs", href: "/workforce-map" },
+    ],
+    featured: {
+      kicker: "The workers",
+      title: "Welcome to Wildwork.",
+      body: "Ten realms and ten foundation characters. Meet the crew, then see how people and agents work together on one map.",
+      href: "#crew",
+      cta: "Explore the world",
+    },
+  },
+  {
     id: "resources",
     label: "Resources",
     links: [

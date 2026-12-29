@@ -1,6 +1,6 @@
 import { lazy, StrictMode, Suspense } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Route, Routes, useNavigate } from "react-router";
+import { BrowserRouter, Navigate, Route, Routes, useNavigate } from "react-router";
 import { ConnectionsProvider } from "./lib/connections";
 import GwgLanding from "./pages/GwgLanding";
 import "./demo.css";
@@ -72,6 +72,8 @@ function DemoApp() {
             <Route path="/" element={<GwgLanding />} />
             <Route path="/guest" element={<PublicClassroom />} />
             <Route path="/walkthrough" element={<PublicStudio />} />
+            <Route path="/my-workers" element={<Navigate to="/walkthrough?view=people" replace />} />
+            <Route path="/workforce-map" element={<Navigate to="/walkthrough?view=workforce" replace />} />
             <Route
               path="/auth"
               element={
