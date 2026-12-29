@@ -121,7 +121,7 @@ export const CREW_FOR: readonly {
     id: "you",
     label: "GWG for you",
     title: "Make a worker your own",
-    body: "Pick one of the ten realms and its foundation character, then give your worker a name and a look. Want a worker with a brand-new job? Anyone can propose one, and your admin reviews it.",
+    body: "Pick one of the ten foundations, then give your worker a name and choose its look. Want a worker with a brand-new job? Anyone can propose one, and your admin reviews it.",
     cta: "Open My Workers",
     href: "/my-workers",
     internal: true,

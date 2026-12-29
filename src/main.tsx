@@ -1,6 +1,6 @@
 import { lazy, StrictMode, Suspense } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Navigate, Route, Routes, useNavigate } from "react-router";
+import { BrowserRouter, Route, Routes, useNavigate } from "react-router";
 import { ConnectionsProvider } from "./lib/connections";
 import GwgLanding from "./pages/GwgLanding";
 import "./demo.css";
@@ -72,8 +72,26 @@ function DemoApp() {
             <Route path="/" element={<GwgLanding />} />
             <Route path="/guest" element={<PublicClassroom />} />
             <Route path="/walkthrough" element={<PublicStudio />} />
-            <Route path="/my-workers" element={<Navigate to="/walkthrough?view=people" replace />} />
-            <Route path="/workforce-map" element={<Navigate to="/walkthrough?view=workforce" replace />} />
+            <Route
+              path="/my-workers"
+              element={
+                <DemoNotice
+                  eyebrow="My Workers"
+                  title="My Workers lives inside the signed-in platform."
+                  body="In the full platform, each person picks one of the ten foundations, names their own copy and chooses its look. The workflow, capabilities and learning stay fixed, and a company admin reviews any proposal for a new foundation. This public demo has no accounts or personal workspaces; the sample workspace is the interactive walkthrough."
+                />
+              }
+            />
+            <Route
+              path="/workforce-map"
+              element={
+                <DemoNotice
+                  eyebrow="Workforce Map"
+                  title="The Workforce Map lives inside the signed-in platform."
+                  body="In the full platform, the read-only map draws the people chart and the agent chart from live records, and marks the link between a person and an agent handoff as Missing when no record supports it. This public demo has no live company records; the sample workspace is the interactive walkthrough."
+                />
+              }
+            />
             <Route
               path="/auth"
               element={
