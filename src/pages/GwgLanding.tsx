@@ -141,6 +141,7 @@ function GuestWalkthroughSection() {
       data-reveal
     >
       <div className="gx2-shell">
+        <p className="gx2-sec-eyebrow">Guest preview</p>
         <h2 id="gx2-guest-title">
           See the work
           <br />
@@ -570,14 +571,14 @@ export default function Landing() {
                 GWG turns real work into <span>proof</span> of what people can do.
               </h1>
               <p className="gx2-hero__lead">
-                We are a learning-first agent platform for workforce performance: a complete suite
-                and a foundation to build on. Two connected engines turn your written standards into
-                practice and signed records.
+                GWG is a learning-first agent platform for workforce performance. It starts with what
+                each employee already knows and how they learn, then builds the path to your standard
+                and turns real work into signed proof of what people can do.
               </p>
               <p className="gx2-hero__lead gx2-hero__lead--sub">
-                Adopt our agents, extend them, or build your own LMS and workforce development tools
-                on the same platform. We are workforce development infrastructure — not a course
-                catalog or a replacement for your systems.
+                Adopt our ready workforce, extend it for your company, or build your own LMS and
+                workforce development tools on one platform. A complete suite and a foundation to
+                build on.
               </p>
               <div className="gx2-hero__actions">
                 <Link to={startHref} onClick={() => jumpTo("demo")} className="gx2-btn gx2-btn--signal">
@@ -655,10 +656,11 @@ export default function Landing() {
           </div>
         </section>
 
-        <WorldOfWorkersSection />
+        <WorldOfWorkersSection demoMode />
 
-        <section id="build" className="gx2-band gx2-band--dark" data-reveal>
+        <section id="build" className="gx2-band gx2-band--dark gx2-band--build" data-reveal>
           <div className="gx2-shell">
+            <p className="gx2-sec-eyebrow">Build on GWG</p>
             <div className="gx2-lean__split gx2-lean__split--even gx2-lean__split--center">
               <div className="gx2-lean__copy">
                 <h2>
@@ -696,8 +698,9 @@ export default function Landing() {
           </div>
         </section>
 
-        <section id="platform" className="gx2-band" data-reveal>
+        <section id="platform" className="gx2-band gx2-band--platform" data-reveal>
           <div className="gx2-shell">
+            <p className="gx2-sec-eyebrow">The platform</p>
             <h2>
               {platformOverview.title}
               <br />
@@ -721,9 +724,10 @@ export default function Landing() {
           </div>
         </section>
 
-        <section id="proof" className="gx2-band" data-reveal>
+        <section id="proof" className="gx2-band gx2-band--proof" data-reveal>
           <div className="gx2-shell gx2-lean__split gx2-lean__split--center">
             <div className="gx2-lean__copy">
+              <p className="gx2-sec-eyebrow">How GWG works</p>
               <h2>
                 {proofOverview.title}
                 <br />
@@ -737,16 +741,18 @@ export default function Landing() {
           </div>
         </section>
 
-        <section id="governance" className="gx2-band" data-reveal>
+        <section id="governance" className="gx2-band gx2-band--governance" data-reveal>
           <div className="gx2-shell">
+            <p className="gx2-sec-eyebrow">Enterprise trust</p>
             <h2>
               Enterprise controls
               <br />
               <span>and evidence.</span>
             </h2>
-            <p>
-              Data stays separate; access follows roles. Automation looks up or drafts — never
-              signs or approves. Each record keeps its standard, evidence and signature.
+            <p className="gx2-band__lead">
+              Your data stays isolated and access follows roles. Automation may look up or draft,
+              never sign or approve. Every record keeps its standard, its evidence and a named
+              signature.
             </p>
             <div className="gx2-lean__minis gx2-lv-govgrid">
               <GovernanceVisual items={governance} compact />
@@ -759,11 +765,15 @@ export default function Landing() {
           <div className="gx2-shell">
             <div className="gx2-demo__panel" data-reveal>
               <div className="gx2-demo__intro">
+                <p className="gx2-sec-eyebrow">Request a demo</p>
                 <h2 id="gx2-demo-title">
                   Bring one role.
                   <br />
                   <span>Extend across teams.</span>
                 </h2>
+                <p className="gx2-demo__lead">
+                  Tell us the role family and the standard that matters most.
+                </p>
               </div>
               <DemoRequestForm />
             </div>

@@ -508,13 +508,13 @@ export const pillars: Pillar[] = [
     n: "02",
     id: "personalize",
     title: "Practice that fits",
-    body: "The next task matches the role, your standard and the evidence produced.",
+    body: "Practice starts from what each person already knows and follows the role, the standard and the evidence they produce.",
   },
   {
     n: "03",
     id: "reinforce",
     title: "Help and review",
-    body: "Help comes from approved sources when needed, and a short review fits the working day.",
+    body: "A Wildwork worker gives one precise hint at the hard step and a short review inside the working day.",
   },
   {
     n: "04",
@@ -895,7 +895,7 @@ export const buildOnGwg: {
   eyebrow: "Build your own LMS",
   title: "Build your own LMS",
   titleAccent: "and workforce development tools.",
-  lead: "Start with our complete platform, extend it for your company, or build your own modules on the same foundation: 17 approved tools, human approval and dated records.",
+  lead: "Start with the complete GWG platform, extend it for your teams, or build on the same foundation: 17 approved tools, human approval and dated records, composed into learning and workforce tools.",
   doors: [
     {
       n: "01",
@@ -1117,11 +1117,15 @@ export const platformOverview: {
 } = {
   title: "One platform.",
   titleAccent: "Two engines. One record.",
-  lead: "Everything your company needs to run workforce development in-house.",
+  lead: "Everything your company needs to run workforce development in-house, with enterprise controls, evidence and ownership.",
   offers: [
     {
       title: "Your own LMS",
       body: "Video, audio, text, drills and projects built from your written standards. Your named experts review, approve and sign off.",
+    },
+    {
+      title: "Wildwork AI workforce",
+      body: "Every employee names a Wildwork worker from ten foundations, with a look and voice of their own.",
     },
     {
       title: "Ready agent workforce",
@@ -1144,6 +1148,6 @@ export const proofOverview = {
   title: "Your standards.",
   titleAccent: "Proven at work.",
   fixed: "Fixed start. Not a fixed course.",
-  lead: "Every person starts from a fixed baseline. Practice fits their role and the evidence they produce. A named reviewer signs the record.",
+  lead: "A documented baseline sets the start. From there, the path adapts to what the person already knows, the evidence they produce and the standard they must meet. A named expert reviews the work and signs the record.",
   note: "Ready agents, one standard, proof you own.",
 };

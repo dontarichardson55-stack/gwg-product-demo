@@ -78,7 +78,9 @@ function DemoApp() {
                 <DemoNotice
                   eyebrow="My Workers"
                   title="My Workers lives inside the signed-in platform."
-                  body="In the full platform, each person picks one of the ten foundations, names their own copy and chooses its look. The workflow, capabilities and learning stay fixed, and a company admin reviews any proposal for a new foundation. This public demo has no accounts or personal workspaces; the sample workspace is the interactive walkthrough."
+                  body="In the full platform, each employee names their AI twin, a Wildwork worker, and chooses how it looks and sounds. Its abilities stay the same. Anyone can propose a worker with a brand-new job; a company admin reviews it and GWG decides what to build. Open the World of Workers tab in the sample workspace to try naming a twin, choosing a voice and approving a new worker idea."
+                  actionHref="/walkthrough?view=workers"
+                  actionLabel="Open World of Workers"
                 />
               }
             />
@@ -88,7 +90,9 @@ function DemoApp() {
                 <DemoNotice
                   eyebrow="Workforce Map"
                   title="The Workforce Map lives inside the signed-in platform."
-                  body="In the full platform, the read-only map draws the people chart and the agent chart from live records, and marks the link between a person and an agent handoff as Missing when no record supports it. This public demo has no live company records; the sample workspace is the interactive walkthrough."
+                  body="In the full platform, the read-only map draws the people chart and the agent chart from live records, and marks the link between a person and an agent handoff as Missing when no record supports it. This public demo has no live company records; the World of Workers tab explains how people, AI twins and handoffs fit together."
+                  actionHref="/walkthrough?view=workers"
+                  actionLabel="Open World of Workers"
                 />
               }
             />

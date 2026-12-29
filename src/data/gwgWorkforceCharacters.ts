@@ -20,51 +20,50 @@ export type CrewAtWork = {
   realmSlug: string;
   setting: string;
   species: string;
-  gift: string;
   palette: RealmPalette;
 };
 
 /** Short landing copy per character, keyed to the character's fixed foundation. */
 const CREW_WORK_COPY: Readonly<Record<ProofCrewName, { role: string; atWork: string }>> = {
   dub: {
-    role: "Guide and mascot",
-    atWork: "Welcomes visitors and points to the next step.",
+    role: "Guide",
+    atWork: "Orients every visitor and points to the next step.",
   },
   doer: {
     role: "Human workforce",
-    atWork: "Shows each person's role and current work on the map.",
+    atWork: "Places each person's role and current work on one map.",
   },
   coach: {
-    role: "Practice and hints",
-    atWork: "Gives one short hint at the hard step, never the answer.",
+    role: "Practice coach",
+    atWork: "Gives one precise hint at the hard step — never the answer.",
   },
   gapz: {
     role: "Skill gaps",
-    atWork: "Names the gap, links the learning path and shrinks as it closes.",
+    atWork: "Names the gap, opens the learning path and tracks it to mastery.",
   },
   stan: {
     role: "Standards",
-    atWork: "Holds the written standard and notes each approved change.",
+    atWork: "Keeps the written standard and records every approved change.",
   },
   proofer: {
-    role: "Evidence and records",
-    atWork: "Collects the evidence, checks it twice and attaches a dated record.",
+    role: "Evidence",
+    atWork: "Verifies the evidence and attaches a dated record.",
   },
   sig: {
-    role: "Named signature",
-    atWork: "Records a named person's sign-off. Agents never sign.",
+    role: "Named sign-off",
+    atWork: "Records a named reviewer's signature. Agents never sign.",
   },
   handy: {
-    role: "Work handoffs",
-    atWork: "Carries work items between people and agents, and confirms each handoff.",
+    role: "Handoffs",
+    atWork: "Moves work between people and agents, confirming each handoff.",
   },
   tally: {
-    role: "Scorecard",
+    role: "Coordination",
     atWork: "Counts wait time, rework and handoffs; missing data stays missing.",
   },
   scout: {
     role: "Daily brief",
-    atWork: "Finds the next step, builds the daily brief and checks progress.",
+    atWork: "Finds the next step and prepares the daily brief.",
   },
 };
 
@@ -83,31 +82,30 @@ export const CREW_AT_WORK: readonly CrewAtWork[] = WORKER_FOUNDATIONS.map((found
     realmSlug: realm.realmSlug,
     setting: realm.setting,
     species: realm.species,
-    gift: realm.gift,
     palette: realm.palette,
   };
 });
 
-/** How the crew ties the learning platform, agents, bots and workers together. */
+/** How GWG personalizes the journey and puts a worker where work happens. */
 export const CREW_FLOW: readonly { n: string; title: string; body: string }[] = [
   {
     n: "01",
-    title: "Keep your systems. Add the crew.",
-    body: "Your LMS, HR and work tools stay. GWG adds 16 agents and 12 companion bots.",
+    title: "Keep your systems. Personalize the journey.",
+    body: "We start with what each employee already knows and how they learn. From there, we build the path to your standard inside the systems you already use.",
   },
   {
     n: "02",
-    title: "Put a worker where work happens.",
-    body: "Coach hints at the hard step. Gapz links the gap to the path. Scout builds the daily brief.",
+    title: "Put a worker where the work happens.",
+    body: "Every employee names a Wildwork worker from one of the ten GWG foundations. Workers coach at the hard step, close gaps and brief the day beside the work.",
   },
   {
     n: "03",
-    title: "Fit the person. Keep the standard.",
-    body: "Practice fits each role. Private practice stays private. One signed record tracks progress.",
+    title: "Keep the standard. Prove the record.",
+    body: "The standard stays fixed and private practice stays private. Evidence is collected as work happens, and a named expert signs the record.",
   },
 ];
 
-/** "For you / your team / your organization", in GWG terms. */
+/** The three audience cards: employee, team and enterprise. */
 export const CREW_FOR: readonly {
   id: string;
   label: string;
@@ -119,29 +117,39 @@ export const CREW_FOR: readonly {
 }[] = [
   {
     id: "you",
-    label: "GWG for you",
-    title: "Make a worker your own",
-    body: "Pick a foundation, name your worker and choose its look.",
+    label: "GWG for every employee",
+    title: "Name your Wildwork worker",
+    body: "Pick a foundation and make the worker unmistakably yours.",
     cta: "Open My Workers",
     href: "/my-workers",
     internal: true,
   },
   {
     id: "team",
-    label: "GWG for your team",
+    label: "GWG for teams",
     title: "One workforce map",
-    body: "See people, agents and handoffs from records that already exist.",
+    body: "See people, agents and handoffs together in one read-only view.",
     cta: "Open the Workforce Map",
     href: "/workforce-map",
     internal: true,
   },
   {
     id: "company",
-    label: "GWG for your organization",
+    label: "GWG for the enterprise",
     title: "Build on the foundation",
-    body: "Add your tools or host GWG on your own network.",
-    cta: "See how to build",
+    body: "Compose approved tools, connect your stack or host GWG on your own network.",
+    cta: "Explore build options",
     href: "#build",
     internal: false,
   },
 ];
+
+/** Closing panel of the World of Workers section: the company can add a worker. */
+export const CREW_ADD = {
+  eyebrow: "Company ability",
+  title: "Your company can add a new worker.",
+  body: "The ten characters are the GWG foundation workers. On My Workers, each employee can change their worker's name, look and voice; its abilities stay the same. Need a worker with a brand-new job? Anyone can propose one. Your company admin reviews and approves it, and GWG decides what to build.",
+  steps: ["Employee names the Wildwork worker", "Company admin reviews and approves", "GWG builds the new foundation"],
+  primaryCta: "Open My Workers",
+  secondaryCta: "Propose a new worker",
+} as const;

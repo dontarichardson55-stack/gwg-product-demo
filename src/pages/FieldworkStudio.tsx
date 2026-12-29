@@ -15,6 +15,8 @@ import { PlatformAdditions } from "../components/gwg/PlatformAdditions";
 import { ProcessToolsDemo } from "../components/gwg/ProcessToolsDemo";
 import { BuildOnGwgDemo } from "../components/gwg/BuildOnGwgDemo";
 import { BuildWalkthrough } from "../components/gwg/BuildWalkthrough";
+import { WorldOfWorkersDemo } from "../components/gwg/WorldOfWorkersDemo";
+import { OpenSourceBridgesDemo } from "../components/gwg/OpenSourceBridgesDemo";
 
 type StudioSection =
   | "overview"
@@ -31,7 +33,9 @@ type StudioSection =
   | "documents"
   | "platform"
   | "workforce"
-  | "admin";
+  | "admin"
+  | "workers"
+  | "bridges";
 
 type NavItem = { id: StudioSection; label: string; count?: string };
 
@@ -45,6 +49,7 @@ const navGroups: { label: string; items: NavItem[] }[] = [
       { id: "learning", label: "Learning" },
       { id: "upskilling", label: "Practice", count: "06" },
       { id: "evidence", label: "Evidence" },
+      { id: "workers", label: "World of Workers", count: "10" },
     ],
   },
   {
@@ -53,6 +58,7 @@ const navGroups: { label: string; items: NavItem[] }[] = [
       { id: "studio", label: "Classroom Studio", count: "04" },
       { id: "process", label: "Work tools", count: "05" },
       { id: "build", label: "Build on GWG", count: "05" },
+      { id: "bridges", label: "Open-source bridges", count: "05" },
       { id: "walkthrough", label: "Build walkthrough" },
       { id: "coach", label: "Learning coach" },
       { id: "documents", label: "Documents & guides" },
@@ -157,7 +163,7 @@ type StudioPanel = {
 };
 
 const studioPanels: Record<
-  Exclude<StudioSection, "studio" | "platform" | "process" | "build" | "walkthrough">,
+  Exclude<StudioSection, "studio" | "platform" | "process" | "build" | "walkthrough" | "workers" | "bridges">,
   StudioPanel
 > = {
   overview: {
@@ -413,6 +419,8 @@ const searchItems: { label: string; meta: string; target: StudioSection }[] = [
   { label: "Practice Studio", meta: "Build · practice design", target: "platform" },
   { label: "Work tools", meta: "Build · real work & approved automation", target: "process" },
   { label: "Build on GWG", meta: "Build · AI helpers, records, your own network", target: "build" },
+  { label: "Wildwork", meta: "World of Workers · ten realms and AI twins", target: "workers" },
+  { label: "Open-source bridges", meta: "Build · AutoGPT, n8n, Twenty, Huginn, email checks", target: "bridges" },
 ];
 
 function StudioComposer({
@@ -683,7 +691,7 @@ function StudioPanelView({
   onOpenStudio,
   onOpenClassroom,
 }: {
-  section: Exclude<StudioSection, "studio" | "platform" | "process" | "build" | "walkthrough">;
+  section: Exclude<StudioSection, "studio" | "platform" | "process" | "build" | "walkthrough" | "workers" | "bridges">;
   onOpenStudio: () => void;
   onOpenClassroom: () => void;
 }) {
@@ -842,7 +850,9 @@ export function StudioStudy({ onScreen }: { onScreen: (next: "classroom" | "land
     section === "platform" ||
     section === "process" ||
     section === "build" ||
-    section === "walkthrough"
+    section === "walkthrough" ||
+    section === "workers" ||
+    section === "bridges"
       ? null
       : studioPanels[section];
   const activeLabel =
@@ -854,7 +864,11 @@ export function StudioStudy({ onScreen }: { onScreen: (next: "classroom" | "land
           ? "Build on GWG"
           : section === "walkthrough"
             ? "Build walkthrough"
-            : panel?.label ?? "Classroom Studio";
+            : section === "workers"
+              ? "World of Workers"
+              : section === "bridges"
+                ? "Open-source bridges"
+                : panel?.label ?? "Classroom Studio";
   const results = searchItems.filter((item) =>
     `${item.label} ${item.meta}`.toLowerCase().includes(searchQuery.trim().toLowerCase()),
   );
@@ -916,7 +930,9 @@ export function StudioStudy({ onScreen }: { onScreen: (next: "classroom" | "land
                 ? "Quality check"
                 : section === "walkthrough"
                   ? "Read-only tour"
-                  : "Sample records"}
+                  : section === "workers" || section === "bridges"
+                    ? "Interactive demo"
+                    : "Sample records"}
             </b>
           </div>
           <div className="fw-studio__tools">
@@ -985,6 +1001,10 @@ export function StudioStudy({ onScreen }: { onScreen: (next: "classroom" | "land
           <BuildOnGwgDemo onOpenWalkthrough={() => setSection("walkthrough")} />
         ) : section === "walkthrough" ? (
           <BuildWalkthrough onOpenSection={(next) => setSection(next)} />
+        ) : section === "workers" ? (
+          <WorldOfWorkersDemo />
+        ) : section === "bridges" ? (
+          <OpenSourceBridgesDemo />
         ) : section === "platform" ? (
           <PlatformAdditions />
         ) : (

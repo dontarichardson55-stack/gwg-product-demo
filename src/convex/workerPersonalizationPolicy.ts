@@ -3,13 +3,15 @@
  *
  * GWG gives every organization a foundation for each worker: what it does,
  * its workflow, its capabilities and its learning components. An employee may
- * personalize ONLY two things on their own copy:
+ * personalize ONLY three things on their own Wildwork worker:
  *
  *   1. the display name;
- *   2. the character (one of the ten approved Proof Crew looks).
+ *   2. the character (one of the ten approved Proof Crew looks);
+ *   3. the voice (one of the GWG library voices, or the employee's own voice).
  *
  * Everything else is fixed by GWG and is never stored per personal worker, so
- * a rename or restyle can never change the workflow or the learning component.
+ * a rename, restyle or new voice can never change the workflow or the learning
+ * component.
  *
  * Names and looks have rules. Offensive, abusive, impersonating or shouting
  * names are refused with a plain reason. Custom pictures and unapproved
@@ -55,7 +57,7 @@ export type WorkerFoundation = {
   fixed: true;
 };
 
-/** The ten GWG foundations. Employees pick one and personalize name and look only. */
+/** The ten GWG foundations. Employees pick one and personalize name, look and voice only. */
 export const WORKER_FOUNDATIONS: readonly WorkerFoundation[] = [
   {
     key: "proof-guide",
@@ -160,7 +162,7 @@ export const WORKER_FOUNDATIONS: readonly WorkerFoundation[] = [
 ];
 
 export const WORKER_PERSONALIZATION_NOTICE =
-  "You can change the name and the look. The function, workflow, capabilities and learning components stay fixed by GWG.";
+  "You can change the name, the look and the voice. The function, workflow, capabilities and learning components stay fixed by GWG.";
 
 export const WORKER_NAME_RULES: readonly string[] = [
   "Use 2 to 32 characters: letters, numbers, spaces, a hyphen or an apostrophe.",

@@ -2,24 +2,26 @@ import type { CSSProperties } from "react";
 import { Link } from "react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { ProofCrewCharacter, type ProofCrewName } from "./proofCrew";
+import { WildworkRealmScene } from "./WildworkRealmScene";
 import {
+  CREW_ADD,
   CREW_AT_WORK,
   CREW_FLOW,
   CREW_FOR,
 } from "../../data/gwgWorkforceCharacters";
 import { WORKER_WORLD } from "../../data/workerWorlds";
 
-/** Small flat realm symbol used on the Wildwork map and realm cards. */
+/** Small line symbol used beside each realm plate. */
 function RealmGlyph({ id }: { id: ProofCrewName }) {
   const line = {
     fill: "none",
     stroke: "currentColor",
-    strokeWidth: 2.4,
+    strokeWidth: 2.2,
     strokeLinecap: "round" as const,
     strokeLinejoin: "round" as const,
   };
   return (
-    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" className="gx2-glyph">
+    <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true" className="gx2-glyph">
       {id === "dub" && (
         <>
           <path {...line} d="M16 5 L11 13 H21 Z" />
@@ -97,13 +99,13 @@ function RealmGlyph({ id }: { id: ProofCrewName }) {
   );
 }
 
-/** The Wildwork map: ten realm orbs linked in one night-sky panel. */
+/** The Wildwork atlas: ten realm worlds linked in one night-sky panel. */
 function WorldMap() {
   return (
     <div
       className="gx2-worldmap"
       role="img"
-      aria-label="Map of Wildwork: ten realms linked in one galaxy, one for each GWG foundation character"
+      aria-label="Map of Wildwork: ten realms linked in one galaxy, one for each GWG foundation worker"
     >
       <div className="gx2-worldmap__sky" aria-hidden="true">
         <span className="gx2-worldmap__aurora gx2-worldmap__aurora--a" />
@@ -142,7 +144,8 @@ function WorldMap() {
                 } as CSSProperties
               }
             >
-              <RealmGlyph id={crew.id} />
+              <ProofCrewCharacter name={crew.id} size={46} decorative />
+              <span className="gx2-worldmap__spark" aria-hidden="true" />
             </span>
             <span className="gx2-worldmap__label">{crew.realm}</span>
           </li>
@@ -159,10 +162,13 @@ function WorldMap() {
  * Public landing section: the World of Workers.
  *
  * "Wildwork" is a nature world with ten realms, one per foundation character.
- * Each realm is its own dimension and shows its character, species, gift and
- * fixed GWG foundation. The section links to My Workers and the Workforce Map.
+ * Each realm is its own dimension and shows its character, species, setting and
+ * fixed GWG foundation. The section closes with the company ability to add a
+ * new worker: employees propose, their admin approves, GWG decides what to build.
  */
-export function WorldOfWorkersSection() {
+export function WorldOfWorkersSection({ demoMode = false }: { demoMode?: boolean }) {
+  const primaryHref = demoMode ? "/walkthrough?view=workers" : "/my-workers";
+  const secondaryHref = demoMode ? "/walkthrough?view=workers" : "/my-workers#propose";
   return (
     <section
       id="crew"
@@ -172,7 +178,7 @@ export function WorldOfWorkersSection() {
     >
       <div className="gx2-shell">
         <div className="gx2-crew__head">
-          <div>
+          <div className="gx2-crew__intro">
             <p className="gx2-crew__eyebrow">{WORKER_WORLD.eyebrow}</p>
             <h2 id="gx2-crew-title">
               Welcome to
@@ -180,8 +186,8 @@ export function WorldOfWorkersSection() {
               <span>Wildwork.</span>
             </h2>
           </div>
-          <div className="gx2-crew__intro">
-            <p>{WORKER_WORLD.lead}</p>
+          <div className="gx2-crew__thesis">
+            <p className="gx2-crew__lead">{WORKER_WORLD.lead}</p>
             <p className="gx2-crew__note">{WORKER_WORLD.note}</p>
           </div>
         </div>
@@ -202,27 +208,26 @@ export function WorldOfWorkersSection() {
                 } as CSSProperties
               }
             >
-              <div className="gx2-crew__stage">
-                <div className="gx2-crew__stage-top">
+              <div className="gx2-crew__scene">
+                <WildworkRealmScene id={crew.id} />
+                <div className="gx2-crew__scene-top">
                   <span className="gx2-crew__dim">{crew.dimension}</span>
                   <RealmGlyph id={crew.id} />
                 </div>
-                <div className="gx2-crew__planet">
-                  <span className="gx2-crew__orbit" aria-hidden="true" />
-                  <ProofCrewCharacter name={crew.id} size={76} />
-                </div>
-                <div className="gx2-crew__stage-foot">
+              </div>
+              <div className="gx2-crew__body">
+                <div className="gx2-crew__titleline">
                   <b className="gx2-crew__realm">{crew.realm}</b>
                   <span className="gx2-crew__species">{crew.species}</span>
-                  <p className="gx2-crew__setting">{crew.setting}</p>
                 </div>
+                <p className="gx2-crew__setting">{crew.setting}</p>
+                <div className="gx2-crew__id">
+                  <b className="gx2-crew__name">{crew.name}</b>
+                  <span className="gx2-crew__role">{crew.role}</span>
+                </div>
+                <p className="gx2-crew__job">{crew.atWork}</p>
+                <span className="gx2-crew__tag">{crew.foundation}</span>
               </div>
-              <div className="gx2-crew__id">
-                <b className="gx2-crew__name">{crew.name}</b>
-                <span className="gx2-crew__role">{crew.role}</span>
-              </div>
-              <p className="gx2-crew__job">{crew.atWork}</p>
-              <span className="gx2-crew__tag">{crew.foundation} foundation</span>
             </li>
           ))}
         </ul>
@@ -254,6 +259,17 @@ export function WorldOfWorkersSection() {
                 </span>
               </>
             );
+            if (demoMode) {
+              return card.id === "company" ? (
+                <a key={card.id} href={card.href} className="gx2-crew__forcard">
+                  {inner}
+                </a>
+              ) : (
+                <Link key={card.id} to="/walkthrough?view=workers" className="gx2-crew__forcard">
+                  {inner}
+                </Link>
+              );
+            }
             return card.internal ? (
               <Link key={card.id} to={card.href} className="gx2-crew__forcard">
                 {inner}
@@ -264,6 +280,31 @@ export function WorldOfWorkersSection() {
               </a>
             );
           })}
+        </div>
+
+        <div className="gx2-crew__add" id="add-worker">
+          <div className="gx2-crew__add-copy">
+            <span className="gx2-crew__add-eyebrow">{CREW_ADD.eyebrow}</span>
+            <h3>{CREW_ADD.title}</h3>
+            <p>{CREW_ADD.body}</p>
+          </div>
+          <div className="gx2-crew__add-side">
+            <ol>
+              {CREW_ADD.steps.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+            <div className="gx2-crew__add-cta">
+              <Link to={primaryHref} className="gx2-btn gx2-btn--signal">
+                {CREW_ADD.primaryCta}
+                <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
+              </Link>
+              <Link to={secondaryHref} className="gx2-btn gx2-btn--outline gx2-btn--outline-light">
+                {CREW_ADD.secondaryCta}
+                <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
     </section>

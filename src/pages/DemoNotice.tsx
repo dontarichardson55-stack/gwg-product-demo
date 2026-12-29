@@ -16,10 +16,14 @@ export default function DemoNotice({
   eyebrow,
   title,
   body,
+  actionHref,
+  actionLabel,
 }: {
   eyebrow: string;
   title: string;
   body: string;
+  actionHref?: string;
+  actionLabel?: string;
 }) {
   return (
     <div className="gwg26 gwl-notice">
@@ -44,12 +48,12 @@ export default function DemoNotice({
         <p>{body}</p>
 
         <div className="gwl-notice__actions">
-          <Link className="gwl-btn" to="/">
-            <ArrowLeft size={14} strokeWidth={1.8} aria-hidden="true" />
-            Back to the overview
+          <Link className="gwl-btn" to={actionHref ?? "/"}>
+            {actionHref ? null : <ArrowLeft size={14} strokeWidth={1.8} aria-hidden="true" />}
+            {actionHref ? actionLabel ?? "Open the sample workspace" : "Back to the overview"}
           </Link>
-          <Link className="gwl-textlink" to="/guest">
-            Open the sample classroom
+          <Link className="gwl-textlink" to={actionHref ? "/" : "/guest"}>
+            {actionHref ? "Back to the overview" : "Open the sample classroom"}
             <ArrowUpRight size={13} strokeWidth={1.8} aria-hidden="true" />
           </Link>
         </div>
