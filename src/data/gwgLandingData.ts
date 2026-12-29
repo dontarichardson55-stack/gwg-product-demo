@@ -27,18 +27,18 @@ export const navGroups: NavGroup[] = [
     id: "platform",
     label: "Platform",
     links: [
-      { label: "The GWG suite", note: "One suite for learning, work and signed proof", href: "#suite" },
-      { label: "The Classroom and Private Studio", note: "From a written standard to practice", href: "#studio" },
-      { label: "Connections", note: "Built on APIs and open standards", href: "#integrations" },
-      { label: "Build on GWG", note: "Personalize the platform with your tools", href: "#build" },
-      { label: "Built around each person", note: "Practice that fits each person", href: "#learner" },
+      { label: "The platform", note: "Your own LMS, ready agents and signed proof", href: "#platform" },
+      { label: "World of Workers", note: "Wildwork: ten realms, ten foundation characters", href: "#crew" },
+      { label: "Build your own LMS", note: "Build your own LMS and workforce development tools", href: "#build" },
+      { label: "Proof loop", note: "Fixed start, fitted practice and signed proof", href: "#proof" },
       { label: "Controls and evidence", note: "Access, privacy and signed records", href: "#governance" },
+      { label: "Request a demo", note: "Bring one role family", href: "#demo" },
     ],
     featured: {
       kicker: "The platform",
       title: "Use the platform. Build on it.",
-      body: "Two connected engines, your own Classroom, open connections and a company-owned record. It is one platform you can extend.",
-      href: "#suite",
+      body: "Two connected engines, your own LMS, ready agents, enterprise controls and a company-owned record. It is one platform you can extend.",
+      href: "#platform",
       cta: "See the platform",
     },
   },
@@ -46,17 +46,17 @@ export const navGroups: NavGroup[] = [
     id: "company",
     label: "Company",
     links: [
-      { label: "Build on GWG", note: "Personalize the platform with your tools and AI helpers", href: "#build" },
-      { label: "Connections", note: "Built on APIs and open standards", href: "#integrations" },
-      { label: "Why GWG", note: "Proof your company owns.", href: "#why" },
+      { label: "Build on GWG", note: "Build your own LMS and workforce development tools", href: "#build" },
+      { label: "The platform", note: "Your own LMS, ready agents and signed proof", href: "#platform" },
+      { label: "Controls and evidence", note: "Access, privacy and signed records", href: "#governance" },
       { label: "Request a demo", note: "Bring one role family", href: "#demo" },
     ],
     featured: {
       kicker: "For companies",
-      title: "Start with one team. Add what you need.",
+      title: "Start with one role. Add what you need.",
       body: "Start with tools your team can use on day one, on a foundation that grows with the work.",
-      href: "#why",
-      cta: "Why GWG",
+      href: "#demo",
+      cta: "Request a demo",
     },
   },
   {
@@ -64,10 +64,10 @@ export const navGroups: NavGroup[] = [
     label: "Workforce",
     links: [
       { label: "World of Workers", note: "Wildwork: ten realms, ten foundation characters", href: "#crew" },
-      { label: "Build a second workforce", note: "The competitive advantage: people and agents working together", href: "#second" },
-      { label: "One workforce, two charts", note: "People, agents and the handoffs between them", href: "#workforce" },
       { label: "My Workers", note: "Name and restyle your own worker", href: "/my-workers" },
       { label: "Workforce Map", note: "A read-only map of people, agents and handoffs", href: "/workforce-map" },
+      { label: "Build your own LMS", note: "Build your own LMS and workforce development tools", href: "#build" },
+      { label: "Request a demo", note: "Bring one role family", href: "#demo" },
     ],
     featured: {
       kicker: "The workers",
@@ -81,7 +81,9 @@ export const navGroups: NavGroup[] = [
     id: "resources",
     label: "Resources",
     links: [
-      { label: "Questions", note: "The platform, the parts and building on GWG", href: "#questions" },
+      { label: "World of Workers", note: "Wildwork: ten realms, ten foundation characters", href: "#crew" },
+      { label: "Build your own LMS", note: "Build your own LMS and workforce development tools", href: "#build" },
+      { label: "Controls and evidence", note: "Access, privacy and signed records", href: "#governance" },
       { label: "Request a demo", note: "Bring one role family", href: "#demo" },
     ],
     featured: {
@@ -890,44 +892,32 @@ export const buildOnGwg: {
   doors: BuildDoor[];
   boundary: string;
 } = {
-  eyebrow: "Build on GWG",
-  title: "One agent platform.",
-  titleAccent: "A foundation to build on.",
-  lead: "Extend our agents, or build your own on the same platform: 17 approved tools, human approval, dated records.",
+  eyebrow: "Build your own LMS",
+  title: "Build your own LMS",
+  titleAccent: "and workforce development tools.",
+  lead: "Start with our complete platform, extend it for your company, or build your own modules on the same foundation: 17 approved tools, human approval and dated records.",
   doors: [
     {
       n: "01",
-      title: "Build your own agents and bots",
-      body: "Approved tools, versioned releases.",
-      tag: "Create",
+      title: "Your own LMS",
+      body: "Turn your standards into video, audio, text, drills and projects.",
+      tag: "Learn",
     },
     {
       n: "02",
-      title: "Use GWG records in your systems",
-      body: "Signed proof, your tools.",
-      tag: "Use",
+      title: "Workforce development tools",
+      body: "Agents, workflows, bots and 17 approved tools for the workday.",
+      tag: "Work",
     },
     {
       n: "03",
-      title: "Compose approved blocks",
-      body: "Reuse what teams approved.",
+      title: "Build on the foundation",
+      body: "Compose approved blocks, connect your systems and host on your network.",
       tag: "Build",
-    },
-    {
-      n: "04",
-      title: "Share in a reviewed directory",
-      body: "Reviewed paths and helpers.",
-      tag: "Share",
-    },
-    {
-      n: "05",
-      title: "Host GWG in your environment",
-      body: "Same rules, your network.",
-      tag: "Own",
     },
   ],
   boundary:
-    "Automation drafts; people approve and a named reviewer signs. Fixed start and record stay intact.",
+    "Automation drafts; people approve and a named reviewer signs. The fixed start and the record stay intact.",
 };
 
 export type BuildStudio = {
@@ -1113,4 +1103,47 @@ export const starterFoundation = {
   title: "Your agent workforce,",
   titleAccent: "ready on day one.",
   lead: "Learning first, with senior operations and assurance review: 16 agents, 16 workflows and 12 companion bots.",
+};
+
+export type PlatformOffer = { title: string; body: string };
+
+/** The platform band: what every customer gets on day one. */
+export const platformOverview: {
+  title: string;
+  titleAccent: string;
+  lead: string;
+  offers: PlatformOffer[];
+  catalogCta: string;
+} = {
+  title: "One platform.",
+  titleAccent: "Two engines. One record.",
+  lead: "Everything your company needs to run workforce development in-house.",
+  offers: [
+    {
+      title: "Your own LMS",
+      body: "Video, audio, text, drills and projects built from your written standards. Your named experts review, approve and sign off.",
+    },
+    {
+      title: "Ready agent workforce",
+      body: "16 agents, 16 workflows and 12 companion bots, ready on day one.",
+    },
+    {
+      title: "Workforce Map",
+      body: "People, agents and handoffs in one read-only view.",
+    },
+    {
+      title: "Enterprise connections",
+      body: "Your systems stay. Approved tasks move in; signed records move out.",
+    },
+  ],
+  catalogCta: "Full agent, bot and tool catalog",
+};
+
+/** The proof band: the fixed-start learning loop that produces signed proof. */
+export const proofOverview = {
+  title: "Your standards.",
+  titleAccent: "Proven at work.",
+  fixed: "Fixed start. Not a fixed course.",
+  lead: "Every person starts from a fixed baseline. Practice fits their role and the evidence they produce. A named reviewer signs the record.",
+  note: "Ready agents, one standard, proof you own.",
 };

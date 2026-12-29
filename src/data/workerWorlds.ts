@@ -35,8 +35,8 @@ export type WorkerRealm = {
 export const WORKER_WORLD = {
   name: "Wildwork",
   eyebrow: "The World of Workers",
-  lead: "Wildwork is a nature world with ten realms — one for each GWG foundation. Every realm is its own dimension: green hills, glowing circuitry and a friendly critter with a job to do.",
-  note: "The ten characters are the GWG foundation characters. You can change a worker's name and look on My Workers. Its abilities stay the same. Want a worker with a brand-new job? Anyone can propose one. Your admin reviews it, and GWG decides what to build.",
+  lead: "Wildwork is a nature world with ten realms — one for each GWG foundation. Every realm is its own dimension, with a friendly critter and a real job to do.",
+  note: "Name and restyle any worker on My Workers. To propose a brand-new job, your admin reviews it and GWG decides what to build.",
 } as const;
 
 export const WORKER_REALMS: readonly WorkerRealm[] = [

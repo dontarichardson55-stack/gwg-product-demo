@@ -9,8 +9,6 @@ import {
   ChevronDown,
   Database,
   Menu,
-  Server,
-  Share2,
   ShieldCheck,
   Sparkles,
   UserCheck,
@@ -19,46 +17,28 @@ import {
 import { GwgLogo } from "../components/gwg/bits";
 import DemoRequestForm from "../components/DemoRequestForm";
 import { GUEST_TOUR_OPTIONS } from "../lib/guestTours";
+import { WorldOfWorkersSection } from "../components/gwg/ProofCrewLanding";
 import {
-  SecondWorkforceSection,
-  TwoChartsSection,
-  WorldOfWorkersSection,
-} from "../components/gwg/ProofCrewLanding";
-import {
-  ApiClip,
-  BaselineVisual,
   BuildStudioVisual,
-  ClassroomClip,
-  CompareVisual,
   ComplianceVisual,
   GovernanceVisual,
-  IntegrationsVisual,
   LoopVisual,
-  MomentumVisual,
-  RecordVisual,
-  StarterSuiteVisual,
-  StudioVisual,
 } from "../components/gwg/LandingVisuals";
 import {
   buildOnGwg,
-  compareLine,
   compliance,
-  faqs,
   governance,
-  integrations,
   navGroups,
   pillars,
-  principles,
-  flowBuilder,
-  flowCategories,
-  starterFoundation,
+  platformOverview,
+  proofOverview,
   type NavLink,
 } from "../data/gwgLandingData";
 import "@fontsource-variable/archivo";
 import "../gwg-next.css";
 import "../gwg-workforce.css";
 
-const doorIcons = [Sparkles, Database, Blocks, Share2, Server];
+const doorIcons = [Sparkles, Database, Blocks];
 
 // The demo has no guest portal, so each guest walkthrough entry opens the
 // matching public demo surface instead of the platform's /guest?tour= links.
@@ -595,9 +575,9 @@ export default function Landing() {
                 practice and signed records.
               </p>
               <p className="gx2-hero__lead gx2-hero__lead--sub">
-                Fixed start. Not a fixed course. Adopt our agents, extend them, or build your own on
-                the same platform. We are workforce development infrastructure — not a course catalog
-                or a replacement for your systems.
+                Adopt our agents, extend them, or build your own LMS and workforce development tools
+                on the same platform. We are workforce development infrastructure — not a course
+                catalog or a replacement for your systems.
               </p>
               <div className="gx2-hero__actions">
                 <Link to={startHref} onClick={() => jumpTo("demo")} className="gx2-btn gx2-btn--signal">
@@ -605,14 +585,14 @@ export default function Landing() {
                   <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
                 </Link>
                 <a
-                  href="#suite"
+                  href="#crew"
                   className="gx2-btn gx2-btn--outline"
                   onClick={(event) => {
                     event.preventDefault();
-                    jumpTo("suite");
+                    jumpTo("crew");
                   }}
                 >
-                  See the platform
+                  Explore Wildwork
                   <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
                 </a>
               </div>
@@ -675,99 +655,7 @@ export default function Landing() {
           </div>
         </section>
 
-        <section id="compare" className="gx2-band" data-reveal>
-          <div className="gx2-shell gx2-lean__split gx2-lean__split--center">
-            <div className="gx2-lean__copy">
-              <h2>
-                What the record
-                <br />
-                <span>actually shows.</span>
-              </h2>
-              <p>{compareLine}</p>
-            </div>
-            <CompareVisual compact />
-          </div>
-        </section>
-
         <WorldOfWorkersSection />
-
-        <SecondWorkforceSection />
-
-        <TwoChartsSection />
-
-        <section id="suite" className="gx2-band" data-reveal>
-          <div className="gx2-shell gx2-lean__split gx2-lean__split--wide gx2-lean__split--center">
-            <div className="gx2-lean__copy">
-              <h2>
-                Your standards.
-                <br />
-                <span>Proven at work.</span>
-              </h2>
-              <p>Ready agents, one standard, proof you own.</p>
-            </div>
-            <LoopVisual items={pillars} compact />
-          </div>
-        </section>
-
-        <section id="agents" className="gx2-band" data-reveal>
-          <div className="gx2-shell">
-            <h2 id="gx2-agents-title">
-              {starterFoundation.title}
-              <br />
-              <span>{starterFoundation.titleAccent}</span>
-            </h2>
-            <p>{starterFoundation.lead}</p>
-            <p className="gx2-agents__more">
-              <a href="/agent-catalog.html" className="gx2-link">
-                Full agent, bot and tool catalog
-                <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
-              </a>
-            </p>
-            <StarterSuiteVisual
-              categories={flowCategories}
-              builder={flowBuilder}
-            />
-          </div>
-        </section>
-
-        <section id="studio" className="gx2-band" data-reveal>
-          <div className="gx2-shell gx2-lean__split gx2-lean__split--even gx2-lean__split--center">
-            <div className="gx2-lean__copy">
-              <h2>
-                From written standard
-                <br />
-                <span>to your classroom.</span>
-              </h2>
-              <p>
-                We turn your procedure into video, audio, text, drills and projects,
-                source-linked. Your named experts review, approve and sign off.
-              </p>
-              <StudioVisual compact />
-            </div>
-            <ClassroomClip />
-          </div>
-        </section>
-
-        <section id="integrations" className="gx2-band" data-reveal>
-          <div className="gx2-shell gx2-lean__split gx2-lean__split--center">
-            <div className="gx2-lean__copy">
-              <h2>
-                Built on APIs.
-                <br />
-                <span>Ready to connect.</span>
-              </h2>
-              <p>
-                Documented APIs and open standards move approved tasks in and signed records
-                out.
-              </p>
-              <p className="gx2-lean__note">Example connections.</p>
-            </div>
-            <div className="gx2-lean__visualstack">
-              <IntegrationsVisual items={integrations} compact />
-              <ApiClip />
-            </div>
-          </div>
-        </section>
 
         <section id="build" className="gx2-band gx2-band--dark" data-reveal>
           <div className="gx2-shell">
@@ -787,7 +675,7 @@ export default function Landing() {
               </div>
               <BuildStudioVisual />
             </div>
-            <ul className="gx2-lv-doors">
+            <ul className="gx2-lv-doors gx2-lv-doors--three">
               {buildOnGwg.doors.map((door, index) => {
                 const Icon = doorIcons[index] ?? Sparkles;
                 return (
@@ -808,55 +696,44 @@ export default function Landing() {
           </div>
         </section>
 
-        <section id="learner" className="gx2-band" data-reveal>
-          <div className="gx2-shell gx2-lean__split gx2-lean__split--center">
-            <div className="gx2-lean__copy">
-              <h2>
-                Built around
-                <br />
-                <span>each person.</span>
-              </h2>
-              <p>
-                We measure what each person knows and how they learn best. Tasks adapt; one signed
-                record tracks progress.
-              </p>
-            </div>
-            <BaselineVisual compact />
+        <section id="platform" className="gx2-band" data-reveal>
+          <div className="gx2-shell">
+            <h2>
+              {platformOverview.title}
+              <br />
+              <span>{platformOverview.titleAccent}</span>
+            </h2>
+            <p>{platformOverview.lead}</p>
+            <ul className="gx2-offers">
+              {platformOverview.offers.map((offer) => (
+                <li key={offer.title}>
+                  <b>{offer.title}</b>
+                  <small>{offer.body}</small>
+                </li>
+              ))}
+            </ul>
+            <p className="gx2-agents__more">
+              <a href="/agent-catalog.html" className="gx2-link">
+                {platformOverview.catalogCta}
+                <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
+              </a>
+            </p>
           </div>
         </section>
 
-        <section id="momentum" className="gx2-band" data-reveal>
+        <section id="proof" className="gx2-band" data-reveal>
           <div className="gx2-shell gx2-lean__split gx2-lean__split--center">
             <div className="gx2-lean__copy">
               <h2>
-                Practice in
+                {proofOverview.title}
                 <br />
-                <span>the workday.</span>
+                <span>{proofOverview.titleAccent}</span>
               </h2>
-              <p>
-                We bring practice into your team's tools — not another tab.
-              </p>
+              <p>{proofOverview.fixed}</p>
+              <p>{proofOverview.lead}</p>
+              <p>{proofOverview.note}</p>
             </div>
-            <MomentumVisual compact />
-          </div>
-        </section>
-
-        <section id="why" className="gx2-band" data-reveal>
-          <div className="gx2-shell gx2-lean__split gx2-lean__split--even gx2-lean__split--center">
-            <div className="gx2-lean__copy">
-              <h2>
-                Why GWG
-                <br />
-                <span>works differently.</span>
-              </h2>
-              <p>Ready on day one. Proof, not completion.</p>
-              <ul className="gx2-lv-principles">
-                {principles.map((principle) => (
-                  <li key={principle.n}>{principle.title}</li>
-                ))}
-              </ul>
-            </div>
-            <RecordVisual compact />
+            <LoopVisual items={pillars} compact />
           </div>
         </section>
 
@@ -893,22 +770,6 @@ export default function Landing() {
           </div>
         </section>
 
-        <section id="questions" className="gx2-band" data-reveal>
-          <div className="gx2-shell">
-            <h2>
-              Before
-              <br />
-              <span>we talk.</span>
-            </h2>
-            <div className="gx2-lean__faq">
-              {faqs.map((faq) => (
-                <p key={faq.question}>
-                  <strong>{faq.question}</strong> {faq.answer}
-                </p>
-              ))}
-            </div>
-          </div>
-        </section>
         <GuestWalkthroughSection />
       </main>
 
@@ -918,12 +779,8 @@ export default function Landing() {
             <strong>GWG</strong>
             <div className="gx2-lean__footlinks">
               <a href="#crew" onClick={jump}>World of Workers</a>
-              <a href="#second" onClick={jump}>Second workforce</a>
-              <a href="#workforce" onClick={jump}>Two charts</a>
-              <a href="#suite" onClick={jump}>Suite</a>
-              <a href="#studio" onClick={jump}>Studio</a>
-              <a href="#integrations" onClick={jump}>Connections</a>
-              <a href="#build" onClick={jump}>Build on GWG</a>
+              <a href="#build" onClick={jump}>Build your own LMS</a>
+              <a href="#platform" onClick={jump}>Platform</a>
               <a href="#governance" onClick={jump}>Controls</a>
               <Link to="/my-workers">My Workers</Link>
               <Link to="/workforce-map">Workforce Map</Link>
