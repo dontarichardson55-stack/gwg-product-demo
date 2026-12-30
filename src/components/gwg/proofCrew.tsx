@@ -2,16 +2,19 @@ import { cn } from "../../lib/utils";
 import type { PersonalWorkerCharacter } from "../../convex/workerPersonalizationPolicy";
 
 /**
- * GWG Wildwork — the ten department realm characters.
+ * GWG Wildwork — the ten department realm characters and fourteen GWG suite
+ * specialists (24 Wildworkers in all).
  *
  * Design rules (all characters):
  * - flat vector, no shadows, no gradients
- * - dark navy and gold with one teal accent (blue and teal flags on Relay)
+ * - dark navy and gold with one teal accent (blue for people, teal for agents)
  * - round shapes that still read at favicon size
  * - one signature prop each
  *
- * Rule of use: all ten Wildwork characters appear on the public landing page
- * as GWG's department workers, each with its fixed foundation. The guest
+ * Rule of use: the ten realm workers (PROOF_CREW) are the personalizable
+ * department workers with fixed foundations. The fourteen suite specialists
+ * (SUITE_CREW) are GWG-owned guides for the rest of the platform. All 24
+ * appear on the public landing in the hero and suite constellation. The guest
  * walkthrough and empty states keep Tutor as the guide.
  */
 
@@ -28,8 +31,122 @@ export const PROOF_CREW_COLORS = {
   purple: "#7C5CFF",
 } as const;
 
-/** One source for the ten character ids: workerPersonalizationPolicy.ts. */
+/** One source for the ten personalizable realm character ids: workerPersonalizationPolicy.ts. */
 export type ProofCrewName = PersonalWorkerCharacter;
+
+/**
+ * The fourteen GWG suite specialists. They are GWG-owned platform guides and
+ * are not personalizable through workerPersonalizationPolicy.ts, so the ten
+ * realm looks stay fixed inside the product.
+ */
+export type SuiteCrewName =
+  | "gauge"
+  | "compass"
+  | "forge"
+  | "sage"
+  | "recall"
+  | "atlas"
+  | "signal"
+  | "weaver"
+  | "sentinel"
+  | "meter"
+  | "verifier"
+  | "steward"
+  | "companion"
+  | "bridge";
+
+/** Every illustrated Wildworker in the galaxy: ten realm workers and fourteen suite specialists. */
+export type WildworkerName = ProofCrewName | SuiteCrewName;
+
+export const SUITE_CREW: Record<
+  SuiteCrewName,
+  { name: string; role: string; prop: string; public: boolean }
+> = {
+  gauge: {
+    name: "Gauge",
+    role: "Baseline & learner profile specialist",
+    prop: "Brass caliper and surveyor's level staff",
+    public: true,
+  },
+  compass: {
+    name: "Compass",
+    role: "Learning paths & role plans specialist",
+    prop: "Brass compass and folded route map",
+    public: true,
+  },
+  forge: {
+    name: "Forge",
+    role: "Classroom Studio & curriculum specialist",
+    prop: "Clapperboard and storyboard pencil",
+    public: true,
+  },
+  sage: {
+    name: "Sage",
+    role: "Coaching & hints specialist",
+    prop: "Hint cards and a question-mark seal",
+    public: true,
+  },
+  recall: {
+    name: "Recall",
+    role: "Reinforcement & review specialist",
+    prop: "Pocket watch and calendar",
+    public: true,
+  },
+  atlas: {
+    name: "Atlas",
+    role: "Approved-source knowledge specialist",
+    prop: "Indexed reference book and bookmark",
+    public: true,
+  },
+  signal: {
+    name: "Signal",
+    role: "Work signals & priorities specialist",
+    prop: "Signal flag and brass telescope",
+    public: true,
+  },
+  weaver: {
+    name: "Weaver",
+    role: "Workforce Map & team room specialist",
+    prop: "Map board with human and agent threads",
+    public: true,
+  },
+  sentinel: {
+    name: "Sentinel",
+    role: "Incident watch & response plan specialist",
+    prop: "Alert lantern and watch whistle",
+    public: true,
+  },
+  meter: {
+    name: "Meter",
+    role: "Operations signals & verdict specialist",
+    prop: "Brass dial gauge and signal bars",
+    public: true,
+  },
+  verifier: {
+    name: "Verifier",
+    role: "Scorecards, credentials & verification specialist",
+    prop: "Embossed seal and ribboned credential",
+    public: true,
+  },
+  companion: {
+    name: "Companion",
+    role: "Build Studio & ready flows specialist",
+    prop: "Blueprint, approved blocks and play arrow",
+    public: true,
+  },
+  bridge: {
+    name: "Bridge",
+    role: "Connections & records specialist",
+    prop: "Linked human and agent rings with a key card",
+    public: true,
+  },
+  steward: {
+    name: "Steward",
+    role: "Controls & governance specialist",
+    prop: "Shield, seal and keyring",
+    public: true,
+  },
+};
 
 export const PROOF_CREW: Record<
   ProofCrewName,
@@ -109,7 +226,12 @@ function Badge({ children }: { children: React.ReactNode }) {
   );
 }
 
-function Art({ id }: { id: ProofCrewName }) {
+const CREW_META: Record<WildworkerName, { name: string; role: string }> = {
+  ...PROOF_CREW,
+  ...SUITE_CREW,
+};
+
+function Art({ id }: { id: WildworkerName }) {
   switch (id) {
     case "dub":
       return (
@@ -414,6 +536,537 @@ function Art({ id }: { id: ProofCrewName }) {
           ))}
         </Badge>
       );
+    case "gauge":
+      return (
+        <Badge>
+          {/* surveyor's level staff */}
+          <rect x="10" y="22" width="6" height="56" rx="2" fill={C.gold} />
+          {[28, 36, 44, 52, 60, 68].map((y) => (
+            <path key={y} d={`M10 ${y} H16`} stroke={C.navy} strokeWidth="1.6" />
+          ))}
+          {/* body */}
+          <ellipse cx="46" cy="66" rx="17" ry="16" fill="#DCD5C2" />
+          <ellipse cx="46" cy="70" rx="9" ry="10" fill={C.cream} />
+          <ellipse cx="36" cy="82" rx="6" ry="3" fill="#9E957F" />
+          <ellipse cx="56" cy="82" rx="6" ry="3" fill="#9E957F" />
+          {/* horns */}
+          <path d="M34 29 C25 23 24 14 31 11 C31 18 35 22 40 24 Z" fill={C.gold} />
+          <path d="M56 29 C65 23 66 14 59 11 C59 18 55 22 50 24 Z" fill={C.gold} />
+          {/* ears */}
+          <ellipse cx="27" cy="42" rx="7" ry="4" fill="#C7BEA8" transform="rotate(-24 27 42)" />
+          <ellipse cx="63" cy="42" rx="7" ry="4" fill="#C7BEA8" transform="rotate(24 63 42)" />
+          {/* head */}
+          <ellipse cx="45" cy="42" rx="16" ry="15" fill="#F1EAD8" />
+          <ellipse cx="45" cy="48" rx="9" ry="7" fill={C.cream} />
+          <path d="M45 43 L40 48 L50 48 Z" fill={C.navy} />
+          <path d="M45 50 V58 M42 56 L45 60 L48 56" fill="none" stroke={C.navy} strokeWidth="1.8" strokeLinecap="round" />
+          <circle cx="38" cy="39" r="2.2" fill={C.navy} />
+          <circle cx="52" cy="39" r="2.2" fill={C.navy} />
+          <circle cx="38.8" cy="38.2" r="0.8" fill={C.white} />
+          <circle cx="52.8" cy="38.2" r="0.8" fill={C.white} />
+          <circle cx="34" cy="46" r="3.4" fill="#7A8C4A" opacity="0.35" />
+          <circle cx="56" cy="46" r="3.4" fill="#7A8C4A" opacity="0.35" />
+          {/* teal collar */}
+          <path d="M36 58 Q45 65 54 58" fill="none" stroke={C.teal} strokeWidth="3.4" strokeLinecap="round" />
+          {/* caliper */}
+          <rect x="64" y="42" width="5" height="38" rx="2" fill={C.gold} />
+          <rect x="64" y="42" width="22" height="5" rx="2" fill={C.gold} />
+          <rect x="64" y="56" width="16" height="5" rx="2" fill={C.teal} />
+          <circle cx="66.5" cy="44.5" r="4.2" fill={C.cream} stroke={C.navy} strokeWidth="1.8" />
+          <circle cx="66.5" cy="44.5" r="1.5" fill={C.navy} />
+        </Badge>
+      );
+    case "compass":
+      return (
+        <Badge>
+          {/* body */}
+          <ellipse cx="40" cy="67" rx="20" ry="14" fill="#F5F0E2" />
+          <path d="M55 62 C68 60 74 66 78 76 C68 77 60 74 54 70 Z" fill="#DDE8DE" />
+          <path d="M30 50 C30 40 30 32 33 26" fill="none" stroke="#F5F0E2" strokeWidth="11" strokeLinecap="round" />
+          <circle cx="34" cy="27" r="12" fill="#F5F0E2" />
+          <path d="M24 27 L9 30 L24 35 Z" fill="#F0A04B" />
+          <path d="M24 30 L12 31" stroke={C.navy} strokeWidth="1.4" strokeLinecap="round" opacity="0.5" />
+          <circle cx="35" cy="24" r="2.2" fill={C.navy} />
+          <circle cx="35.8" cy="23.2" r="0.8" fill={C.white} />
+          {/* pilot cap */}
+          <path d="M23 20 A12 12 0 0 1 45 17 Z" fill={C.teal} />
+          <path d="M22 20 H43" stroke={C.gold} strokeWidth="2.4" strokeLinecap="round" />
+          <rect x="44" y="15" width="7" height="4" rx="2" fill={C.gold} />
+          {/* scarf */}
+          <path d="M28 40 Q38 47 48 40" fill="none" stroke="#D76A4A" strokeWidth="5" strokeLinecap="round" />
+          <path d="M47 43 L55 50 L50 54 Z" fill="#D76A4A" />
+          <ellipse cx="38" cy="82" rx="6" ry="2.6" fill="#F0A04B" />
+          <ellipse cx="52" cy="82" rx="6" ry="2.6" fill="#F0A04B" />
+          {/* compass */}
+          <circle cx="68" cy="56" r="16" fill={C.gold} stroke={C.navy} strokeWidth="2.6" />
+          <circle cx="68" cy="56" r="11.5" fill={C.cream} stroke={C.navy} strokeWidth="1.4" />
+          <path d="M68 46 L72 56 L68 66 L64 56 Z" fill="#D76A4A" />
+          <path d="M68 46 L72 56 H64 Z" fill={C.teal} />
+          <circle cx="68" cy="56" r="2" fill={C.navy} />
+          <rect x="64" y="35" width="8" height="5" rx="2" fill={C.gold} stroke={C.navy} strokeWidth="1.6" />
+        </Badge>
+      );
+    case "forge":
+      return (
+        <Badge>
+          {/* tail */}
+          <ellipse cx="16" cy="70" rx="9" ry="12" fill={C.navySoft} transform="rotate(24 16 70)" />
+          <path d="M11 64 L19 72 M15 70 L22 79" stroke={C.cream} strokeWidth="1.3" opacity="0.45" />
+          {/* body */}
+          <ellipse cx="40" cy="66" rx="18" ry="16" fill="#B9794A" />
+          <ellipse cx="40" cy="69" rx="10" ry="10" fill="#EAD3B4" />
+          {/* head */}
+          <circle cx="34" cy="38" r="17" fill="#C98A59" />
+          <circle cx="21" cy="25" r="5.4" fill="#A9663B" />
+          <circle cx="47" cy="25" r="5.4" fill="#A9663B" />
+          <circle cx="21" cy="25" r="2.6" fill="#E7BFA0" />
+          <circle cx="47" cy="25" r="2.6" fill="#E7BFA0" />
+          <circle cx="28" cy="38" r="2.3" fill={C.navy} />
+          <circle cx="40" cy="38" r="2.3" fill={C.navy} />
+          <circle cx="28.8" cy="37.2" r="0.8" fill={C.white} />
+          <circle cx="40.8" cy="37.2" r="0.8" fill={C.white} />
+          <ellipse cx="34" cy="44" rx="9" ry="6.4" fill="#EAD3B4" />
+          <ellipse cx="34" cy="41.5" rx="3" ry="2.2" fill={C.navy} />
+          <rect x="31" y="45" width="2.6" height="5" rx="1" fill={C.white} stroke={C.navy} strokeWidth="0.7" />
+          <rect x="34.4" y="45" width="2.6" height="5" rx="1" fill={C.white} stroke={C.navy} strokeWidth="0.7" />
+          <circle cx="22" cy="44" r="3.2" fill="#E98A6F" opacity="0.5" />
+          <circle cx="45" cy="44" r="3.2" fill="#E98A6F" opacity="0.5" />
+          {/* gold cap */}
+          <path d="M20 26 A15 13 0 0 1 48 24 Z" fill={C.gold} />
+          <path d="M18 26 H49" stroke={C.gold} strokeWidth="2.6" strokeLinecap="round" />
+          {/* clapperboard */}
+          <g transform="rotate(-5 70 62)">
+            <rect x="56" y="46" width="30" height="26" rx="3" fill={C.cream} stroke={C.navy} strokeWidth="2.2" />
+            <rect x="56" y="46" width="30" height="8" rx="2" fill={C.navy} />
+            <path d="M61 46 L66 54 M70 46 L75 54 M79 46 L84 54" stroke={C.cream} strokeWidth="2.4" />
+            <path d="M67 60 L77 66 L67 72 Z" fill={C.teal} />
+            <path d="M59 78 H83" stroke={C.gold} strokeWidth="3" strokeLinecap="round" />
+          </g>
+          <ellipse cx="31" cy="82" rx="6" ry="2.8" fill="#8F5632" />
+          <ellipse cx="49" cy="82" rx="6" ry="2.8" fill="#8F5632" />
+        </Badge>
+      );
+    case "sage":
+      return (
+        <Badge>
+          {/* ringed tail */}
+          <path d="M22 72 C8 68 8 84 22 86 C20 80 24 77 28 78 Z" fill="#B9553B" />
+          <path d="M15 72 C18 74 20 78 20 82" fill="none" stroke={C.cream} strokeWidth="3.2" strokeLinecap="round" />
+          {/* body */}
+          <ellipse cx="42" cy="67" rx="16" ry="15" fill="#C96445" />
+          <ellipse cx="42" cy="70" rx="8" ry="9" fill="#F4E3C8" />
+          {/* ears */}
+          <path d="M26 27 L23 13 L37 20 Z" fill="#C96445" />
+          <path d="M27 24 L26 17 L33 21 Z" fill={C.cream} />
+          <path d="M58 27 L61 13 L47 20 Z" fill="#C96445" />
+          <path d="M57 24 L58 17 L51 21 Z" fill={C.cream} />
+          {/* head */}
+          <circle cx="42" cy="38" r="17" fill="#D9774F" />
+          <path d="M27 37 C31 31 37 34 42 38 C47 34 53 31 57 37 C55 48 49 54 42 54 C35 54 29 48 27 37 Z" fill={C.cream} />
+          <path d="M42 36 L42 42 M30 37 C33 34 36 35 39 37 M54 37 C51 34 48 35 45 37" fill="none" stroke="#B9553B" strokeWidth="2.2" strokeLinecap="round" />
+          <circle cx="35" cy="39" r="2.3" fill={C.navy} />
+          <circle cx="49" cy="39" r="2.3" fill={C.navy} />
+          <circle cx="35.8" cy="38.2" r="0.8" fill={C.white} />
+          <circle cx="49.8" cy="38.2" r="0.8" fill={C.white} />
+          <path d="M40 44 L44 44 L42 46.6 Z" fill={C.navy} />
+          <path d="M42 46.6 Q39 50 37 48 M42 46.6 Q45 50 47 48" fill="none" stroke={C.navy} strokeWidth="1.5" strokeLinecap="round" />
+          <circle cx="30" cy="45" r="2.8" fill="#E7A18F" opacity="0.55" />
+          <circle cx="54" cy="45" r="2.8" fill="#E7A18F" opacity="0.55" />
+          {/* hint cards */}
+          <g transform="rotate(7 72 64)">
+            <rect x="58" y="46" width="26" height="16" rx="3" fill="#E9C7A8" stroke={C.navy} strokeWidth="2" />
+            <rect x="60" y="52" width="26" height="22" rx="3" fill={C.cream} stroke={C.navy} strokeWidth="2.2" />
+            <circle cx="67" cy="61" r="4" fill={C.gold} />
+            <path d="M72 58 H81 M72 63 H79 M65 68 H81" stroke={C.navy} strokeWidth="1.7" strokeLinecap="round" opacity="0.65" />
+            <path d="M80 68 l2 2 l3.5 -4" fill="none" stroke={C.teal} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          </g>
+          <ellipse cx="34" cy="82" rx="6" ry="2.6" fill="#9D4A30" />
+          <ellipse cx="50" cy="82" rx="6" ry="2.6" fill="#9D4A30" />
+        </Badge>
+      );
+    case "recall":
+      return (
+        <Badge>
+          {/* body */}
+          <ellipse cx="38" cy="68" rx="18" ry="15" fill="#8C9CC6" />
+          <ellipse cx="38" cy="71" rx="10" ry="9" fill="#B8C4E4" />
+          {/* ears */}
+          <ellipse cx="19" cy="44" rx="12" ry="15" fill="#A6B4DA" />
+          <ellipse cx="19" cy="44" rx="7" ry="10" fill="#E2B5BE" />
+          <ellipse cx="55" cy="42" rx="10" ry="13" fill="#A6B4DA" />
+          <ellipse cx="55" cy="42" rx="5.6" ry="8.6" fill="#E2B5BE" />
+          {/* head */}
+          <circle cx="38" cy="40" r="15" fill="#9CAAD0" />
+          <path d="M34 52 C32 60 36 68 42 68 C46 68 46 63 42 62" fill="none" stroke="#9CAAD0" strokeWidth="8" strokeLinecap="round" />
+          <path d="M33 56 L28 60 M43 64 C46 64 47 66 46 68" fill="none" stroke={C.cream} strokeWidth="2.2" strokeLinecap="round" />
+          <circle cx="32" cy="38" r="2.4" fill={C.navy} />
+          <circle cx="44" cy="38" r="2.4" fill={C.navy} />
+          <circle cx="32.8" cy="37.2" r="0.9" fill={C.white} />
+          <circle cx="44.8" cy="37.2" r="0.9" fill={C.white} />
+          <circle cx="27" cy="43" r="3" fill="#E98A9E" opacity="0.45" />
+          <circle cx="48" cy="43" r="3" fill="#E98A9E" opacity="0.45" />
+          <path d="M27 54 Q38 62 49 52" fill="none" stroke={C.teal} strokeWidth="3.6" strokeLinecap="round" />
+          {/* pocket watch */}
+          <circle cx="69" cy="58" r="14" fill={C.gold} stroke={C.navy} strokeWidth="2.6" />
+          <circle cx="69" cy="58" r="10" fill={C.cream} stroke={C.navy} strokeWidth="1.3" />
+          <path d="M69 50 V58 L75 62" fill="none" stroke={C.navy} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+          <rect x="65" y="41" width="8" height="5" rx="2" fill={C.gold} stroke={C.navy} strokeWidth="1.6" />
+          <path d="M69 42 V38" stroke={C.gold} strokeWidth="2.4" strokeLinecap="round" />
+          <circle cx="69" cy="37" r="2.4" fill={C.gold} stroke={C.navy} strokeWidth="1.2" />
+          <ellipse cx="30" cy="82" rx="6" ry="2.6" fill="#6F7FA8" />
+          <ellipse cx="48" cy="82" rx="6" ry="2.6" fill="#6F7FA8" />
+        </Badge>
+      );
+    case "atlas":
+      return (
+        <Badge>
+          {/* antlers */}
+          <path d="M31 25 C25 22 22 15 26 12 M26 19 L20 15 M29 23 L23 24" fill="none" stroke={C.gold} strokeWidth="3.6" strokeLinecap="round" />
+          <path d="M49 25 C55 22 58 15 54 12 M54 19 L60 15 M51 23 L57 24" fill="none" stroke={C.gold} strokeWidth="3.6" strokeLinecap="round" />
+          {/* body */}
+          <ellipse cx="42" cy="68" rx="17" ry="15" fill="#8E623F" />
+          <path d="M42 60 L50 64 L46 76 L42 70 L38 76 L34 64 Z" fill={C.cream} />
+          <path d="M42 64 L45 66 L43.5 74 L42 70 L40.5 74 L39 66 Z" fill={C.teal} />
+          {/* ears */}
+          <ellipse cx="25" cy="34" rx="8" ry="5" fill="#A97951" transform="rotate(-28 25 34)" />
+          <ellipse cx="59" cy="34" rx="8" ry="5" fill="#A97951" transform="rotate(28 59 34)" />
+          {/* head */}
+          <ellipse cx="42" cy="40" rx="15" ry="16" fill="#A97951" />
+          <ellipse cx="42" cy="48" rx="9" ry="7.5" fill="#EAD8BD" />
+          <circle cx="42" cy="45" r="3" fill={C.navy} />
+          <path d="M42 48 V52 M39 52 Q42 55 45 52" fill="none" stroke={C.navy} strokeWidth="1.6" strokeLinecap="round" />
+          {/* reading glasses */}
+          <circle cx="35" cy="38" r="6.4" fill="none" stroke={C.gold} strokeWidth="2.4" />
+          <circle cx="49" cy="38" r="6.4" fill="none" stroke={C.gold} strokeWidth="2.4" />
+          <path d="M28.6 37 L24 34 M55.4 37 L60 34 M41.4 38 H42.6" stroke={C.gold} strokeWidth="2.2" strokeLinecap="round" />
+          <circle cx="35" cy="38" r="2" fill={C.navy} />
+          <circle cx="49" cy="38" r="2" fill={C.navy} />
+          {/* indexed book */}
+          <g transform="rotate(-4 72 66)">
+            <path d="M58 54 C64 52 69 53 72 56 V78 C68 75 64 74 58 76 Z" fill={C.cream} stroke={C.navy} strokeWidth="2.2" strokeLinejoin="round" />
+            <path d="M86 54 C80 52 75 53 72 56 V78 C76 75 80 74 86 76 Z" fill="#F1E6D0" stroke={C.navy} strokeWidth="2.2" strokeLinejoin="round" />
+            <path d="M72 56 V78" stroke={C.navy} strokeWidth="2" />
+            <path d="M62 61 H68 M62 66 H68 M76 61 H82 M76 66 H80" stroke={C.navy} strokeWidth="1.6" strokeLinecap="round" opacity="0.65" />
+            <path d="M77 54 V46 L81 49 L85 46 V54 Z" fill={C.teal} stroke={C.navy} strokeWidth="1.4" strokeLinejoin="round" />
+          </g>
+          <ellipse cx="35" cy="82" rx="6" ry="2.8" fill="#6F4B2F" />
+          <ellipse cx="49" cy="82" rx="6" ry="2.8" fill="#6F4B2F" />
+        </Badge>
+      );
+    case "signal":
+      return (
+        <Badge>
+          {/* body */}
+          <ellipse cx="38" cy="68" rx="16" ry="15" fill="#E7DCC6" />
+          <ellipse cx="38" cy="71" rx="9" ry="9" fill={C.cream} />
+          {/* long ears */}
+          <path d="M30 28 C22 20 19 8 24 6 C30 8 34 20 35 30 Z" fill="#E7DCC6" />
+          <path d="M30 25 C25 19 23 11 25 9 C28 12 31 20 32 27 Z" fill="#E3A5A5" />
+          <path d="M46 28 C54 20 57 8 52 6 C46 8 42 20 41 30 Z" fill="#E7DCC6" />
+          <path d="M46 25 C51 19 53 11 51 9 C48 12 45 20 44 27 Z" fill="#E3A5A5" />
+          {/* head */}
+          <circle cx="38" cy="40" r="15" fill="#EFE6D4" />
+          <ellipse cx="38" cy="47" rx="8" ry="6" fill={C.cream} />
+          <circle cx="32" cy="38" r="2.3" fill={C.navy} />
+          <circle cx="44" cy="38" r="2.3" fill={C.navy} />
+          <circle cx="32.8" cy="37.2" r="0.8" fill={C.white} />
+          <circle cx="44.8" cy="37.2" r="0.8" fill={C.white} />
+          <path d="M36 44 L40 44 L38 47 Z" fill="#B9556B" />
+          <path d="M38 47 Q35 51 33 49 M38 47 Q41 51 43 49" fill="none" stroke={C.navy} strokeWidth="1.5" strokeLinecap="round" />
+          <path d="M24 45 L18 43 M24 48 L18 49 M52 45 L58 43 M52 48 L58 49" stroke={C.navy} strokeWidth="1.2" strokeLinecap="round" opacity="0.5" />
+          <circle cx="28" cy="45" r="2.6" fill="#E9A0A0" opacity="0.5" />
+          {/* scarf */}
+          <path d="M26 54 Q38 62 50 53" fill="none" stroke="#7E9A36" strokeWidth="4.4" strokeLinecap="round" />
+          <path d="M48 58 L55 66 L49 67 Z" fill="#7E9A36" />
+          {/* signal flag */}
+          <path d="M24 56 V76 L12 70 L24 65 Z" fill={C.teal} />
+          <path d="M24 54 V82" stroke={C.cream} strokeWidth="2.4" strokeLinecap="round" />
+          {/* telescope */}
+          <g transform="rotate(-28 62 62)">
+            <rect x="48" y="55" width="26" height="11" rx="3" fill={C.gold} stroke={C.navy} strokeWidth="2.2" />
+            <rect x="72" y="52" width="12" height="17" rx="3" fill={C.teal} stroke={C.navy} strokeWidth="2.2" />
+            <rect x="58" y="53" width="4" height="15" rx="1.5" fill={C.navy} opacity="0.55" />
+            <rect x="83" y="54" width="4" height="13" rx="2" fill={C.cream} stroke={C.navy} strokeWidth="1.6" />
+          </g>
+          <ellipse cx="32" cy="82" rx="6" ry="2.6" fill="#C9BEAA" />
+          <ellipse cx="46" cy="82" rx="6" ry="2.6" fill="#C9BEAA" />
+        </Badge>
+      );
+    case "weaver":
+      return (
+        <Badge>
+          {/* tail */}
+          <path d="M22 72 C10 74 8 84 18 86 C22 82 24 78 28 78 Z" fill="#7A4E33" />
+          {/* body */}
+          <ellipse cx="38" cy="67" rx="16" ry="15" fill="#8C5B3C" />
+          <ellipse cx="38" cy="70" rx="9" ry="9" fill="#EAD9BE" />
+          {/* ears */}
+          <circle cx="24" cy="28" r="5.4" fill="#7A4E33" />
+          <circle cx="50" cy="28" r="5.4" fill="#7A4E33" />
+          <circle cx="24" cy="28" r="2.6" fill="#D9A88E" />
+          <circle cx="50" cy="28" r="2.6" fill="#D9A88E" />
+          {/* head */}
+          <circle cx="37" cy="40" r="16" fill="#966444" />
+          <ellipse cx="37" cy="46" rx="10" ry="7.4" fill="#EAD9BE" />
+          <circle cx="31" cy="38" r="2.4" fill={C.navy} />
+          <circle cx="43" cy="38" r="2.4" fill={C.navy} />
+          <circle cx="31.8" cy="37.2" r="0.8" fill={C.white} />
+          <circle cx="43.8" cy="37.2" r="0.8" fill={C.white} />
+          <path d="M33 44 L41 44 L37 48 Z" fill={C.navy} />
+          <path d="M37 48 Q34 52 32 50 M37 48 Q40 52 42 50" fill="none" stroke={C.navy} strokeWidth="1.5" strokeLinecap="round" />
+          <path d="M26 45 L19 43 M26 48 L19 50 M48 45 L55 43 M48 48 L55 50" stroke={C.navy} strokeWidth="1.2" strokeLinecap="round" opacity="0.45" />
+          {/* teal scarf */}
+          <path d="M24 55 Q38 63 51 54" fill="none" stroke={C.teal} strokeWidth="4.4" strokeLinecap="round" />
+          <path d="M49 59 L56 68 L50 69 Z" fill={C.teal} />
+          {/* map board with human, handoff and agent threads */}
+          <g transform="rotate(4 72 64)">
+            <rect x="58" y="44" width="28" height="38" rx="4" fill={C.cream} stroke={C.navy} strokeWidth="2.4" />
+            <rect x="62" y="48" width="20" height="30" rx="1.5" fill="#F4EAD4" />
+            <path d="M66 73 C70 66 72 62 76 57 C79 54 78 52 76 51" fill="none" stroke={C.humanBlue} strokeWidth="2.2" strokeLinecap="round" />
+            <path d="M78 74 C75 68 72 65 68 56" fill="none" stroke={C.gold} strokeWidth="2.2" strokeLinecap="round" strokeDasharray="2.5 3" />
+            <path d="M64 54 C68 60 72 68 78 72" fill="none" stroke={C.teal} strokeWidth="2.2" strokeLinecap="round" />
+            <circle cx="64" cy="54" r="3.4" fill={C.humanBlue} stroke={C.navy} strokeWidth="1.2" />
+            <circle cx="78" cy="72" r="3.4" fill={C.teal} stroke={C.navy} strokeWidth="1.2" />
+            <circle cx="77" cy="51" r="3" fill={C.gold} stroke={C.navy} strokeWidth="1.2" />
+            <circle cx="66" cy="74" r="2.6" fill={C.gold} stroke={C.navy} strokeWidth="1.1" />
+          </g>
+          <ellipse cx="30" cy="82" rx="6" ry="2.6" fill="#6E452C" />
+          <ellipse cx="46" cy="82" rx="6" ry="2.6" fill="#6E452C" />
+        </Badge>
+      );
+    case "sentinel":
+      return (
+        <Badge>
+          {/* tail */}
+          <path d="M24 76 C12 78 10 86 22 87" fill="none" stroke="#9A7A52" strokeWidth="5" strokeLinecap="round" />
+          {/* body */}
+          <ellipse cx="38" cy="62" rx="15" ry="21" fill="#C9A578" />
+          <ellipse cx="38" cy="66" rx="8" ry="13" fill="#F2E2C6" />
+          {/* feet */}
+          <ellipse cx="31" cy="83" rx="6" ry="2.8" fill="#8A6A45" />
+          <ellipse cx="45" cy="83" rx="6" ry="2.8" fill="#8A6A45" />
+          {/* ears */}
+          <circle cx="25" cy="27" r="4.8" fill="#8A6A45" />
+          <circle cx="51" cy="27" r="4.8" fill="#8A6A45" />
+          <circle cx="25" cy="27" r="2.1" fill="#E8B7A8" />
+          <circle cx="51" cy="27" r="2.1" fill="#E8B7A8" />
+          {/* head */}
+          <ellipse cx="38" cy="34" rx="15" ry="13.5" fill="#D4B185" />
+          {/* meerkat eye patches */}
+          <ellipse cx="32" cy="34" rx="5" ry="6" fill="#6E5334" />
+          <ellipse cx="44" cy="34" rx="5" ry="6" fill="#6E5334" />
+          <circle cx="32" cy="34" r="2.2" fill={C.navy} />
+          <circle cx="44" cy="34" r="2.2" fill={C.navy} />
+          <circle cx="32.8" cy="33.2" r="0.8" fill={C.white} />
+          <circle cx="44.8" cy="33.2" r="0.8" fill={C.white} />
+          {/* muzzle */}
+          <ellipse cx="38" cy="42" rx="8" ry="5.4" fill="#F2E2C6" />
+          <ellipse cx="38" cy="39.6" rx="2.6" ry="2" fill={C.navy} />
+          <path d="M38 41.6 V44 M34 45 Q38 48 42 45" fill="none" stroke={C.navy} strokeWidth="1.5" strokeLinecap="round" />
+          {/* teal collar and whistle */}
+          <path d="M25 52 Q38 59 51 52" fill="none" stroke={C.teal} strokeWidth="4.2" strokeLinecap="round" />
+          <circle cx="38" cy="58.5" r="4" fill={C.gold} stroke={C.navy} strokeWidth="1.5" />
+          <circle cx="38" cy="58.5" r="1.4" fill={C.navy} />
+          {/* alert lantern */}
+          <path d="M68 43 C68 35 78 35 78 43" fill="none" stroke={C.navy} strokeWidth="2.2" strokeLinecap="round" />
+          <rect x="62" y="43" width="22" height="27" rx="4" fill={C.gold} stroke={C.navy} strokeWidth="2.2" />
+          <rect x="65" y="48" width="16" height="17" rx="2" fill={C.cream} />
+          <circle cx="73" cy="56.5" r="5" fill="#F0A04B" stroke={C.navy} strokeWidth="1.4" />
+          <path d="M60 48 L57 45 M86 48 L89 45" stroke={C.gold} strokeWidth="2" strokeLinecap="round" />
+          <path d="M66 71 H80" stroke={C.navy} strokeWidth="2" strokeLinecap="round" opacity="0.5" />
+        </Badge>
+      );
+    case "meter":
+      return (
+        <Badge>
+          {/* earth mound */}
+          <path d="M22 82 Q27 75 34 76 Q43 75 50 82 Z" fill="#B7A48A" />
+          {/* body */}
+          <ellipse cx="34" cy="68" rx="18" ry="15" fill="#5E6D8C" />
+          <ellipse cx="34" cy="71" rx="9" ry="8.5" fill="#9AA6C2" />
+          {/* ears */}
+          <circle cx="20" cy="30" r="5" fill="#4E5C7A" />
+          <circle cx="48" cy="30" r="5" fill="#4E5C7A" />
+          <circle cx="20" cy="30" r="2.2" fill="#C9A9A0" />
+          <circle cx="48" cy="30" r="2.2" fill="#C9A9A0" />
+          {/* head */}
+          <circle cx="34" cy="40" r="16" fill="#68789A" />
+          {/* happy eyes */}
+          <path d="M25 38 Q28 35 31 38 M37 38 Q40 35 43 38" fill="none" stroke={C.navy} strokeWidth="2" strokeLinecap="round" />
+          {/* pink nose and smile */}
+          <ellipse cx="34" cy="45" rx="4.4" ry="3.6" fill="#E8909A" stroke={C.navy} strokeWidth="1.2" />
+          <path d="M34 48.6 V51 M30 51 Q34 54 38 51" fill="none" stroke={C.navy} strokeWidth="1.5" strokeLinecap="round" />
+          {/* whiskers */}
+          <path d="M22 46 L15 44 M22 49 L15 51 M46 46 L53 44 M46 49 L53 51" stroke={C.navy} strokeWidth="1.1" strokeLinecap="round" opacity="0.45" />
+          <circle cx="24" cy="47" r="2.2" fill="#E8B7A8" opacity="0.5" />
+          {/* three signal bars */}
+          <rect x="57" y="72" width="5" height="9" rx="1.5" fill={C.teal} />
+          <rect x="64" y="68" width="5" height="13" rx="1.5" fill={C.gold} />
+          <rect x="71" y="64" width="5" height="17" rx="1.5" fill="#D76A4A" />
+          {/* brass dial gauge */}
+          <circle cx="68" cy="52" r="16" fill={C.gold} stroke={C.navy} strokeWidth="2.6" />
+          <circle cx="68" cy="52" r="11" fill={C.cream} stroke={C.navy} strokeWidth="1.3" />
+          <path d="M68 43 V45 M76 52 H74 M68 60 V58 M60 52 H62" stroke={C.navy} strokeWidth="1.3" strokeLinecap="round" opacity="0.6" />
+          <path d="M68 52 L75 45" stroke="#D76A4A" strokeWidth="2.6" strokeLinecap="round" />
+          <circle cx="68" cy="52" r="2.5" fill={C.navy} />
+          {/* paws and feet */}
+          <ellipse cx="50" cy="60" rx="6" ry="4" fill="#4E5C7A" transform="rotate(-20 50 60)" />
+          <ellipse cx="27" cy="82" rx="6" ry="2.6" fill="#4E5C7A" />
+          <ellipse cx="41" cy="82" rx="6" ry="2.6" fill="#4E5C7A" />
+        </Badge>
+      );
+    case "verifier":
+      return (
+        <Badge>
+          {/* shell */}
+          <ellipse cx="38" cy="68" rx="25" ry="17" fill="#6E539E" />
+          <ellipse cx="38" cy="66" rx="20" ry="13" fill="#8B6FB8" />
+          <path d="M27 60 L38 54 L49 60 L45 72 H31 Z" fill="none" stroke={C.gold} strokeWidth="2" opacity="0.8" />
+          <path d="M38 54 V72 M27 60 L31 72 M49 60 L45 72" stroke={C.gold} strokeWidth="1.6" opacity="0.65" />
+          <path d="M16 74 H60" stroke={C.gold} strokeWidth="3" strokeLinecap="round" opacity="0.75" />
+          {/* neck + head */}
+          <path d="M33 54 C31 44 31 38 33 32" fill="none" stroke="#C7D3A7" strokeWidth="11" strokeLinecap="round" />
+          <circle cx="35" cy="30" r="13" fill="#C7D3A7" />
+          <circle cx="30" cy="28" r="2.3" fill={C.navy} />
+          <circle cx="40" cy="28" r="2.3" fill={C.navy} />
+          <circle cx="30.8" cy="27.2" r="0.8" fill={C.white} />
+          <circle cx="40.8" cy="27.2" r="0.8" fill={C.white} />
+          <path d="M32 35 Q35 38 38 35" fill="none" stroke={C.navy} strokeWidth="1.6" strokeLinecap="round" />
+          <circle cx="25" cy="33" r="2.6" fill="#E59A9A" opacity="0.5" />
+          <circle cx="45" cy="33" r="2.6" fill="#E59A9A" opacity="0.5" />
+          {/* spectacles */}
+          <circle cx="30" cy="28" r="5" fill="none" stroke={C.gold} strokeWidth="1.8" />
+          <circle cx="40" cy="28" r="5" fill="none" stroke={C.gold} strokeWidth="1.8" />
+          {/* seal + ribbons */}
+          <g>
+            <path d="M66 60 L62 78 L70 74 L76 80 L75 60 Z" fill={C.teal} stroke={C.navy} strokeWidth="1.8" strokeLinejoin="round" />
+            <path d="M72 60 L68 76 L74 73 L78 78 L79 60 Z" fill="#D76A4A" stroke={C.navy} strokeWidth="1.8" strokeLinejoin="round" />
+            <circle cx="71" cy="50" r="12" fill={C.gold} stroke={C.navy} strokeWidth="2.4" />
+            <circle cx="71" cy="50" r="7.4" fill={C.cream} stroke={C.navy} strokeWidth="1.2" />
+            <path d="M67.8 50 l2.4 2.4 l4.2 -4.6" fill="none" stroke={C.teal} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+          </g>
+          <ellipse cx="26" cy="83" rx="6" ry="2.6" fill="#A8B68C" />
+          <ellipse cx="48" cy="83" rx="6" ry="2.6" fill="#A8B68C" />
+        </Badge>
+      );
+    case "companion":
+      return (
+        <Badge>
+          {/* body */}
+          <ellipse cx="38" cy="68" rx="17" ry="15" fill="#9A6C42" />
+          {/* head */}
+          <ellipse cx="38" cy="39" rx="19" ry="16" fill="#AB7A4D" />
+          <circle cx="23" cy="24" r="5" fill="#8A5D38" />
+          <circle cx="51" cy="22" r="5" fill="#8A5D38" />
+          <circle cx="23" cy="24" r="2.4" fill="#D9A88E" />
+          <circle cx="51" cy="22" r="2.4" fill="#D9A88E" />
+          {/* calm muzzle */}
+          <ellipse cx="42" cy="45" rx="13" ry="10" fill="#D9BE9B" />
+          <ellipse cx="36" cy="43" rx="2.4" ry="1.8" fill={C.navy} />
+          <ellipse cx="48" cy="43" rx="2.4" ry="1.8" fill={C.navy} />
+          <path d="M38 49 Q42 53 46 49" fill="none" stroke={C.navy} strokeWidth="1.8" strokeLinecap="round" />
+          <circle cx="28" cy="35" r="2.6" fill={C.navy} />
+          <circle cx="50" cy="34" r="2.6" fill={C.navy} />
+          <circle cx="28.9" cy="34.1" r="0.9" fill={C.white} />
+          <circle cx="50.9" cy="34.1" r="0.9" fill={C.white} />
+          <circle cx="22" cy="42" r="3" fill="#E59A8A" opacity="0.45" />
+          <circle cx="56" cy="41" r="3" fill="#E59A8A" opacity="0.45" />
+          {/* teal scarf */}
+          <path d="M24 55 Q38 63 52 54" fill="none" stroke={C.teal} strokeWidth="4.4" strokeLinecap="round" />
+          {/* pencil behind ear */}
+          <path d="M57 30 L66 21" stroke={C.gold} strokeWidth="4" strokeLinecap="round" />
+          <path d="M66 21 L70 17 L67 23 Z" fill={C.cream} stroke={C.navy} strokeWidth="1.2" />
+          {/* blueprint with approved blocks */}
+          <g transform="rotate(5 73 65)">
+            <rect x="58" y="46" width="29" height="32" rx="3" fill={C.cream} stroke={C.navy} strokeWidth="2.4" />
+            <rect x="62" y="50" width="21" height="24" rx="1.5" fill="#EAF3F2" />
+            <path d="M62 58 H83 M62 66 H83 M69 50 V74 M76 50 V74" stroke="#9FC5C2" strokeWidth="1" opacity="0.8" />
+            <rect x="64" y="52" width="9" height="6" rx="1.5" fill={C.gold} stroke={C.navy} strokeWidth="1.3" />
+            <rect x="74" y="60" width="8" height="6" rx="1.5" fill={C.teal} stroke={C.navy} strokeWidth="1.3" />
+            <rect x="64" y="66" width="9" height="6" rx="1.5" fill={C.humanBlue} stroke={C.navy} strokeWidth="1.3" />
+            <path d="M74 68 L80 71 L74 74 Z" fill={C.gold} stroke={C.navy} strokeWidth="1.2" />
+          </g>
+          <ellipse cx="31" cy="82" rx="6" ry="2.8" fill="#7A5434" />
+          <ellipse cx="47" cy="82" rx="6" ry="2.8" fill="#7A5434" />
+        </Badge>
+      );
+    case "bridge":
+      return (
+        <Badge>
+          {/* body */}
+          <ellipse cx="36" cy="68" rx="17" ry="15" fill="#6F96B5" />
+          <ellipse cx="36" cy="71" rx="9" ry="9" fill="#D7E6EF" />
+          {/* head */}
+          <circle cx="34" cy="38" r="16" fill="#7EA6C4" />
+          <ellipse cx="34" cy="45" rx="11" ry="8" fill="#D7E6EF" />
+          <circle cx="27" cy="36" r="2.8" fill={C.navy} />
+          <circle cx="41" cy="36" r="2.8" fill={C.navy} />
+          <circle cx="28" cy="35" r="1" fill={C.white} />
+          <circle cx="42" cy="35" r="1" fill={C.white} />
+          <ellipse cx="34" cy="42" rx="3" ry="2.2" fill={C.navy} />
+          <path d="M34 44 V47 M30 47 Q34 50 38 47" fill="none" stroke={C.navy} strokeWidth="1.6" strokeLinecap="round" />
+          <path d="M24 45 L17 43 M24 48 L17 50 M44 45 L51 43 M44 48 L51 50" stroke={C.navy} strokeWidth="1.2" strokeLinecap="round" opacity="0.5" />
+          {/* sailor collar */}
+          <path d="M23 53 Q34 61 45 52" fill="none" stroke={C.gold} strokeWidth="4.4" strokeLinecap="round" />
+          <circle cx="34" cy="59" r="3" fill={C.teal} stroke={C.navy} strokeWidth="1.4" />
+          {/* two linked rings: blue for people, teal for agents */}
+          <circle cx="63" cy="54" r="11" fill="none" stroke={C.humanBlue} strokeWidth="5" />
+          <circle cx="77" cy="54" r="11" fill="none" stroke={C.teal} strokeWidth="5" />
+          <circle cx="70" cy="54" r="3" fill={C.gold} stroke={C.navy} strokeWidth="1.4" />
+          {/* key card */}
+          <g transform="rotate(-8 65 74)">
+            <rect x="52" y="66" width="26" height="16" rx="4" fill={C.cream} stroke={C.navy} strokeWidth="2" />
+            <rect x="56" y="70" width="8" height="7" rx="1.5" fill={C.gold} stroke={C.navy} strokeWidth="1.2" />
+            <path d="M67 71 H75 M67 75 H72 M67 79 H70" stroke={C.navy} strokeWidth="1.6" strokeLinecap="round" opacity="0.65" />
+          </g>
+          <ellipse cx="30" cy="82" rx="6" ry="2.6" fill="#587F9E" />
+          <ellipse cx="44" cy="82" rx="6" ry="2.6" fill="#587F9E" />
+        </Badge>
+      );
+    case "steward":
+      return (
+        <Badge>
+          {/* mane */}
+          <circle cx="36" cy="36" r="23" fill="#C98A2E" />
+          {Array.from({ length: 10 }).map((_, index) => {
+            const angle = (index * Math.PI * 2) / 10;
+            return (
+              <circle
+                key={index}
+                cx={36 + Math.cos(angle) * 21}
+                cy={36 + Math.sin(angle) * 21}
+                r="6.6"
+                fill="#D99A3E"
+              />
+            );
+          })}
+          {/* jacket and tie */}
+          <path d="M20 66 Q22 56 36 56 Q50 56 52 66 L54 82 H18 Z" fill={C.navySoft} />
+          <path d="M36 58 L42 62 L38 76 L36 68 L34 76 L30 62 Z" fill={C.cream} />
+          <path d="M36 62 L40 64 L37 74 L36 68 L35 74 L32 64 Z" fill={C.teal} />
+          {/* ears */}
+          <circle cx="22" cy="22" r="6.4" fill="#C98A2E" />
+          <circle cx="50" cy="22" r="6.4" fill="#C98A2E" />
+          <circle cx="22" cy="22" r="3.2" fill="#E8B58E" />
+          <circle cx="50" cy="22" r="3.2" fill="#E8B58E" />
+          {/* face */}
+          <circle cx="36" cy="37" r="15" fill="#F1D3A2" />
+          <ellipse cx="36" cy="44" rx="8" ry="6.4" fill={C.cream} />
+          <circle cx="30" cy="35" r="2.3" fill={C.navy} />
+          <circle cx="42" cy="35" r="2.3" fill={C.navy} />
+          <circle cx="30.8" cy="34.2" r="0.8" fill={C.white} />
+          <circle cx="42.8" cy="34.2" r="0.8" fill={C.white} />
+          <path d="M36 39 L32.5 43 H39.5 Z" fill={C.navy} />
+          <path d="M36 43 V45 M33 46 Q36 49 39 46" fill="none" stroke={C.navy} strokeWidth="1.6" strokeLinecap="round" />
+          {/* shield with seal */}
+          <path d="M60 44 L82 44 L82 62 C82 72 72 79 71 80 C70 79 60 72 60 62 Z" fill={C.cream} stroke={C.navy} strokeWidth="2.4" strokeLinejoin="round" />
+          <path d="M65 50 H77" stroke={C.gold} strokeWidth="3" strokeLinecap="round" />
+          <path d="M68.5 59 l3.5 3.6 l6.5 -7" fill="none" stroke={C.teal} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+          {/* keyring */}
+          <circle cx="59" cy="72" r="5.4" fill="none" stroke={C.gold} strokeWidth="2.4" />
+          <path d="M55 76 L50 82 M51 80 L48 78 M53 78 L50 76" stroke={C.gold} strokeWidth="2.2" strokeLinecap="round" />
+        </Badge>
+      );
   }
 }
 
@@ -423,12 +1076,12 @@ export function ProofCrewCharacter({
   className,
   decorative = false,
 }: {
-  name: ProofCrewName;
+  name: WildworkerName;
   size?: number;
   className?: string;
   decorative?: boolean;
 }) {
-  const meta = PROOF_CREW[name];
+  const meta = CREW_META[name];
   return (
     <svg
       viewBox="0 0 96 96"
@@ -451,11 +1104,11 @@ export function ProofCrewNote({
   children,
   className,
 }: {
-  name: ProofCrewName;
+  name: WildworkerName;
   children: React.ReactNode;
   className?: string;
 }) {
-  const meta = PROOF_CREW[name];
+  const meta = CREW_META[name];
   return (
     <div className={cn("flex items-start gap-3 rounded-xl border border-border/70 bg-card p-3.5", className)}>
       <ProofCrewCharacter name={name} size={40} />

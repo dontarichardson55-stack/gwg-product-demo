@@ -119,7 +119,7 @@ export const workforceStory: {
   title: "Workforce development,",
   titleAccent: "powered by Wildworkers.",
   lead: "Wild Work Galaxy is a workforce development platform for onboarding, training and continuous learning. Wildworkers are AI teammates inside Wildwork that help departments communicate, complete tasks and keep work moving. Compliance is built in: every step leaves evidence and a named sign-off.",
-  note: "Your standards stay the source. Your people and your agents work on one record, and your company owns it.",
+  note: "Your standards stay the source. Ten realm workers and fourteen suite specialists work on one record, and your company owns it.",
   pillars: [
     {
       id: "wfd",
@@ -134,7 +134,7 @@ export const workforceStory: {
       n: "02",
       label: "Wildworkers",
       title: "AI teammates that keep work moving.",
-      body: "Wildworkers join every department. They help teams communicate, hand off work and finish tasks, and they work across learning and compliance too.",
+      body: "Ten realm workers join every department. Twelve suite specialists carry Classroom Studio, ready flows, the Workforce Map and controls. They help teams communicate, hand off work and finish tasks.",
       chips: ["Department communication", "Workflow", "Task completion"],
     },
     {
@@ -1177,7 +1177,7 @@ export const platformOverview: {
     },
     {
       title: "Wildwork AI workforce",
-      body: "Ten department Wildworkers. They help teams communicate, complete tasks and keep the record. Every one works across learning and compliance too.",
+      body: "Ten realm workers and fourteen suite specialists. They help teams learn, communicate, finish tasks and keep the record, from Classroom Studio to the Workforce Map.",
     },
     {
       title: "Agents, bots and builds",

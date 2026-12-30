@@ -6,6 +6,11 @@
  * The character art lives in proofCrew.tsx / WildworkRealmScene.tsx and the
  * fixed job each worker carries lives in workerPersonalizationPolicy.ts, so
  * names, jobs and realms stay in step.
+ *
+ * The galaxy's second wing — fourteen GWG suite specialists — lives in
+ * wildworkSuite.ts. They carry the rest of the platform (learning engine,
+ * work engine, proof, trust and build layer) and are not personalizable, so
+ * the ten realm foundations and approved looks stay fixed.
  */
 import type { ProofCrewName } from "../components/gwg/proofCrew";
 
@@ -40,7 +45,7 @@ export const WORKER_WORLD = {
   name: "Wildwork",
   eyebrow: "The World of Workers",
   lead: "Give every department a Wildwork worker that learns how your company works, communicates and decides—and who it works with.",
-  note: "Ten departments, ten realm workers. Each employee names a worker and picks its look and voice.",
+  note: "Ten departments, ten realm workers, plus fourteen suite specialists for the whole platform. Each employee names a realm worker and picks its look and voice.",
 } as const;
 
 export const WORKER_REALMS: readonly WorkerRealm[] = [

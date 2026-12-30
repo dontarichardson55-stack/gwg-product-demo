@@ -1,5 +1,6 @@
 import { GraduationCap, ShieldCheck, Workflow } from "lucide-react";
 import { WildworkSpotlight } from "./WildworkSpotlight";
+import { WildworkSuite } from "./WildworkSuite";
 import { workforceStory } from "../../data/gwgLandingData";
 
 const PILLAR_ICONS = {
@@ -15,8 +16,10 @@ const PILLAR_ICONS = {
  * continuous learning. Wildworkers come second, as the AI teammates that
  * improve department communication, workflow and task completion. Compliance
  * closes the row with policy, evidence and signed records. The spotlight below
- * lets a visitor click through five workers in those three dimensions, then
- * names a few more workers without a full character atlas.
+ * lets a visitor click through five realm workers in those three dimensions,
+ * names the other realm workers, then opens the suite constellation: fourteen
+ * GWG suite specialists covering the learning engine, work engine, trust and
+ * proof, and the build and connect layer.
  */
 export function WorldOfWorkersSection() {
   return (
@@ -70,6 +73,8 @@ export function WorldOfWorkersSection() {
         </ol>
 
         <WildworkSpotlight />
+
+        <WildworkSuite />
       </div>
     </section>
   );

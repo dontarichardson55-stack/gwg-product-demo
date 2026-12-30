@@ -16748,11 +16748,6 @@
     letter-spacing: 0.16em;
   }
 
-  .gx2-cosmos__world {
-    width: calc(var(--size) * 0.74);
-    height: calc(var(--size) * 0.74);
-  }
-
   .gx2-cosmos__code {
     font-size: 7px;
     padding: 0 4px;
@@ -16761,10 +16756,19 @@
 
 @media (max-width: 420px) {
   .gx2-cosmos__world {
-    width: calc(var(--size) * 0.6);
-    height: calc(var(--size) * 0.6);
+    width: calc(var(--size) * 0.86);
+    height: calc(var(--size) * 0.86);
   }
+}
 
+@media (max-width: 360px) {
+  .gx2-cosmos__world {
+    width: calc(var(--size) * 0.68);
+    height: calc(var(--size) * 0.68);
+  }
+}
+
+@media (max-width: 420px) {
   .gx2-cosmos__hud--map {
     top: 10px;
     left: 10px;
