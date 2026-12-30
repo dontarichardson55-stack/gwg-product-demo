@@ -43,7 +43,7 @@ GWG studied five open-source repositories and the leading open voice projects. T
 
 | Project | Licence | Role | Status in GWG |
 | --- | --- | --- | --- |
-| Kokoro-82M | Apache-2.0 | On-file GWG library voices. Same engine already used for classroom narration | In use for library voices (pinned ids `af_heart`, `am_michael`, `bf_emma`, `af_bella`, `bm_george`) |
+| Kokoro-82M | Apache-2.0 | On-file GWG library voices. Same engine as classroom narration | In use: the demo plays pre-rendered Kokoro-82M clips; the media worker renders classroom narration (pinned ids `af_heart`, `am_michael`, `bf_emma`, `af_bella`, `bm_george`) |
 | LiveKit Agents | Apache-2.0 | Realtime speech-to-speech conversations with interruption and turn taking | Recommended production adapter for live spoken conversation |
 | Pipecat | BSD-2-Clause | Alternative realtime voice pipeline with swappable speech, model and transport services | Alternative production adapter |
 | OpenVoice | MIT | Tone and timbre cloning for an employee's own recorded voice | Candidate for private voice enrolment with consent |
@@ -54,12 +54,13 @@ GWG studied five open-source repositories and the leading open voice projects. T
 ### What is implemented now
 
 - **Voice policy** (`src/convex/workerVoicePolicy.ts`): five library voices plus `custom` ("My own voice"). A stored row keeps only the voice choice, never a fixed workflow.
-- **Demo tab** (`src/components/gwg/WorkerVoiceDemo.tsx`): five library voice cards with "Hear voice", custom recording and upload with local playback, and a conversation room with microphone speech-in, typed fallback, spoken replies and department-foundation-shaped replies.
-- **Dialogue helper** (`src/lib/workerVoiceDialogue.ts`): browser speech synthesis and recognition adapters, voice shaping, and deterministic department-keyed replies. A worker never signs.
+- **Demo tab** (`src/components/gwg/WorkerVoiceDemo.tsx`): five library voice cards that play Kokoro-82M neural clips ("Hear voice"), custom recording and upload with local playback, and a conversation room with microphone speech-in, typed fallback, and spoken replies from the same Kokoro voice clips.
+- **Voice clips** (`public/audio/voices/`): one rendered MP3 per library voice and scripted line, built in the platform repo by `scripts/regenerate-voice-audio.ts`. Each file is tagged with the engine, voice id, transcript and settings fingerprints. The demo plays these clips instead of browser speech, so the voice sounds the same on every device. Model weights are not committed.
+- **Dialogue helper** (`src/lib/workerVoiceDialogue.ts`): voice clip map, browser speech recognition adapter, and deterministic department-keyed replies. A worker never signs.
 
 ### What production adds
 
-- Server-side rendering of library voices in the media worker (Kokoro) rather than browser speech.
+- On-demand server-side rendering of library voices in the media worker (Kokoro) for free text, in addition to the demo's pre-rendered script clips.
 - A realtime voice adapter (LiveKit Agents or Pipecat) for live speech-to-speech conversations where a person can interrupt, ask again or switch to typing.
 - Private voice enrolment with explicit consent and deletion, using an open cloning model or a licensed voice provider.
 - Storage and access control for a custom voice sample, kept private to the employee's account and used only by their Wildwork worker.

@@ -18,20 +18,22 @@ import {
 } from "../../convex/workerVoicePolicy";
 import {
   listenForWorker,
-  speakAsWorker,
   speechSupport,
   voiceLabel,
   workerOpening,
   workerReply,
+  workerReplyClip,
+  workerVoiceFile,
+  type WorkerReplyClip,
+  type WorkerVoiceClip,
 } from "../../lib/workerVoiceDialogue";
 
-type ChatLine = { id: string; from: "worker" | "you"; text: string };
+const BASE = import.meta.env.BASE_URL || "/";
 
-const SAMPLE_LINE =
-  "Hello. I am your Wildwork worker. I meet you where the work happens and point to the next step.";
+type ChatLine = { id: string; from: "worker" | "you"; text: string; clip?: WorkerReplyClip };
 
 const VOICE_REPOS = [
-  { name: "Kokoro-82M", license: "Apache-2.0", role: "On-file voices: Clear, Calm, Warm, Bright, Steady (same engine as classroom narration).", status: "In use" },
+  { name: "Kokoro-82M", license: "Apache-2.0", role: "On-file voices: Clear, Calm, Warm, Bright, Steady (rendered as neural clips for the demo and classroom narration).", status: "In use" },
   { name: "LiveKit Agents", license: "Apache-2.0", role: "Recommended realtime speech-to-speech rooms with interruption and turn taking.", status: "Production adapter" },
   { name: "Pipecat", license: "BSD-2-Clause", role: "Alternative realtime voice pipeline with swappable speech, model and transport services.", status: "Production adapter" },
   { name: "OpenVoice", license: "MIT", role: "Tone and timbre cloning for an employee's own recorded voice sample.", status: "Own-voice candidate" },
@@ -53,6 +55,7 @@ export function WorkerVoiceDemo() {
   const streamRef = useRef<MediaStream | null>(null);
   const chunksRef = useRef<Blob[]>([]);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const clipAudioRef = useRef<HTMLAudioElement | null>(null);
 
   const [twinName, setTwinName] = useState("Bright Guide");
   const [twinCharacter, setTwinCharacter] = useState<ProofCrewName>("dub");
@@ -63,7 +66,7 @@ export function WorkerVoiceDemo() {
   const listenerRef = useRef<{ stop: () => void } | null>(null);
   const [draft, setDraft] = useState("");
   const [lines, setLines] = useState<ChatLine[]>([
-    { id: "line-1", from: "worker", text: workerOpening("Bright Guide", "Learning & Development") },
+    { id: "line-1", from: "worker", text: workerOpening(), clip: "opening" },
   ]);
 
   const foundation = WORKER_FOUNDATIONS.find((row) => row.key === twinFoundation) ?? WORKER_FOUNDATIONS[0];
@@ -71,7 +74,12 @@ export function WorkerVoiceDemo() {
   useEffect(() => {
     return () => {
       listenerRef.current?.stop();
-      if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
+      const clipAudio = clipAudioRef.current;
+      if (clipAudio) {
+        clipAudio.onended = null;
+        clipAudio.onerror = null;
+        clipAudio.pause();
+      }
       if (streamRef.current) streamRef.current.getTracks().forEach((track) => track.stop());
     };
   }, []);
@@ -83,27 +91,48 @@ export function WorkerVoiceDemo() {
   }, [customUrl]);
 
   const stopAll = () => {
-    if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    const clipAudio = clipAudioRef.current;
+    if (clipAudio) {
+      clipAudio.onended = null;
+      clipAudio.onerror = null;
+      clipAudio.pause();
+    }
     if (audioRef.current) {
+      audioRef.current.onended = null;
+      audioRef.current.onerror = null;
       audioRef.current.pause();
       audioRef.current.currentTime = 0;
     }
     setSpeaking(null);
   };
 
+  /** Play one rendered Kokoro clip. The UI key is the voice id or chat line id. */
+  const playClip = (voice: WorkerVoiceId, clip: WorkerVoiceClip, key: string): boolean => {
+    const file = workerVoiceFile(clip, voice);
+    if (!file) return false;
+    stopAll();
+    const clipAudio = clipAudioRef.current ?? new Audio();
+    clipAudioRef.current = clipAudio;
+    clipAudio.src = `${BASE}${file}`;
+    clipAudio.onended = () => setSpeaking((current) => (current === key ? null : current));
+    clipAudio.onerror = () => {
+      setSpeaking((current) => (current === key ? null : current));
+      setNotice("This voice clip did not load. Refresh the page and try again.");
+    };
+    setSpeaking(key);
+    void clipAudio.play().catch(() => {
+      setSpeaking((current) => (current === key ? null : current));
+      setNotice("Playback was blocked by the browser. Press the button again.");
+    });
+    return true;
+  };
+
   const hearLibraryVoice = (id: WorkerVoiceId) => {
     setNotice(null);
     setLibraryVoice(id);
-    stopAll();
-    setSpeaking(id);
-    speakAsWorker(id, SAMPLE_LINE, {
-      onStart: () => setSpeaking(id),
-      onEnd: () => setSpeaking((current) => (current === id ? null : current)),
-      onUnsupported: () => {
-        setSpeaking(null);
-        setNotice("This browser has no speech engine. The GWG media worker renders library voices on the server instead.");
-      },
-    });
+    if (!playClip(id, "sample", id)) {
+      setNotice("This voice clip is not available. Refresh the page and try again.");
+    }
   };
 
   const hearCustom = () => {
@@ -181,21 +210,32 @@ export function WorkerVoiceDemo() {
     setNotice("Sample loaded in this browser tab. Press Hear my voice to play it back.");
   };
 
-  const speakReply = (id: string, text: string) => {
-    if (!autoSpeak) return;
+  const speakReply = (id: string, clip: WorkerReplyClip | undefined) => {
+    if (!clip) return;
     if (talkVoice === "custom") {
-      if (customUrl && audioRef.current) {
-        audioRef.current.src = customUrl;
-        audioRef.current.play().catch(() => undefined);
+      if (!customUrl || !audioRef.current) {
+        stopAll();
+        setNotice("Record or upload a sample to hear My own voice, or pick a library voice for spoken replies.");
+        return;
       }
+      stopAll();
+      setNotice(null);
+      setSpeaking(id);
+      const audio = audioRef.current;
+      audio.src = customUrl;
+      audio.onended = () => setSpeaking((current) => (current === id ? null : current));
+      audio.onerror = () => {
+        setSpeaking((current) => (current === id ? null : current));
+        setNotice("The recorded sample did not play. Record or upload it again.");
+      };
+      void audio.play().catch(() => {
+        setSpeaking((current) => (current === id ? null : current));
+        setNotice("Playback was blocked by the browser. Press the button again.");
+      });
       return;
     }
-    setSpeaking(id);
-    speakAsWorker(talkVoice, text, {
-      onStart: () => setSpeaking(id),
-      onEnd: () => setSpeaking((current) => (current === id ? null : current)),
-      onUnsupported: () => setSpeaking(null),
-    });
+    setNotice(null);
+    playClip(talkVoice, clip, id);
   };
 
   const sendMessage = (raw?: string) => {
@@ -203,14 +243,15 @@ export function WorkerVoiceDemo() {
     if (!value) return;
     const youId = `you-${Date.now()}`;
     const replyId = `twin-${Date.now() + 1}`;
-    const reply = workerReply(twinName, twinFoundation, value);
+    const clip = workerReplyClip(twinFoundation, value);
+    const reply = workerReply(twinFoundation, value);
     setLines((rows) => [
       ...rows,
       { id: youId, from: "you", text: value },
-      { id: replyId, from: "worker", text: reply },
+      { id: replyId, from: "worker", text: reply, clip },
     ]);
     setDraft("");
-    speakReply(replyId, reply);
+    if (autoSpeak) speakReply(replyId, clip);
   };
 
   const toggleMic = () => {
@@ -249,7 +290,7 @@ export function WorkerVoiceDemo() {
     setTwinCharacter(nextId);
     setTwinFoundation(nextFoundation.key);
     setTwinName(PROOF_CREW[nextId].name);
-    setLines([{ id: `line-${Date.now()}`, from: "worker", text: workerOpening(PROOF_CREW[nextId].name, nextFoundation.label) }]);
+    setLines([{ id: `line-${Date.now()}`, from: "worker", text: workerOpening(), clip: "opening" }]);
     stopAll();
   };
 
@@ -265,8 +306,8 @@ export function WorkerVoiceDemo() {
           </p>
         </div>
         <div className="fw-world__support">
-          <span className={`fw-pill ${support.synthesis ? "fw-pill--teal" : "fw-pill--dark"}`}>
-            <Volume2 /> Speech out: {support.synthesis ? "ready" : "not in this browser"}
+          <span className="fw-pill fw-pill--teal">
+            <Volume2 /> Speech out: ready
           </span>
           <span className={`fw-pill ${support.recognition ? "fw-pill--teal" : "fw-pill--dark"}`}>
             <Mic /> Speech in: {support.recognition ? "ready" : "type instead"}
@@ -291,9 +332,9 @@ export function WorkerVoiceDemo() {
           </button>
         </div>
         <p className="fw-world__cardcopy">
-          Library voices use the same pinned Kokoro-82M voice ids as the GWG classroom narration (Apache-2.0).
-          In this demo the browser speech engine speaks the line; in the platform the media worker renders the
-          voice on the server. A voice changes how a worker sounds, never what it does.
+          Library voices use Kokoro-82M (Apache-2.0), the same neural voice engine as GWG classroom narration.
+          Each clip is rendered locally by the GWG media worker pipeline; this demo plays those recordings, so
+          every browser hears the same natural voice. A voice changes how a worker sounds, never what it does.
         </p>
         <div className="fw-world__voicelib">
           {WORKER_VOICES.map((voice) => {
@@ -403,7 +444,8 @@ export function WorkerVoiceDemo() {
         <p className="fw-world__cardcopy">
           Pick a Wildwork character, give the worker a name and one of the ten fixed department foundations, then ask a
           question. Use the microphone button to speak when the browser supports speech recognition; the typed
-          box is always available. The demo replies with a short script keyed to the chosen foundation.
+          box is always available. The demo replies with a short script keyed to the chosen foundation and plays it
+          in the chosen Kokoro voice.
         </p>
 
         <div className="fw-world__talkgrid">
@@ -480,7 +522,9 @@ export function WorkerVoiceDemo() {
               </span>
               <div>
                 <b>{twinName.trim() || "Your worker"}</b>
-                <small>{foundation.label} foundation · {voiceLabel(talkVoice)} voice</small>
+                <small>
+                  {foundation.label} foundation · {talkVoice === "custom" ? voiceLabel(talkVoice) : `${voiceLabel(talkVoice)} voice`}
+                </small>
               </div>
               <button type="button" className="fw-button fw-button--ghost" onClick={stopAll}>
                 <Square /> Stop
@@ -501,11 +545,8 @@ export function WorkerVoiceDemo() {
                       className="fw-world__msg-speak"
                       aria-label="Hear this reply"
                       onClick={() => {
-                        if (autoSpeak) speakReply(line.id, line.text);
-                        else {
-                          setAutoSpeak(true);
-                          speakReply(line.id, line.text);
-                        }
+                        setAutoSpeak(true);
+                        speakReply(line.id, line.clip);
                       }}
                     >
                       <Volume2 />
