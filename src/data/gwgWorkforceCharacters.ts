@@ -39,7 +39,7 @@ const CREW_WORK_COPY: Readonly<Record<ProofCrewName, { atWork: string }>> = {
   scout: { atWork: "Drafts campaigns, plans content and checks brand standards." },
 };
 
-/** The ten realm workers, each tied to a department and its fixed GWG job. */
+/** The ten realm workers, each tied to a department and its fixed Wild Work Galaxy job. */
 export const CREW_AT_WORK: readonly CrewAtWork[] = WORKER_FOUNDATIONS.map((foundation) => {
   const id = foundation.defaultCharacter;
   const realm = realmFor(id);
@@ -60,7 +60,7 @@ export const CREW_AT_WORK: readonly CrewAtWork[] = WORKER_FOUNDATIONS.map((found
 });
 
 /**
- * The three levels of GWG, in the order a company adopts them:
+ * The three levels of Wild Work Galaxy, in the order a company adopts them:
  * people and learning, tools and communication, then compliance.
  */
 export const CREW_LEVELS: readonly { n: string; level: string; title: string; body: string }[] = [
@@ -96,7 +96,7 @@ export const CREW_FOR: readonly {
 }[] = [
   {
     id: "you",
-    label: "GWG for every employee",
+    label: "Wild Work Galaxy for every employee",
     title: "Name your Wildwork worker",
     body: "Choose a realm worker, then make its name, look and voice yours.",
     cta: "Open My Workers",
@@ -105,7 +105,7 @@ export const CREW_FOR: readonly {
   },
   {
     id: "team",
-    label: "GWG for teams",
+    label: "Wild Work Galaxy for teams",
     title: "One team room",
     body: "See people and agents share requests and handoffs.",
     cta: "Open the Workforce Map",
@@ -114,7 +114,7 @@ export const CREW_FOR: readonly {
   },
   {
     id: "company",
-    label: "GWG for the enterprise",
+    label: "Wild Work Galaxy for the enterprise",
     title: "Build on the foundation",
     body: "Build agents, bots and LMS inside your rules, or plug in another app.",
     cta: "Explore build options",

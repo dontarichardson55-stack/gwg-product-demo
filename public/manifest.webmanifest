@@ -1,0 +1,17 @@
+{
+  "name": "Wild Work Galaxy — Workforce development",
+  "short_name": "Wild Work Galaxy",
+  "description": "Relevant learning, ongoing support, and a clearer view of team progress.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0B0E14",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

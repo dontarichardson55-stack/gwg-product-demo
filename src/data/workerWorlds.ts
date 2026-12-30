@@ -25,7 +25,7 @@ export type WorkerRealm = {
   id: ProofCrewName;
   /** The company department this realm worker serves. */
   department: string;
-  /** The default GWG name of the realm worker. */
+  /** The default Wild Work Galaxy name of the realm worker. */
   workerName: string;
   dimension: string;
   realm: string;

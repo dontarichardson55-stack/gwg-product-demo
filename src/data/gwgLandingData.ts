@@ -21,7 +21,7 @@ export const heroPromise =
  * one line so the landing pages, the FAQ and the catalog stay in step.
  */
 export const compareLine =
-  "Learning platforms track completion. AI agent builders automate tasks. Spreadsheets store evidence by hand. GWG proves what people can do: your standard, a named expert's signature, no agent can change it.";
+  "Learning platforms track completion. AI agent builders automate tasks. Spreadsheets store evidence by hand. Wild Work Galaxy proves what people can do: your standard, a named expert's signature, no agent can change it.";
 
 export const navGroups: NavGroup[] = [
   {
@@ -47,7 +47,7 @@ export const navGroups: NavGroup[] = [
     id: "company",
     label: "Company",
     links: [
-      { label: "Build on GWG", note: "Build your own agents, bots and LMS on the foundation", href: "#build" },
+      { label: "Build on Wild Work Galaxy", note: "Build your own agents, bots and LMS on the foundation", href: "#build" },
       { label: "The platform", note: "Your own LMS, ready agents and signed proof", href: "#platform" },
       { label: "Controls and evidence", note: "Access, privacy and signed records", href: "#governance" },
       { label: "Request a demo", note: "Bring one role family", href: "#demo" },
@@ -111,7 +111,7 @@ export const whoWeAre: {
   title: "A proof layer for the work your people do.",
   titleAccent: "Yours to build on.",
   lead:
-    "Most learning systems stop at a completion report. GWG ties learning to real work and produces dated, signed evidence that a person can perform a critical task to your standard.",
+    "Most learning systems stop at a completion report. Wild Work Galaxy ties learning to real work and produces dated, signed evidence that a person can perform a critical task to your standard.",
   points: [
     {
       n: "01",
@@ -126,7 +126,7 @@ export const whoWeAre: {
     {
       n: "03",
       title: "A foundation to build on",
-      body: "Your systems stay where they are. GWG adds the proof layer they never had.",
+      body: "Your systems stay where they are. Wild Work Galaxy adds the proof layer they never had.",
     },
   ],
   facts: [
@@ -148,11 +148,11 @@ export const baseline: {
   steps: BaselineStep[];
   facts: { label: string; value: string }[];
 } = {
-  eyebrow: "How GWG starts",
+  eyebrow: "How Wild Work Galaxy starts",
   title: "Every path starts with a baseline.",
   titleAccent: "Then it fits the person.",
   lead:
-    "GWG does not drop people into a fixed course. Each person starts with a short baseline check built from your written standard and real tasks. It shows what they know, where the gaps are and how they learn best.",
+    "Wild Work Galaxy does not drop people into a fixed course. Each person starts with a short baseline check built from your written standard and real tasks. It shows what they know, where the gaps are and how they learn best.",
   leadTwo:
     "Both are measured against the same standard and work toward the same signed record.",
   steps: [
@@ -191,31 +191,31 @@ export type Problem = {
   body: string;
 };
 
-/** The practical problems companies use GWG to solve. */
+/** The practical problems companies use Wild Work Galaxy to solve. */
 export const problems: Problem[] = [
   {
     n: "01",
     tag: "Consistency",
     title: "Every site starts the same training from zero.",
-    body: "When each site writes its own path, quality drifts and time is wasted. GWG gives every team the same standard, the same tools and one shared record from day one.",
+    body: "When each site writes its own path, quality drifts and time is wasted. Wild Work Galaxy gives every team the same standard, the same tools and one shared record from day one.",
   },
   {
     n: "02",
     tag: "Relevance",
     title: "Generic content sits far from the work.",
-    body: "Off-the-shelf courses rarely match the work your company runs. GWG builds practice from your written standards, real tasks and approved building blocks, so people practice the work they will actually do.",
+    body: "Off-the-shelf courses rarely match the work your company runs. Wild Work Galaxy builds practice from your written standards, real tasks and approved building blocks, so people practice the work they will actually do.",
   },
   {
     n: "03",
     tag: "Proof",
     title: "Evidence hides in spreadsheets and folders.",
-    body: "Certificates and spreadsheets are hard to combine, and harder to trust. GWG keeps the standard, the evidence, the decision and the signature in one dated record your company owns and can export.",
+    body: "Certificates and spreadsheets are hard to combine, and harder to trust. Wild Work Galaxy keeps the standard, the evidence, the decision and the signature in one dated record your company owns and can export.",
   },
   {
     n: "04",
     tag: "Visibility",
     title: "Managers cannot see who is ready.",
-    body: "When readiness lives in one manager's head, work goes to the wrong person or waits too long. GWG shows who can perform a task to your standard, with the evidence attached, so managers can assign work with confidence.",
+    body: "When readiness lives in one manager's head, work goes to the wrong person or waits too long. Wild Work Galaxy shows who can perform a task to your standard, with the evidence attached, so managers can assign work with confidence.",
   },
   {
     n: "05",
@@ -227,19 +227,19 @@ export const problems: Problem[] = [
     n: "06",
     tag: "Connect",
     title: "Critical systems do not share a record.",
-    body: "GWG connects to the systems you already run: identity, collaboration, work management, service management, HR and data. Approved tasks come in, and approved records go back out to your tools.",
+    body: "Wild Work Galaxy connects to the systems you already run: identity, collaboration, work management, service management, HR and data. Approved tasks come in, and approved records go back out to your tools.",
   },
   {
     n: "07",
     tag: "Build",
     title: "Building from zero adds delay and risk.",
-    body: "You do not have to start from zero. GWG supplies the engines, the record and the controls, and your team adds the tools, AI helpers and connections your business needs.",
+    body: "You do not have to start from zero. Wild Work Galaxy supplies the engines, the record and the controls, and your team adds the tools, AI helpers and connections your business needs.",
   },
   {
     n: "08",
     tag: "Control",
     title: "Automation needs limits a company can explain.",
-    body: "GWG keeps automation inside clear limits. Automations can look up approved information or draft, but they cannot publish or sign. A second administrator approves each change, and a named reviewer signs every record.",
+    body: "Wild Work Galaxy keeps automation inside clear limits. Automations can look up approved information or draft, but they cannot publish or sign. A second administrator approves each change, and a named reviewer signs every record.",
   },
 ];
 
@@ -262,7 +262,7 @@ export type SolutionExample = {
 
 /**
  * Three illustrative examples of how companies solve a real problem and build
- * in-house on GWG. Invented records only; these are not customer case studies.
+ * in-house on Wild Work Galaxy. Invented records only; these are not customer case studies.
  */
 export const solutions: SolutionExample[] = [
   {
@@ -350,7 +350,7 @@ export const solutions: SolutionExample[] = [
       {
         n: "01",
         title: "Keep the stack",
-        body: "The existing learning platform, HR system and service tools stayed in place. GWG connected alongside them and used the company's own identity and sign-in.",
+        body: "The existing learning platform, HR system and service tools stayed in place. Wild Work Galaxy connected alongside them and used the company's own identity and sign-in.",
       },
       {
         n: "02",
@@ -359,8 +359,8 @@ export const solutions: SolutionExample[] = [
       },
       {
         n: "03",
-        title: "Build in-house on GWG",
-        body: "The company's engineers connected their own tools and AI helpers, brought approved GWG records into their systems and built two internal review screens on the same proof rules.",
+        title: "Build in-house on Wild Work Galaxy",
+        body: "The company's engineers connected their own tools and AI helpers, brought approved Wild Work Galaxy records into their systems and built two internal review screens on the same proof rules.",
       },
     ],
     stats: [
@@ -376,7 +376,7 @@ export const solutions: SolutionExample[] = [
 ];
 
 export const solutionsNote =
-  "These examples are illustrative and use invented records. They show what a company can build in-house on GWG. They are not customer case studies.";
+  "These examples are illustrative and use invented records. They show what a company can build in-house on Wild Work Galaxy. They are not customer case studies.";
 
 export type PlatformComponent = { n: string; name: string; body: string };
 
@@ -415,7 +415,7 @@ export const platformComponents: PlatformComponent[] = [
   {
     n: "07",
     name: "Build layer",
-    body: "Your own tools and AI helpers, approved building blocks, a reviewed directory, your records in your own systems and GWG inside your network.",
+    body: "Your own tools and AI helpers, approved building blocks, a reviewed directory, your records in your own systems and Wild Work Galaxy inside your network.",
   },
 ];
 
@@ -430,7 +430,7 @@ export type CurriculumFormat = {
   details: string[];
 };
 
-/** Formats a company can create in the GWG Classroom from its own sources. */
+/** Formats a company can create in the Wild Work Galaxy Classroom from its own sources. */
 export const curriculumFormats: CurriculumFormat[] = [
   {
     id: "video",
@@ -485,7 +485,7 @@ export const curriculumFormats: CurriculumFormat[] = [
 ];
 
 export const classroomHighlights = [
-  { title: "Drop in your procedure", body: "Drag a written procedure or guide into Classroom Studio. GWG drafts the lesson; your experts shape it." },
+  { title: "Drop in your procedure", body: "Drag a written procedure or guide into Classroom Studio. Wild Work Galaxy drafts the lesson; your experts shape it." },
   { title: "Every claim keeps its source", body: "Video, text, audio, drills and projects link back to the standard they came from." },
   { title: "Approved by people", body: "A second person reviews the draft and a team lead publishes it. Automation cannot publish or sign." },
   { title: "Run it live or in replay", body: "Open the room live with your learners, or export the outline and an offline pack." },
@@ -550,7 +550,7 @@ export const personalized: {
   title: "Built around each person.",
   titleAccent: "Practice that fits the role.",
   lead:
-    "A linear course gives everyone the same sequence and calls completion a success. GWG starts with a baseline check, then fits the next task to the role, your standard and the evidence.",
+    "A linear course gives everyone the same sequence and calls completion a success. Wild Work Galaxy starts with a baseline check, then fits the next task to the role, your standard and the evidence.",
   linear: {
     label: "Linear course",
     title: "One sequence for everyone.",
@@ -561,7 +561,7 @@ export const personalized: {
     ],
   },
   fitted: {
-    label: "GWG personalized path",
+    label: "Wild Work Galaxy personalized path",
     title: "The next right task for each person.",
     points: [
       "A fixed start agreed before practice",
@@ -643,7 +643,7 @@ export const whatsNew: NewsItem[] = [
     tag: "Available",
     meta: "Built to extend",
     title: "The build layer",
-    body: "Connect your own tools and AI helpers, bring approved records into your systems, build with approved blocks or run GWG inside your own environment.",
+    body: "Connect your own tools and AI helpers, bring approved records into your systems, build with approved blocks or run Wild Work Galaxy inside your own environment.",
   },
   {
     tag: "Available",
@@ -654,7 +654,7 @@ export const whatsNew: NewsItem[] = [
 ];
 
 export const newsNote =
-  "All of these are available now in the GWG platform. Every feature follows the same rule: automation may draft, people approve and a named reviewer signs.";
+  "All of these are available now in the Wild Work Galaxy platform. Every feature follows the same rule: automation may draft, people approve and a named reviewer signs.";
 
 export type GovernanceItem = { title: string; body: string };
 export const governance: GovernanceItem[] = [
@@ -678,7 +678,7 @@ export const governance: GovernanceItem[] = [
 
 export type CompliancePoint = { tag: string; title: string; body: string };
 
-/** Compliance evidence: the part GWG plays in regulated and high-risk work. */
+/** Compliance evidence: the part Wild Work Galaxy plays in regulated and high-risk work. */
 export const compliance: {
   eyebrow: string;
   title: string;
@@ -692,7 +692,7 @@ export const compliance: {
   title: "Compliance is more than a certificate.",
   titleAccent: "It is evidence you can show.",
   lead:
-    "High-stakes work needs proof that people are trained, assessed and signed off against the standard. GWG keeps that proof in one dated, company-owned record: the standard and its version, the fixed start, the work evidence, the reviewer's decision and the signature.",
+    "High-stakes work needs proof that people are trained, assessed and signed off against the standard. Wild Work Galaxy keeps that proof in one dated, company-owned record: the standard and its version, the fixed start, the work evidence, the reviewer's decision and the signature.",
   points: [
     {
       tag: "Traceable",
@@ -722,7 +722,7 @@ export const compliance: {
     "Reviewer decision and signature",
     "Date and verification ID",
   ],
-  note: "GWG supports your evidence process. It does not replace your compliance obligations or certify your organization.",
+  note: "Wild Work Galaxy supports your evidence process. It does not replace your compliance obligations or certify your organization.",
 };
 
 export type Integration = {
@@ -746,7 +746,7 @@ export const integrations: Integration[] = [
 
 export type InteropChannel = { tag: string; name: string; body: string };
 
-/** APIs and interoperability: a core part of the GWG build. */
+/** APIs and interoperability: a core part of the Wild Work Galaxy build. */
 export const interoperability: {
   eyebrow: string;
   title: string;
@@ -759,7 +759,7 @@ export const interoperability: {
   title: "Interoperable by design.",
   titleAccent: "Built on APIs from the start.",
   lead:
-    "GWG was built to work with the systems you already run. Learning, practice, records and controls move through documented APIs and open standards, so GWG sits beside your learning platform, HR system and service tools, and your engineers can build on the same connections.",
+    "Wild Work Galaxy was built to work with the systems you already run. Learning, practice, records and controls move through documented APIs and open standards, so Wild Work Galaxy sits beside your learning platform, HR system and service tools, and your engineers can build on the same connections.",
   channels: [
     {
       tag: "Connect",
@@ -786,7 +786,7 @@ export const interoperability: {
 };
 
 export const suiteNote =
-  "GWG joins your human workforce with an AI workforce: a complete suite for learning and work, and a foundation your company builds on. It works alongside the systems you already run.";
+  "Wild Work Galaxy joins your human workforce with an AI workforce: a complete suite for learning and work, and a foundation your company builds on. It works alongside the systems you already run.";
 
 export type Principle = { n: string; title: string; body: string };
 export const principles: Principle[] = [
@@ -893,7 +893,7 @@ export const buildOnGwg: {
   doors: BuildDoor[];
   boundary: string;
 } = {
-  eyebrow: "Build on GWG",
+  eyebrow: "Build on Wild Work Galaxy",
   title: "Build your own agents, bots and LMS.",
   titleAccent: "On one foundation.",
   lead: "We know how people learn, how your CRMs, tools and agents work, and how teams communicate. Better agent-to-agent communication helps people and agents work better together. Build on our foundation inside your security rules, or plug in what you build in another app.",
@@ -918,7 +918,7 @@ export const buildOnGwg: {
     },
   ],
   boundary:
-    "Your team builds. GWG provides the foundation, the security rules and the record.",
+    "Your team builds. Wild Work Galaxy provides the foundation, the security rules and the record.",
 };
 
 export type BuildStudio = {
@@ -929,7 +929,7 @@ export type BuildStudio = {
   steps: { title: string }[];
 };
 
-/** What teams can build on GWG and the four steps that release it. */
+/** What teams can build on Wild Work Galaxy and the four steps that release it. */
 export const buildStudio: BuildStudio = {
   eyebrow: "Build studio",
   whatLabel: "What you can build",
@@ -963,7 +963,7 @@ export const buildStack: BuildStack = {
     },
     {
       tone: "core",
-      label: "The GWG proof layer",
+      label: "The Wild Work Galaxy proof layer",
       note: "One standard · two engines · one record",
       items: ["Learning engine", "Work engine", "Classroom & Studio", "Work tools", "Controls & connections"],
     },
@@ -995,13 +995,13 @@ export type AgentBuild = {
   rule: string;
 };
 
-/** Building agents, assistants and tools on the trusted GWG platform. */
+/** Building agents, assistants and tools on the trusted Wild Work Galaxy platform. */
 export const agentBuild: AgentBuild = {
   eyebrow: "Agents, tools and a trusted base",
   title: "Personalize the platform with your own agents.",
   titleAccent: "Skip building the base from zero.",
   lead:
-    "You do not have to build a workforce platform from zero. GWG already provides the learning engine, the work engine, the Classroom, the controls, the connections and the dated proof record. Your team adds its own AI agents, assistants and tools on top to shape the platform around your organization. Underneath, GWG keeps state-of-the-art technology, a teaching method built for real work and isolated company hosting running, maintained and up to date.",
+    "You do not have to build a workforce platform from zero. Wild Work Galaxy already provides the learning engine, the work engine, the Classroom, the controls, the connections and the dated proof record. Your team adds its own AI agents, assistants and tools on top to shape the platform around your organization. Underneath, Wild Work Galaxy keeps state-of-the-art technology, a teaching method built for real work and isolated company hosting running, maintained and up to date.",
   layers: [
     {
       tone: "agents",
@@ -1012,12 +1012,12 @@ export const agentBuild: AgentBuild = {
     {
       tone: "tools",
       label: "Your own tools and screens",
-      note: "Built by your team on GWG",
+      note: "Built by your team on Wild Work Galaxy",
       items: ["Review screens", "Team reports", "Internal apps", "Role-based views"],
     },
     {
       tone: "base",
-      label: "The GWG foundation",
+      label: "The Wild Work Galaxy foundation",
       note: "A trusted workforce development platform",
       items: ["Learning engine", "Work engine", "Classroom and Studio", "Controls and connections"],
     },
@@ -1038,13 +1038,13 @@ export const agentBuild: AgentBuild = {
 export type Faq = { question: string; answer: string };
 export const faqs: Faq[] = [
   {
-    question: "Why GWG?",
+    question: "Why Wild Work Galaxy?",
     answer: compareLine,
   },
   {
-    question: "Can companies build on top of GWG?",
+    question: "Can companies build on top of Wild Work Galaxy?",
     answer:
-      "Yes. Build your own agents, bots and workflows, or host GWG yourself.",
+      "Yes. Build your own agents, bots and workflows, or host Wild Work Galaxy yourself.",
   },
 ];
 
@@ -1055,7 +1055,7 @@ export type FlowCategory = {
 };
 
 /**
- * The GWG Flow Library: 16 ready flows across learning, knowledge, workflow
+ * The Wild Work Galaxy Flow Library: 16 ready flows across learning, knowledge, workflow
  * and infrastructure, governance and planning. Every flow ships an agent and
  * a workflow; 12 include a companion bot.
  */

@@ -7,14 +7,14 @@ import {
   Sparkles,
 } from "lucide-react";
 import { ProofCrewCharacter, type ProofCrewName } from "./proofCrew";
-import { WildworkRealmScene } from "./WildworkRealmScene";
+import { WildworkAtWorkScene, type SpotlightWorkerId } from "./WildworkAtWorkScene";
 import { WILDWORK_SPOTLIGHT } from "../../data/wildworkSpotlight";
 
 /**
  * "At work" spotlight for the World of Workers landing section.
  *
- * Pick a realm worker to isolate it from the full atlas: its realm scene and
- * first-person benefit sit beside a work product it prepares, with the human
+ * Pick a realm worker to isolate it from the full atlas: its own at-work scene
+ * and first-person benefit sit beside a work product it prepares, with the human
  * approval step still visible. Only the selected panel is rendered, so the
  * page keeps its short copy and screen readers get one clear tab panel.
  */
@@ -97,7 +97,7 @@ export function WildworkSpotlight() {
       >
         <div className="gw-spot__scene">
           <div className="gw-spot__art">
-            <WildworkRealmScene id={active.id} />
+            <WildworkAtWorkScene id={active.id as SpotlightWorkerId} />
           </div>
           <div className="gw-spot__tag">
             <span>{active.realm}</span>

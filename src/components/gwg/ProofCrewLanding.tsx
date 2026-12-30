@@ -70,8 +70,8 @@ function WorldMap() {
  *
  * "Wildwork" is a nature world with ten realms, one per company department.
  * A spotlight isolates a few realm workers at work, then the atlas shows all
- * ten realms and their fixed GWG jobs. The section closes with the three
- * levels of GWG and the company ability to add its own workers: employees
+ * ten realms and their fixed Wild Work Galaxy jobs. The section closes with the three
+ * levels of Wild Work Galaxy and the company ability to add its own workers: employees
  * propose, their admin approves, and the company builds on the foundation or
  * plugs in an external agent or bot.
  */
@@ -126,7 +126,7 @@ export function WorldOfWorkersSection({ demoMode = false }: { demoMode?: boolean
           </ul>
         </div>
 
-        <ol className="gx2-crew__flow" aria-label="The three levels of GWG">
+        <ol className="gx2-crew__flow" aria-label="The three levels of Wild Work Galaxy">
           {CREW_LEVELS.map((step) => (
             <li key={step.n}>
               <span aria-hidden="true">{step.n}</span>

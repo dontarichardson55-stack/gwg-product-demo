@@ -387,7 +387,7 @@ export default function Landing() {
           <Link to="/" className="gx2-brand">
             <GwgLogo size={34} />
             <span className="gx2-brand__type">
-              <strong>GWG</strong>
+              <strong>Wild Work Galaxy</strong>
               <small>Workforce development</small>
             </span>
           </Link>
@@ -470,7 +470,7 @@ export default function Landing() {
             >
               <GwgLogo size={30} />
               <span className="gx2-brand__type">
-                <strong>GWG</strong>
+                <strong>Wild Work Galaxy</strong>
                 <small>Workforce development</small>
               </span>
             </Link>
@@ -576,7 +576,7 @@ export default function Landing() {
               </h1>
               <p className="gx2-hero__lead">
                 The cost of human coordination and workforce development is one of the largest
-                costs a company carries. GWG makes each person—and the whole company—more productive by
+                costs a company carries. Wild Work Galaxy makes each person—and the whole company—more productive by
                 joining human and AI workforces.
               </p>
               <p className="gx2-hero__lead gx2-hero__lead--sub">
@@ -600,7 +600,7 @@ export default function Landing() {
                   <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
                 </a>
               </div>
-              <p className="gx2-hero__fine">Demo note: illustrative view only.</p>
+              <p className="gx2-hero__fine">Demo note: illustrative view.</p>
             </div>
             <figure className="gx2-hero__media gx2-hero__board">
               <div className="gx2-hero__poster">
@@ -632,7 +632,7 @@ export default function Landing() {
 
         <section id="build" className="gx2-band gx2-band--dark gx2-band--build" data-reveal>
           <div className="gx2-shell">
-            <p className="gx2-sec-eyebrow">Build on GWG</p>
+            <p className="gx2-sec-eyebrow">Build on Wild Work Galaxy</p>
             <div className="gx2-lean__split gx2-lean__split--even gx2-lean__split--center gx2-build__grid">
               <div className="gx2-lean__copy">
                 <h2>
@@ -703,7 +703,7 @@ export default function Landing() {
         <section id="proof" className="gx2-band gx2-band--proof" data-reveal>
           <div className="gx2-shell gx2-lean__split gx2-lean__split--center gx2-proof__grid">
             <div className="gx2-lean__copy">
-              <p className="gx2-sec-eyebrow">How GWG works</p>
+              <p className="gx2-sec-eyebrow">How Wild Work Galaxy works</p>
               <h2>
                 {proofOverview.title}
                 <br />
@@ -729,7 +729,7 @@ export default function Landing() {
             </h2>
             <p className="gx2-band__lead">
               Your data stays isolated and access follows roles. Automation may look up or draft,
-              never sign or approve. Every record keeps its standard, its evidence and a named
+              never sign or approve. Every record keeps its standard, evidence and a named
               signature.
             </p>
             <div className="gx2-lean__minis gx2-lv-govgrid gx2-governance__grid">
@@ -768,7 +768,7 @@ export default function Landing() {
       <footer className="gx2-foot">
         <div className="gx2-shell">
           <div className="gx2-lean__footrow">
-            <strong>GWG</strong>
+            <strong>Wild Work Galaxy</strong>
             <div className="gx2-lean__footlinks">
               <a href="#crew" onClick={jump}>World of Workers</a>
               <a href="#build" onClick={jump}>Build your own LMS</a>
@@ -779,7 +779,7 @@ export default function Landing() {
               <Link to={demoHref}>Sample workspace</Link>
               <Link to={startHref} onClick={() => jumpTo("demo")}>{startLabel}</Link>
             </div>
-            <p className="gx2-lean__fine">© 2026 GWG.</p>
+            <p className="gx2-lean__fine">© 2026 Wild Work Galaxy.</p>
           </div>
         </div>
       </footer>

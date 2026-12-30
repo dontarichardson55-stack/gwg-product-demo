@@ -73,7 +73,7 @@ function VizChrome({
   return (
     <div className="gx2-viz__bar">
       <span className="gx2-viz__brand">
-        <b>GWG</b>
+        <b>Wild Work Galaxy</b>
         <i aria-hidden="true" />
       </span>
       <span className="gx2-viz__label">{label}</span>
@@ -129,7 +129,7 @@ const evidenceChain = [
   "Named reviewer signs",
 ];
 
-/** How a GWG path starts: a baseline check on real work, then a fitted path. */
+/** How a Wild Work Galaxy path starts: a baseline check on real work, then a fitted path. */
 function MiniFlow({
   items,
   label,
@@ -269,7 +269,7 @@ export function ApiClip() {
     <div
       className="gx2-clip gx2-clip--apis"
       role="img"
-      aria-label="APIs clip: your systems exchange tasks and signed records with GWG through documented APIs, a signed payload, single sign-on and open standards."
+      aria-label="APIs clip: your systems exchange tasks and signed records with Wild Work Galaxy through documented APIs, a signed payload, single sign-on and open standards."
     >
       <div className="gx2-clip__bar">
         <span>
@@ -303,7 +303,7 @@ export function ApiClip() {
             <span className="gx2-api__glyph is-dark" aria-hidden="true">
               <Layers size={12} strokeWidth={2} />
             </span>
-            <b>GWG</b>
+            <b>Wild Work Galaxy</b>
           </span>
         </div>
         <div className="gx2-api__code" aria-hidden="true">
@@ -376,13 +376,13 @@ export function ApiClip() {
 
 const buildOutputIcons = [Sparkles, ListChecks, GraduationCap, Target];
 
-/** Build studio clip: what a company can build on GWG and the four steps that release it. */
+/** Build studio clip: what a company can build on Wild Work Galaxy and the four steps that release it. */
 export function BuildStudioVisual() {
   return (
     <div
       className="gx2-clip gx2-clip--build"
       role="img"
-      aria-label="Build on GWG: build agents and bots, curriculum and classrooms, your own LMS, and communication workflows by picking a foundation, adding sources and tools, getting expert approval, then releasing and recording every run."
+      aria-label="Build on Wild Work Galaxy: build agents and bots, curriculum and classrooms, your own LMS, and communication workflows by picking a foundation, adding sources and tools, getting expert approval, then releasing and recording every run."
     >
       <div className="gx2-clip__bar">
         <span>
@@ -666,7 +666,7 @@ export function RecordVisual({ compact = false }: { compact?: boolean } = {}) {
       <div
         className="gx2-lv-record"
         role="img"
-        aria-label="A signed record for a quality check: baseline 42 to 96, reviewed by M. Okafor, verification ID GWG-7K2M"
+        aria-label="A signed record for a quality check: baseline 42 to 96, reviewed by M. Okafor, verification ID WWG-7K2M"
       >
         <div className="gx2-lv-record__back" aria-hidden="true" />
         <article className="gx2-lv-record__sheet">
@@ -687,7 +687,7 @@ export function RecordVisual({ compact = false }: { compact?: boolean } = {}) {
               <small>Signed record</small>
               <b>Quality check</b>
             </div>
-            <span className="gx2-lv-record__id">GWG-7K2M</span>
+            <span className="gx2-lv-record__id">WWG-7K2M</span>
           </header>
           <div className="gx2-lv-record__score">
             <span>42</span>
@@ -889,7 +889,7 @@ export function RecordVisual({ compact = false }: { compact?: boolean } = {}) {
               <Fingerprint size={16} strokeWidth={1.8} aria-hidden="true" />
               <div>
                 <small>Verification ID</small>
-                <b>GWG-VR-7F3K-92QM</b>
+                <b>WWG-VR-7F3K-92QM</b>
               </div>
             </div>
           </section>
@@ -1076,7 +1076,7 @@ export function CompareVisual({ compact = false }: { compact?: boolean } = {}) {
     <div
       className="gx2-diff"
       role="group"
-      aria-label="What you already run compared with the GWG two-engine model"
+      aria-label="What you already run compared with the Wild Work Galaxy two-engine model"
     >
       <article className="gx2-diff__card gx2-diff__card--base">
         <header>
@@ -1354,7 +1354,7 @@ export function LoopVisual({ items, compact = false }: { items: LoopItem[]; comp
     <div
       className="gx2-viz gx2-engine"
       role="group"
-      aria-label="GWG learning engine example"
+      aria-label="Wild Work Galaxy learning engine example"
     >
       <VizChrome label="Learning engine / one standard" />
       <div className="gx2-engine__head">
@@ -1862,7 +1862,7 @@ export function IntegrationsVisual({ items, compact = false }: { items: Integrat
       <div
         className="gx2-lv-hub"
         role="img"
-        aria-label={`GWG connection examples: ${shown.map((item) => item.name).join(", ")}`}
+        aria-label={`Wild Work Galaxy connection examples: ${shown.map((item) => item.name).join(", ")}`}
       >
         <svg
           className="gx2-lv-hub__lines"
@@ -1901,7 +1901,7 @@ export function IntegrationsVisual({ items, compact = false }: { items: Integrat
         </svg>
         <span className="gx2-lv-hub__core">
           <Layers size={18} strokeWidth={1.9} aria-hidden="true" />
-          <b>GWG</b>
+          <b>Wild Work Galaxy</b>
         </span>
         {shown.map((item, index) => {
           const angle = (-90 + index * 60) * (Math.PI / 180);
@@ -1947,7 +1947,7 @@ export function IntegrationsVisual({ items, compact = false }: { items: Integrat
             className="gx2-fabric__svg"
             viewBox="0 0 440 340"
             role="img"
-            aria-label="GWG connection map"
+            aria-label="Wild Work Galaxy connection map"
           >
             <defs>
               <radialGradient id="gx2-fabric-hub" cx="50%" cy="40%" r="70%">
@@ -2006,7 +2006,7 @@ export function IntegrationsVisual({ items, compact = false }: { items: Integrat
               textAnchor="middle"
               className="gx2-fabric__hubname"
             >
-              GWG
+              Wild Work Galaxy
             </text>
             <text
               x="220"
@@ -2115,7 +2115,7 @@ export function InteropVisual() {
             <Network size={12} strokeWidth={1.9} aria-hidden="true" /> APIs · open
             standards
           </span>
-          <b className="gx2-interop__hubname">GWG</b>
+          <b className="gx2-interop__hubname">Wild Work Galaxy</b>
           <small>One standard · two engines · one record</small>
           <div className="gx2-interop__lanes">
             <span>
@@ -2698,7 +2698,7 @@ export function CurriculumVisual({ formats, compact = false }: { formats: Curric
 }
 
 /* ==========================================================================
-   Three examples of building in-house on GWG
+   Three examples of building in-house on Wild Work Galaxy
    ========================================================================== */
 
 function ExampleMock({ item }: { item: SolutionExample }) {
@@ -2777,7 +2777,7 @@ function ExampleMock({ item }: { item: SolutionExample }) {
         <b>Internal review screen · AI helper · records in your systems</b>
       </div>
       <div className="is-core">
-        <span>GWG proof layer</span>
+        <span>Wild Work Galaxy proof layer</span>
         <b>Classroom · learning engine · work engine · controls</b>
       </div>
       <div className="is-base">
@@ -2791,10 +2791,10 @@ function ExampleMock({ item }: { item: SolutionExample }) {
 const exampleShotLabels: Record<SolutionExample["visual"], string> = {
   classroom: "Classroom Studio / Built in-house",
   paths: "Shared library / Four sites",
-  stack: "Build on GWG / Platform layers",
+  stack: "Build on Wild Work Galaxy / Platform layers",
 };
 
-/** Tabbed showcase of three illustrative companies that build in-house on GWG. */
+/** Tabbed showcase of three illustrative companies that build in-house on Wild Work Galaxy. */
 export function ExamplesShowcase({ examples }: { examples: SolutionExample[] }) {
   const [active, setActive] = useState(examples[0]?.id ?? "");
   const item = examples.find((example) => example.id === active) ?? examples[0];
@@ -2805,7 +2805,7 @@ export function ExamplesShowcase({ examples }: { examples: SolutionExample[] }) 
       <div
         className="gx2-ex__tabs"
         role="tablist"
-        aria-label="Examples of companies building in-house on GWG"
+        aria-label="Examples of companies building in-house on Wild Work Galaxy"
       >
         {examples.map((example) => (
           <button
@@ -2838,7 +2838,7 @@ export function ExamplesShowcase({ examples }: { examples: SolutionExample[] }) 
             <p>{item.problem}</p>
           </div>
           <div className="gx2-ex__built">
-            <span>Built in-house on GWG</span>
+            <span>Built in-house on Wild Work Galaxy</span>
             {item.built.map((step) => (
               <div key={step.n}>
                 <i>{step.n}</i>
@@ -2857,7 +2857,7 @@ export function ExamplesShowcase({ examples }: { examples: SolutionExample[] }) 
 
         <div className="gx2-ex__shot">
           <div className="gx2-ex__shotbar">
-            <b>GWG</b>
+            <b>Wild Work Galaxy</b>
             <span>{exampleShotLabels[item.visual]}</span>
             <em>Illustrative view</em>
           </div>
@@ -2975,7 +2975,7 @@ export function PersonalizedVisual({
 }
 
 /* ==========================================================================
-   Build on GWG — platform layers
+   Build on Wild Work Galaxy — platform layers
    ========================================================================== */
 
 const stackIcons = [Wrench, Layers, Building2];
@@ -2986,9 +2986,9 @@ export function BuildStackVisual({ stack }: { stack: BuildStack }) {
     <div
       className="gx2-viz gx2-stack"
       role="group"
-      aria-label="How GWG sits alongside existing systems"
+      aria-label="How Wild Work Galaxy sits alongside existing systems"
     >
-      <VizChrome label="Build on GWG / Platform layers" />
+      <VizChrome label="Build on Wild Work Galaxy / Platform layers" />
       <div className="gx2-stack__body">
         {stack.layers.map((layer, index) => {
           const Icon = stackIcons[index] ?? Layers;
@@ -3077,20 +3077,20 @@ export function NewsGrid({ items }: { items: NewsItem[] }) {
 }
 
 /* ==========================================================================
-   Build on GWG — agents, assistants and tools on a trusted platform
+   Build on Wild Work Galaxy — agents, assistants and tools on a trusted platform
    ========================================================================== */
 
 const agentIcons = [Sparkles, Wrench, Layers];
 
-/** Agents, assistants and tools a company builds on top of the GWG platform. */
+/** Agents, assistants and tools a company builds on top of the Wild Work Galaxy platform. */
 export function AgentBuildVisual({ build }: { build: AgentBuild }) {
   return (
     <div
       className="gx2-viz gx2-agents"
       role="group"
-      aria-label="Agents and tools built on the GWG platform"
+      aria-label="Agents and tools built on the Wild Work Galaxy platform"
     >
-      <VizChrome label="Build on GWG / Agents, tools and proof" />
+      <VizChrome label="Build on Wild Work Galaxy / Agents, tools and proof" />
       <div className="gx2-agents__body">
         <div className="gx2-agents__layers">
           {build.layers.map((layer, index) => {
@@ -3133,7 +3133,7 @@ export function AgentBuildVisual({ build }: { build: AgentBuild }) {
             <span>
               <b>Nothing to build from zero.</b>
               <small>
-                The engines, teaching method and proof record come with GWG.
+                The engines, teaching method and proof record come with Wild Work Galaxy.
               </small>
             </span>
           </div>
@@ -3149,7 +3149,7 @@ export function AgentBuildVisual({ build }: { build: AgentBuild }) {
           and tools
         </span>
         <span>
-          <Layers size={12} strokeWidth={1.9} aria-hidden="true" /> Trusted GWG
+          <Layers size={12} strokeWidth={1.9} aria-hidden="true" /> Trusted Wild Work Galaxy
           foundation
         </span>
         <span>
@@ -3163,12 +3163,12 @@ export function AgentBuildVisual({ build }: { build: AgentBuild }) {
 }
 
 /* ==========================================================================
-   GWG Flow Library — ready agents and bots for learning and operations
+   Wild Work Galaxy Flow Library — ready agents and bots for learning and operations
    ========================================================================== */
 
 const starterIcons = [GraduationCap, FileText, Network, ShieldCheck, Target];
 
-/** GWG Flow Library: ready agents grouped by category, plus build-your-own options. */
+/** Wild Work Galaxy Flow Library: ready agents grouped by category, plus build-your-own options. */
 export function StarterSuiteVisual({
   categories,
   builder,
@@ -3180,7 +3180,7 @@ export function StarterSuiteVisual({
     <div
       className="gx2-viz gx2-starter"
       role="group"
-      aria-label="GWG Flow Library: 16 ready agents across learning, knowledge, workflow and infrastructure, governance, and planning, with 12 companion bots, plus build-your-own agents, bots and workflow helpers."
+      aria-label="Wild Work Galaxy Flow Library: 16 ready agents across learning, knowledge, workflow and infrastructure, governance, and planning, with 12 companion bots, plus build-your-own agents, bots and workflow helpers."
     >
       <div className="gx2-starter__grid">
         {categories.map((category, index) => {
@@ -3328,7 +3328,7 @@ export function ComplianceVisual({ pack, compact = false }: { pack: string[]; co
             <Fingerprint size={16} strokeWidth={1.8} aria-hidden="true" />
             <div>
               <small>Verification ID</small>
-              <b>GWG-VR-7F3K-92QM</b>
+              <b>WWG-VR-7F3K-92QM</b>
             </div>
             <BadgeCheck size={16} strokeWidth={1.9} aria-hidden="true" />
           </div>

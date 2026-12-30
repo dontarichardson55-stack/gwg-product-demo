@@ -8,7 +8,7 @@ import { CREW_AT_WORK } from "../../data/gwgWorkforceCharacters";
  *
  * The scene is drawn in code with our own characters from proofCrew.tsx and
  * the ten realm palettes from workerWorlds.ts. It shows ten original realm
- * worlds in orbit around one GWG core, the words WORLD OF WORKERS behind
+ * worlds in orbit around one Wild Work Galaxy core, the words WORLD OF WORKERS behind
  * them, and three depth layers that move with the pointer. No third-party art
  * or photo is used.
  */
@@ -61,7 +61,7 @@ export function WildworkHeroScene() {
       ref={sceneRef}
       className="gx2-cosmos"
       role="img"
-      aria-label={`Illustrated Wildwork galaxy: ten original realm worlds (${WORLD_NAMES}) orbit the GWG core under the words World of Workers.`}
+      aria-label={`Illustrated Wild Work Galaxy: ten original realm worlds (${WORLD_NAMES}) orbit the Wild Work Galaxy core under the words World of Workers.`}
       onPointerMove={handlePointerMove}
       onPointerLeave={resetTilt}
     >
@@ -162,7 +162,7 @@ export function WildworkHeroScene() {
 
       <div className="gx2-cosmos__hud gx2-cosmos__hud--map" aria-hidden="true">
         <span>
-          <Sparkles size={12} strokeWidth={2} /> Wildwork galaxy
+          <Sparkles size={12} strokeWidth={2} /> Wild Work Galaxy
         </span>
         <b>10 dimensions</b>
       </div>
@@ -171,7 +171,7 @@ export function WildworkHeroScene() {
           <BadgeCheck size={12} strokeWidth={2} /> Signed record
         </span>
         <b>Named reviewer</b>
-        <code>GWG-7K2M</code>
+        <code>WWG-7K2M</code>
       </div>
     </div>
   );

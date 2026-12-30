@@ -302,10 +302,11 @@
 .gx2.gx2-lite .gx2-brand__type strong {
   color: var(--fg-ink);
   font-family: "Fraunces", Georgia, serif;
-  font-size: 23px;
+  font-size: 21px;
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 0.95;
+  white-space: nowrap;
 }
 
 .gx2.gx2-lite .gx2-brand__type small {
@@ -3059,12 +3060,13 @@
 }
 
 .gx2.gx2-lite .gx2-lean__footrow > strong {
+  max-width: 330px;
   color: var(--fg-gold);
   font-family: "Fraunces", Georgia, serif;
-  font-size: clamp(38px, 5vw, 64px);
+  font-size: clamp(32px, 3.8vw, 50px);
   font-weight: 600;
   letter-spacing: -0.04em;
-  line-height: 0.82;
+  line-height: 0.88;
 }
 
 .gx2.gx2-lite .gx2-lean__footlinks {
@@ -3342,7 +3344,11 @@
   }
 
   .gx2.gx2-lite .gx2-brand__type strong {
-    font-size: 20px;
+    max-width: 78px;
+    font-size: 14.5px;
+    letter-spacing: -0.025em;
+    line-height: 0.95;
+    white-space: normal;
   }
 
   .gx2.gx2-lite .gx2-head__act {

@@ -8,7 +8,7 @@ export function GwgLogo({ className, size = 32 }: { className?: string; size?: n
   return (
     <img
       src={logo}
-      alt="GWG — Workforce development"
+      alt="Wild Work Galaxy — Workforce development"
       width={size}
       height={size}
       className={cn("rounded-lg", className)}
@@ -22,7 +22,7 @@ export function BrandWordmark({ compact = false }: { compact?: boolean }) {
       <GwgLogo size={30} />
       <div className="leading-none">
         <div className="font-display text-sm font-bold tracking-[0.18em] text-foreground">
-          GWG
+          Wild Work Galaxy
         </div>
         {!compact && (
           <div className="mt-1 font-mono text-[8.5px] uppercase tracking-[0.24em] text-muted-foreground">
