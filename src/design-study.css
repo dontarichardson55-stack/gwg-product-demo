@@ -10826,3 +10826,102 @@
   .fieldwork .fw-team__connections li { grid-template-columns: minmax(0, 1fr); }
   .fieldwork .fw-team__composer-foot .fw-button { width: 100%; justify-content: center; }
 }
+
+
+/* ---------- World of Workers bot library (demo workspace) ----------------- */
+.fw-bots {
+  display: grid;
+  gap: 16px;
+}
+
+.fw-bots__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.fw-bots__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+}
+
+.fw-bots__card {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--fw-line);
+  border-radius: 16px;
+  background: #fffdf8;
+}
+
+.fw-bots__cardhead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.fw-bots__art {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 54px;
+  height: 54px;
+  border: 1px solid var(--fw-line);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #fff, #f4e6c8 60%, #e4c790);
+}
+
+.fw-bots__cardhead h3 {
+  margin: 0;
+  color: var(--fw-ink);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.fw-bots__cardhead p {
+  margin: 2px 0 0;
+  color: var(--fw-muted);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.fw-bots__blurb {
+  margin: 0;
+  color: var(--fw-muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.fw-bots__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.fw-bots__foot small {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--fw-muted);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.fw-bots__foot .fw-button {
+  padding: 8px 11px;
+  font-size: 12px;
+}
+
+@media (max-width: 640px) {
+  .fw-bots__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

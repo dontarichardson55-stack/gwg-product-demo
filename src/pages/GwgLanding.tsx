@@ -3,18 +3,16 @@ import { Link, useNavigate } from "react-router";
 import {
   ArrowRight,
   ArrowUpRight,
-  BadgeCheck,
   Blocks,
-  Check,
   ChevronDown,
   Database,
   Menu,
   ShieldCheck,
   Sparkles,
-  UserCheck,
   X,
 } from "lucide-react";
 import { GwgLogo } from "../components/gwg/bits";
+import { WildworkHeroScene } from "../components/gwg/WildworkHeroScene";
 import DemoRequestForm from "../components/DemoRequestForm";
 import { GUEST_TOUR_OPTIONS } from "../lib/guestTours";
 import { WorldOfWorkersSection } from "../components/gwg/ProofCrewLanding";
@@ -568,8 +566,8 @@ export default function Landing() {
           <div className="gx2-shell gx2-hero__grid">
             <div className="gx2-hero__copy">
               <h1 id="gx2-hero-title" className="gx2-hero__statement">
-                The competitive advantage now is how well your <span>people and agents</span> work
-                together.
+                The enterprise advantage now is how well your <span>people and agents</span> perform
+                as one team.
               </h1>
               <p className="gx2-hero__lead">
                 The cost of human coordination and workforce development is one of the largest
@@ -600,58 +598,7 @@ export default function Landing() {
               <p className="gx2-hero__fine">Demo note: illustrative view only.</p>
             </div>
             <figure className="gx2-hero__media">
-              <div className="gx2-hero__photo">
-                <img
-                  src="/gwg/team.jpg"
-                  alt="A team member reviews a tablet at work while colleagues work behind her."
-                  width={1392}
-                  height={752}
-                  fetchPriority="high"
-                  decoding="async"
-                />
-                <span className="gx2-hero__photo-tag">Quality check</span>
-                <span className="gx2-hero__photo-rule" aria-hidden="true" />
-              </div>
-              <figcaption className="gx2-hero__proof">
-                <div className="gx2-hero__proof-top">
-                  <span className="gx2-hero__proof-kicker">
-                    <BadgeCheck size={14} strokeWidth={2} aria-hidden="true" />
-                    Signed record
-                  </span>
-                  <span className="gx2-hero__proof-verified">
-                    <Check size={11} strokeWidth={2.8} aria-hidden="true" />
-                    Verified
-                  </span>
-                </div>
-                <div className="gx2-hero__proof-score">
-                  <div>
-                    <small>Baseline</small>
-                    <span>42</span>
-                  </div>
-                  <ArrowRight size={18} strokeWidth={2} aria-hidden="true" />
-                  <div>
-                    <small>After</small>
-                    <b>96</b>
-                  </div>
-                  <span className="gx2-hero__proof-bars" aria-hidden="true">
-                    <i />
-                    <i />
-                    <i />
-                    <i />
-                    <i />
-                  </span>
-                </div>
-                <div className="gx2-hero__proof-foot">
-                  <span className="gx2-hero__proof-avatar" aria-hidden="true">
-                    <UserCheck size={14} strokeWidth={2} />
-                  </span>
-                  <span>
-                    <b>M. Okafor</b>
-                    <small>Reviewer</small>
-                  </span>
-                  <code>GWG-7K2M</code>
-                </div>
-              </figcaption>
+              <WildworkHeroScene />
             </figure>
           </div>
         </section>

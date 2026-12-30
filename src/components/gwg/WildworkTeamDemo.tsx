@@ -221,7 +221,9 @@ export function WildworkTeamDemo({ companyWorkers = [] }: { companyWorkers?: Com
                           ? "Connected worker"
                           : worker.mode === "import"
                             ? "Imported draft"
-                            : `${workerFoundation?.label ?? "Company"} foundation`}
+                            : worker.mode === "bot"
+                              ? "World of Workers bot"
+                              : `${workerFoundation?.label ?? "Company"} foundation`}
                       </small>
                     </span>
                     <span className="fw-team__worker-dot" aria-hidden="true" />
@@ -242,7 +244,7 @@ export function WildworkTeamDemo({ companyWorkers = [] }: { companyWorkers?: Com
                 <div>
                   <p className="fw-world__kicker">
                     {customWorker
-                      ? `${customWorker.mode === "connect" ? "Built in another app" : customWorker.mode === "import" ? "Imported from another tool" : "Built on the GWG foundation"} · ${customWorker.status}`
+                      ? `${customWorker.mode === "connect" ? "Built in another app" : customWorker.mode === "import" ? "Imported from another tool" : customWorker.mode === "bot" ? "World of Workers bot" : "Built on the GWG foundation"} · ${customWorker.status}`
                       : `${realm.realm} · ${foundation.focus}`}
                   </p>
                   <h3 id="fw-team-ask-title" className="fw-world__h3">
@@ -251,7 +253,7 @@ export function WildworkTeamDemo({ companyWorkers = [] }: { companyWorkers?: Com
                 </div>
               </div>
               <span className="fw-pill fw-pill--gold">
-                {customWorker ? (customWorker.mode === "connect" ? "Connected" : customWorker.mode === "import" ? "Imported draft" : "Company build") : foundation.label}
+                {customWorker ? (customWorker.mode === "connect" ? "Connected" : customWorker.mode === "import" ? "Imported draft" : customWorker.mode === "bot" ? "Ready-made bot" : "Company build") : foundation.label}
               </span>
             </div>
 
@@ -261,7 +263,9 @@ export function WildworkTeamDemo({ companyWorkers = [] }: { companyWorkers?: Com
                   ? "This agent or bot was built in another app and plugged into GWG. It reads only approved context and stops for a named reviewer."
                   : customWorker.mode === "import"
                     ? "This worker comes from an imported workflow or plan. It runs as GWG blocks only, never runs third-party code, and stops for a named reviewer before release."
-                    : `${foundation.function} Built by your company on the ${foundation.label} foundation inside your security rules.`
+                    : customWorker.mode === "bot"
+                      ? `${foundation.function} This ready-made World of Workers bot uses our own character on the ${foundation.label} foundation. It drafts and routes, then stops for a named person.`
+                      : `${foundation.function} Built by your company on the ${foundation.label} foundation inside your security rules.`
                 : `${foundation.function} ${foundation.communication}`}
             </p>
 

@@ -2578,3 +2578,104 @@
     overflow-wrap: break-word;
   }
 }
+
+
+/* Keep the longer enterprise hero statement inside a 320–390px viewport. */
+@media (max-width: 760px) {
+  .gx2.gx2-lite .gx2-hero__statement {
+    font-size: clamp(32px, 9.2vw, 44px);
+    letter-spacing: -0.05em;
+  }
+}
+
+/* ---------- World of Workers bots strip (landing) ------------------------- */
+.gx2 .gx2-crew__bots {
+  display: grid;
+  gap: 12px;
+  padding: 18px 20px 20px;
+  border: 1px solid rgb(18 34 74 / 12%);
+  border-radius: 20px;
+  background: rgb(255 255 255 / 74%);
+}
+
+.gx2 .gx2-crew__bots-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.gx2 .gx2-crew__bots-head h3 {
+  margin: 0;
+  color: #0b1f3a;
+  font-family: "Archivo Variable", Archivo, var(--gx2-sans);
+  font-size: clamp(20px, 2.1vw, 28px);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.gx2 .gx2-crew__bots-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #1f5fd6;
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.gx2 .gx2-crew__bots-link:hover {
+  text-decoration: underline;
+}
+
+.gx2 .gx2-crew__botlist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gx2 .gx2-crew__botchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px 6px 7px;
+  border: 1px solid rgb(18 34 74 / 12%);
+  border-radius: 999px;
+  color: #0b1f3a;
+  background: #fffdf8;
+  text-decoration: none;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.gx2 .gx2-crew__botchip:hover {
+  transform: translateY(-2px);
+  border-color: #1f5fd6;
+  box-shadow: 0 10px 18px -14px rgb(11 31 58 / 60%);
+}
+
+.gx2 .gx2-crew__botchip svg {
+  flex: none;
+  border-radius: 50%;
+}
+
+.gx2 .gx2-crew__botchip b {
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .gx2 .gx2-crew__bots {
+    padding: 15px 14px 16px;
+  }
+
+  .gx2 .gx2-crew__botchip b {
+    white-space: normal;
+  }
+}

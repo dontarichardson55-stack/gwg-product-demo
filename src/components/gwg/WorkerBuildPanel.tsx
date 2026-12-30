@@ -12,7 +12,7 @@ import {
 } from "../../lib/wildworkBridges";
 import type { MailRecordResolver } from "../../lib/emailDeliverability";
 
-type BuilderMode = "foundation" | "connect" | "import";
+type BuilderMode = "foundation" | "connect" | "import" | "bot";
 
 export type CompanyWorker = {
   id: string;

@@ -22,13 +22,15 @@ import { WorkerBuildPanel, type CompanyWorker } from "./WorkerBuildPanel";
 import { WorkerTwinBuilder } from "./WorkerTwinBuilder";
 import { WorkerProposalFlow } from "./WorkerProposalFlow";
 import { WorkerVoiceDemo } from "./WorkerVoiceDemo";
+import { WorldBotsPanel } from "./WorldBotsPanel";
 
-type WorkerTab = "thesis" | "foundations" | "team" | "add" | "voice";
+type WorkerTab = "thesis" | "foundations" | "team" | "bots" | "add" | "voice";
 
 const TABS: [WorkerTab, string, string][] = [
   ["thesis", "One AI workforce", "Why Wildwork"],
   ["foundations", "Departments", "Ten realm workers"],
   ["team", "Team room", "Work across teams"],
+  ["bots", "Bots", "11 ready-made bots"],
   ["add", "Build & plug in", "My Workers + company build"],
   ["voice", "Voice & conversation", "Talk instead of type"],
 ];
@@ -338,6 +340,7 @@ function AddWorkerTab({
 function tabFromQuery(requested: string | null): WorkerTab {
   if (requested === "foundations" || requested === "departments") return "foundations";
   if (requested === "team") return "team";
+  if (requested === "bots") return "bots";
   if (requested === "voice") return "voice";
   if (requested === "add" || requested === "propose" || requested === "build") return "add";
   return "thesis";
@@ -392,6 +395,9 @@ export function WorldOfWorkersDemo() {
         {tab === "foundations" ? <FoundationsTab onGo={setTab} /> : null}
         <div hidden={tab !== "team"}>
           <TeamTab companyWorkers={companyWorkers} />
+        </div>
+        <div hidden={tab !== "bots"}>
+          <WorldBotsPanel workers={companyWorkers} setWorkers={setCompanyWorkers} />
         </div>
         <div hidden={tab !== "add"}>
           <AddWorkerTab companyWorkers={companyWorkers} setCompanyWorkers={setCompanyWorkers} />

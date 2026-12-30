@@ -10,6 +10,7 @@ import {
   CREW_LEVELS,
 } from "../../data/gwgWorkforceCharacters";
 import { WORKER_WORLD } from "../../data/workerWorlds";
+import { WILDWORK_BOTS } from "../../lib/wildworkBots";
 
 /** Small line symbol used beside each realm plate. */
 function RealmGlyph({ id }: { id: ProofCrewName }) {
@@ -170,6 +171,7 @@ function WorldMap() {
 export function WorldOfWorkersSection({ demoMode = false }: { demoMode?: boolean }) {
   const primaryHref = demoMode ? "/walkthrough?view=workers&tab=add" : "/my-workers";
   const secondaryHref = demoMode ? "/walkthrough?view=workers&tab=propose" : "/my-workers#propose";
+  const botsHref = demoMode ? "/walkthrough?view=workers&tab=bots" : "/my-workers#proposal-bots";
   return (
     <section
       id="crew"
@@ -194,6 +196,26 @@ export function WorldOfWorkersSection({ demoMode = false }: { demoMode?: boolean
         </div>
 
         <WorldMap />
+
+        <div className="gx2-crew__bots" aria-labelledby="gx2-crew-bots-title">
+          <div className="gx2-crew__bots-head">
+            <h3 id="gx2-crew-bots-title">World of Workers bots</h3>
+            <Link to={botsHref} className="gx2-crew__bots-link">
+              Open the bots
+              <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
+            </Link>
+          </div>
+          <ul className="gx2-crew__botlist">
+            {WILDWORK_BOTS.map((bot) => (
+              <li key={bot.id}>
+                <Link to={botsHref} className="gx2-crew__botchip">
+                  <ProofCrewCharacter name={bot.workerId} size={26} decorative />
+                  <b>{bot.name}</b>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
 
         <ul className="gx2-crew__grid">
           {CREW_AT_WORK.map((crew) => (
