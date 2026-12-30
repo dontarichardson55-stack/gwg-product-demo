@@ -13,6 +13,8 @@ import {
 } from "lucide-react";
 import { GwgLogo } from "../components/gwg/bits";
 import { WildworkHeroScene } from "../components/gwg/WildworkHeroScene";
+import { HeroBackdrop } from "../components/gwg/HeroBackdrop";
+import { SecurityWatch } from "../components/gwg/SecurityWatch";
 import {
   BuildGuides,
   ComplianceGuides,
@@ -586,6 +588,7 @@ export default function Landing() {
             </figure>
           </div>
           <div className="gx2-shell gx2-hero__grid">
+            <HeroBackdrop />
             <div className="gx2-hero__copy">
               <p className="gx2-hero__eyebrow">
                 <span aria-hidden="true">✦</span> Wild Work Galaxy · Workforce development
@@ -753,6 +756,8 @@ export default function Landing() {
             </div>
           </div>
         </section>
+
+        <SecurityWatch />
 
         <section className="gx2-demo" id="demo" aria-labelledby="gx2-demo-title">
           <div className="gx2-shell">

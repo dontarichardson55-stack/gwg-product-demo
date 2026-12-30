@@ -90,6 +90,17 @@ export const HERO_CREW_LABELS: Readonly<Partial<Record<WildworkerName, string>>>
   steward: "Controls",
 };
 
+/** Small security section: Sentinel guards every task and company information. */
+export const SECURITY_WATCH = {
+  worker: "sentinel" as WildworkerName,
+  eyebrow: "Security watch",
+  title: "On task.",
+  titleAccent: "Information protected.",
+  line: "Sentinel keeps every worker on task and your information protected.",
+  chips: ["Stays on task", "Protects information", "Named sign-off"],
+  tag: "Security watcher",
+} as const;
+
 /** One worker face per pillar: learning, Wildwork, compliance. */
 export const PILLAR_WORKERS: Readonly<Record<"wfd" | "wild" | "compliance", WildworkerName>> = {
   wfd: "gauge",

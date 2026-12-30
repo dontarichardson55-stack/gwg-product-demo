@@ -391,8 +391,8 @@ const SUITE_RULES: Readonly<
   },
   sentinel: {
     defaultHandoff: "Named reviewer",
-    reply: "I flagged the incident signal and prepared the response plan with an owner and a due time. It waits for a person to approve.",
-    compliance: "A named person approves every response action.",
+    reply: "I checked that every worker stayed on task and that information stayed inside its access rules. I also prepared the incident plan with an owner and a due time. It waits for a person to approve.",
+    compliance: "Workers stay on task and information stays protected; a named person approves every action.",
   },
   meter: {
     defaultHandoff: "Named reviewer",

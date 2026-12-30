@@ -112,7 +112,7 @@ export const SUITE_CREW: Record<
   },
   sentinel: {
     name: "Sentinel",
-    role: "Incident watch & response plan specialist",
+    role: "Security & on-task watch specialist",
     prop: "Alert lantern and watch whistle",
     public: true,
   },

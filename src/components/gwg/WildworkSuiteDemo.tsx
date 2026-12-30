@@ -71,7 +71,7 @@ export function WildworkSuiteDemo() {
           <p className="fw-world__lead">
             Your ten realm workers stay the personalizable department foundations. These fourteen
             specialists are GWG-owned guides for the rest of Wild Work Galaxy: Classroom Studio,
-            ready flows, the Workforce Map, incident watch, connections and proof.
+            ready flows, the Workforce Map, security watch, connections and proof.
           </p>
         </div>
         <div className="fw-team__badges" aria-label="Suite specialist rules">

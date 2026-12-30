@@ -81,7 +81,7 @@ export function WildworkSuite() {
         <p className="gw-suite__lead">
           Ten realm workers cover your departments. Fourteen suite specialists
           carry the rest of Wild Work Galaxy: Classroom Studio, ready flows,
-          the Workforce Map, incident watch, connections and proof.
+          the Workforce Map, security watch, connections and proof.
         </p>
       </div>
 

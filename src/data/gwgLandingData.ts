@@ -119,8 +119,8 @@ export const workforceStory: {
   eyebrow: "What we do · Workforce development",
   title: "Workforce development,",
   titleAccent: "powered by Wildworkers.",
-  lead: "Wild Work Galaxy is a workforce development platform for onboarding, training and continuous learning. Wildworkers are AI teammates inside Wildwork that help departments communicate, complete tasks and keep work moving. Compliance is built in: every step leaves evidence and a named sign-off.",
-  note: "Your standards stay the source. Ten realm workers and fourteen suite specialists work on one record, and your company owns it.",
+  lead: "Workforce development leads: onboarding, training, continuous learning and compliance on one company-owned record.",
+  note: "Your standards stay the source. All 24 Wildworkers share one record that your company owns.",
   pillars: [
     {
       id: "wfd",
