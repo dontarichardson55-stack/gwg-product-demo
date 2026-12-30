@@ -14,7 +14,7 @@ export type NavGroup = {
 
 /** The fixed public promise. Both landing pages lead with this sentence. */
 export const heroPromise =
-  "The enterprise advantage now is how well your people and agents perform as one team.";
+  "The enterprise advantage is now your people and agents, working as one team.";
 
 /**
  * The approved competitor contrast. The compare section and the FAQ share this

@@ -566,8 +566,8 @@ export default function Landing() {
           <div className="gx2-shell gx2-hero__grid">
             <div className="gx2-hero__copy">
               <h1 id="gx2-hero-title" className="gx2-hero__statement">
-                The enterprise advantage now is how well your <span>people and agents</span> perform
-                as one team.
+                The enterprise advantage is now your <span>people and agents</span>, working as one
+                team.
               </h1>
               <p className="gx2-hero__lead">
                 The cost of human coordination and workforce development is one of the largest
