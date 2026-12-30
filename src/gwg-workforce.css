@@ -1466,14 +1466,6 @@
   margin-top: 8px;
 }
 
-.gx2.gx2-lite .gx2-hero__photo {
-  border-radius: 24px;
-  box-shadow:
-    0 56px 110px -44px rgb(0 0 0 / 82%),
-    0 0 0 1px rgb(255 255 255 / 8%),
-    0 0 0 12px rgb(255 255 255 / 3%);
-}
-
 /* ---------- World of Workers: midnight Wildwork band ---------- */
 
 .gx2.gx2-lite section.gx2-crew-band {
