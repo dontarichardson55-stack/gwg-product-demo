@@ -1,10 +1,18 @@
 import { useState, type Dispatch, type SetStateAction } from "react";
-import { Bot, Check, Lock, PlugZap, Plus, ShieldCheck, Sparkles } from "lucide-react";
+import { Bot, Check, Lock, PlugZap, Plus, ShieldCheck, Sparkles, Workflow } from "lucide-react";
 import { ProofCrewCharacter, PROOF_CREW } from "../../components/gwg/proofCrew";
 import { WORKER_FOUNDATIONS, findFoundation } from "../../convex/workerPersonalizationPolicy";
 import { EXTERNAL_CONNECTIONS } from "../../lib/wildworkTeam";
+import {
+  WILDWORK_PLUGIN_SOURCES,
+  buildWildworkWorkerDraft,
+  pluginSourceInfo,
+  type WildworkImportSource,
+  type WildworkWorkerDraft,
+} from "../../lib/wildworkBridges";
+import type { MailRecordResolver } from "../../lib/emailDeliverability";
 
-type BuilderMode = "foundation" | "connect";
+type BuilderMode = "foundation" | "connect" | "import";
 
 export type CompanyWorker = {
   id: string;
@@ -15,6 +23,8 @@ export type CompanyWorker = {
   workerId: keyof typeof PROOF_CREW;
   foundationKey: string;
   routine: string;
+  /** Source label for workers imported from another tool. */
+  sourceLabel?: string;
 };
 
 type WorkerBuildPanelProps = {
@@ -27,6 +37,13 @@ const PERMISSIONS = [
   "Draft replies for a person to send",
   "Route requests and hand off with context",
 ];
+
+/** Local sample records for the demo mail check. No network request is made. */
+const DEMO_MAIL_RECORDS: MailRecordResolver = async (domain) => {
+  if (domain === "nomail.invalid") return [];
+  if (domain === "gmail.com" || domain === "mailinator.com") return ["sample.mx.invalid"];
+  return [`mx.${domain}`];
+};
 
 /** Company builders: build on the GWG foundation inside the rules, or plug in an external bot. */
 export function WorkerBuildPanel({ workers, setWorkers }: WorkerBuildPanelProps) {
@@ -42,6 +59,15 @@ export function WorkerBuildPanel({ workers, setWorkers }: WorkerBuildPanelProps)
   const [connectType, setConnectType] = useState("Agent");
   const [connectChannel, setConnectChannel] = useState(EXTERNAL_CONNECTIONS[0].name);
   const [connectPermission, setConnectPermission] = useState(PERMISSIONS[0]);
+
+  const [importSource, setImportSource] = useState<WildworkImportSource>("n8n");
+  const importInfo = pluginSourceInfo(importSource);
+  const [importName, setImportName] = useState("");
+  const [importPayload, setImportPayload] = useState(importInfo.samplePayload);
+  const [importGoal, setImportGoal] = useState(importInfo.sampleGoal ?? "");
+  const [importObject, setImportObject] = useState<string>(importInfo.sampleObject ?? "companies");
+  const [importDraft, setImportDraft] = useState<WildworkWorkerDraft | null>(null);
+  const [importBusy, setImportBusy] = useState(false);
 
   const foundation = findFoundation(buildFoundation) ?? WORKER_FOUNDATIONS[0];
 
@@ -102,6 +128,102 @@ export function WorkerBuildPanel({ workers, setWorkers }: WorkerBuildPanelProps)
     );
   };
 
+  const resetImportDraft = () => {
+    setImportDraft(null);
+    setError(null);
+    setNotice(null);
+  };
+
+  const editImportPayload = (value: string) => {
+    setImportPayload(value);
+    resetImportDraft();
+  };
+
+  const editImportGoal = (value: string) => {
+    setImportGoal(value);
+    resetImportDraft();
+  };
+
+  const editImportObject = (value: string) => {
+    setImportObject(value);
+    resetImportDraft();
+  };
+
+  const pickImportSource = (source: WildworkImportSource) => {
+    const info = pluginSourceInfo(source);
+    setImportSource(source);
+    setImportPayload(info.samplePayload);
+    setImportGoal(info.sampleGoal ?? "");
+    setImportObject(info.sampleObject ?? "companies");
+    setImportName("");
+    setImportDraft(null);
+    setError(null);
+    setNotice(null);
+  };
+
+  const testImport = async () => {
+    if (importBusy) return;
+    setError(null);
+    setNotice(null);
+    setImportDraft(null);
+    setImportBusy(true);
+    try {
+      const result = await buildWildworkWorkerDraft({
+        source: importSource,
+        payload: importPayload,
+        goal: importGoal,
+        object: importObject,
+        query: importPayload,
+        resolveMailRecords: DEMO_MAIL_RECORDS,
+      });
+      if (!result.ok) {
+        setError(result.error);
+        return;
+      }
+      setImportDraft(result.value);
+      setNotice(
+        result.value.canQueue
+          ? "Import checked. Review the blocks, name the worker, then add it as a company draft."
+          : "Import checked. Blocked steps must be rewritten before this worker can join the company list.",
+      );
+    } finally {
+      setImportBusy(false);
+    }
+  };
+
+  const addImportedWorker = () => {
+    setError(null);
+    setNotice(null);
+    const name = importName.trim();
+    if (!importDraft) return setError("Test the import first, then name the worker.");
+    if (name.length < 2) return setError("Give the new worker a name of at least 2 characters.");
+    if (workers.some((row) => row.name.toLowerCase() === name.toLowerCase())) {
+      return setError("Your company already has a worker with that name.");
+    }
+    if (!importDraft.canQueue) {
+      return setError("Rewrite the blocked steps before this worker can join the company list.");
+    }
+    const created: CompanyWorker = {
+      id: `company-worker-${Date.now()}`,
+      name,
+      mode: "import",
+      detail: `${importDraft.sourceLabel} · ${importDraft.repo} · draft, needs expert approval`,
+      status: "Draft · needs expert approval",
+      workerId: importDraft.workerId,
+      foundationKey: importDraft.foundationKey,
+      routine: "",
+      sourceLabel: importDraft.sourceLabel,
+    };
+    const source = importDraft.sourceLabel;
+    const license = importDraft.license;
+    setWorkers((rows) => [created, ...rows]);
+    setImportName("");
+    setImportDraft(null);
+    setNotice(
+      `${name} is queued from the ${source} import (${license}). It joins the team room as an imported draft. A named reviewer approves it before release.`,
+    );
+  };
+
   return (
     <section className="fw-world__panel fw-build" aria-labelledby="fw-build-title">
       <div className="fw-world__sectionhead">
@@ -149,6 +271,23 @@ export function WorkerBuildPanel({ workers, setWorkers }: WorkerBuildPanelProps)
           <span>
             <b>Plug in an external agent or bot</b>
             <small>Built in another app, connected to GWG</small>
+          </span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mode === "import"}
+          className={`fw-build__mode ${mode === "import" ? "is-active" : ""}`}
+          onClick={() => {
+            setMode("import");
+            setError(null);
+            setNotice(null);
+          }}
+        >
+          <Workflow />
+          <span>
+            <b>Import a workflow or plan</b>
+            <small>n8n, AutoGPT, Twenty, Huginn, email checks</small>
           </span>
         </button>
       </div>
@@ -209,7 +348,7 @@ export function WorkerBuildPanel({ workers, setWorkers }: WorkerBuildPanelProps)
             <small><ShieldCheck /> Agents draft and route. People approve and sign.</small>
           </div>
         </div>
-      ) : (
+      ) : mode === "connect" ? (
         <div className="fw-build__form">
           <div className="fw-world__field">
             <label htmlFor="fw-connect-name">Agent or bot name</label>
@@ -271,6 +410,120 @@ export function WorkerBuildPanel({ workers, setWorkers }: WorkerBuildPanelProps)
             <small><ShieldCheck /> Demo connection check only. No live data moves.</small>
           </div>
         </div>
+      ) : (
+        <div className="fw-build__form">
+          <div className="fw-world__field">
+            <label htmlFor="fw-import-source">Tool you already use</label>
+            <select
+              id="fw-import-source"
+              value={importSource}
+              onChange={(event) => pickImportSource(event.target.value as WildworkImportSource)}
+            >
+              {WILDWORK_PLUGIN_SOURCES.map((row) => (
+                <option key={row.id} value={row.id}>{row.label} · {row.repo}</option>
+              ))}
+            </select>
+          </div>
+          <div className="fw-world__field">
+            <label htmlFor="fw-import-name">Worker name</label>
+            <input
+              id="fw-import-name"
+              value={importName}
+              onChange={(event) => setImportName(event.target.value)}
+              maxLength={40}
+              placeholder="e.g. Supplier Follow-up"
+            />
+          </div>
+          {importSource === "autogpt" ? (
+            <div className="fw-world__field fw-build__field--wide">
+              <label htmlFor="fw-import-goal">Goal</label>
+              <input
+                id="fw-import-goal"
+                value={importGoal}
+                onChange={(event) => editImportGoal(event.target.value)}
+                maxLength={200}
+                placeholder="What should the plan achieve?"
+              />
+            </div>
+          ) : null}
+          {importSource === "twenty" ? (
+            <div className="fw-world__field">
+              <label htmlFor="fw-import-object">CRM object</label>
+              <select id="fw-import-object" value={importObject} onChange={(event) => editImportObject(event.target.value)}>
+                <option value="companies">Companies</option>
+                <option value="people">People</option>
+                <option value="opportunities">Opportunities</option>
+              </select>
+            </div>
+          ) : null}
+          <div className={`fw-world__field ${importSource === "twenty" ? "" : "fw-build__field--wide"}`}>
+            <label htmlFor="fw-import-payload">{importInfo.inputLabel}</label>
+            {importSource === "email" ? (
+              <input
+                id="fw-import-payload"
+                type="email"
+                value={importPayload}
+                onChange={(event) => editImportPayload(event.target.value)}
+                placeholder="name@company.com"
+              />
+            ) : (
+              <textarea
+                id="fw-import-payload"
+                rows={importSource === "twenty" ? 2 : 5}
+                value={importPayload}
+                onChange={(event) => editImportPayload(event.target.value)}
+                spellCheck={false}
+              />
+            )}
+            <small className="fw-build__hint">{importInfo.inputHint}</small>
+          </div>
+          <div className="fw-build__preview">
+            <span className="fw-build__preview-art">
+              <Workflow size={30} aria-hidden="true" />
+            </span>
+            <div>
+              {importDraft ? (
+                <>
+                  <b>{importDraft.title}</b>
+                  <p>{importDraft.summary}</p>
+                  <ul>
+                    {importDraft.steps.map((step) => (
+                      <li key={step.order}>
+                        <Check />
+                        <span>
+                          <strong>{step.block}:</strong> {step.title}. {step.note}{" "}
+                          <em className={`fw-build__tag fw-build__tag--${step.approval}`}>
+                            {step.approval.replaceAll("_", " ")}
+                          </em>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                  <small><Lock /> {importDraft.license} · {importDraft.repo} · {importDraft.adaptation} · {importDraft.nextStop}</small>
+                </>
+              ) : (
+                <>
+                  <b>{importInfo.label} · {importInfo.repo}</b>
+                  <p>{importInfo.blurb}</p>
+                  <small><Lock /> {importInfo.license}. GWG imports the plan as data or reads only. It never runs third-party code.</small>
+                </>
+              )}
+            </div>
+          </div>
+          <div className="fw-build__actions">
+            <button type="button" className="fw-button fw-button--solid" onClick={() => void testImport()} disabled={importBusy}>
+              <Workflow /> {importBusy ? "Checking import…" : "Test import"}
+            </button>
+            {importDraft ? (
+              <button type="button" className="fw-button fw-button--gold" onClick={addImportedWorker} disabled={!importDraft.canQueue}>
+                <Plus /> {importDraft.canQueue ? "Add as company draft" : "Blocked steps need a rewrite"}
+              </button>
+            ) : null}
+            <small>
+              <ShieldCheck /> {importDraft ? `${importDraft.blocked} blocked · ${importDraft.drafts} need review` : "Demo check only. No live data moves."}
+            </small>
+          </div>
+        </div>
       )}
 
       {error ? <p className="fw-world__error" role="alert">{error}</p> : null}
@@ -293,7 +546,8 @@ export function WorkerBuildPanel({ workers, setWorkers }: WorkerBuildPanelProps)
       ) : null}
 
       <p className="fw-world__note">
-        <Sparkles /> Demo only: company workers stay in this browser tab and join the team room. In the signed-in platform, approved new-role ideas
+        <Sparkles /> Demo only: company workers stay in this browser tab and join the team room. The import check reuses GWG&apos;s
+        open-source adapters and runs locally; it never runs n8n or third-party code. In the signed-in platform, approved new-role ideas
         join your company build queue, and your team configures the worker on the foundation or connects an external bot
         inside the platform security rules.
       </p>

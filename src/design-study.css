@@ -10477,9 +10477,24 @@
 
 /* Company builder panel */
 
+.fieldwork .fw-build {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.fieldwork .fw-build > *,
+.fieldwork .fw-build__form > * {
+  min-width: 0;
+}
+
+.fieldwork .fw-build__form select,
+.fieldwork .fw-build__form input,
+.fieldwork .fw-build__form textarea {
+  max-width: 100%;
+}
+
 .fieldwork .fw-build__modes {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
   gap: 8px;
   margin-top: 12px;
 }
@@ -10693,6 +10708,7 @@
 
 .fieldwork .fw-build__list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 6px;
   margin-top: 12px;
 }
@@ -10707,11 +10723,18 @@
 .fieldwork .fw-build__row {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 9px;
+  min-width: 0;
   padding: 8px 10px;
   border: 1px solid var(--fw-line);
   border-radius: 10px;
   background: #fffdf8;
+}
+
+.fieldwork .fw-build__row .fw-pill {
+  max-width: 100%;
+  white-space: normal;
 }
 
 .fieldwork .fw-build__row > div {
@@ -10731,6 +10754,55 @@
   color: var(--fw-muted);
   font-size: 10px;
   line-height: 1.4;
+}
+
+.fieldwork .fw-build__field--wide {
+  grid-column: 1 / -1;
+}
+
+.fieldwork .fw-build__hint {
+  display: block;
+  margin-top: 5px;
+  color: var(--fw-muted);
+  font-family: var(--fw-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.02em;
+  line-height: 1.45;
+}
+
+.fieldwork .fw-build__preview li span {
+  min-width: 0;
+}
+
+.fieldwork .fw-build__preview li strong {
+  color: var(--fw-ink);
+  font-weight: 650;
+}
+
+.fieldwork .fw-build__tag {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  font-family: var(--fw-mono);
+  font-size: 8px;
+  font-style: normal;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #0b6359;
+  background: #e6f7f3;
+}
+
+.fieldwork .fw-build__tag--draft_for_review {
+  color: #7a4a00;
+  background: #fcefd0;
+}
+
+.fieldwork .fw-build__tag--blocked {
+  color: #8d1e33;
+  background: #fbe4e8;
 }
 
 @media (max-width: 1040px) {

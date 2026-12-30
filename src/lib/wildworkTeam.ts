@@ -256,6 +256,33 @@ export function routeExternalWorker(workerName: string, message: string): Depart
   };
 }
 
+/** Ask a worker imported from another tool. It stays a draft and stops for a named reviewer. */
+export function routeImportedWorker(
+  workerId: ProofCrewName,
+  workerName: string,
+  sourceLabel: string,
+  message: string,
+): DepartmentRoute {
+  const base = routeDepartmentMessage(workerId, message);
+  const name = workerName.trim() || "Imported worker";
+  const text = message.trim() || "Please give me a status update.";
+  return {
+    ...base,
+    workerName: name,
+    department: "Imported draft",
+    realm: "Imported plan",
+    kind: "approval",
+    reply: `${name}: I am imported from ${sourceLabel} as a GWG draft. I prepared the next step and stopped for a named reviewer. No third-party code runs. You asked: “${text.slice(0, 140)}${text.length > 140 ? "…" : ""}”`,
+    handoffTo: "Named reviewer",
+    steps: [
+      "Read the imported plan as GWG blocks",
+      "Draft the next step for review",
+      "Stop for a named reviewer before release",
+    ],
+    compliance: "Imported plans run as GWG blocks only. A named reviewer approves before release.",
+  };
+}
+
 /** Run one scheduled routine and return the outcome the team sees. */
 export function runTeamRoutine(routineId: string): {
   routine: TeamRoutine;
