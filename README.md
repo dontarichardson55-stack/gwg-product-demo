@@ -50,8 +50,10 @@ npm ci
 npm run build
 ```
 
-`npm run build` runs the type check and writes the static site to `dist/`.
-`npm run typecheck` runs the type check on its own.
+`npm run build` runs the voice clip check, the type check and writes the static
+site to `dist/`. `npm run check:voice` runs the voice clip check on its own: it
+verifies that the 85 clips in `public/audio/voices/` match the current voice
+policy and script lines. `npm run typecheck` runs the type check on its own.
 
 ## Demo data
 

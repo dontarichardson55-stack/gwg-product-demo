@@ -55,7 +55,7 @@ GWG studied five open-source repositories and the leading open voice projects. T
 
 - **Voice policy** (`src/convex/workerVoicePolicy.ts`): five library voices plus `custom` ("My own voice"). A stored row keeps only the voice choice, never a fixed workflow.
 - **Demo tab** (`src/components/gwg/WorkerVoiceDemo.tsx`): five library voice cards that play Kokoro-82M neural clips ("Hear voice"), custom recording and upload with local playback, and a conversation room with microphone speech-in, typed fallback, and spoken replies from the same Kokoro voice clips.
-- **Voice clips** (`public/audio/voices/`): one rendered MP3 per library voice and scripted line, built in the platform repo by `scripts/regenerate-voice-audio.ts`. Each file is tagged with the engine, voice id, transcript and settings fingerprints. The demo plays these clips instead of browser speech, so the voice sounds the same on every device. Model weights are not committed.
+- **Voice clips** (`public/audio/voices/`): one rendered MP3 per library voice and scripted line, built in the platform repo by `scripts/regenerate-voice-audio.ts`. Each file is tagged with the engine, voice id, transcript and settings fingerprints. The demo plays these clips instead of browser speech, so the voice sounds the same on every device. Model weights are not committed. Run `npm run check:voice` to check the clip files against the current voice policy and script lines.
 - **Dialogue helper** (`src/lib/workerVoiceDialogue.ts`): voice clip map, browser speech recognition adapter, and deterministic department-keyed replies. A worker never signs.
 
 ### What production adds
