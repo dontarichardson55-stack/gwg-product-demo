@@ -572,8 +572,8 @@ export default function Landing() {
                 together.
               </h1>
               <p className="gx2-hero__lead">
-                The cost of human coordination and workforce development is one of the largest a
-                company carries. GWG makes each person—and the whole company—more productive by
+                The cost of human coordination and workforce development is one of the largest
+                costs a company carries. GWG makes each person—and the whole company—more productive by
                 joining human and AI workforces.
               </p>
               <p className="gx2-hero__lead gx2-hero__lead--sub">

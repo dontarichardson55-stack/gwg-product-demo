@@ -231,7 +231,7 @@ export function WorkerTwinBuilder() {
                       {editing ? (
                         <>
                           <input
-                            aria-label="New twin name"
+                            aria-label="New worker name"
                             value={editName}
                             onChange={(event) => setEditName(event.target.value)}
                             maxLength={WORKER_NAME_LIMITS.max + 8}

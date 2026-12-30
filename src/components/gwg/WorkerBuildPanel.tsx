@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type Dispatch, type SetStateAction } from "react";
 import { Bot, Check, Lock, PlugZap, Plus, ShieldCheck, Sparkles } from "lucide-react";
 import { ProofCrewCharacter, PROOF_CREW } from "../../components/gwg/proofCrew";
 import { WORKER_FOUNDATIONS, findFoundation } from "../../convex/workerPersonalizationPolicy";
@@ -6,13 +6,20 @@ import { EXTERNAL_CONNECTIONS } from "../../lib/wildworkTeam";
 
 type BuilderMode = "foundation" | "connect";
 
-type CompanyWorker = {
+export type CompanyWorker = {
   id: string;
   name: string;
   mode: BuilderMode;
   detail: string;
   status: string;
   workerId: keyof typeof PROOF_CREW;
+  foundationKey: string;
+  routine: string;
+};
+
+type WorkerBuildPanelProps = {
+  workers: CompanyWorker[];
+  setWorkers: Dispatch<SetStateAction<CompanyWorker[]>>;
 };
 
 const PERMISSIONS = [
@@ -22,9 +29,8 @@ const PERMISSIONS = [
 ];
 
 /** Company builders: build on the GWG foundation inside the rules, or plug in an external bot. */
-export function WorkerBuildPanel() {
+export function WorkerBuildPanel({ workers, setWorkers }: WorkerBuildPanelProps) {
   const [mode, setMode] = useState<BuilderMode>("foundation");
-  const [workers, setWorkers] = useState<CompanyWorker[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
@@ -61,6 +67,8 @@ export function WorkerBuildPanel() {
       detail: `${foundation.label} foundation · ${buildRoutine}`,
       status: "Draft · needs expert approval",
       workerId: foundation.defaultCharacter,
+      foundationKey: foundation.key,
+      routine: buildRoutine,
     };
     setWorkers((rows) => [created, ...rows]);
     setBuildName("");
@@ -84,6 +92,8 @@ export function WorkerBuildPanel() {
       detail: `${connectType} built in another app · ${connectChannel} · ${connectPermission}`,
       status: "Connected · approval required",
       workerId: "handy",
+      foundationKey: "",
+      routine: "",
     };
     setWorkers((rows) => [created, ...rows]);
     setConnectName("");
@@ -283,7 +293,7 @@ export function WorkerBuildPanel() {
       ) : null}
 
       <p className="fw-world__note">
-        <Sparkles /> Demo only: company workers stay in this browser tab. In the signed-in platform, approved new-role ideas
+        <Sparkles /> Demo only: company workers stay in this browser tab and join the team room. In the signed-in platform, approved new-role ideas
         join your company build queue, and your team configures the worker on the foundation or connects an external bot
         inside the platform security rules.
       </p>

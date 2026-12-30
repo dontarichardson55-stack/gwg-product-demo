@@ -12,16 +12,18 @@ import {
 import { ProofCrewCharacter, PROOF_CREW, type ProofCrewName } from "../../components/gwg/proofCrew";
 import { CREW_AT_WORK } from "../../data/gwgWorkforceCharacters";
 import { realmFor } from "../../data/workerWorlds";
-import { WORKER_FOUNDATIONS } from "../../convex/workerPersonalizationPolicy";
+import { WORKER_FOUNDATIONS, findFoundation } from "../../convex/workerPersonalizationPolicy";
 import {
   EXTERNAL_CONNECTIONS,
   TEAM_PROMPTS,
   TEAM_ROUTINES,
   routeDepartmentMessage,
+  routeExternalWorker,
   runTeamRoutine,
   type DepartmentRoute,
   type TeamRoutine,
 } from "../../lib/wildworkTeam";
+import type { CompanyWorker } from "./WorkerBuildPanel";
 
 type ActivityItem =
   | {
@@ -44,6 +46,8 @@ type ActivityItem =
       compliance: string;
     };
 
+const SEED_ROUTINE = runTeamRoutine("ops-queue")!;
+
 const SEED_ACTIVITY: ActivityItem[] = [
   {
     id: "seed-1",
@@ -56,13 +60,7 @@ const SEED_ACTIVITY: ActivityItem[] = [
     id: "seed-2",
     kind: "routine",
     at: "07:30",
-    workerName: "Dispatch",
-    department: "Operations",
-    status: "completed",
-    routine: TEAM_ROUTINES.find((row) => row.id === "ops-queue")!,
-    message: "Dispatch ran “Triage the morning work queue”. Open work orders are sorted by owner and due time; one blocked handoff is flagged for Customer Success.",
-    handoffTo: "Customer Success",
-    compliance: "Nothing changes hands without a confirmed handoff.",
+    ...SEED_ROUTINE,
   },
 ];
 
@@ -70,8 +68,12 @@ function nowLabel() {
   return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 }
 
-export function WildworkTeamDemo() {
-  const [targetId, setTargetId] = useState<ProofCrewName>("tally");
+type TeamTarget = { kind: "realm"; id: ProofCrewName } | { kind: "custom"; worker: CompanyWorker };
+
+export function WildworkTeamDemo({ companyWorkers = [] }: { companyWorkers?: CompanyWorker[] }) {
+  const [target, setTarget] = useState<TeamTarget>({ kind: "realm", id: "tally" });
+  const targetId = target.kind === "realm" ? target.id : target.worker.workerId;
+  const customWorker = target.kind === "custom" ? target.worker : null;
   const [draft, setDraft] = useState(
     "Invoice INV-2048 is still unpaid. Which department owns it and what happens next?",
   );
@@ -83,14 +85,44 @@ export function WildworkTeamDemo() {
     () => WORKER_FOUNDATIONS.find((row) => row.defaultCharacter === targetId) ?? WORKER_FOUNDATIONS[0],
     [targetId],
   );
-  const routines = TEAM_ROUTINES.filter((row) => row.departmentId === targetId);
-  const latestRoute = activity.find((row) => row.kind === "route");
-  const latestRoutine = activity.find((row) => row.kind === "routine");
+  const customFoundation = customWorker?.foundationKey ? findFoundation(customWorker.foundationKey) : null;
+  const displayName = customWorker ? customWorker.name : PROOF_CREW[targetId].name;
+  const departmentLabel = customWorker
+    ? customWorker.mode === "connect"
+      ? "Connected worker"
+      : (customFoundation?.label ?? foundation.label)
+    : realm.department;
+  const routines = customWorker ? [] : TEAM_ROUTINES.filter((row) => row.departmentId === targetId);
+  const latestRoute = activity.find(
+    (row): row is Extract<ActivityItem, { kind: "route" }> =>
+      row.kind === "route" && row.route.workerName === displayName,
+  );
+  const latestRoutine = customWorker
+    ? undefined
+    : activity.find(
+        (row): row is Extract<ActivityItem, { kind: "routine" }> =>
+          row.kind === "routine" && row.routine.departmentId === targetId,
+      );
 
-  const sendMessage = (text: string, workerId: ProofCrewName = targetId) => {
+  const sendMessage = (text: string) => {
     const clean = text.trim();
     if (!clean) return;
-    const route = routeDepartmentMessage(workerId, clean);
+    let route: DepartmentRoute;
+    if (customWorker) {
+      if (customWorker.mode === "connect") {
+        route = routeExternalWorker(customWorker.name, clean);
+      } else {
+        const base = routeDepartmentMessage(customWorker.workerId, clean);
+        route = {
+          ...base,
+          workerName: customWorker.name,
+          department: customFoundation?.label ?? base.department,
+          reply: `${customWorker.name}: ${base.reply.replace(`${base.workerName}: `, "")}`,
+        };
+      }
+    } else {
+      route = routeDepartmentMessage(targetId, clean);
+    }
     setActivity((rows) => [
       { id: `route-${Date.now()}`, kind: "route", at: nowLabel(), route, prompt: clean },
       ...rows,
@@ -135,13 +167,13 @@ export function WildworkTeamDemo() {
         <aside className="fw-team__roster" aria-label="Department workers">
           <p className="fw-team__roster-title">Choose a department worker</p>
           {CREW_AT_WORK.map((crew) => {
-            const active = crew.id === targetId;
+            const active = target.kind === "realm" && crew.id === targetId;
             return (
               <button
                 key={crew.id}
                 type="button"
                 className={`fw-team__worker ${active ? "is-active" : ""}`}
-                onClick={() => setTargetId(crew.id)}
+                onClick={() => setTarget({ kind: "realm", id: crew.id })}
                 aria-pressed={active}
               >
                 <span className="fw-team__worker-art">
@@ -155,6 +187,33 @@ export function WildworkTeamDemo() {
               </button>
             );
           })}
+          {companyWorkers.length > 0 ? (
+            <>
+              <p className="fw-team__roster-title">Your company workers ({companyWorkers.length})</p>
+              {companyWorkers.map((worker) => {
+                const active = target.kind === "custom" && target.worker.id === worker.id;
+                const workerFoundation = worker.foundationKey ? findFoundation(worker.foundationKey) : null;
+                return (
+                  <button
+                    key={worker.id}
+                    type="button"
+                    className={`fw-team__worker ${active ? "is-active" : ""}`}
+                    onClick={() => setTarget({ kind: "custom", worker })}
+                    aria-pressed={active}
+                  >
+                    <span className="fw-team__worker-art">
+                      <ProofCrewCharacter name={worker.workerId} size={32} decorative />
+                    </span>
+                    <span className="fw-team__worker-copy">
+                      <b>{worker.name}</b>
+                      <small>{worker.mode === "connect" ? "Connected worker" : `${workerFoundation?.label ?? "Company"} foundation`}</small>
+                    </span>
+                    <span className="fw-team__worker-dot" aria-hidden="true" />
+                  </button>
+                );
+              })}
+            </>
+          ) : null}
         </aside>
 
         <div className="fw-team__main">
@@ -165,25 +224,37 @@ export function WildworkTeamDemo() {
                   <ProofCrewCharacter name={targetId} size={42} decorative />
                 </span>
                 <div>
-                  <p className="fw-world__kicker">{realm.realm} · {foundation.focus}</p>
+                  <p className="fw-world__kicker">
+                    {customWorker
+                      ? `${customWorker.mode === "connect" ? "Built in another app" : "Built on the GWG foundation"} · ${customWorker.status}`
+                      : `${realm.realm} · ${foundation.focus}`}
+                  </p>
                   <h3 id="fw-team-ask-title" className="fw-world__h3">
-                    Ask {PROOF_CREW[targetId].name} · {realm.department}
+                    Ask {displayName} · {departmentLabel}
                   </h3>
                 </div>
               </div>
-              <span className="fw-pill fw-pill--gold">{foundation.label}</span>
+              <span className="fw-pill fw-pill--gold">
+                {customWorker ? (customWorker.mode === "connect" ? "Connected" : "Company build") : foundation.label}
+              </span>
             </div>
 
-            <p className="fw-world__cardcopy">{foundation.function} {foundation.communication}</p>
+            <p className="fw-world__cardcopy">
+              {customWorker
+                ? customWorker.mode === "connect"
+                  ? "This agent or bot was built in another app and plugged into GWG. It reads only approved context and stops for a named reviewer."
+                  : `${foundation.function} Built by your company on the ${foundation.label} foundation inside your security rules.`
+                : `${foundation.function} ${foundation.communication}`}
+            </p>
 
             <div className="fw-team__prompts" aria-label="Sample requests">
-              {TEAM_PROMPTS.slice(0, 4).map((prompt) => (
+              {TEAM_PROMPTS.map((prompt) => (
                 <button
                   key={prompt.label}
                   type="button"
                   className="fw-team__prompt"
                   onClick={() => {
-                    setTargetId(prompt.workerId);
+                    setTarget({ kind: "realm", id: prompt.workerId });
                     setDraft(prompt.text);
                   }}
                 >
@@ -193,14 +264,14 @@ export function WildworkTeamDemo() {
             </div>
 
             <div className="fw-team__composer">
-              <label htmlFor="fw-team-message" className="sr-only">Message the department worker</label>
+              <label htmlFor="fw-team-message" className="sr-only">Message the worker</label>
               <textarea
                 id="fw-team-message"
                 value={draft}
                 onChange={(event) => setDraft(event.target.value)}
                 rows={3}
                 maxLength={400}
-                placeholder={`Ask ${PROOF_CREW[targetId].name} a question or hand over a task…`}
+                placeholder={`Ask ${displayName} a question or hand over a task…`}
                 onKeyDown={(event) => {
                   if (event.key === "Enter" && !event.shiftKey) {
                     event.preventDefault();
@@ -216,7 +287,7 @@ export function WildworkTeamDemo() {
                   onClick={() => sendMessage(draft)}
                   disabled={!draft.trim()}
                 >
-                  <Send /> Send to {PROOF_CREW[targetId].name}
+                  <Send /> Send to {displayName}
                 </button>
               </div>
             </div>
@@ -268,11 +339,16 @@ export function WildworkTeamDemo() {
           <section className="fw-world__panel" aria-labelledby="fw-team-routines-title">
             <div className="fw-team__sectionhead">
               <div>
-                <p className="fw-world__kicker">Routines {PROOF_CREW[targetId].name} runs for {realm.department}</p>
+                <p className="fw-world__kicker">
+                  {customWorker ? `Routines for ${displayName}` : `Routines ${displayName} runs for ${departmentLabel}`}
+                </p>
                 <h3 id="fw-team-routines-title" className="fw-world__h3">Teach the worker once. Run it on a schedule.</h3>
               </div>
               <span className="fw-team__count">{routines.length} {routines.length === 1 ? "routine" : "routines"}</span>
             </div>
+            {routines.length === 0 ? (
+              <p className="fw-world__empty">No routines yet. Your company teaches this worker a routine after a named expert approves it.</p>
+            ) : (
             <div className="fw-team__routine-list">
               {routines.map((routine) => {
                 const done = ranRoutines.includes(routine.id);
@@ -302,6 +378,7 @@ export function WildworkTeamDemo() {
                 );
               })}
             </div>
+            )}
             {latestRoutine ? (
               <div className="fw-team__outcome" aria-live="polite">
                 <div className="fw-team__outcome-head">

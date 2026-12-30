@@ -410,7 +410,7 @@ export function WorkerVoiceDemo() {
           <div className="fw-world__talkcontrols">
             <div className="fw-world__field">
               <span>Character</span>
-              <div className="fw-world__looks fw-world__looks--compact" role="radiogroup" aria-label="Pick a twin character">
+              <div className="fw-world__looks fw-world__looks--compact" role="radiogroup" aria-label="Pick a worker character">
                 {(["dub", "coach", "proofer", "handy"] as ProofCrewName[]).map((id) => (
                   <button
                     key={id}
@@ -428,7 +428,7 @@ export function WorkerVoiceDemo() {
               </div>
             </div>
             <div className="fw-world__field">
-              <label htmlFor="fw-talk-name">Twin name</label>
+              <label htmlFor="fw-talk-name">Worker name</label>
               <input
                 id="fw-talk-name"
                 value={twinName}

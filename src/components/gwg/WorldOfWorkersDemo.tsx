@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
 import { useSearchParams } from "react-router";
 import {
   Check,
@@ -18,7 +18,7 @@ import {
 import { WORKER_REALMS, WORKER_WORLD } from "../../data/workerWorlds";
 import { WORKER_FOUNDATIONS } from "../../convex/workerPersonalizationPolicy";
 import { WildworkTeamDemo } from "./WildworkTeamDemo";
-import { WorkerBuildPanel } from "./WorkerBuildPanel";
+import { WorkerBuildPanel, type CompanyWorker } from "./WorkerBuildPanel";
 import { WorkerTwinBuilder } from "./WorkerTwinBuilder";
 import { WorkerProposalFlow } from "./WorkerProposalFlow";
 import { WorkerVoiceDemo } from "./WorkerVoiceDemo";
@@ -292,15 +292,21 @@ function FoundationsTab({ onGo }: { onGo: (tab: WorkerTab) => void }) {
 /* Tab 3 — Team room                                                          */
 /* -------------------------------------------------------------------------- */
 
-function TeamTab() {
-  return <WildworkTeamDemo />;
+function TeamTab({ companyWorkers }: { companyWorkers: CompanyWorker[] }) {
+  return <WildworkTeamDemo companyWorkers={companyWorkers} />;
 }
 
 /* -------------------------------------------------------------------------- */
 /* Tab 4 — Build, plug in and add a worker                                    */
 /* -------------------------------------------------------------------------- */
 
-function AddWorkerTab() {
+function AddWorkerTab({
+  companyWorkers,
+  setCompanyWorkers,
+}: {
+  companyWorkers: CompanyWorker[];
+  setCompanyWorkers: Dispatch<SetStateAction<CompanyWorker[]>>;
+}) {
   return (
     <div className="fw-world__stack">
       <div className="fw-world__sectionhead">
@@ -319,7 +325,7 @@ function AddWorkerTab() {
         ))}
       </ol>
       <WorkerTwinBuilder />
-      <WorkerBuildPanel />
+      <WorkerBuildPanel workers={companyWorkers} setWorkers={setCompanyWorkers} />
       <WorkerProposalFlow />
     </div>
   );
@@ -341,6 +347,7 @@ export function WorldOfWorkersDemo() {
   const [searchParams] = useSearchParams();
   const requested = searchParams.get("tab");
   const [tab, setTab] = useState<WorkerTab>(() => tabFromQuery(requested));
+  const [companyWorkers, setCompanyWorkers] = useState<CompanyWorker[]>([]);
 
   useEffect(() => {
     if (requested !== "propose") return;
@@ -383,8 +390,12 @@ export function WorldOfWorkersDemo() {
       >
         {tab === "thesis" ? <ThesisTab onGo={setTab} /> : null}
         {tab === "foundations" ? <FoundationsTab onGo={setTab} /> : null}
-        {tab === "team" ? <TeamTab /> : null}
-        {tab === "add" ? <AddWorkerTab /> : null}
+        <div hidden={tab !== "team"}>
+          <TeamTab companyWorkers={companyWorkers} />
+        </div>
+        <div hidden={tab !== "add"}>
+          <AddWorkerTab companyWorkers={companyWorkers} setCompanyWorkers={setCompanyWorkers} />
+        </div>
         {tab === "voice" ? <WorkerVoiceDemo /> : null}
       </div>
     </div>

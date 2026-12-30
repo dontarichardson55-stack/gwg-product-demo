@@ -129,7 +129,8 @@ export const TEAM_ROUTINES: readonly TeamRoutine[] = [
   },
 ];
 
-const APPROVAL_PATTERN = /\b(approve|approval|sign|signature|sign-off|contract|renewal|discount|write-off|purchase|policy)\b/i;
+const APPROVAL_PATTERN = /\b(approve|approval|sign|signature|sign-off|contract|renewal|discount|write-off|purchase|waive|override|exception)\b/i;
+const HANDOFF_PATTERN = /\b(hand|route|escalat|transfer|introduc|update|ask|need|chase|blocked|status|request)\b/i;
 
 const DEPARTMENT_RULES: Readonly<
   Record<ProofCrewName, { defaultHandoff: string | null; reply: string; compliance: string }>
@@ -196,7 +197,7 @@ export function routeDepartmentMessage(
   const rules = DEPARTMENT_RULES[workerId];
   const text = message.trim() || "Please give me a status update.";
   const asksApproval = APPROVAL_PATTERN.test(text);
-  const asksHandoff = /\b(hand|route|escalat|transfer|introduc|update|ask|need|chase|blocked|status|request)\b/i.test(text);
+  const asksHandoff = HANDOFF_PATTERN.test(text);
 
   let kind: DepartmentRouteKind = "answer";
   let handoffTo: string | null = null;
@@ -221,6 +222,37 @@ export function routeDepartmentMessage(
     handoffTo,
     steps: foundation?.workflow ?? [],
     compliance: rules.compliance,
+  };
+}
+
+/** Ask an external agent or bot plugged into GWG. It gets the same approval stops. */
+export function routeExternalWorker(workerName: string, message: string): DepartmentRoute {
+  const name = workerName.trim() || "Connected worker";
+  const text = message.trim() || "Please give me a status update.";
+  const asksApproval = APPROVAL_PATTERN.test(text);
+  const asksHandoff = HANDOFF_PATTERN.test(text);
+  const kind: DepartmentRouteKind = asksApproval ? "approval" : asksHandoff ? "handoff" : "answer";
+  const handoffTo = kind === "approval" ? "Named reviewer" : kind === "handoff" ? "Company team" : null;
+  const action =
+    kind === "approval"
+      ? "I prepared the package and stopped for a named reviewer."
+      : kind === "handoff"
+        ? "I routed the request to the company team with the context attached."
+        : "I answered from approved company context and drafted the next step for a person to approve.";
+  return {
+    workerId: "handy",
+    workerName: name,
+    department: "Connected worker",
+    realm: "External app",
+    kind,
+    reply: `${name}: I am connected from another app. ${action} You asked: “${text.slice(0, 140)}${text.length > 140 ? "…" : ""}”`,
+    handoffTo,
+    steps: [
+      "Receive the request through the connected app",
+      "Read approved company context only",
+      "Draft or route for a person to approve",
+    ],
+    compliance: "Connected workers follow the same role access and human approval rules.",
   };
 }
 
