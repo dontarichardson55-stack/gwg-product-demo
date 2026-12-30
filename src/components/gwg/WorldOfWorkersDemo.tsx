@@ -12,45 +12,48 @@ import { WildworkRealmScene } from "../../components/gwg/WildworkRealmScene";
 import {
   CREW_ADD,
   CREW_AT_WORK,
-  CREW_FLOW,
   CREW_FOR,
+  CREW_LEVELS,
 } from "../../data/gwgWorkforceCharacters";
 import { WORKER_REALMS, WORKER_WORLD } from "../../data/workerWorlds";
 import { WORKER_FOUNDATIONS } from "../../convex/workerPersonalizationPolicy";
+import { WildworkTeamDemo } from "./WildworkTeamDemo";
+import { WorkerBuildPanel } from "./WorkerBuildPanel";
 import { WorkerTwinBuilder } from "./WorkerTwinBuilder";
 import { WorkerProposalFlow } from "./WorkerProposalFlow";
 import { WorkerVoiceDemo } from "./WorkerVoiceDemo";
 
-type WorkerTab = "thesis" | "foundations" | "add" | "voice";
+type WorkerTab = "thesis" | "foundations" | "team" | "add" | "voice";
 
 const TABS: [WorkerTab, string, string][] = [
-  ["thesis", "Second workforce", "Why AI twins"],
-  ["foundations", "Ten foundations", "Wildwork realms"],
-  ["add", "Add a worker", "My Workers + approval"],
+  ["thesis", "One AI workforce", "Why Wildwork"],
+  ["foundations", "Departments", "Ten realm workers"],
+  ["team", "Team room", "Work across teams"],
+  ["add", "Build & plug in", "My Workers + company build"],
   ["voice", "Voice & conversation", "Talk instead of type"],
 ];
 
 /* -------------------------------------------------------------------------- */
-/* Tab 1 — The second workforce                                               */
+/* Tab 1 — The World of Workers                                               */
 /* -------------------------------------------------------------------------- */
 
 function ThesisTab({ onGo }: { onGo: (tab: WorkerTab) => void }) {
   const points = [
     {
       title: "It learns how you learn",
-      body: "The journey starts with what each employee already knows and how they learn, then builds the path to your written standard.",
+      body: "We start with what each person knows and how they learn, then build paths from your standards. Your team can build agents, bots, curriculum and its own LMS on our foundation.",
     },
     {
       title: "It learns how you communicate",
-      body: "Every AI twin speaks with a voice the employee chooses: one of the GWG library voices or a voice recorded from their own sample.",
+      body: "Every Wildwork worker speaks with a voice the employee chooses. Workers share context across departments, so your people and agents communicate better too.",
     },
     {
       title: "It learns how you work",
-      body: "Each worker is placed where the work happens: at the hard step, inside the workflow, beside the system your team already uses.",
+      body: "Each worker sits where the work happens: email, calendar, CRM and the tools your teams already use.",
     },
     {
-      title: "It learns who you work with and how you decide",
-      body: "People, agents and handoffs sit on one map. Decisions keep a named reviewer and a dated record; automation may draft, never sign.",
+      title: "It learns how you decide",
+      body: "People, agents and department workers share one room. Agents draft and route; a named reviewer approves and signs.",
     },
   ];
   return (
@@ -59,20 +62,23 @@ function ThesisTab({ onGo }: { onGo: (tab: WorkerTab) => void }) {
         <div>
           <p className="fw-world__kicker">{WORKER_WORLD.eyebrow}</p>
           <h2 className="fw-world__title">
-            Build a second workforce. <span>Not a copy of your staff.</span>
+            Your people and agents, <span>working as one team.</span>
           </h2>
           <p className="fw-world__lead">{WORKER_WORLD.lead}</p>
           <p className="fw-world__sub">{WORKER_WORLD.note}</p>
           <div className="fw-world__actions">
             <button type="button" className="fw-button fw-button--solid" onClick={() => onGo("foundations")}>
-              Meet the ten foundations <ChevronRight />
+              Meet the ten department workers <ChevronRight />
+            </button>
+            <button type="button" className="fw-button fw-button--ghost" onClick={() => onGo("team")}>
+              Open the team room <ChevronRight />
             </button>
             <button type="button" className="fw-button fw-button--ghost" onClick={() => onGo("voice")}>
               Voice and conversation <Volume2 />
             </button>
           </div>
         </div>
-        <div className="fw-world__realm-pick" aria-label="Wildwork realms">
+        <div className="fw-world__realm-pick" aria-label="Wildwork department realms">
           {CREW_AT_WORK.map((crew, index) => (
             <button
               key={crew.id}
@@ -85,8 +91,8 @@ function ThesisTab({ onGo }: { onGo: (tab: WorkerTab) => void }) {
                 <ProofCrewCharacter name={crew.id} size={40} decorative />
               </span>
               <span>
-                <b>{crew.realm}</b>
-                <small>{crew.name}</small>
+                <b>{crew.department}</b>
+                <small>{crew.name} · {crew.realm}</small>
               </span>
             </button>
           ))}
@@ -105,14 +111,14 @@ function ThesisTab({ onGo }: { onGo: (tab: WorkerTab) => void }) {
 
       <div className="fw-world__split">
         <div className="fw-world__panel">
-          <p className="fw-world__kicker">How GWG personalizes the journey</p>
-          <h3 className="fw-world__h3">Keep your systems. Start with the learner.</h3>
+          <p className="fw-world__kicker">The three levels of GWG</p>
+          <h3 className="fw-world__h3">Learn your people, connect your tools, keep it compliant.</h3>
           <ol className="fw-world__flow">
-            {CREW_FLOW.map((step) => (
+            {CREW_LEVELS.map((step) => (
               <li key={step.n}>
                 <span>{step.n}</span>
                 <div>
-                  <b>{step.title}</b>
+                  <b>{step.level} · {step.title}</b>
                   <p>{step.body}</p>
                 </div>
               </li>
@@ -120,19 +126,19 @@ function ThesisTab({ onGo }: { onGo: (tab: WorkerTab) => void }) {
           </ol>
         </div>
         <div className="fw-world__panel fw-world__panel--dark">
-          <p className="fw-world__kicker fw-world__kicker--gold">What the ten characters are</p>
-          <h3 className="fw-world__h3">Ten GWG foundation workers. One Wildwork.</h3>
+          <p className="fw-world__kicker fw-world__kicker--gold">Ten departments. Ten realm workers.</p>
+          <h3 className="fw-world__h3">Every department has its own worker.</h3>
           <p className="fw-world__cardcopy">
-            The ten characters are the GWG foundation characters. Each one has a realm, a species and a fixed
-            foundation: what it does, its workflow, its abilities and its learning components.
+            Accounting talks to Marketing. Sales talks to Legal. Each department has a realm worker with a fixed job,
+            workflow, tools and routines, and every employee names a personal Wildwork worker from that foundation.
           </p>
           <ul className="fw-world__checks">
             <li><Check /> An employee can change a worker&apos;s name, look and voice on My Workers.</li>
-            <li><Check /> Its abilities stay the same.</li>
-            <li><Check /> Want a worker with a brand-new job? Anyone can propose one. Your admin reviews it, and GWG decides what to build.</li>
+            <li><Check /> The department job, tools and learning standard stay the same.</li>
+            <li><Check /> Your team builds new workers on our foundation inside your security rules, or plugs in an agent or bot built in another app.</li>
           </ul>
           <button type="button" className="fw-button fw-button--gold" onClick={() => onGo("add")}>
-            See how a company adds a worker <Plus />
+            Build or plug in a worker <Plus />
           </button>
         </div>
       </div>
@@ -146,7 +152,7 @@ function ThesisTab({ onGo }: { onGo: (tab: WorkerTab) => void }) {
             <button
               type="button"
               className="fw-world__link"
-              onClick={() => onGo(card.id === "company" ? "foundations" : card.id === "you" ? "add" : "thesis")}
+              onClick={() => onGo(card.id === "company" ? "add" : card.id === "you" ? "add" : "team")}
             >
               {card.cta} <ChevronRight />
             </button>
@@ -158,7 +164,7 @@ function ThesisTab({ onGo }: { onGo: (tab: WorkerTab) => void }) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Tab 2 — Ten foundations                                                    */
+/* Tab 2 — Ten department realms                                              */
 /* -------------------------------------------------------------------------- */
 
 function FoundationsTab({ onGo }: { onGo: (tab: WorkerTab) => void }) {
@@ -169,15 +175,15 @@ function FoundationsTab({ onGo }: { onGo: (tab: WorkerTab) => void }) {
     <div className="fw-world__stack">
       <div className="fw-world__sectionhead">
         <div>
-          <p className="fw-world__kicker">Wildwork · ten realms, one workforce</p>
-          <h2 className="fw-world__title">The ten GWG foundation workers</h2>
+          <p className="fw-world__kicker">Wildwork · ten departments, one AI workforce</p>
+          <h2 className="fw-world__title">Ten department workers, one team</h2>
           <p className="fw-world__lead">
-            Every realm is its own dimension with a species, a landscape and a real job to do. The character is
-            the look an employee can keep or change. The foundation is fixed.
+            Every realm is a company department with its own worker, species and landscape. The job is fixed by GWG.
+            The name, look and voice belong to the employee.
           </p>
         </div>
         <button type="button" className="fw-button fw-button--ghost" onClick={() => onGo("add")}>
-          Name your own AI twin <ChevronRight />
+          Name your own Wildwork worker <ChevronRight />
         </button>
       </div>
 
@@ -191,7 +197,7 @@ function FoundationsTab({ onGo }: { onGo: (tab: WorkerTab) => void }) {
         <div className="fw-world__detail-copy">
           <span className="fw-pill fw-pill--gold">{crew.dimension} · {crew.realm}</span>
           <h3>
-            {crew.name} <span>· {crew.role}</span>
+            {crew.name} <span>· {crew.department}</span>
           </h3>
           <p className="fw-world__species">{crew.species} · {crew.setting}</p>
           <p>{foundation.function}</p>
@@ -211,18 +217,32 @@ function FoundationsTab({ onGo }: { onGo: (tab: WorkerTab) => void }) {
                   <li key={item}><Check /> {item}</li>
                 ))}
               </ul>
-              <b className="fw-world__subhead">Learning components</b>
+              <b className="fw-world__subhead">Tools</b>
+              <p className="fw-world__small">{foundation.tools.join(" · ")}</p>
+            </div>
+            <div>
+              <b>Routines</b>
+              <ul>
+                {foundation.routines.map((item) => (
+                  <li key={item}><Check /> {item}</li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <b>Communication and handoff</b>
+              <p className="fw-world__small">{foundation.communication}</p>
+              <b className="fw-world__subhead">Learning standard</b>
               <p className="fw-world__small">{foundation.learningComponents.join(" · ")}</p>
             </div>
           </div>
           <p className="fw-world__note">
-            <Lock /> An employee changes the name, look and voice only. The function, workflow, abilities and
-            learning components stay the same for every worker.
+            <Lock /> An employee changes the name, look and voice only. The department job, workflow, tools, routines
+            and learning standard stay the same for every worker.
           </p>
         </div>
       </div>
 
-      <div className="fw-world__foundations" role="tablist" aria-label="Ten GWG foundations">
+      <div className="fw-world__foundations" role="tablist" aria-label="Ten department realm workers">
         {CREW_AT_WORK.map((row) => {
           const active = row.id === selected;
           return (
@@ -240,7 +260,7 @@ function FoundationsTab({ onGo }: { onGo: (tab: WorkerTab) => void }) {
               <span className="fw-world__foundation-copy">
                 <small>{row.dimension}</small>
                 <b>{row.realm}</b>
-                <em>{row.name} · {row.role}</em>
+                <em>{row.name} · {row.department}</em>
                 <span>{row.setting}</span>
               </span>
             </button>
@@ -250,17 +270,17 @@ function FoundationsTab({ onGo }: { onGo: (tab: WorkerTab) => void }) {
 
       <div className="fw-world__callout">
         <div>
-          <p className="fw-world__kicker">Species and settings</p>
-          <h3 className="fw-world__h3">A nature world, not a tool menu.</h3>
+          <p className="fw-world__kicker">Departments, not process steps</p>
+          <h3 className="fw-world__h3">Accounting talks to Marketing. Sales talks to Legal.</h3>
           <p className="fw-world__cardcopy">
-            Wildwork is the World of Workers: a galaxy of ten linked realms. Each realm tells an employee what
-            their AI twin is for without a manual: a lantern owl guides, a badger coach gives one hint, a
-            raccoon proofer checks the evidence, an inkwell frog signs as a named reviewer.
+            Wildwork gives every department its own worker and one shared way to work. Finance answers Sales with the
+            invoice and its owner. Sales asks Legal for a contract check. Legal stops for a named reviewer. Each realm
+            makes the handoff easy to see, so people and agents know who owns the next step.
           </p>
         </div>
         <div className="fw-world__species-list">
           {WORKER_REALMS.map((realm) => (
-            <span key={realm.id}><b>{realm.realm}</b> · {realm.species}</span>
+            <span key={realm.id}><b>{realm.realm}</b> · {realm.workerName} · {realm.species}</span>
           ))}
         </div>
       </div>
@@ -268,9 +288,16 @@ function FoundationsTab({ onGo }: { onGo: (tab: WorkerTab) => void }) {
   );
 }
 
+/* -------------------------------------------------------------------------- */
+/* Tab 3 — Team room                                                          */
+/* -------------------------------------------------------------------------- */
+
+function TeamTab() {
+  return <WildworkTeamDemo />;
+}
 
 /* -------------------------------------------------------------------------- */
-/* Tab 3 — Add a worker                                                       */
+/* Tab 4 — Build, plug in and add a worker                                    */
 /* -------------------------------------------------------------------------- */
 
 function AddWorkerTab() {
@@ -292,6 +319,7 @@ function AddWorkerTab() {
         ))}
       </ol>
       <WorkerTwinBuilder />
+      <WorkerBuildPanel />
       <WorkerProposalFlow />
     </div>
   );
@@ -301,16 +329,18 @@ function AddWorkerTab() {
 /* World of Workers demo tab                                                  */
 /* -------------------------------------------------------------------------- */
 
+function tabFromQuery(requested: string | null): WorkerTab {
+  if (requested === "foundations" || requested === "departments") return "foundations";
+  if (requested === "team") return "team";
+  if (requested === "voice") return "voice";
+  if (requested === "add" || requested === "propose" || requested === "build") return "add";
+  return "thesis";
+}
+
 export function WorldOfWorkersDemo() {
   const [searchParams] = useSearchParams();
   const requested = searchParams.get("tab");
-  const initialTab: WorkerTab =
-    requested === "foundations" || requested === "voice" || requested === "add" || requested === "thesis"
-      ? requested
-      : requested === "propose"
-        ? "add"
-        : "thesis";
-  const [tab, setTab] = useState<WorkerTab>(initialTab);
+  const [tab, setTab] = useState<WorkerTab>(() => tabFromQuery(requested));
 
   useEffect(() => {
     if (requested !== "propose") return;
@@ -353,6 +383,7 @@ export function WorldOfWorkersDemo() {
       >
         {tab === "thesis" ? <ThesisTab onGo={setTab} /> : null}
         {tab === "foundations" ? <FoundationsTab onGo={setTab} /> : null}
+        {tab === "team" ? <TeamTab /> : null}
         {tab === "add" ? <AddWorkerTab /> : null}
         {tab === "voice" ? <WorkerVoiceDemo /> : null}
       </div>

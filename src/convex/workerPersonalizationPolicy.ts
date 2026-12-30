@@ -1,17 +1,17 @@
 /**
  * Worker personalization policy — pure data and pure checks.
  *
- * GWG gives every organization a foundation for each worker: what it does,
- * its workflow, its capabilities and its learning components. An employee may
- * personalize ONLY three things on their own Wildwork worker:
+ * GWG gives every organization a department realm worker: each one has a fixed
+ * job, workflow, abilities, tools and routines. An employee may personalize
+ * ONLY three things on their own Wildwork worker:
  *
  *   1. the display name;
- *   2. the character (one of the ten approved Proof Crew looks);
+ *   2. the character (one of the ten approved Wildwork looks);
  *   3. the voice (one of the GWG library voices, or the employee's own voice).
  *
  * Everything else is fixed by GWG and is never stored per personal worker, so
- * a rename, restyle or new voice can never change the workflow or the learning
- * component.
+ * a rename, restyle or new voice can never change the job, workflow or
+ * learning standard.
  *
  * Names and looks have rules. Offensive, abusive, impersonating or shouting
  * names are refused with a plain reason. Custom pictures and unapproved
@@ -44,136 +44,185 @@ export const WORKER_NAME_LIMITS = {
 
 export type WorkerFoundation = {
   key: string;
+  /** The company department this realm worker serves. */
   label: string;
+  /** Short name for the department job, shown as the foundation tag. */
+  focus: string;
   defaultCharacter: PersonalWorkerCharacter;
-  /** Fixed: what this worker does in GWG. */
+  /** Fixed: what this department worker does in GWG. */
   function: string;
   /** Fixed: the workflow steps. Never editable by an employee. */
   workflow: readonly string[];
   /** Fixed: what the worker can do. Never editable by an employee. */
   capabilities: readonly string[];
-  /** Fixed: the learning components attached to the worker. */
+  /** Fixed: the learning and standards attached to the worker. */
   learningComponents: readonly string[];
+  /** Fixed: the systems the worker reads from or prepares work for. */
+  tools: readonly string[];
+  /** Fixed: the scheduled jobs the company can turn on for this worker. */
+  routines: readonly string[];
+  /** Fixed: how this worker passes context and requests to other departments. */
+  communication: string;
   fixed: true;
 };
 
-/** The ten GWG foundations. Employees pick one and personalize name, look and voice only. */
+/** The ten department realm workers. Employees personalize name, look and voice only. */
 export const WORKER_FOUNDATIONS: readonly WorkerFoundation[] = [
   {
-    key: "proof-guide",
-    label: "Guide",
+    key: "learning-tutor",
+    label: "Learning & Development",
+    focus: "Curriculum & practice",
     defaultCharacter: "dub",
-    function: "Company mascot and guide. Appears on the landing page, guest walkthrough and empty states.",
-    workflow: ["Welcome the visitor", "Point to the next step", "Keep the learning-first tone"],
-    capabilities: ["Landing page guide", "Guest walkthrough guide", "Empty-state helper"],
-    learningComponents: ["Orientation", "How GWG works"],
+    function: "Builds lessons, practice paths and curriculum from your written standards.",
+    workflow: ["Read the standard and the role target", "Draft the lesson, drill and practice path", "Send the draft to a named expert for approval"],
+    capabilities: ["Curriculum drafting", "Classroom material", "Practice paths"],
+    learningComponents: ["Standards to lesson map", "Expert review record"],
+    tools: ["Classroom Studio", "Written standards", "LMS"],
+    routines: ["Draft a lesson from a written procedure", "Build a practice path for a new role"],
+    communication: "Gives employees the next step and tells the expert when a standard changes.",
     fixed: true,
   },
   {
-    key: "workforce-doer",
-    label: "Human work",
+    key: "operations-dispatch",
+    label: "Operations",
+    focus: "Work orders & handoffs",
     defaultCharacter: "doer",
-    function: "Shows a person's role, workload and current work items on the Workforce Map.",
-    workflow: ["Show role and workload", "List current work items", "Mark rework and validated items"],
-    capabilities: ["Workforce Map card", "Workload count", "Current items list"],
-    learningComponents: ["Role standards", "Work-item practice"],
+    function: "Moves work orders, schedules and handoffs through the operating day.",
+    workflow: ["Read the work order and its owner", "Route it to the right person or bot", "Confirm the handoff and log the status"],
+    capabilities: ["Work-order routing", "Schedule follow-up", "Handoff record"],
+    learningComponents: ["Operations standard", "Handoff practice"],
+    tools: ["Email", "Calendar", "Work and ticketing tools"],
+    routines: ["Triage the morning work queue", "Reschedule when a job runs late"],
+    communication: "Sends one clear status to the next department and flags a blocked handoff.",
     fixed: true,
   },
   {
-    key: "practice-coach",
-    label: "Practice and hints",
+    key: "sales-pitch",
+    label: "Sales",
+    focus: "Pipeline & follow-up",
     defaultCharacter: "coach",
-    function: "Appears at the hard step. Gives a short hint and never the answer.",
-    workflow: ["Notice the hard step", "Give one short hint", "Ask for reasoning first"],
-    capabilities: ["Hint at the hard step", "Scaffold ladder", "No answer reveal"],
-    learningComponents: ["Guided practice", "Hint ladder", "Retrieval checks"],
+    function: "Keeps the pipeline current, prepares the next call and drafts the follow-up.",
+    workflow: ["Read the account and the CRM record", "Prepare the brief or follow-up", "Update the CRM and ask the owner to approve"],
+    capabilities: ["Account brief", "Follow-up draft", "CRM updates"],
+    learningComponents: ["Sales playbook", "Product standards"],
+    tools: ["CRM", "Email", "Calendar"],
+    routines: ["Prep tomorrow's first call", "Chase the quiet opportunities", "Update the CRM from call notes"],
+    communication: "Turns call notes into a clear request for Finance, Legal or Delivery.",
     fixed: true,
   },
   {
-    key: "skill-gap",
-    label: "Skill gaps",
+    key: "people-harbor",
+    label: "People & HR",
+    focus: "Onboarding & policy",
     defaultCharacter: "gapz",
-    function: "Tracks skill gaps and learning paths. Shrinks as the learner masters a gap.",
-    workflow: ["Name the gap", "Link the learning path", "Shrink as mastery grows"],
-    capabilities: ["Gap tracker", "Learning-path link", "Mastery marker"],
-    learningComponents: ["Gap analysis", "Personalized path"],
+    function: "Guides onboarding, answers people-policy questions and routes requests to the right owner.",
+    workflow: ["Read the employee request", "Answer from approved policy or route it", "Record the outcome and next date"],
+    capabilities: ["Onboarding checklist", "Policy answer with source", "Request routing"],
+    learningComponents: ["People policy library", "Manager standards"],
+    tools: ["HR system", "Email", "Calendar"],
+    routines: ["Prepare Monday onboarding", "Answer a policy question with its source"],
+    communication: "Sends a new starter's access request to IT and the first-week plan to the manager.",
     fixed: true,
   },
   {
-    key: "standards-keeper",
-    label: "Standards",
+    key: "legal-clause",
+    label: "Legal & Compliance",
+    focus: "Contracts & approvals",
     defaultCharacter: "stan",
-    function: "Holds standards, role targets and approved SOPs.",
-    workflow: ["Show the standard", "Match the role target", "Record SOP changes"],
-    capabilities: ["Role targets", "Approved SOP list", "Change notes"],
-    learningComponents: ["Role standards", "SOP update briefing"],
+    function: "Summarizes contract changes, checks policy and prepares approvals for a named reviewer.",
+    workflow: ["Read the contract or policy", "Mark the clause, risk and owner", "Send the summary to a named reviewer to approve"],
+    capabilities: ["Contract summary", "Policy check", "Approval request"],
+    learningComponents: ["Compliance policy", "Reviewer responsibility"],
+    tools: ["Document store", "Email", "Approval records"],
+    routines: ["Summarize a contract before signature", "Flag a policy exception for review"],
+    communication: "Tells Sales what changed and why; the worker never signs or approves.",
     fixed: true,
   },
   {
-    key: "evidence-checker",
-    label: "Evidence",
+    key: "it-trace",
+    label: "IT & Support",
+    focus: "Tickets & access",
     defaultCharacter: "proofer",
-    function: "Holds credentials, evidence, dated exports and scorecards.",
-    workflow: ["Collect the evidence", "Check it twice", "Attach the dated record"],
-    capabilities: ["Evidence check", "Dated export", "Scorecard view"],
-    learningComponents: ["Evidence literacy", "Scorecard reading"],
+    function: "Triages access and support requests, finds the known fix and confirms resolution.",
+    workflow: ["Read the ticket and the asset record", "Match the known fix or route to a specialist", "Confirm the fix and close the record"],
+    capabilities: ["Ticket triage", "Access request checklist", "Resolution record"],
+    learningComponents: ["IT support standard", "Access and privacy rules"],
+    tools: ["Ticketing system", "Identity and asset tools", "Email"],
+    routines: ["Triage the overnight ticket queue", "Prepare a laptop and access bundle for a new starter"],
+    communication: "Tells People & HR when access is ready and escalates a blocked ticket to the owner.",
     fixed: true,
   },
   {
-    key: "named-signature",
-    label: "Sign-off",
+    key: "procurement-source",
+    label: "Procurement",
+    focus: "Quotes & purchases",
     defaultCharacter: "sig",
-    function: "Named reviewer signature for approvals and sign-off. People approve; agents never sign.",
-    workflow: ["Request approval", "Named person reviews", "Record the sign-off"],
-    capabilities: ["Approval request", "Named sign-off", "No agent signature"],
-    learningComponents: ["Reviewer responsibility", "Approval evidence"],
+    function: "Collects vendor quotes, checks them against policy and prepares the purchase for approval.",
+    workflow: ["Read the request and the approved vendor list", "Compare quote, terms and budget", "Send the recommendation to an authorized approver"],
+    capabilities: ["Quote comparison", "Vendor record check", "Approval package"],
+    learningComponents: ["Purchasing policy", "Vendor risk standard"],
+    tools: ["Procurement system", "Email", "Finance records"],
+    routines: ["Compare three vendor quotes", "Check a renewal date and owner"],
+    communication: "Sends Finance the approved cost and the date it lands.",
     fixed: true,
   },
   {
-    key: "handoff-carrier",
-    label: "Handoffs",
+    key: "customer-relay",
+    label: "Customer Success",
+    focus: "Customer requests",
     defaultCharacter: "handy",
-    function: "Carries work items and handoffs between people and agents.",
-    workflow: ["Receive the work item", "Move it to the next owner", "Confirm the handoff"],
-    capabilities: ["Work-item routing", "Human and agent flags", "Handoff record"],
-    learningComponents: ["Handoff practice", "Escalation basics"],
+    function: "Tracks customer requests, routes them to the right team and keeps the customer updated.",
+    workflow: ["Read the customer thread and account record", "Route the request to the right department worker", "Draft the status update for a person to send"],
+    capabilities: ["Request routing", "Status update draft", "Account timeline"],
+    learningComponents: ["Service standard", "Escalation path"],
+    tools: ["CRM", "Shared inbox", "Ticketing system"],
+    routines: ["Flag at-risk accounts each morning", "Chase every open customer request"],
+    communication: "Gives Operations the exact customer context and tells the account owner what changed.",
     fixed: true,
   },
   {
-    key: "coordination-tally",
-    label: "Coordination",
+    key: "finance-ledger",
+    label: "Finance & Accounting",
+    focus: "Invoices & close",
     defaultCharacter: "tally",
-    function: "Keeps the coordination scorecard: wait time, rework, handoffs and cost per outcome.",
-    workflow: ["Count what happened", "Report missing data as missing", "Publish the scorecard"],
-    capabilities: ["Wait-time view", "Rework count", "Cost-per-outcome view"],
-    learningComponents: ["Coordination metrics", "Honest reporting"],
+    function: "Follows invoices, expenses and the month-end close, and answers budget questions from the ledger.",
+    workflow: ["Read the invoice or expense and its owner", "Check it against policy and the ledger", "Prepare the entry or query for a person to approve"],
+    capabilities: ["Invoice and expense follow-up", "Month-end checklist", "Budget answer with source"],
+    learningComponents: ["Finance policy", "Approval limits"],
+    tools: ["Accounting system", "Email", "Approvals"],
+    routines: ["Chase unpaid invoices before Monday", "Prepare the month-end close checklist"],
+    communication: "Answers Sales and Procurement with the exact invoice, owner and date.",
     fixed: true,
   },
   {
-    key: "onboarding-scout",
-    label: "Onboarding",
+    key: "marketing-spark",
+    label: "Marketing",
+    focus: "Campaigns & content",
     defaultCharacter: "scout",
-    function: "Onboarding buddy and daily brief of what needs the learner.",
-    workflow: ["Find the next step", "Build the daily brief", "Check in on progress"],
-    capabilities: ["Daily brief", "Next-step finder", "Onboarding checklist"],
-    learningComponents: ["Onboarding path", "Daily practice"],
+    function: "Drafts campaign briefs, keeps the content calendar current and checks the brand standard.",
+    workflow: ["Read the brief, audience and brand standard", "Draft the campaign or content plan", "Send it to the brand owner for approval"],
+    capabilities: ["Campaign brief", "Content calendar", "Brand check"],
+    learningComponents: ["Brand standard", "Campaign playbook"],
+    tools: ["Content calendar", "Shared inbox", "CRM"],
+    routines: ["Draft next week's content plan", "Turn a customer story into a campaign brief"],
+    communication: "Asks Sales for the customer proof and tells Operations what launches when.",
     fixed: true,
   },
 ];
 
 export const WORKER_PERSONALIZATION_NOTICE =
-  "You can change the name, the look and the voice. The function, workflow, capabilities and learning components stay fixed by GWG.";
+  "You can change the name, the look and the voice. The department job, workflow, tools, routines and learning standard stay fixed by GWG.";
 
 export const WORKER_NAME_RULES: readonly string[] = [
   "Use 2 to 32 characters: letters, numbers, spaces, a hyphen or an apostrophe.",
   "Do not use links, email addresses or @ handles.",
   "Do not write a name in all capitals.",
   "Do not use offensive, abusive or hateful words, including disguised spellings.",
-  "Do not use reserved names such as GWG, Admin, Agent or Dub.",
+  "Do not use reserved names such as GWG, Admin, Agent or Tutor.",
 ];
 
 export const WORKER_CHARACTER_RULES: readonly string[] = [
-  "Pick one of the ten approved Proof Crew characters.",
+  "Pick one of the ten approved Wildwork characters.",
   "A character changes only the look. It never changes what the worker does.",
   "Uploaded pictures, photos and custom drawings are not allowed.",
 ];
@@ -182,6 +231,7 @@ export const WORKER_CHARACTER_RULES: readonly string[] = [
 const RESERVED_WORDS: readonly string[] = [
   "gwg",
   "dub",
+  "tutor",
   "admin",
   "administrator",
   "system",
@@ -346,7 +396,7 @@ export type WorkerCharacterCheck =
   | { ok: true; value: PersonalWorkerCharacter }
   | { ok: false; code: "invalid_character"; message: string };
 
-/** Only the ten approved Proof Crew looks are allowed. */
+/** Only the ten approved Wildwork looks are allowed. */
 export function validateWorkerCharacter(raw: string): WorkerCharacterCheck {
   const value = raw.trim().toLowerCase();
   if ((PERSONAL_WORKER_CHARACTERS as readonly string[]).includes(value)) {
@@ -355,7 +405,7 @@ export function validateWorkerCharacter(raw: string): WorkerCharacterCheck {
   return {
     ok: false,
     code: "invalid_character",
-    message: "Pick one of the ten approved Proof Crew characters. Uploaded pictures and custom characters are not allowed.",
+    message: "Pick one of the ten approved Wildwork characters. Uploaded pictures and custom characters are not allowed.",
   };
 }
 

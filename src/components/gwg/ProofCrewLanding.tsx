@@ -6,8 +6,8 @@ import { WildworkRealmScene } from "./WildworkRealmScene";
 import {
   CREW_ADD,
   CREW_AT_WORK,
-  CREW_FLOW,
   CREW_FOR,
+  CREW_LEVELS,
 } from "../../data/gwgWorkforceCharacters";
 import { WORKER_WORLD } from "../../data/workerWorlds";
 
@@ -105,7 +105,7 @@ function WorldMap() {
     <div
       className="gx2-worldmap"
       role="img"
-      aria-label="Map of Wildwork: ten realms linked in one galaxy, one for each GWG foundation worker"
+      aria-label="Map of Wildwork: ten department realms linked in one galaxy, one realm worker for each department"
     >
       <div className="gx2-worldmap__sky" aria-hidden="true">
         <span className="gx2-worldmap__aurora gx2-worldmap__aurora--a" />
@@ -152,7 +152,7 @@ function WorldMap() {
         ))}
       </ol>
       <p className="gx2-worldmap__legend">
-        <b>{WORKER_WORLD.name}</b> · ten realms, one workforce
+        <b>{WORKER_WORLD.name}</b> · ten departments, one AI workforce
       </p>
     </div>
   );
@@ -161,10 +161,11 @@ function WorldMap() {
 /**
  * Public landing section: the World of Workers.
  *
- * "Wildwork" is a nature world with ten realms, one per foundation character.
- * Each realm is its own dimension and shows its character, species, setting and
- * fixed GWG foundation. The section closes with the company ability to add a
- * new worker: employees propose, their admin approves, GWG decides what to build.
+ * "Wildwork" is a nature world with ten realms, one per company department.
+ * Each realm shows its worker, species, setting and fixed GWG job. The section
+ * sets out the three levels of GWG and closes with the company ability to add
+ * its own workers: employees propose, their admin approves, and the company
+ * builds on the foundation or plugs in an external agent or bot.
  */
 export function WorldOfWorkersSection({ demoMode = false }: { demoMode?: boolean }) {
   const primaryHref = demoMode ? "/walkthrough?view=workers&tab=add" : "/my-workers";
@@ -232,11 +233,11 @@ export function WorldOfWorkersSection({ demoMode = false }: { demoMode?: boolean
           ))}
         </ul>
 
-        <ol className="gx2-crew__flow">
-          {CREW_FLOW.map((step) => (
+        <ol className="gx2-crew__flow" aria-label="The three levels of GWG">
+          {CREW_LEVELS.map((step) => (
             <li key={step.n}>
               <span aria-hidden="true">{step.n}</span>
-              <b>{step.title}</b>
+              <b>{step.level} · {step.title}</b>
               <p>{step.body}</p>
             </li>
           ))}

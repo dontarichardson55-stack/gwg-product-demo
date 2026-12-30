@@ -419,7 +419,7 @@ const searchItems: { label: string; meta: string; target: StudioSection }[] = [
   { label: "Practice Studio", meta: "Build · practice design", target: "platform" },
   { label: "Work tools", meta: "Build · real work & approved automation", target: "process" },
   { label: "Build on GWG", meta: "Build · AI helpers, records, your own network", target: "build" },
-  { label: "Wildwork", meta: "World of Workers · ten realms and AI twins", target: "workers" },
+  { label: "Wildwork", meta: "World of Workers · ten departments and Wildwork workers", target: "workers" },
   { label: "Open-source bridges", meta: "Build · AutoGPT, n8n, Twenty, Huginn, email checks", target: "bridges" },
 ];
 

@@ -12,16 +12,16 @@ import type { ProofCrewName } from "./proofCrew";
  */
 
 const SCENE_META: Record<ProofCrewName, { title: string; description: string }> = {
-  dub: { title: "Dub in Lantern Hollow", description: "Dub the owl stands on a stump with a clipboard under glowing lantern trees." },
-  doer: { title: "Doer at Kindred Cove", description: "Doer, the caped courier, carries a parcel along a dawn harbor dock." },
-  coach: { title: "Coach in Trial Grove", description: "Coach the badger stands in a sunlit clearing with a whistle and playbook." },
-  gapz: { title: "Gapz in Bridgelight Belt", description: "Gapz, the purple puff, lights a path of floating stones across a violet sky." },
-  stan: { title: "Stan in Keystone Peaks", description: "Stan the heron holds an open rulebook between crystal mountains." },
-  proofer: { title: "Proofer in Cipher Reef", description: "Proofer the raccoon inspects a glowing pearl among coral and shells." },
-  sig: { title: "Sig on Signet Summit", description: "Sig the frog raises a gold stamp above an aurora-lit summit." },
-  handy: { title: "Handy on Relay Ridge", description: "Handy the lemur crosses a vine bridge carrying a gold flag and a teal flag." },
-  tally: { title: "Tally at Abacus Atoll", description: "Tally the bear counts waves with an abacus and stopwatch on a blue atoll." },
-  scout: { title: "Scout on Dawnsong Reach", description: "Scout the fox watches the sunrise from a ridge with binoculars and a checklist." },
+  dub: { title: "Tutor in Brightquill Grove", description: "Tutor, the owl, stands on a stump with lesson cards under glowing study trees." },
+  doer: { title: "Dispatch at Dispatch Harbor", description: "Dispatch, the caped courier, carries a work order along a dawn harbor dock." },
+  coach: { title: "Pitch in Pitch Grove", description: "Pitch, the badger, stands in a sunlit clearing with a whistle and playbook." },
+  gapz: { title: "Harbor in Haven Cove", description: "Harbor, the purple puff, lights a welcome path of floating stones across a violet sky." },
+  stan: { title: "Clause on Clause Peaks", description: "Clause, the heron, holds an open rulebook between crystal mountains." },
+  proofer: { title: "Trace on Trace Reef", description: "Trace, the raccoon, inspects a glowing clue among coral and shells." },
+  sig: { title: "Source on Source Summit", description: "Source, the frog, raises a gold seal above an aurora-lit summit." },
+  handy: { title: "Relay on Relay Ridge", description: "Relay, the lemur, crosses a vine bridge carrying a gold flag and a teal flag." },
+  tally: { title: "Ledger at Ledger Atoll", description: "Ledger, the bear, counts invoices with an abacus and stopwatch on a blue atoll." },
+  scout: { title: "Spark on Spark Reach", description: "Spark, the fox, watches the sunrise from a ridge with binoculars and a checklist." },
 };
 
 function Stars({ seed = 1, count = 16 }: { seed?: number; count?: number }) {

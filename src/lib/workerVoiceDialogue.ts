@@ -199,60 +199,55 @@ export function listenForWorker(
   };
 }
 
-/** One deterministic reply from a Wildwork worker, keyed to its fixed foundation. */
+/** One deterministic reply from a Wildwork worker, keyed to its department foundation. */
 export function workerReply(
   workerName: string,
   foundationKey: string,
   userText: string,
 ): string {
-  const name = workerName.trim() || "your twin";
+  const name = workerName.trim() || "your Wildwork worker";
   const text = userText.toLowerCase();
   const greeting = /\b(hello|hi|hey|good morning|good afternoon)\b/.test(text);
-  const askHelp = /\b(help|explain|how|what|show|teach|guide)\b/.test(text);
   const askSign = /\b(sign|approve|signature|sign-off)\b/.test(text);
-  const askGap = /\b(gap|weak|struggle|hard|stuck)\b/.test(text);
-  const askEvidence = /\b(evidence|proof|record|score|verify)\b/.test(text);
-  const askHandoff = /\b(handoff|hand over|next owner|route|escalate)\b/.test(text);
-  if (askSign && foundationKey !== "named-signature") {
+  const askHelp = /\b(help|explain|how|what|show|teach|guide)\b/.test(text);
+  if (askSign && foundationKey !== "legal-clause") {
     return `I can prepare the record for sign-off, but I never sign. A named reviewer signs after checking the evidence. What should I draft for ${name}?`;
   }
   if (greeting) {
-    return `Hello. I am ${name}, your Wildwork twin. Tell me what you are working on and I will point to the next step.`;
+    return `Hello. I am ${name}, your Wildwork worker. Tell me what you are working on and I will point to the next step.`;
   }
   switch (foundationKey) {
-    case "proof-guide":
-      return `Here is the next step: pick the one task in front of you, check the written standard for it, and start the practice. I will keep the path clear.`;
-    case "workforce-doer":
-      return `I place your role, workload and current work on one map. Nothing on that map is hidden from you, and rework is marked, not smoothed over.`;
-    case "practice-coach":
-      return askGap || askHelp
-        ? `Try this hint, not the answer: name the rule that decides the step, then write one sentence on why. What rule are you checking?`
-        : `I sit at the hard step. Ask me for one hint and I will give one hint, never the answer.`;
-    case "skill-gap":
-      return `I named the gap from your evidence. The learning path is open; practice one task, then we re-check. Gaps close on proof, not on clicks.`;
-    case "standards-keeper":
-      return `Your written standard is the fixed target. I record approved changes with a version and a date, and I never edit it in private.`;
-    case "evidence-checker":
-      return askEvidence
-        ? `I verify the evidence and attach a dated record. Each item links to the standard, the reviewer and the date.`
-        : `Bring me the work. I check it against the standard, attach the date and keep the record portable.`;
-    case "named-signature":
-      return `A named person reviews the evidence and signs. I can request the sign-off and record it; I never sign for anyone.`;
-    case "handoff-carrier":
-      return askHandoff
-        ? `Give me the work item and the next owner. I move it, flag whether a person or an agent owns it, and confirm the handoff.`
-        : `Handoffs are where work stalls. Tell me what needs to move and to whom, and I confirm each handoff.`;
-    case "coordination-tally":
-      return `I count wait time, rework and handoffs. If a record is missing, I mark it missing instead of filling the gap.`;
-    case "onboarding-scout":
-      return `I find the next step and prepare your daily brief from what you already know and what your role needs next.`;
+    case "learning-tutor":
+      return `I turn the written standard into a lesson, a drill and a practice path. Your named expert reviews the draft before it reaches a learner. What standard should we start with?`;
+    case "operations-dispatch":
+      return `I route work orders, schedules and handoffs to the next owner and confirm each one arrives. Tell me what needs to move and to whom.`;
+    case "sales-pitch":
+      return askHelp
+        ? `I prep the call from the account record, draft the follow-up in your voice and keep the CRM current. Any pricing or contract change goes to Finance and Legal for approval.`
+        : `I keep the pipeline current. Ask me to prep a call, chase a quiet opportunity or update the CRM from your notes.`;
+    case "people-harbor":
+      return `I answer from the approved people policy with the source attached, and route onboarding requests to the right owner. What does the employee need?`;
+    case "legal-clause":
+      return askSign
+        ? `I summarize the changed clauses and prepare the approval package. A named reviewer signs; I never sign or approve.`
+        : `I read the contract or policy, mark the clauses and risk owner, and prepare a one-page summary for a named reviewer.`;
+    case "it-trace":
+      return `I triage access and support requests, match the known fix and confirm resolution. Tell me the request and the role.`;
+    case "procurement-source":
+      return `I compare vendor quotes against the purchasing policy and prepare the purchase for an authorized approver. Send me the request.`;
+    case "customer-relay":
+      return `I track customer requests, route them to the right department worker and draft the status update for the account owner to approve.`;
+    case "finance-ledger":
+      return `I follow invoices, expenses and the month-end close from the ledger. I can quote the entry, the cost owner and the date; a person approves every entry.`;
+    case "marketing-spark":
+      return `I draft campaign briefs and content plans against the brand standard, then send them to the brand owner for approval. What are we launching?`;
     default:
-      return `I am ${name}. Your foundation fixes what I can do. Ask about your next step at work.`;
+      return `I am ${name}. My department foundation fixes what I can do. Ask about the next step in your work.`;
   }
 }
 
 /** Optional opening line a worker says when the talk panel opens. */
 export function workerOpening(workerName: string, role: string): string {
-  const name = workerName.trim() || "your twin";
-  return `Hi, I am ${name}, your ${role.toLowerCase()} twin. Type a message, or use the microphone if your browser offers it.`;
+  const name = workerName.trim() || "your Wildwork worker";
+  return `Hi, I am ${name}, your ${role.toLowerCase()} Wildwork worker. Type a message, or use the microphone if your browser offers it.`;
 }

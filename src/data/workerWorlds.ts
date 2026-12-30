@@ -1,11 +1,11 @@
 /**
  * The World of Workers — "Wildwork".
  *
- * A nature world with ten realms, one per GWG foundation character. Each realm
- * is its own dimension: a landscape with a creature and a real job to do. The
- * character art lives in proofCrew.tsx / WildworkRealmScene.tsx and the fixed
- * foundation each character carries lives in workerPersonalizationPolicy.ts,
- * so names, abilities and realms stay in step.
+ * Ten company departments, ten realm workers. Each realm is a department with
+ * a landscape, a worker and a real job that connects to the other departments.
+ * The character art lives in proofCrew.tsx / WildworkRealmScene.tsx and the
+ * fixed job each worker carries lives in workerPersonalizationPolicy.ts, so
+ * names, jobs and realms stay in step.
  */
 import type { ProofCrewName } from "../components/gwg/proofCrew";
 
@@ -21,8 +21,12 @@ export type RealmPalette = {
 };
 
 export type WorkerRealm = {
-  /** Ties the realm to its foundation character id. */
+  /** Ties the realm to its worker character id. */
   id: ProofCrewName;
+  /** The company department this realm worker serves. */
+  department: string;
+  /** The default GWG name of the realm worker. */
+  workerName: string;
   dimension: string;
   realm: string;
   realmSlug: string;
@@ -35,116 +39,136 @@ export type WorkerRealm = {
 export const WORKER_WORLD = {
   name: "Wildwork",
   eyebrow: "The World of Workers",
-  lead: "The advantage now lies in how well your people and agents perform together. The opportunity is not to clone your staff or replace them. It is to give every employee a second workforce — a Wildwork worker that learns how your organization learns, communicates, works and decides, and who it works with.",
-  note: "Each employee names their own Wildwork worker and chooses how it looks and sounds. Its abilities stay fixed to one of the ten GWG foundations.",
+  lead: "Give every department a Wildwork worker that learns how your company works, communicates and decides—and who it works with.",
+  note: "Ten departments, ten realm workers. Each employee names a worker and picks its look and voice.",
 } as const;
 
 export const WORKER_REALMS: readonly WorkerRealm[] = [
   {
     id: "dub",
-    dimension: "Dimension 01",
-    realm: "Lantern Hollow",
-    realmSlug: "lantern-hollow",
-    setting: "A moonlit forest of lantern trees.",
-    species: "Lantern owl",
-    gift: "Lights the first step for every newcomer.",
+    department: "Learning & Development",
+    workerName: "Tutor",
+    dimension: "Realm 01",
+    realm: "Brightquill Grove",
+    realmSlug: "brightquill-grove",
+    setting: "A lantern-lit grove of lesson trees and study rings.",
+    species: "Tutor owl",
+    gift: "Turns a written standard into a path each person can follow.",
     palette: { sky1: "#FFF2C7", sky2: "#F5B94E", accent: "#8A5300", ink: "#3A2100" },
   },
   {
     id: "doer",
-    dimension: "Dimension 02",
-    realm: "Kindred Cove",
-    realmSlug: "kindred-cove",
-    setting: "A dawn harbor and working docks.",
-    species: "Caped cove courier",
-    gift: "Carries real work to the person who owns it.",
+    department: "Operations",
+    workerName: "Dispatch",
+    dimension: "Realm 02",
+    realm: "Dispatch Harbor",
+    realmSlug: "dispatch-harbor",
+    setting: "A working harbor where routes and handoffs leave on time.",
+    species: "Harbor courier",
+    gift: "Moves a work order to the next owner and confirms it arrived.",
     palette: { sky1: "#D9F0FF", sky2: "#62B8EE", accent: "#0E5F96", ink: "#062C47" },
   },
   {
     id: "coach",
-    dimension: "Dimension 03",
-    realm: "Trial Grove",
-    realmSlug: "trial-grove",
-    setting: "A bright grove for deliberate practice.",
-    species: "Badger coach",
-    gift: "Blows one hint, never the answer.",
+    department: "Sales",
+    workerName: "Pitch",
+    dimension: "Realm 03",
+    realm: "Pitch Grove",
+    realmSlug: "pitch-grove",
+    setting: "A bright clearing where account briefs and playbooks take shape.",
+    species: "Playbook badger",
+    gift: "Preps the call, drafts the follow-up and keeps the pipeline current.",
     palette: { sky1: "#DFF8C4", sky2: "#7ED873", accent: "#1C6E38", ink: "#0B3316" },
   },
   {
     id: "gapz",
-    dimension: "Dimension 04",
-    realm: "Bridgelight Belt",
-    realmSlug: "bridgelight-belt",
-    setting: "Floating stones that light as gaps close.",
-    species: "Purple puff",
-    gift: "Shrinks a gap as the learner grows.",
+    department: "People & HR",
+    workerName: "Harbor",
+    dimension: "Realm 04",
+    realm: "Haven Cove",
+    realmSlug: "haven-cove",
+    setting: "A warm harbor for new starters, policy questions and people requests.",
+    species: "Haven puff",
+    gift: "Welcomes new people and routes every request to the right owner.",
     palette: { sky1: "#ECE2FF", sky2: "#B49BFF", accent: "#5630B8", ink: "#24124D" },
   },
   {
     id: "stan",
-    dimension: "Dimension 05",
-    realm: "Keystone Peaks",
-    realmSlug: "keystone-peaks",
-    setting: "Crystal peaks holding the written rule.",
-    species: "Heron of standards",
-    gift: "Keeps the rulebook steady and tied to the work.",
+    department: "Legal & Compliance",
+    workerName: "Clause",
+    dimension: "Realm 05",
+    realm: "Clause Peaks",
+    realmSlug: "clause-peaks",
+    setting: "Crystal peaks holding the contract, the policy and the named approval.",
+    species: "Clause heron",
+    gift: "Summarizes the clause and prepares it for a named reviewer.",
     palette: { sky1: "#DDF3F8", sky2: "#86CFE3", accent: "#0F5F7A", ink: "#08303F" },
   },
   {
     id: "proofer",
-    dimension: "Dimension 06",
-    realm: "Cipher Reef",
-    realmSlug: "cipher-reef",
-    setting: "A coral reef where evidence leaves shells.",
-    species: "Raccoon proofer",
-    gift: "Finds the pearl in every pile of proof.",
+    department: "IT & Support",
+    workerName: "Trace",
+    dimension: "Realm 06",
+    realm: "Trace Reef",
+    realmSlug: "trace-reef",
+    setting: "A bright reef of tickets, access paths and known fixes.",
+    species: "Trace raccoon",
+    gift: "Finds the known fix and confirms the request is resolved.",
     palette: { sky1: "#D2F9F0", sky2: "#4FD8BC", accent: "#0B6B5F", ink: "#053B34" },
   },
   {
     id: "sig",
-    dimension: "Dimension 07",
-    realm: "Signet Summit",
-    realmSlug: "signet-summit",
-    setting: "An aurora peak sealed in gold.",
-    species: "Inkwell frog",
-    gift: "Marks the promise with a named signature.",
+    department: "Procurement",
+    workerName: "Source",
+    dimension: "Realm 07",
+    realm: "Source Summit",
+    realmSlug: "source-summit",
+    setting: "An aurora summit where quotes, vendors and approvals meet.",
+    species: "Source frog",
+    gift: "Compares the quote and prepares the purchase for approval.",
     palette: { sky1: "#FFE4EE", sky2: "#FF9DC2", accent: "#A32356", ink: "#4D0F28" },
   },
   {
     id: "handy",
-    dimension: "Dimension 08",
+    department: "Customer Success",
+    workerName: "Relay",
+    dimension: "Realm 08",
     realm: "Relay Ridge",
     realmSlug: "relay-ridge",
-    setting: "Vine bridges across a wind-swept canyon.",
-    species: "Ring-tailed lemur",
-    gift: "Carries two flags: one for people, one for agents.",
+    setting: "Vine bridges between customers, account teams and support.",
+    species: "Relay lemur",
+    gift: "Routes customer requests and keeps every owner updated.",
     palette: { sky1: "#FFEACB", sky2: "#FFAC6B", accent: "#9C430F", ink: "#452006" },
   },
   {
     id: "tally",
-    dimension: "Dimension 09",
-    realm: "Abacus Atoll",
-    realmSlug: "abacus-atoll",
-    setting: "Tide pools that count every wave.",
-    species: "Abacus bear",
-    gift: "Counts what happened, and calls out what is missing.",
+    department: "Finance & Accounting",
+    workerName: "Ledger",
+    dimension: "Realm 09",
+    realm: "Ledger Atoll",
+    realmSlug: "ledger-atoll",
+    setting: "Tide pools that count every invoice, expense and close task.",
+    species: "Ledger bear",
+    gift: "Follows the invoice, checks the cost owner and answers from the ledger.",
     palette: { sky1: "#D6EBFF", sky2: "#6F9DF8", accent: "#1D3FA8", ink: "#0B1C5C" },
   },
   {
     id: "scout",
-    dimension: "Dimension 10",
-    realm: "Dawnsong Reach",
-    realmSlug: "dawnsong-reach",
-    setting: "A sunrise ridge that hums the morning brief.",
-    species: "Dawnsong fox",
-    gift: "Knows what needs the learner first, before the day starts.",
+    department: "Marketing",
+    workerName: "Spark",
+    dimension: "Realm 10",
+    realm: "Spark Reach",
+    realmSlug: "spark-reach",
+    setting: "A sunrise ridge where campaign briefs and content plans begin.",
+    species: "Spark fox",
+    gift: "Drafts the campaign and asks Sales for the customer proof.",
     palette: { sky1: "#FFF5B8", sky2: "#FFB67F", accent: "#9C4512", ink: "#4A1F05" },
   },
 ];
 
-/** The realm that belongs to one foundation character. */
+/** The realm that belongs to one realm worker. */
 export function realmFor(id: ProofCrewName): WorkerRealm {
   const found = WORKER_REALMS.find((realm) => realm.id === id);
-  if (!found) throw new Error(`No realm exists for character ${id}.`);
+  if (!found) throw new Error(`No realm exists for worker ${id}.`);
   return found;
 }

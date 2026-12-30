@@ -2567,3 +2567,14 @@
     transform: none;
   }
 }
+
+/* On narrow screens the highlighted phrase may wrap so it never clips. */
+@media (max-width: 760px) {
+  .gx2-hero h1 span {
+    white-space: normal;
+  }
+
+  .gx2.gx2-lite .gx2-hero__statement {
+    overflow-wrap: break-word;
+  }
+}

@@ -46,11 +46,11 @@ const SEED_PROPOSALS: Proposal[] = [
     workflow: "Receive the item, name the next owner, confirm the handoff, record the time.",
     requestedBy: "J. Chen · Production",
     status: "approved",
-    decisionNote: "Approved by company admin. Sent to the GWG build queue.",
+    decisionNote: "Approved by company admin. Added to the company build queue.",
   },
 ];
 
-/** Steps 02–03: anyone proposes a new worker, the company admin reviews it, GWG decides what to build. */
+/** Steps: anyone proposes a new role, the company admin reviews it, and the company builds it. */
 export function WorkerProposalFlow() {
   const [proposals, setProposals] = useState<Proposal[]>(SEED_PROPOSALS);
   const [propName, setPropName] = useState("");
@@ -115,7 +115,7 @@ export function WorkerProposalFlow() {
               decisionNote:
                 note ||
                 (approve
-                  ? "Approved by company admin. Sent to the GWG build queue."
+                  ? "Approved by company admin. Added to the company build queue."
                   : "Declined by company admin."),
             }
           : row,
@@ -126,11 +126,12 @@ export function WorkerProposalFlow() {
   return (
     <div className="fw-world__split fw-world__split--wide">
       <section className="fw-world__panel" aria-labelledby="fw-propose-title">
-        <p className="fw-world__kicker">Step 02 · Anyone can propose a new worker</p>
+        <p className="fw-world__kicker">Step 03 · Anyone can propose a new role</p>
         <h3 id="fw-propose-title" className="fw-world__h3">Propose a worker with a brand-new job</h3>
         <p className="fw-world__cardcopy">
-          The ten characters are the GWG foundation characters. Want a worker with a brand-new job? Anyone can
-          propose one. Your admin reviews it, and GWG decides what to build.
+          The ten realm workers are the GWG foundation. Want a worker for a brand-new role? Anyone can propose
+          one. Your company admin reviews and approves it. Your team then builds the worker on the GWG
+          foundation inside your security rules, or plugs in an agent or bot built in another app.
         </p>
         <div className="fw-world__formgrid">
           <div className="fw-world__field">
@@ -223,16 +224,18 @@ export function WorkerProposalFlow() {
         </button>
         <p className="fw-world__note">
           <ShieldCheck /> In the signed-in platform, proposals are saved privately for your company. A company
-          admin approves or declines. GWG staff review approved ideas and decide what to build.
+          admin approves or declines. Approved ideas join your company build queue; your team builds on the
+          foundation or connects an external bot inside the platform security rules.
         </p>
       </section>
 
       <section className="fw-world__panel fw-world__panel--dark" aria-labelledby="fw-admin-title">
-        <p className="fw-world__kicker fw-world__kicker--gold">Step 03 · Company admin review</p>
+        <p className="fw-world__kicker fw-world__kicker--gold">Company admin review</p>
         <h3 id="fw-admin-title" className="fw-world__h3">Admin review · new worker ideas</h3>
         <p className="fw-world__cardcopy">
-          Only company admins see this list. Approving an idea puts it on the GWG build queue. GWG decides what
-          to build as a new foundation.
+          Only company admins see this list. Approving an idea adds it to your company build queue. Your team
+          builds the worker on the foundation inside your security rules, or plugs in an agent or bot built in
+          another app.
         </p>
 
         <div className="fw-world__queue">
@@ -276,9 +279,9 @@ export function WorkerProposalFlow() {
         </div>
 
         <div className="fw-world__queue">
-          <h4>GWG build queue · approved by company admin ({approved.length})</h4>
+          <h4>Company build queue · approved by company admin ({approved.length})</h4>
           {approved.length === 0 ? (
-            <p className="fw-world__empty">Approved ideas appear here for the GWG team to review.</p>
+            <p className="fw-world__empty">Approved ideas appear here for your team to build on the GWG foundation or connect as an external bot.</p>
           ) : (
             approved.map((proposal) => (
               <article key={proposal.id} className="fw-world__queue-row">
@@ -287,7 +290,7 @@ export function WorkerProposalFlow() {
                   <b>{proposal.workerName}</b>
                   <small>{proposal.realmName} · {proposal.decisionNote ?? "Approved by company admin."}</small>
                 </div>
-                <span className="fw-pill fw-pill--teal">GWG decides</span>
+                <span className="fw-pill fw-pill--teal">Company builds</span>
               </article>
             ))
           )}
@@ -310,8 +313,8 @@ export function WorkerProposalFlow() {
 
         <p className="fw-world__note">
           <Sparkles /> The same flow exists in the platform: employees propose, a company admin approves or
-          declines, and approved ideas join the GWG build queue. This demo keeps decisions in this browser tab
-          only.
+          declines, and approved ideas join your company build queue. Your team builds on the foundation or
+          plugs in an agent or bot built in another app. This demo keeps decisions in this browser tab only.
         </p>
       </section>
     </div>

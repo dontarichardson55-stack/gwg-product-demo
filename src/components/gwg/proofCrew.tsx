@@ -2,17 +2,17 @@ import { cn } from "../../lib/utils";
 import type { PersonalWorkerCharacter } from "../../convex/workerPersonalizationPolicy";
 
 /**
- * GWG "Proof Crew" — the ten company characters.
+ * GWG Wildwork — the ten department realm characters.
  *
  * Design rules (all characters):
  * - flat vector, no shadows, no gradients
- * - dark navy and gold with one teal accent (blue and teal flags on Handy)
+ * - dark navy and gold with one teal accent (blue and teal flags on Relay)
  * - round shapes that still read at favicon size
  * - one signature prop each
  *
- * Rule of use: all ten Proof Crew characters appear on the public landing page
- * as GWG's workers, each with its fixed foundation. The guest walkthrough and
- * empty states keep Dub as the guide.
+ * Rule of use: all ten Wildwork characters appear on the public landing page
+ * as GWG's department workers, each with its fixed foundation. The guest
+ * walkthrough and empty states keep Tutor as the guide.
  */
 
 export const PROOF_CREW_COLORS = {
@@ -36,63 +36,63 @@ export const PROOF_CREW: Record<
   { name: string; role: string; prop: string; public: boolean }
 > = {
   dub: {
-    name: "Dub",
-    role: "Company mascot and guide",
-    prop: "Clipboard",
+    name: "Tutor",
+    role: "Learning & Development realm worker",
+    prop: "Clipboard and lesson cards",
     public: true,
   },
   doer: {
-    name: "Doer",
-    role: "Human workforce character",
+    name: "Dispatch",
+    role: "Operations realm worker",
     prop: "Caped courier with tool belt and parcel",
     public: true,
   },
   coach: {
-    name: "Coach",
-    role: "Practice and hints",
+    name: "Pitch",
+    role: "Sales realm worker",
     prop: "Whistle and playbook",
     public: true,
   },
   gapz: {
-    name: "Gapz",
-    role: "Skill gaps and learning paths",
-    prop: "Shrink ruler",
+    name: "Harbor",
+    role: "People & HR realm worker",
+    prop: "Haven ruler and welcome badge",
     public: true,
   },
   stan: {
-    name: "Stan",
-    role: "Standards and approved procedures",
+    name: "Clause",
+    role: "Legal & Compliance realm worker",
     prop: "Rulebook",
     public: true,
   },
   proofer: {
-    name: "Proofer",
-    role: "Credentials, evidence and scorecards",
-    prop: "Magnifier and stamp belt",
+    name: "Trace",
+    role: "IT & Support realm worker",
+    prop: "Magnifier and ticket stamp belt",
     public: true,
   },
   sig: {
-    name: "Sig",
-    role: "Named reviewer signature",
-    prop: "Gold SIGNED stamp",
+    name: "Source",
+    role: "Procurement realm worker",
+    prop: "Gold seal stamp",
     public: true,
   },
   handy: {
-    name: "Handy",
-    role: "Work items and handoffs",
+    name: "Relay",
+    role: "Customer Success realm worker",
     prop: "Satchel and two flags",
     public: true,
   },
   tally: {
-    name: "Tally",
-    role: "Coordination scorecard",
-    prop: "Abacus and stopwatch",
+    name: "Ledger",
+    role: "Finance & Accounting realm worker",
+    prop: "Abacus and ledger stopwatch",
     public: true,
   },
   scout: {
-    name: "Scout",
-    role: "Onboarding buddy and daily brief",
-    prop: "Binoculars and checklist",
+    name: "Spark",
+    role: "Marketing realm worker",
+    prop: "Binoculars and campaign checklist",
     public: true,
   },
 };

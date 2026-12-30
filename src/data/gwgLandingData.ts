@@ -13,7 +13,8 @@ export type NavGroup = {
 };
 
 /** The fixed public promise. Both landing pages lead with this sentence. */
-export const heroPromise = "GWG turns real work into proof of what people can do.";
+export const heroPromise =
+  "The competitive advantage now is how well your people and agents work together.";
 
 /**
  * The approved competitor contrast. The compare section and the FAQ share this
@@ -28,8 +29,8 @@ export const navGroups: NavGroup[] = [
     label: "Platform",
     links: [
       { label: "The platform", note: "Your own LMS, ready agents and signed proof", href: "#platform" },
-      { label: "World of Workers", note: "Wildwork: ten realms, ten foundation characters", href: "#crew" },
-      { label: "Build your own LMS", note: "Build your own LMS and workforce development tools", href: "#build" },
+      { label: "World of Workers", note: "Wildwork: ten department realms, ten realm workers", href: "#crew" },
+      { label: "Build your own", note: "Build your own agents, bots and LMS on the foundation", href: "#build" },
       { label: "Proof loop", note: "Fixed start, fitted practice and signed proof", href: "#proof" },
       { label: "Controls and evidence", note: "Access, privacy and signed records", href: "#governance" },
       { label: "Request a demo", note: "Bring one role family", href: "#demo" },
@@ -46,7 +47,7 @@ export const navGroups: NavGroup[] = [
     id: "company",
     label: "Company",
     links: [
-      { label: "Build on GWG", note: "Build your own LMS and workforce development tools", href: "#build" },
+      { label: "Build on GWG", note: "Build your own agents, bots and LMS on the foundation", href: "#build" },
       { label: "The platform", note: "Your own LMS, ready agents and signed proof", href: "#platform" },
       { label: "Controls and evidence", note: "Access, privacy and signed records", href: "#governance" },
       { label: "Request a demo", note: "Bring one role family", href: "#demo" },
@@ -63,16 +64,16 @@ export const navGroups: NavGroup[] = [
     id: "workforce",
     label: "Workforce",
     links: [
-      { label: "World of Workers", note: "Wildwork: ten realms, ten foundation characters", href: "#crew" },
+      { label: "World of Workers", note: "Wildwork: ten department realms, ten realm workers", href: "#crew" },
       { label: "My Workers", note: "Name and restyle your own worker", href: "/my-workers" },
       { label: "Workforce Map", note: "A read-only map of people, agents and handoffs", href: "/workforce-map" },
-      { label: "Build your own LMS", note: "Build your own LMS and workforce development tools", href: "#build" },
+      { label: "Build your own", note: "Build your own agents, bots and LMS on the foundation", href: "#build" },
       { label: "Request a demo", note: "Bring one role family", href: "#demo" },
     ],
     featured: {
       kicker: "The workers",
       title: "Welcome to Wildwork.",
-      body: "Ten realms and ten foundation characters. Meet the crew, then see how people and agents work together on one map.",
+      body: "Ten departments and ten realm workers. Meet the team, then see how people and agents work together on one map.",
       href: "#crew",
       cta: "Explore the world",
     },
@@ -81,8 +82,8 @@ export const navGroups: NavGroup[] = [
     id: "resources",
     label: "Resources",
     links: [
-      { label: "World of Workers", note: "Wildwork: ten realms, ten foundation characters", href: "#crew" },
-      { label: "Build your own LMS", note: "Build your own LMS and workforce development tools", href: "#build" },
+      { label: "World of Workers", note: "Wildwork: ten department realms, ten realm workers", href: "#crew" },
+      { label: "Build your own", note: "Build your own agents, bots and LMS on the foundation", href: "#build" },
       { label: "Controls and evidence", note: "Access, privacy and signed records", href: "#governance" },
       { label: "Request a demo", note: "Bring one role family", href: "#demo" },
     ],
@@ -785,7 +786,7 @@ export const interoperability: {
 };
 
 export const suiteNote =
-  "GWG is a learning-first agent platform for workforce performance: a complete suite that turns real work into proof of what people can do, and gives your company a foundation to build on. It works alongside the systems you already run.";
+  "GWG joins your human workforce with an AI workforce: a complete suite for learning and work, and a foundation your company builds on. It works alongside the systems you already run.";
 
 export type Principle = { n: string; title: string; body: string };
 export const principles: Principle[] = [
@@ -892,32 +893,32 @@ export const buildOnGwg: {
   doors: BuildDoor[];
   boundary: string;
 } = {
-  eyebrow: "Build your own LMS",
-  title: "Build your own LMS",
-  titleAccent: "and workforce development tools.",
-  lead: "Start with the complete GWG platform, extend it for your teams, or build on the same foundation: 17 approved tools, human approval and dated records, composed into learning and workforce tools.",
+  eyebrow: "Build on GWG",
+  title: "Build your own agents, bots and LMS.",
+  titleAccent: "On one foundation.",
+  lead: "We know how people learn, how your CRMs, tools and agents work, and how teams communicate. Better agent-to-agent communication helps people and agents work better together. Build on our foundation inside your security rules, or plug in what you build in another app.",
   doors: [
     {
       n: "01",
-      title: "Your own LMS",
-      body: "Turn your standards into video, audio, text, drills and projects.",
-      tag: "Learn",
+      title: "Build on our foundation",
+      body: "Compose agents, bots, curriculum and your own LMS inside your security rules.",
+      tag: "Inside",
     },
     {
       n: "02",
-      title: "Workforce development tools",
-      body: "Agents, workflows, bots and 17 approved tools for the workday.",
-      tag: "Work",
+      title: "Plug in your own stack",
+      body: "Connect an agent or bot built in another app to the same workflow.",
+      tag: "Connect",
     },
     {
       n: "03",
-      title: "Build on the foundation",
-      body: "Compose approved blocks, connect your systems and host on your network.",
-      tag: "Build",
+      title: "Keep the record",
+      body: "Human approval, named sign-off and dated records stay in place.",
+      tag: "Prove",
     },
   ],
   boundary:
-    "Automation drafts; people approve and a named reviewer signs. The fixed start and the record stay intact.",
+    "Your team builds. GWG provides the foundation, the security rules and the record.",
 };
 
 export type BuildStudio = {
@@ -934,16 +935,16 @@ export const buildStudio: BuildStudio = {
   whatLabel: "What you can build",
   outputs: [
     { label: "Agents and bots" },
-    { label: "Workflow & infrastructure helpers" },
-    { label: "Curriculum & classrooms" },
-    { label: "Practice paths" },
+    { label: "Curriculum and classrooms" },
+    { label: "Your own LMS" },
+    { label: "Communication workflows" },
   ],
   howLabel: "How you build",
   steps: [
-    { title: "Pick a preset" },
-    { title: "Add sources" },
+    { title: "Pick a foundation" },
+    { title: "Add sources and tools" },
     { title: "Experts approve" },
-    { title: "Release & record" },
+    { title: "Release and record" },
   ],
 };
 
@@ -1121,15 +1122,15 @@ export const platformOverview: {
   offers: [
     {
       title: "Your own LMS",
-      body: "Video, audio, text, drills and projects built from your written standards. Your named experts review, approve and sign off.",
+      body: "Video, audio, text, drills and projects built from your standards. Your named experts review, approve and sign off.",
     },
     {
       title: "Wildwork AI workforce",
-      body: "Every employee names a Wildwork worker from ten foundations, with a look and voice of their own.",
+      body: "Ten department realm workers. Every employee names one and picks its look and voice.",
     },
     {
-      title: "Ready agent workforce",
-      body: "16 agents, 16 workflows and 12 companion bots, ready on day one.",
+      title: "Agents, bots and builds",
+      body: "16 agents, 16 workflows and 12 companion bots. Build your own or plug in another app.",
     },
     {
       title: "Workforce Map",
@@ -1148,6 +1149,6 @@ export const proofOverview = {
   title: "Your standards.",
   titleAccent: "Proven at work.",
   fixed: "Fixed start. Not a fixed course.",
-  lead: "A documented baseline sets the start. From there, the path adapts to what the person already knows, the evidence they produce and the standard they must meet. A named expert reviews the work and signs the record.",
-  note: "Ready agents, one standard, proof you own.",
+  lead: "A documented baseline sets the start. From there, the path adapts to what the person knows, the evidence they produce and the standard they must meet. A named expert reviews the work and signs the record.",
+  note: "Your people and your agents, on one standard and one record.",
 };

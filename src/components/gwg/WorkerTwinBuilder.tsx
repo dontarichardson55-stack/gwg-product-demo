@@ -26,15 +26,15 @@ export type Twin = {
 };
 
 const SEED_TWINS: Twin[] = [
-  { id: "twin-1", name: "Dock Guide", character: "dub", foundationKey: "proof-guide", voice: "clear" },
-  { id: "twin-2", name: "Trial Coach", character: "coach", foundationKey: "practice-coach", voice: "warm" },
+  { id: "twin-1", name: "Bright Guide", character: "dub", foundationKey: "learning-tutor", voice: "clear" },
+  { id: "twin-2", name: "Pipeline Pal", character: "coach", foundationKey: "sales-pitch", voice: "warm" },
 ];
 
 export function voiceProfileLabel(id: string): string {
   return findWorkerVoice(id)?.label ?? "Clear";
 }
 
-/** Step 01 of the demo tab: name an AI twin and see the fixed foundation. */
+/** Step 01 of the demo tab: name a Wildwork worker and see the fixed department foundation. */
 export function WorkerTwinBuilder() {
   const [twins, setTwins] = useState<Twin[]>(SEED_TWINS);
   const [foundationKey, setFoundationKey] = useState<string>(WORKER_FOUNDATIONS[0].key);
@@ -66,7 +66,7 @@ export function WorkerTwinBuilder() {
     const checkedVoice = validateWorkerVoice(voice);
     if (!checkedVoice.ok) return setMessage(checkedVoice.message);
     if (twins.some((twin) => twin.name.toLowerCase() === checkedName.value.toLowerCase())) {
-      return setMessage("You already have an AI twin with that name. Choose another name.");
+      return setMessage("You already have a Wildwork worker with that name. Choose another name.");
     }
     const twin: Twin = {
       id: `twin-${Date.now()}`,
@@ -92,7 +92,7 @@ export function WorkerTwinBuilder() {
     const checkedName = validateWorkerName(editName);
     if (!checkedName.ok) return setMessage(checkedName.message);
     if (twins.some((twin) => twin.id !== twinId && twin.name.toLowerCase() === checkedName.value.toLowerCase())) {
-      return setMessage("You already have an AI twin with that name.");
+      return setMessage("You already have a Wildwork worker with that name.");
     }
     setTwins((rows) =>
       rows.map((twin) =>
@@ -112,10 +112,10 @@ export function WorkerTwinBuilder() {
     <div className="fw-world__split fw-world__split--wide">
       <section className="fw-world__panel" aria-labelledby="fw-add-twin-title">
         <p className="fw-world__kicker">Step 01 · My Workers</p>
-        <h3 id="fw-add-twin-title" className="fw-world__h3">Name your AI twin, choose its look and voice</h3>
+        <h3 id="fw-add-twin-title" className="fw-world__h3">Name your Wildwork worker, choose its look and voice</h3>
         <p className="fw-world__cardcopy">
-          Start with one of the ten GWG foundations. You can change the name, the character and the voice at any
-          time. The function, workflow, abilities and learning components never change.
+          Start with one of the ten GWG department foundations. You can change the name, the character and the
+          voice at any time. The job, workflow, abilities, tools, routines and learning standard never change.
         </p>
 
         <div className="fw-world__field">
@@ -138,21 +138,21 @@ export function WorkerTwinBuilder() {
         </div>
 
         <div className="fw-world__fixed">
-          <b>{foundation.label} foundation · fixed</b>
+          <b>{foundation.label} · {foundation.focus} · fixed</b>
           <p>{foundation.function}</p>
           <small>
-            Workflow: {foundation.workflow.join(" → ")} · Learning: {foundation.learningComponents.join(", ")}
+            Workflow: {foundation.workflow.join(" → ")} · Tools: {foundation.tools.join(", ")} · Learning: {foundation.learningComponents.join(", ")}
           </small>
         </div>
 
         <div className="fw-world__field">
-          <label htmlFor="fw-twin-name">AI twin name</label>
+          <label htmlFor="fw-twin-name">Worker name</label>
           <input
             id="fw-twin-name"
             value={name}
             onChange={(event) => setName(event.target.value)}
             maxLength={WORKER_NAME_LIMITS.max + 8}
-            placeholder={`e.g. ${PROOF_CREW[foundation.defaultCharacter].name === "Dub" ? "Dock Guide" : `${foundation.label} Buddy`}`}
+            placeholder="e.g. Bright Guide"
           />
           {nameCheck && !nameCheck.ok ? <small className="fw-world__error">{nameCheck.message}</small> : null}
         </div>
@@ -203,20 +203,20 @@ export function WorkerTwinBuilder() {
         {message ? <p className="fw-world__success" role="status">{message}</p> : null}
 
         <button type="button" className="fw-button fw-button--solid" onClick={saveTwin}>
-          <Plus /> Save my AI twin
+          <Plus /> Save my Wildwork worker
         </button>
       </section>
 
       <section className="fw-world__panel fw-world__panel--dark" aria-labelledby="fw-twins-title">
         <p className="fw-world__kicker fw-world__kicker--gold">My Workers</p>
-        <h3 id="fw-twins-title" className="fw-world__h3">My AI twins ({twins.length})</h3>
+        <h3 id="fw-twins-title" className="fw-world__h3">My Wildwork workers ({twins.length})</h3>
         <p className="fw-world__cardcopy">
-          Each employee names their AI twin, a Wildwork worker. Rename, restyle or change the voice at any time;
+          Each employee names a Wildwork worker from a department foundation. Rename, restyle or change the voice at any time;
           its abilities stay fixed.
         </p>
         <div className="fw-world__twins">
           {twins.length === 0 ? (
-            <p className="fw-world__empty">No AI twins yet. Pick a foundation and give your twin a name.</p>
+            <p className="fw-world__empty">No Wildwork workers yet. Pick a department foundation and give your worker a name.</p>
           ) : (
             twins.map((twin) => {
               const row = findFoundation(twin.foundationKey);
@@ -244,7 +244,7 @@ export function WorkerTwinBuilder() {
                         <b>{twin.name}</b>
                       )}
                       <span>
-                        {row ? row.label : "Foundation"} foundation · {PROOF_CREW[twin.character].name} ·{" "}
+                        {row ? `${row.label} · ${row.focus}` : "Foundation"} · {PROOF_CREW[twin.character].name} ·{" "}
                         {voiceProfileLabel(twin.voice)}
                       </span>
                     </div>

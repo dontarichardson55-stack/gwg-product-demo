@@ -9968,3 +9968,789 @@
   .fieldwork .fw-bridges__steps li { grid-template-columns: 24px minmax(0, 1fr); }
   .fieldwork .fw-bridges__steps li em { grid-column: 2; justify-self: start; }
 }
+
+/* ---------- World of Workers: five tabs, team room, company builder ---------- */
+
+.fieldwork .fw-world__tabs {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.fieldwork .fw-team__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.fieldwork .fw-team__badges span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border: 1px solid var(--fw-line);
+  border-radius: 999px;
+  color: var(--fw-ink-soft);
+  background: #fffdf8;
+  font-family: var(--fw-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.fieldwork .fw-team__badges svg {
+  width: 12px;
+  height: 12px;
+  color: var(--fw-gold-ink);
+}
+
+.fieldwork .fw-team__layout {
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.fieldwork .fw-team__roster {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 16px;
+  color: #eaf2fb;
+  background:
+    radial-gradient(420px 200px at 8% 0%, rgba(42, 92, 168, 0.5) 0%, transparent 64%),
+    linear-gradient(165deg, #101c3f 0%, #0d2c49 58%, #103f4a 100%);
+  box-shadow: 0 22px 44px -32px rgba(7, 23, 48, 0.8);
+}
+
+.fieldwork .fw-team__roster-title {
+  margin: 4px 6px 8px;
+  color: #f3c969;
+  font-family: var(--fw-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.fieldwork .fw-team__worker {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 7px 8px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: inherit;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.fieldwork .fw-team__worker:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.fieldwork .fw-team__worker.is-active {
+  border-color: rgba(243, 201, 105, 0.65);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.fieldwork .fw-team__worker-art {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.fieldwork .fw-team__worker-copy {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+}
+
+.fieldwork .fw-team__worker-copy b {
+  color: #fff;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.fieldwork .fw-team__worker-copy small {
+  color: #9db4cc;
+  font-family: var(--fw-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+}
+
+.fieldwork .fw-team__worker-dot {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: #4fd8bc;
+  opacity: 0.35;
+}
+
+.fieldwork .fw-team__worker.is-active .fw-team__worker-dot {
+  opacity: 1;
+  box-shadow: 0 0 0 3px rgba(79, 216, 188, 0.18);
+}
+
+.fieldwork .fw-team__main {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.fieldwork .fw-team__ask {
+  gap: 12px;
+}
+
+.fieldwork .fw-team__askhead,
+.fieldwork .fw-team__reply-head,
+.fieldwork .fw-team__sectionhead,
+.fieldwork .fw-team__routine-top,
+.fieldwork .fw-team__routine-foot,
+.fieldwork .fw-team__outcome-head,
+.fieldwork .fw-team__log-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fieldwork .fw-team__askhead,
+.fieldwork .fw-team__sectionhead,
+.fieldwork .fw-team__routine-top,
+.fieldwork .fw-team__routine-foot,
+.fieldwork .fw-team__outcome-head {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.fieldwork .fw-team__askid {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.fieldwork .fw-team__askid h3 {
+  margin: 2px 0 0;
+}
+
+.fieldwork .fw-team__prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.fieldwork .fw-team__prompt {
+  padding: 6px 10px;
+  border: 1px solid var(--fw-line);
+  border-radius: 999px;
+  color: var(--fw-ink-soft);
+  background: #fffdf8;
+  font-family: var(--fw-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: border-color 140ms ease, color 140ms ease;
+}
+
+.fieldwork .fw-team__prompt:hover {
+  border-color: var(--fw-gold-bright);
+  color: var(--fw-gold-ink);
+}
+
+.fieldwork .fw-team__composer {
+  display: grid;
+  gap: 8px;
+}
+
+.fieldwork .fw-team__composer textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--fw-line-strong);
+  border-radius: 10px;
+  color: var(--fw-ink);
+  background: #fffdf8;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.fieldwork .fw-team__composer textarea:focus {
+  outline: 2px solid rgba(207, 164, 69, 0.55);
+  outline-offset: 1px;
+  border-color: var(--fw-gold-bright);
+}
+
+.fieldwork .fw-team__composer-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.fieldwork .fw-team__composer-foot small {
+  color: var(--fw-muted);
+  font-family: var(--fw-mono);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+}
+
+.fieldwork .fw-team__composer-foot .fw-button {
+  width: auto;
+}
+
+.fieldwork .fw-team__reply,
+.fieldwork .fw-team__outcome {
+  display: grid;
+  gap: 9px;
+  padding: 13px 14px;
+  border: 1px solid rgba(15, 125, 114, 0.28);
+  border-radius: 12px;
+  background: #f2fbf8;
+}
+
+.fieldwork .fw-team__reply-head > div,
+.fieldwork .fw-team__log-item > div {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+}
+
+.fieldwork .fw-team__reply-head b,
+.fieldwork .fw-team__outcome-head b {
+  color: var(--fw-ink);
+  font-size: 12.5px;
+  font-weight: 650;
+}
+
+.fieldwork .fw-team__reply-head small {
+  color: #4f6a63;
+  font-family: var(--fw-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.fieldwork .fw-team__reply p,
+.fieldwork .fw-team__outcome p {
+  margin: 0;
+  color: #26423e;
+  font-size: 12.5px;
+  line-height: 1.58;
+}
+
+.fieldwork .fw-team__steps {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fieldwork .fw-team__steps li {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  color: #3d5753;
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.fieldwork .fw-team__steps span {
+  color: #0f7d72;
+  font-family: var(--fw-mono);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.fieldwork .fw-team__rule {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: #35514c !important;
+  font-family: var(--fw-mono);
+  font-size: 9.5px !important;
+  letter-spacing: 0.01em;
+  line-height: 1.45 !important;
+}
+
+.fieldwork .fw-team__rule svg {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: #0f7d72;
+}
+
+.fieldwork .fw-team__count {
+  padding: 4px 9px;
+  border: 1px solid var(--fw-line);
+  border-radius: 999px;
+  color: var(--fw-muted);
+  font-family: var(--fw-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.fieldwork .fw-team__routine-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.fieldwork .fw-team__routine {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px;
+  border: 1px solid var(--fw-line);
+  border-radius: 12px;
+  background: #fffdf8;
+}
+
+.fieldwork .fw-team__schedule {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--fw-gold-ink);
+  font-family: var(--fw-mono);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.fieldwork .fw-team__schedule svg {
+  width: 12px;
+  height: 12px;
+}
+
+.fieldwork .fw-team__routine > b {
+  color: var(--fw-ink);
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.fieldwork .fw-team__routine > p {
+  margin: 0;
+  flex: 1;
+  color: var(--fw-ink-soft);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.fieldwork .fw-team__routine-foot small {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--fw-muted);
+  font-family: var(--fw-mono);
+  font-size: 8.5px;
+  line-height: 1.35;
+}
+
+.fieldwork .fw-team__routine-foot small svg {
+  width: 11px;
+  height: 11px;
+  flex: 0 0 auto;
+}
+
+.fieldwork .fw-team__routine-foot .fw-button {
+  width: auto;
+  padding: 6px 10px;
+  font-size: 10.5px;
+}
+
+.fieldwork .fw-team__lower {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.fieldwork .fw-team__log {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.fieldwork .fw-team__log-item {
+  align-items: flex-start;
+  padding: 10px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.fieldwork .fw-team__log-time {
+  flex: 0 0 auto;
+  color: #f3c969;
+  font-family: var(--fw-mono);
+  font-size: 8.5px;
+  font-weight: 600;
+  padding-top: 2px;
+}
+
+.fieldwork .fw-team__log-item b {
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 620;
+}
+
+.fieldwork .fw-team__log-item small {
+  color: #9db4cc;
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+.fieldwork .fw-team__log-item p {
+  margin: 3px 0 0;
+  color: #c8d8e8;
+  font-size: 10.5px;
+  line-height: 1.45;
+}
+
+.fieldwork .fw-team__connections {
+  display: grid;
+  gap: 7px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fieldwork .fw-team__connections li {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+  padding: 8px 9px;
+  border: 1px solid var(--fw-line);
+  border-radius: 10px;
+  background: #fffdf8;
+}
+
+.fieldwork .fw-team__connections li > span {
+  color: var(--fw-gold-ink);
+  font-family: var(--fw-mono);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding-top: 2px;
+}
+
+.fieldwork .fw-team__connections b {
+  display: block;
+  color: var(--fw-ink);
+  font-size: 11.5px;
+  font-weight: 620;
+  line-height: 1.3;
+}
+
+.fieldwork .fw-team__connections small {
+  display: block;
+  margin-top: 1px;
+  color: var(--fw-muted);
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+/* Company builder panel */
+
+.fieldwork .fw-build__modes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.fieldwork .fw-build__mode {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border: 1px solid var(--fw-line);
+  border-radius: 12px;
+  color: var(--fw-ink-soft);
+  background: #fffdf8;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.fieldwork .fw-build__mode svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  color: var(--fw-gold-ink);
+}
+
+.fieldwork .fw-build__mode span {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.fieldwork .fw-build__mode b {
+  color: var(--fw-ink);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.fieldwork .fw-build__mode small {
+  color: var(--fw-muted);
+  font-family: var(--fw-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+}
+
+.fieldwork .fw-build__mode:hover {
+  border-color: var(--fw-gold-bright);
+}
+
+.fieldwork .fw-build__mode.is-active {
+  border-color: var(--fw-gold-bright);
+  background: #fbf1d8;
+  box-shadow: inset 0 0 0 1px rgba(207, 164, 69, 0.28);
+}
+
+.fieldwork .fw-build__form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+  margin-top: 12px;
+}
+
+.fieldwork .fw-build__preview,
+.fieldwork .fw-build__actions,
+.fieldwork .fw-build__list,
+.fieldwork .fw-build__notice,
+.fieldwork .fw-world__error {
+  grid-column: 1 / -1;
+}
+
+.fieldwork .fw-build__preview {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--fw-line);
+  border-radius: 12px;
+  background: #f8f5ec;
+}
+
+.fieldwork .fw-build__preview-art {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 auto;
+  border-radius: 12px;
+  color: #8a5300;
+  background: linear-gradient(150deg, #fff2c7, #f5b94e);
+  overflow: hidden;
+}
+
+.fieldwork .fw-build__preview > div {
+  min-width: 0;
+}
+
+.fieldwork .fw-build__preview b {
+  display: block;
+  color: var(--fw-ink);
+  font-size: 12.5px;
+  font-weight: 650;
+}
+
+.fieldwork .fw-build__preview p {
+  margin: 4px 0 0;
+  color: var(--fw-ink-soft);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.fieldwork .fw-build__preview ul {
+  display: grid;
+  gap: 3px;
+  margin: 7px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fieldwork .fw-build__preview li {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  color: var(--fw-ink-soft);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.fieldwork .fw-build__preview li svg {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: #0f7d72;
+}
+
+.fieldwork .fw-build__preview small {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  margin-top: 8px;
+  color: var(--fw-muted);
+  font-family: var(--fw-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.02em;
+  line-height: 1.45;
+}
+
+.fieldwork .fw-build__preview small svg {
+  width: 11px;
+  height: 11px;
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: var(--fw-gold-ink);
+}
+
+.fieldwork .fw-build__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.fieldwork .fw-build__actions .fw-button {
+  width: auto;
+}
+
+.fieldwork .fw-build__actions small {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--fw-muted);
+  font-family: var(--fw-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.03em;
+}
+
+.fieldwork .fw-build__actions small svg {
+  width: 12px;
+  height: 12px;
+  color: #0f7d72;
+}
+
+.fieldwork .fw-build__notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(15, 125, 114, 0.3);
+  border-radius: 10px;
+  color: #26423e;
+  background: #f2fbf8;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.fieldwork .fw-build__notice svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: #0f7d72;
+}
+
+.fieldwork .fw-world__error {
+  margin: 10px 0 0;
+  color: #a1263c;
+  font-size: 11.5px;
+}
+
+.fieldwork .fw-build__list {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.fieldwork .fw-build__list h4 {
+  margin: 0;
+  color: var(--fw-ink);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.fieldwork .fw-build__row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border: 1px solid var(--fw-line);
+  border-radius: 10px;
+  background: #fffdf8;
+}
+
+.fieldwork .fw-build__row > div {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+}
+
+.fieldwork .fw-build__row b {
+  color: var(--fw-ink);
+  font-size: 11.5px;
+  font-weight: 620;
+}
+
+.fieldwork .fw-build__row small {
+  color: var(--fw-muted);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+@media (max-width: 1040px) {
+  .fieldwork .fw-world__tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fieldwork .fw-team__lower { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 880px) {
+  .fieldwork .fw-team__layout { grid-template-columns: minmax(0, 1fr); }
+  .fieldwork .fw-world__tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fieldwork .fw-team__roster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fieldwork .fw-team__roster-title { grid-column: 1 / -1; }
+  .fieldwork .fw-team__routine-list { grid-template-columns: minmax(0, 1fr); }
+  .fieldwork .fw-build__form { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .fieldwork .fw-world__tabs { grid-template-columns: minmax(0, 1fr); }
+  .fieldwork .fw-team__roster { grid-template-columns: minmax(0, 1fr); }
+  .fieldwork .fw-build__modes { grid-template-columns: minmax(0, 1fr); }
+  .fieldwork .fw-team__connections li { grid-template-columns: minmax(0, 1fr); }
+  .fieldwork .fw-team__composer-foot .fw-button { width: 100%; justify-content: center; }
+}

@@ -568,17 +568,17 @@ export default function Landing() {
           <div className="gx2-shell gx2-hero__grid">
             <div className="gx2-hero__copy">
               <h1 id="gx2-hero-title" className="gx2-hero__statement">
-                GWG turns real work into <span>proof</span> of what people can do.
+                The competitive advantage now is how well your <span>people and agents</span> work
+                together.
               </h1>
               <p className="gx2-hero__lead">
-                GWG is a learning-first agent platform for workforce performance. It starts with what
-                each employee already knows and how they learn, then builds the path to your standard
-                and turns real work into signed proof of what people can do.
+                The cost of human coordination and workforce development is one of the largest a
+                company carries. GWG makes each person—and the whole company—more productive by
+                joining human and AI workforces.
               </p>
               <p className="gx2-hero__lead gx2-hero__lead--sub">
-                Adopt our ready workforce, extend it for your company, or build your own LMS and
-                workforce development tools on one platform. A complete suite and a foundation to
-                build on.
+                Build your own agents, bots, curriculum and LMS on our foundation, or plug in what your
+                team builds elsewhere.
               </p>
               <div className="gx2-hero__actions">
                 <Link to={startHref} onClick={() => jumpTo("demo")} className="gx2-btn gx2-btn--signal">

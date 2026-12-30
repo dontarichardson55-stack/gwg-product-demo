@@ -28,7 +28,7 @@ import {
 type ChatLine = { id: string; from: "worker" | "you"; text: string };
 
 const SAMPLE_LINE =
-  "Hello. I am your Wildwork twin. I meet you at the hard step and point to the next one.";
+  "Hello. I am your Wildwork worker. I meet you where the work happens and point to the next step.";
 
 const VOICE_REPOS = [
   { name: "Kokoro-82M", license: "Apache-2.0", role: "On-file voices: Clear, Calm, Warm, Bright, Steady (same engine as classroom narration).", status: "In use" },
@@ -54,16 +54,16 @@ export function WorkerVoiceDemo() {
   const chunksRef = useRef<Blob[]>([]);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
-  const [twinName, setTwinName] = useState("Dock Guide");
+  const [twinName, setTwinName] = useState("Bright Guide");
   const [twinCharacter, setTwinCharacter] = useState<ProofCrewName>("dub");
-  const [twinFoundation, setTwinFoundation] = useState("proof-guide");
+  const [twinFoundation, setTwinFoundation] = useState("learning-tutor");
   const [talkVoice, setTalkVoice] = useState<WorkerVoiceId>("clear");
   const [autoSpeak, setAutoSpeak] = useState(true);
   const [listening, setListening] = useState(false);
   const listenerRef = useRef<{ stop: () => void } | null>(null);
   const [draft, setDraft] = useState("");
   const [lines, setLines] = useState<ChatLine[]>([
-    { id: "line-1", from: "worker", text: workerOpening("Dock Guide", "Guide") },
+    { id: "line-1", from: "worker", text: workerOpening("Bright Guide", "Learning & Development") },
   ]);
 
   const foundation = WORKER_FOUNDATIONS.find((row) => row.key === twinFoundation) ?? WORKER_FOUNDATIONS[0];
@@ -244,10 +244,12 @@ export function WorkerVoiceDemo() {
   };
 
   const chooseTwin = (value: string) => {
-    setTwinCharacter(value as ProofCrewName);
-    setTwinFoundation("proof-guide");
-    setTwinName(PROOF_CREW[value as ProofCrewName].name);
-    setLines([{ id: `line-${Date.now()}`, from: "worker", text: workerOpening(PROOF_CREW[value as ProofCrewName].name, "Guide") }]);
+    const nextId = value as ProofCrewName;
+    const nextFoundation = WORKER_FOUNDATIONS.find((row) => row.defaultCharacter === nextId) ?? WORKER_FOUNDATIONS[0];
+    setTwinCharacter(nextId);
+    setTwinFoundation(nextFoundation.key);
+    setTwinName(PROOF_CREW[nextId].name);
+    setLines([{ id: `line-${Date.now()}`, from: "worker", text: workerOpening(PROOF_CREW[nextId].name, nextFoundation.label) }]);
     stopAll();
   };
 
@@ -256,7 +258,7 @@ export function WorkerVoiceDemo() {
       <div className="fw-world__sectionhead">
         <div>
           <p className="fw-world__kicker">Voice &amp; conversation</p>
-          <h2 className="fw-world__title">Give every AI twin a voice. <span>Let people talk, not only type.</span></h2>
+          <h2 className="fw-world__title">Give every Wildwork worker a voice. <span>Let people talk, not only type.</span></h2>
           <p className="fw-world__lead">
             An employee can use a voice on file from the GWG library or enroll one from their own recorded
             sample. In the conversation room they can type, speak with the microphone, and hear the reply.
@@ -282,7 +284,7 @@ export function WorkerVoiceDemo() {
         <div className="fw-world__panelhead">
           <div>
             <p className="fw-world__kicker">On file · GWG library</p>
-            <h3 id="fw-voices-title" className="fw-world__h3">Five voices on file, ready for any AI twin</h3>
+            <h3 id="fw-voices-title" className="fw-world__h3">Five voices on file, ready for any Wildwork worker</h3>
           </div>
           <button type="button" className="fw-button fw-button--ghost" onClick={stopAll}>
             <Square /> Stop audio
@@ -309,7 +311,7 @@ export function WorkerVoiceDemo() {
                 {isCustom ? (
                   <p>
                     Record a short sample with the microphone or upload an audio file. The sample stays in this
-                    browser tab; your AI twin is saved with the voice choice &ldquo;My own voice&rdquo;.
+                    browser tab; your Wildwork worker is saved with the voice choice &ldquo;My own voice&rdquo;.
                   </p>
                 ) : (
                   <p>
@@ -376,8 +378,8 @@ export function WorkerVoiceDemo() {
           })}
         </div>
         <p className="fw-world__note">
-          <ShieldCheck /> An employee&apos;s own voice stays private and is used only by their AI twin. GWG
-          stores the voice choice with the twin. In this build a recorded or uploaded sample stays in the
+          <ShieldCheck /> An employee&apos;s own voice stays private and is used only by their Wildwork worker. GWG
+          stores the voice choice with the worker. In this build a recorded or uploaded sample stays in the
           browser; private sample storage, consent and deletion are production steps.
         </p>
       </section>
@@ -387,7 +389,7 @@ export function WorkerVoiceDemo() {
         <div className="fw-world__panelhead">
           <div>
             <p className="fw-world__kicker fw-world__kicker--gold">Conversation room</p>
-            <h3 id="fw-talk-title" className="fw-world__h3">Talk to your AI twin, or type if you prefer</h3>
+            <h3 id="fw-talk-title" className="fw-world__h3">Talk to your Wildwork worker, or type if you prefer</h3>
           </div>
           <label className="fw-world__toggle">
             <input
@@ -399,7 +401,7 @@ export function WorkerVoiceDemo() {
           </label>
         </div>
         <p className="fw-world__cardcopy">
-          Pick a Wildwork character, give the twin a name and one of the ten fixed foundations, then ask a
+          Pick a Wildwork character, give the worker a name and one of the ten fixed department foundations, then ask a
           question. Use the microphone button to speak when the browser supports speech recognition; the typed
           box is always available. The demo replies with a short script keyed to the chosen foundation.
         </p>
@@ -477,7 +479,7 @@ export function WorkerVoiceDemo() {
                 <ProofCrewCharacter name={twinCharacter} size={38} />
               </span>
               <div>
-                <b>{twinName.trim() || "Your twin"}</b>
+                <b>{twinName.trim() || "Your worker"}</b>
                 <small>{foundation.label} foundation · {voiceLabel(talkVoice)} voice</small>
               </div>
               <button type="button" className="fw-button fw-button--ghost" onClick={stopAll}>
@@ -524,13 +526,13 @@ export function WorkerVoiceDemo() {
                 className={`fw-world__mic ${listening ? "is-live" : ""}`}
                 onClick={toggleMic}
                 aria-pressed={listening}
-                aria-label={listening ? "Stop listening" : "Speak to your twin"}
+                aria-label={listening ? "Stop listening" : "Speak to your worker"}
                 title={support.recognition ? "Speak instead of typing" : "Microphone recognition is not supported in this browser"}
               >
                 {listening ? <Square /> : <Mic />}
               </button>
               <input
-                aria-label="Message your AI twin"
+                aria-label="Message your Wildwork worker"
                 value={draft}
                 onChange={(event) => setDraft(event.target.value)}
                 placeholder={listening ? "Listening…" : "Ask about the next step, a hint, evidence or sign-off"}
@@ -560,7 +562,7 @@ export function WorkerVoiceDemo() {
                 <b>The employee picks or enrolls a voice</b>
                 <p>
                   Five library voices on file, or &ldquo;My own voice&rdquo; from a recorded or uploaded sample.
-                  The voice choice is saved on the AI twin in My Workers.
+                  The voice choice is saved on the Wildwork worker in My Workers.
                 </p>
               </div>
             </li>
@@ -569,8 +571,8 @@ export function WorkerVoiceDemo() {
               <div>
                 <b>The worker answers from its fixed foundation</b>
                 <p>
-                  The reply is shaped by the foundation: a coach gives one hint, an evidence worker checks the
-                  record, a sign-off worker never signs.
+                  The reply is shaped by the department foundation: Finance prepares entries for a person to
+                  approve, Legal summarizes and never signs, and Learning drafts a lesson for a named expert.
                 </p>
               </div>
             </li>
