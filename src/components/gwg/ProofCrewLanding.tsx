@@ -167,8 +167,8 @@ function WorldMap() {
  * new worker: employees propose, their admin approves, GWG decides what to build.
  */
 export function WorldOfWorkersSection({ demoMode = false }: { demoMode?: boolean }) {
-  const primaryHref = demoMode ? "/walkthrough?view=workers" : "/my-workers";
-  const secondaryHref = demoMode ? "/walkthrough?view=workers" : "/my-workers#propose";
+  const primaryHref = demoMode ? "/walkthrough?view=workers&tab=add" : "/my-workers";
+  const secondaryHref = demoMode ? "/walkthrough?view=workers&tab=propose" : "/my-workers#propose";
   return (
     <section
       id="crew"
@@ -265,7 +265,11 @@ export function WorldOfWorkersSection({ demoMode = false }: { demoMode?: boolean
                   {inner}
                 </a>
               ) : (
-                <Link key={card.id} to="/walkthrough?view=workers" className="gx2-crew__forcard">
+                <Link
+                  key={card.id}
+                  to={`/walkthrough?view=workers&tab=${card.id === "you" ? "add" : "foundations"}`}
+                  className="gx2-crew__forcard"
+                >
                   {inner}
                 </Link>
               );

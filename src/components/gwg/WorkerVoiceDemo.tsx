@@ -376,9 +376,9 @@ export function WorkerVoiceDemo() {
           })}
         </div>
         <p className="fw-world__note">
-          <ShieldCheck /> An employee&apos;s own voice stays private to their account and is used only by their
-          AI twin. GWG stores the voice choice with the twin; the signed-in platform manages the sample and
-          the production voice pipeline.
+          <ShieldCheck /> An employee&apos;s own voice stays private and is used only by their AI twin. GWG
+          stores the voice choice with the twin. In this build a recorded or uploaded sample stays in the
+          browser; private sample storage, consent and deletion are production steps.
         </p>
       </section>
 

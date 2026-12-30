@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router";
 import {
   Check,
   ChevronRight,
@@ -9,13 +10,13 @@ import {
 import { ProofCrewCharacter, type ProofCrewName } from "../../components/gwg/proofCrew";
 import { WildworkRealmScene } from "../../components/gwg/WildworkRealmScene";
 import {
+  CREW_ADD,
   CREW_AT_WORK,
   CREW_FLOW,
   CREW_FOR,
 } from "../../data/gwgWorkforceCharacters";
 import { WORKER_REALMS, WORKER_WORLD } from "../../data/workerWorlds";
 import { WORKER_FOUNDATIONS } from "../../convex/workerPersonalizationPolicy";
-import { CREW_ADD } from "../../data/gwgWorkforceCharacters";
 import { WorkerTwinBuilder } from "./WorkerTwinBuilder";
 import { WorkerProposalFlow } from "./WorkerProposalFlow";
 import { WorkerVoiceDemo } from "./WorkerVoiceDemo";
@@ -301,7 +302,24 @@ function AddWorkerTab() {
 /* -------------------------------------------------------------------------- */
 
 export function WorldOfWorkersDemo() {
-  const [tab, setTab] = useState<WorkerTab>("thesis");
+  const [searchParams] = useSearchParams();
+  const requested = searchParams.get("tab");
+  const initialTab: WorkerTab =
+    requested === "foundations" || requested === "voice" || requested === "add" || requested === "thesis"
+      ? requested
+      : requested === "propose"
+        ? "add"
+        : "thesis";
+  const [tab, setTab] = useState<WorkerTab>(initialTab);
+
+  useEffect(() => {
+    if (requested !== "propose") return;
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById("fw-propose-title")?.scrollIntoView({ block: "start" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [requested]);
+
   return (
     <div className="fw-world">
       <header className="fw-world__bar">
