@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { GwgLogo } from "../components/gwg/bits";
 import { WildworkHeroScene } from "../components/gwg/WildworkHeroScene";
+import { ProofCrewCharacter } from "../components/gwg/proofCrew";
 import DemoRequestForm from "../components/DemoRequestForm";
 import { GUEST_TOUR_OPTIONS } from "../lib/guestTours";
 import { WorldOfWorkersSection } from "../components/gwg/ProofCrewLanding";
@@ -35,6 +36,7 @@ import {
 import "@fontsource-variable/archivo";
 import "../gwg-next.css";
 import "../gwg-workforce.css";
+import "../gwg-fieldguide.css";
 
 const doorIcons = [Sparkles, Database, Blocks];
 
@@ -565,8 +567,11 @@ export default function Landing() {
         <section className="gx2-hero" aria-labelledby="gx2-hero-title">
           <div className="gx2-shell gx2-hero__grid">
             <div className="gx2-hero__copy">
+              <p className="gx2-hero__eyebrow">
+                <span aria-hidden="true">✦</span> Wildwork · Workforce development
+              </p>
               <h1 id="gx2-hero-title" className="gx2-hero__statement">
-                The enterprise advantage is now your <span>people and agents</span>, working as one
+                The enterprise advantage is now your <span className="gx2-hero__mark">people and agents</span>, working as one
                 team.
               </h1>
               <p className="gx2-hero__lead">
@@ -597,8 +602,28 @@ export default function Landing() {
               </div>
               <p className="gx2-hero__fine">Demo note: illustrative view only.</p>
             </div>
-            <figure className="gx2-hero__media">
-              <WildworkHeroScene />
+            <figure className="gx2-hero__media gx2-hero__board">
+              <div className="gx2-hero__poster">
+                <WildworkHeroScene />
+              </div>
+              <span className="gx2-hero__tape gx2-hero__tape--one" aria-hidden="true" />
+              <span className="gx2-hero__tape gx2-hero__tape--two" aria-hidden="true" />
+              <div className="gx2-hero__slip gx2-hero__slip--worker">
+                <span className="gx2-hero__slippic" aria-hidden="true">
+                  <ProofCrewCharacter name="dub" size={52} decorative />
+                </span>
+                <div>
+                  <b>Tutor</b>
+                  <small>Learning &amp; Development</small>
+                </div>
+              </div>
+              <div className="gx2-hero__slip gx2-hero__slip--record">
+                <span className="gx2-hero__slip-top">
+                  <ShieldCheck size={13} strokeWidth={2} aria-hidden="true" /> Signed record
+                </span>
+                <b>Quality check · 96</b>
+                <small>Named reviewer</small>
+              </div>
             </figure>
           </div>
         </section>
@@ -608,7 +633,7 @@ export default function Landing() {
         <section id="build" className="gx2-band gx2-band--dark gx2-band--build" data-reveal>
           <div className="gx2-shell">
             <p className="gx2-sec-eyebrow">Build on GWG</p>
-            <div className="gx2-lean__split gx2-lean__split--even gx2-lean__split--center">
+            <div className="gx2-lean__split gx2-lean__split--even gx2-lean__split--center gx2-build__grid">
               <div className="gx2-lean__copy">
                 <h2>
                   {buildOnGwg.title}
@@ -622,7 +647,9 @@ export default function Landing() {
                   <p>{buildOnGwg.boundary}</p>
                 </div>
               </div>
-              <BuildStudioVisual />
+              <div className="gx2-build__visual">
+                <BuildStudioVisual />
+              </div>
             </div>
             <ul className="gx2-lv-doors gx2-lv-doors--three">
               {buildOnGwg.doors.map((door, index) => {
@@ -647,13 +674,15 @@ export default function Landing() {
 
         <section id="platform" className="gx2-band gx2-band--platform" data-reveal>
           <div className="gx2-shell">
-            <p className="gx2-sec-eyebrow">The platform</p>
-            <h2>
-              {platformOverview.title}
-              <br />
-              <span>{platformOverview.titleAccent}</span>
-            </h2>
-            <p>{platformOverview.lead}</p>
+            <div className="gx2-platform__head">
+              <p className="gx2-sec-eyebrow">The platform</p>
+              <h2>
+                {platformOverview.title}
+                <br />
+                <span>{platformOverview.titleAccent}</span>
+              </h2>
+              <p>{platformOverview.lead}</p>
+            </div>
             <ul className="gx2-offers">
               {platformOverview.offers.map((offer) => (
                 <li key={offer.title}>
@@ -672,7 +701,7 @@ export default function Landing() {
         </section>
 
         <section id="proof" className="gx2-band gx2-band--proof" data-reveal>
-          <div className="gx2-shell gx2-lean__split gx2-lean__split--center">
+          <div className="gx2-shell gx2-lean__split gx2-lean__split--center gx2-proof__grid">
             <div className="gx2-lean__copy">
               <p className="gx2-sec-eyebrow">How GWG works</p>
               <h2>
@@ -684,7 +713,9 @@ export default function Landing() {
               <p>{proofOverview.lead}</p>
               <p>{proofOverview.note}</p>
             </div>
-            <LoopVisual items={pillars} compact />
+            <div className="gx2-proof__visual">
+              <LoopVisual items={pillars} compact />
+            </div>
           </div>
         </section>
 
@@ -701,9 +732,13 @@ export default function Landing() {
               never sign or approve. Every record keeps its standard, its evidence and a named
               signature.
             </p>
-            <div className="gx2-lean__minis gx2-lv-govgrid">
-              <GovernanceVisual items={governance} compact />
-              <ComplianceVisual pack={compliance.pack} compact />
+            <div className="gx2-lean__minis gx2-lv-govgrid gx2-governance__grid">
+              <div className="gx2-governance__card">
+                <GovernanceVisual items={governance} compact />
+              </div>
+              <div className="gx2-governance__card">
+                <ComplianceVisual pack={compliance.pack} compact />
+              </div>
             </div>
           </div>
         </section>
