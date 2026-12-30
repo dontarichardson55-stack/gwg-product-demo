@@ -1,17 +1,17 @@
 import { useId } from "react";
-import type { ProofCrewName } from "./proofCrew";
 
 /**
- * At-work illustrations for the five featured Wildwork workers.
+ * At-work illustrations for the featured Wildwork workers.
  *
  * Each scene is drawn as its own workplace, not an enlarged realm landscape:
- * a lesson studio for Tutor, a harbor dispatch counter for Dispatch, a call
- * room for Pitch, a contract review chamber for Clause and a month-end close
- * desk for Ledger. Hand-built SVG keeps every scene sharp, offline and in the
- * same ink, gold and teal field-guide style as the rest of the landing.
+ * an onboarding welcome desk for Harbor, a lesson studio for Tutor, a harbor
+ * dispatch counter for Dispatch, a policy review chamber for Clause and an
+ * evidence-pack desk for Ledger. Hand-built SVG keeps every scene sharp,
+ * offline and in the same ink, gold and teal field-guide style as the rest of
+ * the landing.
  */
 
-export type SpotlightWorkerId = Extract<ProofCrewName, "dub" | "doer" | "coach" | "stan" | "tally">;
+export type SpotlightWorkerId = "dub" | "gapz" | "doer" | "stan" | "tally";
 
 const INK = "#17233d";
 const CREAM = "#fff8e8";
@@ -28,15 +28,15 @@ const SCENE_META: Record<SpotlightWorkerId, { title: string; description: string
     description:
       "Tutor, the owl, points to a three-step lesson path board from a warm classroom desk with a clipboard, books and a mug.",
   },
+  gapz: {
+    title: "Harbor at the onboarding welcome desk",
+    description:
+      "Harbor, the fuzzy purple Wildworker, points a gold ruler at a Day 1 checklist from a welcoming lobby desk with a purple harbor porthole, welcome folder, name badge and tablet.",
+  },
   doer: {
     title: "Dispatch at the harbor operations desk",
     description:
       "Dispatch scans a packed parcel at a harbor counter while a route board confirms the handoff.",
-  },
-  coach: {
-    title: "Pitch in the call room",
-    description:
-      "Pitch, the badger, works a call at a green sunroom desk with a headset, laptop, pipeline board and follow-up notes.",
   },
   stan: {
     title: "Clause in the contract review chamber",
@@ -44,14 +44,291 @@ const SCENE_META: Record<SpotlightWorkerId, { title: string; description: string
       "Clause, the heron, marks one clause in a contract under a brass lamp, with law books and snowy peaks behind.",
   },
   tally: {
-    title: "Ledger at the month-end close desk",
+    title: "Ledger at the compliance evidence desk",
     description:
-      "Ledger, the bear, ties invoices to a ledger and abacus at a blue finance desk while a close checklist shows twelve of fourteen done.",
+      "Ledger, the bear, marks a signed evidence pack and control log at a blue compliance desk while an evidence checklist shows fourteen of fourteen controls done.",
   },
 };
 
 /* --------------------------------------------------------------------------
-   1. Tutor — the lesson studio
+   1. Harbor — the onboarding welcome desk
+   -------------------------------------------------------------------------- */
+
+function GapzAtWork({ u }: { u: string }) {
+  const flagColors = [GOLD, TEAL, CORAL, "#8d6fe8", CREAM];
+  const flagX = [18, 50, 82, 114, 146, 178, 236, 268, 300, 332, 364];
+  const flagY = [19, 23, 26, 27, 26, 23, 18, 19, 21, 20, 17];
+  return (
+    <>
+      <defs>
+        <linearGradient id={`${u}-gapz-wall`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#f3ebff" />
+          <stop offset="1" stopColor="#ccb9f1" />
+        </linearGradient>
+        <linearGradient id={`${u}-gapz-sky`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#35226f" />
+          <stop offset="0.55" stopColor="#a95f9c" />
+          <stop offset="1" stopColor="#f6c46b" />
+        </linearGradient>
+        <linearGradient id={`${u}-gapz-wood`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#d8a468" />
+          <stop offset="1" stopColor="#9b6a3f" />
+        </linearGradient>
+        <linearGradient id={`${u}-gapz-front`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#432c7d" />
+          <stop offset="1" stopColor="#26194b" />
+        </linearGradient>
+        <linearGradient id={`${u}-gapz-screen`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#fffdf5" />
+          <stop offset="1" stopColor="#efe7ff" />
+        </linearGradient>
+        <radialGradient id={`${u}-gapz-glow`} cx="0.5" cy="0.4" r="0.62">
+          <stop offset="0" stopColor="#fff7d6" stopOpacity="0.9" />
+          <stop offset="1" stopColor="#fff1b8" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id={`${u}-gapz-fur`} cx="0.36" cy="0.28" r="0.9">
+          <stop offset="0" stopColor="#cdbbff" />
+          <stop offset="0.6" stopColor="#9275e9" />
+          <stop offset="1" stopColor="#6a4ac9" />
+        </radialGradient>
+      </defs>
+
+      <rect width="400" height="250" fill={`url(#${u}-gapz-wall)`} />
+      <g opacity="0.26" stroke="#8b76c9" strokeWidth="1.2">
+        <path d="M0 30 H400 M0 176 H400 M118 30 V176" />
+      </g>
+      <circle cx="124" cy="116" r="104" fill={`url(#${u}-gapz-glow)`} />
+
+      {/* Porthole with a cove sunrise */}
+      <g>
+        <circle cx="68" cy="100" r="53" fill="#3a2670" opacity="0.22" />
+        <circle cx="68" cy="100" r="48" fill={`url(#${u}-gapz-sky)`} stroke={INK} strokeWidth="4" />
+        <clipPath id={`${u}-gapz-port`}>
+          <circle cx="68" cy="100" r="44" />
+        </clipPath>
+        <g clipPath={`url(#${u}-gapz-port)`}>
+          <circle cx="78" cy="104" r="14" fill="#ffd978" />
+          <circle cx="78" cy="104" r="22" fill="#ffd978" opacity="0.22" />
+          <path d="M24 112 C40 104 52 106 62 102 C74 98 92 100 112 92 V144 H24 Z" fill="#4c3a86" opacity="0.75" />
+          <path d="M24 122 C46 114 74 118 112 110 V144 H24 Z" fill="#2e6f95" />
+          <path d="M24 132 C52 124 84 128 112 122 V144 H24 Z" fill="#1f5680" />
+          <path d="M94 112 L97 86 L103 86 L106 112 Z" fill="#f7ead0" stroke={INK} strokeWidth="1.6" />
+          <rect x="96" y="81" width="8" height="6" rx="1.5" fill={CORAL} stroke={INK} strokeWidth="1.4" />
+          <path d="M100 82 L113 75 M100 82 L87 75" stroke={GOLD} strokeWidth="1.4" opacity="0.7" />
+          <path d="M46 124 H66 L62 131 H50 Z" fill={INK} />
+          <path d="M57 122 V111 L66 122 Z" fill={CREAM} />
+          <path d="M50 126 H64 L62 129 H52 Z" fill={CORAL} opacity="0.85" />
+        </g>
+        <path d="M68 52 V148 M20 100 H116" stroke={INK} strokeWidth="2" opacity="0.55" />
+        {Array.from({ length: 8 }).map((_, index) => {
+          const angle = (index * Math.PI) / 4 + Math.PI / 8;
+          return (
+            <circle
+              key={index}
+              cx={68 + Math.cos(angle) * 51}
+              cy={100 + Math.sin(angle) * 51}
+              r="2.1"
+              fill={GOLD}
+              stroke={INK}
+              strokeWidth="0.9"
+            />
+          );
+        })}
+      </g>
+      <rect x="16" y="148" width="104" height="8" rx="3" fill="#d2a469" stroke={INK} strokeWidth="2.2" />
+
+      {/* Welcome bunting across the top */}
+      <g>
+        <path d="M0 16 Q106 28 210 14 T400 16" fill="none" stroke={INK} strokeWidth="1.8" opacity="0.7" />
+        {flagX.map((x, index) => (
+          <path
+            key={x}
+            d={`M${x} ${flagY[index]} L${x + 13} ${flagY[index]! + 1} L${x + 6.5} ${flagY[index]! + 12} Z`}
+            fill={flagColors[index % flagColors.length]}
+            stroke={INK}
+            strokeWidth="1.5"
+            strokeLinejoin="round"
+          />
+        ))}
+      </g>
+
+      {/* Day 1 onboarding checklist board */}
+      <g>
+        <rect x="214" y="32" width="166" height="122" rx="9" fill="#7a5232" stroke={INK} strokeWidth="3" />
+        <rect x="222" y="40" width="150" height="106" rx="5" fill={PAPER} stroke={INK} strokeWidth="2.2" />
+        <path d="M222 58 V45 C222 42.2 224.2 40 227 40 H367 C369.8 40 372 42.2 372 45 V58 Z" fill={GOLD} stroke={INK} strokeWidth="2" />
+        <path d="M234 49 H300" stroke={INK} strokeWidth="3.4" strokeLinecap="round" />
+        <circle cx="356" cy="49" r="5" fill={CREAM} stroke={INK} strokeWidth="1.6" />
+        <path d="M356 46.2 l1.2 2.4 l2.6 .4 l-1.9 1.8 l.4 2.6 l-2.3 -1.2 l-2.3 1.2 l.4 -2.6 l-1.9 -1.8 l2.6 -.4 Z" fill={GOLD_DEEP} />
+        {[74, 97, 119].map((y, row) => {
+          const done = row < 2;
+          return (
+            <g key={y}>
+              <circle
+                cx="240"
+                cy={y}
+                r="8"
+                fill={done ? TEAL : CREAM}
+                stroke={done ? INK : CORAL}
+                strokeWidth="2"
+              />
+              {done ? (
+                <path
+                  d={`M236.2 ${y + 0.4} l2.7 2.8 l5 -5.6`}
+                  fill="none"
+                  stroke={CREAM}
+                  strokeWidth="1.9"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              ) : (
+                <path
+                  d={`M240 ${y - 4} V${y} L243 ${y + 2}`}
+                  fill="none"
+                  stroke={INK}
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              )}
+              <rect
+                x="256"
+                y={y - 3.5}
+                width={row === 0 ? 68 : row === 1 ? 54 : 60}
+                height="7"
+                rx="3.5"
+                fill={INK}
+                opacity={done ? 0.55 : 0.35}
+              />
+              <rect
+                x="334"
+                y={y - 5}
+                width="28"
+                height="10"
+                rx="5"
+                fill={row === 0 ? "#dcefe8" : row === 1 ? "#fbe9b6" : "#fbe2d2"}
+                stroke={INK}
+                strokeWidth="1.2"
+              />
+            </g>
+          );
+        })}
+        <rect x="234" y="134" width="112" height="6" rx="3" fill="#e5d8c8" stroke={INK} strokeWidth="1.2" />
+        <rect x="234" y="134" width="82" height="6" rx="3" fill={TEAL} />
+        <path d="M210 34 l22 -5 l2 8 l-22 5 Z" fill={GOLD} opacity="0.85" transform="rotate(-8 220 36)" />
+      </g>
+
+      {/* Harbor, the fuzzy purple Wildworker, behind the desk */}
+      <g>
+        {[0, 45, 90, 135, 180, 225, 270, 315].map((degree) => {
+          const radians = (degree * Math.PI) / 180;
+          return (
+            <circle
+              key={degree}
+              cx={124 + Math.cos(radians) * 38}
+              cy={118 + Math.sin(radians) * 38}
+              r="15"
+              fill={`url(#${u}-gapz-fur)`}
+              stroke={INK}
+              strokeWidth="2.8"
+            />
+          );
+        })}
+        <circle cx="124" cy="118" r="41" fill={`url(#${u}-gapz-fur)`} stroke={INK} strokeWidth="3" />
+        <circle cx="108" cy="112" r="13.5" fill={CREAM} stroke={INK} strokeWidth="2.2" />
+        <circle cx="140" cy="112" r="13.5" fill={CREAM} stroke={INK} strokeWidth="2.2" />
+        <circle cx="110" cy="114" r="5.4" fill={INK} />
+        <circle cx="138" cy="114" r="5.4" fill={INK} />
+        <circle cx="111.7" cy="112.2" r="1.8" fill="#fff" />
+        <circle cx="139.7" cy="112.2" r="1.8" fill="#fff" />
+        <ellipse cx="96" cy="127" rx="5" ry="3.2" fill={TEAL} opacity="0.65" />
+        <ellipse cx="152" cy="127" rx="5" ry="3.2" fill={TEAL} opacity="0.65" />
+        <path d="M114 128 Q124 137 134 128" fill="none" stroke={INK} strokeWidth="2.8" strokeLinecap="round" />
+        {/* lanyard and welcome badge */}
+        <path d="M113 145 L124 154 L135 145" fill="none" stroke={TEAL_DEEP} strokeWidth="2.6" strokeLinecap="round" />
+        <g transform="rotate(-3 124 160)">
+          <rect x="114" y="150" width="20" height="22" rx="4" fill={GOLD} stroke={INK} strokeWidth="2" />
+          <path d="M124 154 l2.2 4.4 l4.9 .7 l-3.5 3.4 l.8 4.9 l-4.4 -2.3 l-4.4 2.3 l.8 -4.9 l-3.5 -3.4 l4.9 -.7 Z" fill={CREAM} stroke={INK} strokeWidth="1" />
+        </g>
+        {/* arms: one rests on the welcome folder, one points the Haven ruler at the board */}
+        <path d="M88 142 C76 150 68 162 64 174" fill="none" stroke="#7d60dc" strokeWidth="17" strokeLinecap="round" />
+        <circle cx="62" cy="176" r="9" fill="#b9a4f6" stroke={INK} strokeWidth="2.4" />
+        <path d="M160 140 C176 142 190 140 202 136" fill="none" stroke="#7d60dc" strokeWidth="17" strokeLinecap="round" />
+        <circle cx="204" cy="136" r="9.5" fill="#b9a4f6" stroke={INK} strokeWidth="2.4" />
+        <g transform="rotate(-24 248 118)">
+          <rect x="206" y="112" width="76" height="13" rx="3.5" fill={GOLD} stroke={INK} strokeWidth="2.4" />
+          {Array.from({ length: 8 }).map((_, index) => (
+            <path
+              key={index}
+              d={`M${216 + index * 8} 112 v${index % 2 === 0 ? 6 : 4}`}
+              stroke={INK}
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            />
+          ))}
+          <circle cx="274" cy="118.5" r="2.2" fill={CORAL} stroke={INK} strokeWidth="1" />
+        </g>
+      </g>
+
+      {/* Desk and welcome props */}
+      <g>
+        <rect x="8" y="178" width="384" height="22" rx="8" fill={`url(#${u}-gapz-wood)`} stroke={INK} strokeWidth="3" />
+        <rect x="16" y="200" width="368" height="50" fill={`url(#${u}-gapz-front)`} stroke={INK} strokeWidth="3" />
+        <path d="M30 216 H150 M172 216 H290 M314 216 H372" stroke={GOLD} strokeWidth="1.8" opacity="0.38" />
+
+        {/* welcome folder stack */}
+        <g transform="rotate(-3 70 170)">
+          <rect x="26" y="166" width="84" height="16" rx="4" fill="#e4d4ba" stroke={INK} strokeWidth="2.2" />
+          <rect x="30" y="158" width="76" height="17" rx="4" fill={PAPER} stroke={INK} strokeWidth="2.4" />
+          <path d="M30 164 H106" stroke={INK} strokeWidth="1.6" opacity="0.3" />
+          <rect x="82" y="152" width="18" height="9" rx="2.5" fill={TEAL} stroke={INK} strokeWidth="1.8" />
+          <path d="M46 162 l2.4 4.6 l5.1 .7 l-3.7 3.5 l.9 5 l-4.7 -2.4 l-4.7 2.4 l.9 -5 l-3.7 -3.5 l5.1 -.7 Z" fill={GOLD} stroke={INK} strokeWidth="1.3" />
+          <rect x="62" y="164" width="20" height="3.4" rx="1.7" fill={INK} opacity="0.45" />
+          <rect x="62" y="170" width="14" height="3" rx="1.5" fill={INK} opacity="0.3" />
+        </g>
+
+        {/* hello name badge */}
+        <g transform="rotate(7 130 170)">
+          <rect x="106" y="152" width="44" height="32" rx="5" fill={PAPER} stroke={INK} strokeWidth="2.4" />
+          <path d="M106 158 C106 154 108 152 112 152 H144 C148 152 150 154 150 158 V164 H106 Z" fill={CORAL} stroke={INK} strokeWidth="1.8" />
+          <circle cx="128" cy="173" r="6" fill={GOLD} stroke={INK} strokeWidth="1.6" />
+          <path d="M118 182 H138" stroke={INK} strokeWidth="2" strokeLinecap="round" opacity="0.55" />
+        </g>
+
+        {/* welcome bell */}
+        <g>
+          <path d="M160 174 C160 161 166 155 174 155 C182 155 188 161 188 174 Z" fill={GOLD} stroke={INK} strokeWidth="2.2" />
+          <rect x="156" y="173" width="36" height="6" rx="3" fill={GOLD_DEEP} stroke={INK} strokeWidth="1.8" />
+          <circle cx="174" cy="152" r="4" fill={GOLD} stroke={INK} strokeWidth="1.8" />
+          <circle cx="174" cy="181" r="2.2" fill={INK} />
+        </g>
+
+        {/* check-in tablet */}
+        <g transform="rotate(2 288 170)">
+          <rect x="242" y="156" width="96" height="34" rx="6" fill={INK} stroke={INK} strokeWidth="2.4" />
+          <rect x="247" y="161" width="86" height="24" rx="3.5" fill={`url(#${u}-gapz-screen)`} />
+          <circle cx="260" cy="173" r="7" fill={TEAL} stroke={INK} strokeWidth="1.4" />
+          <path d="M256.7 173 l2.2 2.3 l4 -4.4" fill="none" stroke={CREAM} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          <rect x="273" y="166" width="36" height="4.6" rx="2.3" fill={INK} opacity="0.65" />
+          <rect x="273" y="174" width="50" height="3.6" rx="1.8" fill={INK} opacity="0.35" />
+          <rect x="273" y="180" width="26" height="3" rx="1.5" fill={TEAL} />
+        </g>
+
+        {/* desk plant */}
+        <g>
+          <path d="M352 160 C344 148 346 136 354 130 C358 140 358 150 356 160 Z" fill="#3a9e7c" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+          <path d="M358 160 C356 146 362 134 372 130 C373 142 368 152 362 160 Z" fill="#2f8a6c" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+          <path d="M356 160 C364 150 374 148 380 150 C374 157 366 160 358 160 Z" fill="#4ab08c" stroke={INK} strokeWidth="1.8" strokeLinejoin="round" />
+          <path d="M343 160 H373 L369 180 H347 Z" fill={CORAL} stroke={INK} strokeWidth="2.4" strokeLinejoin="round" />
+          <rect x="340" y="158" width="36" height="8" rx="3.5" fill="#e88563" stroke={INK} strokeWidth="2.2" />
+        </g>
+      </g>
+    </>
+  );
+}
+
+/* --------------------------------------------------------------------------
+   2. Tutor — the lesson studio
    -------------------------------------------------------------------------- */
 
 function DubAtWork({ u }: { u: string }) {
@@ -504,234 +781,7 @@ function DoerAtWork({ u }: { u: string }) {
 }
 
 /* --------------------------------------------------------------------------
-   3. Pitch — the call room
-   -------------------------------------------------------------------------- */
-
-function CoachAtWork({ u }: { u: string }) {
-  return (
-    <>
-      <defs>
-        <linearGradient id={`${u}-wall`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#f1f8de" />
-          <stop offset="1" stopColor="#c4df99" />
-        </linearGradient>
-        <linearGradient id={`${u}-garden`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#9fd8c0" />
-          <stop offset="0.58" stopColor="#4fa36a" />
-          <stop offset="1" stopColor="#1c5b3a" />
-        </linearGradient>
-        <linearGradient id={`${u}-desk`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#d5a262" />
-          <stop offset="1" stopColor="#815029" />
-        </linearGradient>
-        <linearGradient id={`${u}-front`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#1b5734" />
-          <stop offset="1" stopColor="#0f3b22" />
-        </linearGradient>
-        <linearGradient id={`${u}-screen`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#fffdf5" />
-          <stop offset="1" stopColor="#e8f3dc" />
-        </linearGradient>
-        <radialGradient id={`${u}-sun`} cx="0.5" cy="0.1" r="0.9">
-          <stop offset="0" stopColor="#fff8c6" stopOpacity="0.9" />
-          <stop offset="0.5" stopColor="#fff8c6" stopOpacity="0.2" />
-          <stop offset="1" stopColor="#fff8c6" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-
-      <rect width="400" height="250" fill={`url(#${u}-wall)`} />
-      <rect width="400" height="250" fill={`url(#${u}-sun)`} />
-      {/* Ceiling beams */}
-      <g stroke="#57763d" strokeWidth="2" opacity="0.35">
-        <path d="M0 14 H400 M0 32 H130 M214 32 H400" />
-      </g>
-
-      {/* Garden window */}
-      <g>
-        <path
-          d="M238 156 V64 C238 34 262 16 294 16 C326 16 350 34 350 64 V156 Z"
-          fill={`url(#${u}-garden)`}
-          stroke={INK}
-          strokeWidth="3.2"
-        />
-        <path d="M238 116 C260 100 280 108 298 98 C316 88 336 98 350 88 V156 H238 Z" fill="#2e7a49" />
-        <path d="M238 136 C268 122 316 126 350 110 V156 H238 Z" fill="#175233" />
-        <g fill="#123f29">
-          <circle cx="260" cy="72" r="21" />
-          <circle cx="300" cy="54" r="26" />
-          <circle cx="334" cy="76" r="20" />
-          <path d="M276 156 V96 M276 108 L264 100 M276 120 L288 108" stroke="#123f29" strokeWidth="3" strokeLinecap="round" />
-        </g>
-        <g fill="#e7f5b3" opacity="0.8">
-          <circle cx="253" cy="62" r="3" />
-          <circle cx="310" cy="42" r="3.4" />
-          <circle cx="336" cy="66" r="2.8" />
-          <circle cx="284" cy="84" r="2.6" />
-        </g>
-        <path d="M294 16 V156 M238 80 H350 M238 118 H350" stroke={INK} strokeWidth="2.6" />
-        <rect x="228" y="154" width="132" height="9" rx="3" fill="#c99a58" stroke={INK} strokeWidth="2.2" />
-        {/* potted plant on sill */}
-        <g>
-          <path d="M330 154 L326 140 H346 L342 154 Z" fill={CORAL} stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
-          <path d="M336 140 C326 134 322 126 326 120 C334 124 338 130 336 140 Z" fill="#2f8a4e" stroke={INK} strokeWidth="1.8" />
-          <path d="M336 140 C342 130 350 126 354 130 C352 138 346 142 336 140 Z" fill="#4baa60" stroke={INK} strokeWidth="1.8" />
-        </g>
-      </g>
-
-      {/* Pipeline board on the wall */}
-      <g>
-        <rect x="18" y="26" width="118" height="108" rx="9" fill="#3b5a2c" opacity="0.28" />
-        <rect x="15" y="22" width="118" height="108" rx="9" fill="#fff7e4" stroke={INK} strokeWidth="2.8" />
-        <rect x="24" y="31" width="48" height="12" rx="6" fill={INK} />
-        <path d="M31 37 H63" stroke={GOLD} strokeWidth="2.4" strokeLinecap="round" />
-        <path d="M26 56 V112 M66 56 V112 M104 56 V112" stroke="#9db18d" strokeWidth="1.6" strokeDasharray="2 4" />
-        <g>
-          <rect x="25" y="58" width="34" height="17" rx="4" fill="#dff0c3" stroke={INK} strokeWidth="1.6" />
-          <rect x="25" y="80" width="34" height="17" rx="4" fill="#ffe8a9" stroke={INK} strokeWidth="1.6" />
-          <rect x="25" y="102" width="34" height="15" rx="4" fill="#f7d9ca" stroke={INK} strokeWidth="1.6" />
-          <path d="M30 64 H52 M30 69 H46 M30 86 H50 M30 91 H44 M30 108 H49" stroke={INK} strokeWidth="1.8" strokeLinecap="round" opacity="0.6" />
-        </g>
-        <g>
-          <rect x="68" y="76" width="34" height="17" rx="4" fill="#ffe8a9" stroke={INK} strokeWidth="1.6" />
-          <rect x="68" y="98" width="34" height="17" rx="4" fill="#dff0c3" stroke={INK} strokeWidth="1.6" />
-          <path d="M73 82 H90 M73 87 H86 M73 104 H91 M73 109 H84" stroke={INK} strokeWidth="1.8" strokeLinecap="round" opacity="0.6" />
-        </g>
-        <g>
-          <rect x="106" y="60" width="20" height="30" rx="4" fill={GOLD} stroke={INK} strokeWidth="1.8" />
-          <path d="M116 65 l3 6 l6.4 0.8 l-4.6 4.4 l1.2 6.4 l-6 -3.2 l-6 3.2 l1.2 -6.4 l-4.6 -4.4 l6.4 -0.8 Z" fill={CREAM} stroke={INK} strokeWidth="1.4" />
-        </g>
-        <path d="M103 50 C112 46 116 46 122 54" fill="none" stroke={CORAL} strokeWidth="2.8" strokeLinecap="round" />
-        <path d="M117 48 L123 54 L115 56" fill="none" stroke={CORAL} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="23" cy="25" r="4.4" fill={CORAL} stroke={INK} strokeWidth="1.6" />
-      </g>
-
-      {/* Coach badger behind the desk */}
-      <g>
-        {/* body: navy blazer, cream shirt, teal tie */}
-        <rect x="98" y="122" width="86" height="82" rx="27" fill="#1e3566" stroke={INK} strokeWidth="3" />
-        <path d="M112 130 C122 146 126 164 122 182" fill="none" stroke="#496ba5" strokeWidth="3.4" opacity="0.55" strokeLinecap="round" />
-        <path d="M124 124 L141 152 L158 124 Z" fill={CREAM} stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
-        <path d="M136 137 L146 137 L143 146 L149 174 L141 183 L133 174 L139 146 Z" fill={TEAL} stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
-        <path d="M116 125 L141 154 L104 140 Z" fill="#2b4a86" stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
-        <path d="M166 125 L141 154 L178 140 Z" fill="#2b4a86" stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
-        <circle cx="160" cy="168" r="6" fill={GOLD} stroke={INK} strokeWidth="1.8" />
-        {/* left arm holding a follow-up notepad */}
-        <path d="M102 142 C86 150 78 164 74 176" fill="none" stroke="#1e3566" strokeWidth="18" strokeLinecap="round" />
-        <path d="M102 142 C86 150 78 164 74 176" fill="none" stroke={INK} strokeWidth="2" strokeLinecap="round" opacity="0.2" />
-        <g transform="rotate(-6 68 186)">
-          <rect x="46" y="164" width="46" height="42" rx="4" fill={GOLD} stroke={INK} strokeWidth="2.4" />
-          <rect x="51" y="170" width="36" height="25" rx="2.5" fill={PAPER} stroke={INK} strokeWidth="1.6" />
-          <path d="M56 176 H80 M56 181 H77 M56 186 H72" stroke={INK} strokeWidth="1.8" strokeLinecap="round" opacity="0.65" />
-          <path d="M76 190 l4 4 l8 -9" fill="none" stroke={TEAL_DEEP} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-        </g>
-        <circle cx="69" cy="182" r="8" fill={CREAM} stroke={INK} strokeWidth="2.2" />
-        {/* right arm pointing at the laptop */}
-        <path d="M178 146 C194 148 208 142 218 134" fill="none" stroke="#1e3566" strokeWidth="18" strokeLinecap="round" />
-        <path d="M178 146 C194 148 208 142 218 134" fill="none" stroke={INK} strokeWidth="2" strokeLinecap="round" opacity="0.2" />
-        <circle cx="222" cy="132" r="8.5" fill={CREAM} stroke={INK} strokeWidth="2.2" />
-        <path d="M226 130 L250 118" stroke={INK} strokeWidth="3" strokeLinecap="round" />
-        {/* ears */}
-        <circle cx="104" cy="57" r="15" fill={CREAM} stroke={INK} strokeWidth="2.8" />
-        <circle cx="176" cy="57" r="15" fill={CREAM} stroke={INK} strokeWidth="2.8" />
-        <circle cx="104" cy="57" r="7" fill="#d8c7a4" />
-        <circle cx="176" cy="57" r="7" fill="#d8c7a4" />
-        {/* head */}
-        <circle cx="140" cy="88" r="38" fill="#fff4df" stroke={INK} strokeWidth="3" />
-        <path d="M106 78 C106 56 120 46 138 46 C128 58 122 74 120 98 C112 94 107 87 106 78 Z" fill={INK} />
-        <path d="M174 78 C174 56 160 46 142 46 C152 58 158 74 160 98 C168 94 173 87 174 78 Z" fill={INK} />
-        <ellipse cx="140" cy="98" rx="19" ry="17" fill="#fffbf2" />
-        <circle cx="124" cy="88" r="7" fill="#fff" stroke={INK} strokeWidth="1.8" />
-        <circle cx="156" cy="88" r="7" fill="#fff" stroke={INK} strokeWidth="1.8" />
-        <circle cx="125.5" cy="88" r="3.2" fill={INK} />
-        <circle cx="154.5" cy="88" r="3.2" fill={INK} />
-        <ellipse cx="140" cy="102" rx="7.4" ry="5.2" fill={INK} />
-        <path d="M131 111 Q140 118 149 111" fill="none" stroke={INK} strokeWidth="2.6" strokeLinecap="round" />
-        <ellipse cx="111" cy="101" rx="5.4" ry="3.2" fill="#e98a6f" opacity="0.55" />
-        <ellipse cx="169" cy="101" rx="5.4" ry="3.2" fill="#e98a6f" opacity="0.55" />
-        {/* gold cap */}
-        <path d="M102 74 C100 46 120 30 142 30 C164 30 184 46 180 74 Z" fill={GOLD} stroke={INK} strokeWidth="2.8" strokeLinejoin="round" />
-        <path d="M102 74 C120 66 160 66 180 74" fill="none" stroke={INK} strokeWidth="2.2" />
-        <rect x="131" y="20" width="20" height="11" rx="5.5" fill="#ffe58a" stroke={INK} strokeWidth="2" />
-        <path d="M179 68 C196 68 208 74 216 82 C200 84 186 82 176 78 Z" fill={GOLD_DEEP} stroke={INK} strokeWidth="2.4" strokeLinejoin="round" />
-        {/* headset */}
-        <path d="M100 68 C96 44 114 28 140 28 C154 28 166 33 174 42" fill="none" stroke={INK} strokeWidth="4.6" strokeLinecap="round" />
-        <rect x="88" y="80" width="14" height="22" rx="6" fill={TEAL} stroke={INK} strokeWidth="2.2" />
-        <path d="M94 102 C94 118 102 124 116 124" fill="none" stroke={INK} strokeWidth="2.8" strokeLinecap="round" />
-        <circle cx="119" cy="124" r="4.2" fill={GOLD} stroke={INK} strokeWidth="1.8" />
-      </g>
-
-      {/* Desk */}
-      <g>
-        <rect x="12" y="192" width="378" height="24" rx="8" fill={`url(#${u}-desk)`} stroke={INK} strokeWidth="3" />
-        <rect x="20" y="214" width="362" height="36" fill={`url(#${u}-front)`} stroke={INK} strokeWidth="3" />
-        <g stroke="#6fbf7c" strokeWidth="1.8" opacity="0.3">
-          <path d="M38 226 H164 M190 226 H316 M340 226 H368" />
-        </g>
-
-        {/* laptop with live call tiles */}
-        <g>
-          <path d="M236 180 H350 L364 190 H222 Z" fill="#c8d3d8" stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
-          <rect x="232" y="118" width="114" height="68" rx="7" fill={INK} stroke={INK} strokeWidth="3" />
-          <rect x="238" y="124" width="102" height="56" rx="4" fill={`url(#${u}-screen)`} />
-          <rect x="244" y="130" width="42" height="22" rx="4" fill={TEAL} stroke={GOLD} strokeWidth="2.4" />
-          <circle cx="258" cy="139" r="4.4" fill={CREAM} />
-          <path d="M250 150 C252 145 264 145 266 150" fill={CREAM} />
-          <rect x="291" y="130" width="20" height="22" rx="4" fill="#e2efcf" stroke={INK} strokeWidth="1.6" />
-          <circle cx="301" cy="139" r="4.2" fill={GOLD_DEEP} />
-          <path d="M295 149 C297 145 305 145 307 149" fill={GOLD_DEEP} opacity="0.65" />
-          <rect x="315" y="130" width="19" height="22" rx="4" fill="#f5e5c4" stroke={INK} strokeWidth="1.6" />
-          <circle cx="324.5" cy="139" r="4.2" fill={CORAL} />
-          <path d="M319 149 C321 145 328 145 330 149" fill={CORAL} opacity="0.65" />
-          <g stroke={INK} strokeWidth="2.2" strokeLinecap="round">
-            <path d="M247 160 H274 M247 166 H266 M247 172 H270" opacity="0.65" />
-            <path d="M294 162 V172 M301 158 V172 M308 164 V172" stroke={TEAL_DEEP} />
-          </g>
-          <circle cx="244" cy="164" r="2.4" fill={CORAL} />
-          <path d="M238 124 H340" stroke={INK} strokeWidth="1.4" opacity="0.18" />
-        </g>
-
-        {/* open follow-up notes */}
-        <g transform="rotate(4 160 207)">
-          <rect x="128" y="192" width="66" height="27" rx="4" fill={PAPER} stroke={INK} strokeWidth="2.2" />
-          <path d="M135 199 H184 M135 205 H180 M135 211 H170" stroke={INK} strokeWidth="1.8" strokeLinecap="round" opacity="0.62" />
-          <path d="M178 196 l4 4 l7 -8" fill="none" stroke={TEAL_DEEP} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-        </g>
-        {/* mug */}
-        <g>
-          <path d="M364 172 C376 170 378 182 366 185" fill="none" stroke={INK} strokeWidth="2.8" />
-          <rect x="342" y="170" width="26" height="24" rx="6" fill={CREAM} stroke={INK} strokeWidth="2.4" />
-          <path d="M344 186 H366" stroke={GOLD} strokeWidth="4" />
-          <path d="M349 162 C346 157 352 154 349 148 M358 162 C355 157 361 154 358 148" fill="none" stroke={INK} strokeWidth="1.8" strokeLinecap="round" opacity="0.45" />
-        </g>
-        {/* pen cup */}
-        <g>
-          <rect x="368" y="140" width="22" height="54" rx="5" fill="#1e3566" stroke={INK} strokeWidth="2.2" />
-          <path d="M373 140 V118 M379 140 V112 M385 140 V122" stroke={INK} strokeWidth="2.6" strokeLinecap="round" />
-          <path d="M371 118 l2 -5 l2 5 M377 112 l2 -5 l2 5 M383 122 l2 -4 l2 4" fill={CORAL} stroke={INK} strokeWidth="1.2" />
-        </g>
-        {/* phone on a stand */}
-        <g>
-          <rect x="44" y="170" width="34" height="22" rx="5" fill={INK} />
-          <rect x="49" y="174" width="24" height="11" rx="2" fill="#dff0c3" />
-          <path d="M52 179 H70" stroke={INK} strokeWidth="1.8" strokeLinecap="round" />
-          <path d="M50 192 L46 200 H76 L72 192" fill={GOLD} stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
-        </g>
-      </g>
-
-      {/* Call sound marks */}
-      <g fill="none" stroke={INK} strokeWidth="2.2" strokeLinecap="round" opacity="0.6">
-        <path d="M338 108 C344 100 344 92 338 84" />
-        <path d="M348 112 C357 100 357 88 348 76" />
-      </g>
-      <g fill={GOLD} stroke={INK} strokeWidth="1.2">
-        <path d="M196 88 l2.6 5.4 l5.8 0.8 l-4.2 4 l1 5.8 l-5.2 -2.8 l-5.2 2.8 l1 -5.8 l-4.2 -4 l5.8 -0.8 Z" />
-      </g>
-    </>
-  );
-}
-
-/* --------------------------------------------------------------------------
-   4. Clause — the contract review chamber
+   3. Clause — the contract review chamber
    -------------------------------------------------------------------------- */
 
 function StanAtWork({ u }: { u: string }) {
@@ -966,7 +1016,7 @@ function StanAtWork({ u }: { u: string }) {
 }
 
 /* --------------------------------------------------------------------------
-   5. Ledger — the month-end close desk
+   4. Ledger — the compliance evidence desk
    -------------------------------------------------------------------------- */
 
 function TallyAtWork({ u }: { u: string }) {
@@ -1150,14 +1200,14 @@ function TallyAtWork({ u }: { u: string }) {
           <rect x="254" y="118" width="38" height="9" rx="4.5" fill={INK} />
           <path d="M260 122.5 H284" stroke={GOLD} strokeWidth="2.2" strokeLinecap="round" />
           <text x="348" y="126" textAnchor="end" fontFamily="IBM Plex Mono, monospace" fontSize="9" fontWeight="600" fill={INK}>
-            12/14
+            14/14
           </text>
           {Array.from({ length: 14 }).map((_, index) => {
             const col = index % 7;
             const row = Math.floor(index / 7);
             const x = 255 + col * 14;
             const y = 134 + row * 15;
-            const done = index < 12;
+            const done = index < 14;
             return (
               <g key={index}>
                 <rect x={x} y={y} width="10" height="10" rx="2.5" fill={done ? TEAL : "#fbe2d6"} stroke={INK} strokeWidth="1.4" />
@@ -1168,7 +1218,7 @@ function TallyAtWork({ u }: { u: string }) {
             );
           })}
           <rect x="254" y="164" width="94" height="5" rx="2.5" fill="#d7e2f0" />
-          <rect x="254" y="164" width="80.5" height="5" rx="2.5" fill={TEAL} />
+          <rect x="254" y="164" width="94" height="5" rx="2.5" fill={TEAL} />
           <path d="M302 180 V192 M286 192 H318" stroke={INK} strokeWidth="4" strokeLinecap="round" />
         </g>
 
@@ -1184,32 +1234,24 @@ function TallyAtWork({ u }: { u: string }) {
           <circle cx="84" cy="209" r="3.2" fill={CORAL} />
         </g>
 
-        {/* abacus */}
-        <g transform="translate(154 186)">
-          <rect x="0" y="0" width="78" height="36" rx="5" fill="#7a4a2a" stroke={INK} strokeWidth="2.6" />
-          <rect x="6" y="6" width="66" height="24" rx="2.5" fill="#f3e2bd" stroke={INK} strokeWidth="1.8" />
-          {[0, 1, 2].map((row) => (
-            <g key={row}>
-              <line x1="8" y1={12 + row * 8} x2="70" y2={12 + row * 8} stroke={INK} strokeWidth="1.6" />
-              {[0, 1, 2, 3, 4].map((col) => (
-                <circle
-                  key={col}
-                  cx={13 + col * 12 + (row === 1 ? 3 : 0)}
-                  cy={12 + row * 8}
-                  r="3.6"
-                  fill={row === 0 ? CORAL : row === 1 ? GOLD : TEAL}
-                  stroke={INK}
-                  strokeWidth="1.2"
-                />
-              ))}
-            </g>
-          ))}
+        {/* evidence pack and approval seal */}
+        <g transform="translate(154 185)">
+          <rect x="0" y="15" width="80" height="22" rx="5" fill="#b98a55" stroke={INK} strokeWidth="2.4" />
+          <rect x="7" y="4" width="72" height="26" rx="5" fill={PAPER} stroke={INK} strokeWidth="2.4" />
+          <path d="M7 14 H79" stroke={INK} strokeWidth="1.8" opacity="0.35" />
+          <circle cx="22" cy="23" r="6" fill={TEAL} stroke={INK} strokeWidth="1.8" />
+          <path d="M19.2 23 l2 2.1 l3.8 -4.3" fill="none" stroke={CREAM} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+          <rect x="34" y="19" width="34" height="3.4" rx="1.7" fill={INK} opacity="0.45" />
+          <rect x="34" y="25" width="24" height="3.2" rx="1.6" fill={INK} opacity="0.3" />
+          <circle cx="72" cy="9" r="10" fill={GOLD} stroke={INK} strokeWidth="2.2" />
+          <path d="M72 3.6 l2.1 4.3 l4.7 .7 l-3.4 3.3 l.8 4.7 l-4.2 -2.2 l-4.2 2.2 l.8 -4.7 l-3.4 -3.3 l4.7 -.7 Z" fill={CREAM} stroke={INK} strokeWidth="1.1" />
         </g>
 
-        {/* invoice and reconciliation line */}
+        {/* signed attestation */}
         <g transform="rotate(5 270 196)">
           <rect x="246" y="178" width="52" height="36" rx="4" fill={PAPER} stroke={INK} strokeWidth="2.2" />
-          <path d="M253 185 H284 M253 191 H280 M253 197 H276 M253 203 H288" stroke={INK} strokeWidth="1.8" strokeLinecap="round" opacity="0.55" />
+          <path d="M253 185 H284" stroke={INK} strokeWidth="2" strokeLinecap="round" opacity="0.55" />
+          <path d="M253 193 C259 188 263 198 270 192 C275 188 280 194 289 191" fill="none" stroke={INK} strokeWidth="1.8" strokeLinecap="round" opacity="0.7" />
           <rect x="278" y="174" width="20" height="11" rx="3" fill={TEAL} stroke={INK} strokeWidth="1.6" />
           <path d="M283 180 l2 2 l5 -5" fill="none" stroke={CREAM} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
           <path d="M259 175 V168" stroke={INK} strokeWidth="2.6" strokeLinecap="round" />
@@ -1219,14 +1261,13 @@ function TallyAtWork({ u }: { u: string }) {
         <circle cx="146" cy="206" r="3.4" fill={GOLD} stroke={INK} strokeWidth="1.4" />
         <circle cx="252" cy="198" r="3.4" fill={GOLD} stroke={INK} strokeWidth="1.4" />
 
-        {/* coins */}
+        {/* signed evidence packs */}
         <g>
-          <ellipse cx="334" cy="186" rx="15" ry="5" fill={GOLD} stroke={INK} strokeWidth="2" />
-          <ellipse cx="334" cy="181" rx="15" ry="5" fill={GOLD} stroke={INK} strokeWidth="2" />
-          <ellipse cx="334" cy="176" rx="15" ry="5" fill="#ffe58a" stroke={INK} strokeWidth="2" />
-          <path d="M334 174 V178" stroke={INK} strokeWidth="1.6" strokeLinecap="round" />
-          <ellipse cx="356" cy="187" rx="13" ry="4.4" fill="#c5d6e8" stroke={INK} strokeWidth="2" />
-          <ellipse cx="356" cy="182" rx="13" ry="4.4" fill="#eef5fb" stroke={INK} strokeWidth="2" />
+          <rect x="316" y="180" width="46" height="10" rx="3" fill="#b98a55" stroke={INK} strokeWidth="2" />
+          <rect x="314" y="172" width="48" height="10" rx="3" fill={PAPER} stroke={INK} strokeWidth="2" />
+          <rect x="316" y="164" width="44" height="10" rx="3" fill="#f7e6b6" stroke={INK} strokeWidth="2" />
+          <circle cx="326" cy="169" r="3.2" fill={GOLD} stroke={INK} strokeWidth="1.3" />
+          <path d="M334 169 H350 M334 177 H352 M334 185 H348" stroke={INK} strokeWidth="1.6" strokeLinecap="round" opacity="0.45" />
         </g>
         <g transform="rotate(-5 372 190)">
           <rect x="352" y="163" width="29" height="37" rx="5" fill={INK} />
@@ -1261,8 +1302,8 @@ export function WildworkAtWorkScene({ id }: { id: SpotlightWorkerId }) {
     >
       <title>{meta.title}</title>
       {id === "dub" && <DubAtWork u={u} />}
+      {id === "gapz" && <GapzAtWork u={u} />}
       {id === "doer" && <DoerAtWork u={u} />}
-      {id === "coach" && <CoachAtWork u={u} />}
       {id === "stan" && <StanAtWork u={u} />}
       {id === "tally" && <TallyAtWork u={u} />}
     </svg>

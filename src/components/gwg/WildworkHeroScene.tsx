@@ -164,7 +164,7 @@ export function WildworkHeroScene() {
         <span>
           <Sparkles size={12} strokeWidth={2} /> Wild Work Galaxy
         </span>
-        <b>10 dimensions</b>
+        <b>10 Wildworkers</b>
       </div>
       <div className="gx2-cosmos__hud gx2-cosmos__hud--record" aria-hidden="true">
         <span>

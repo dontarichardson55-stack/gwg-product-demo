@@ -14,7 +14,7 @@ export type NavGroup = {
 
 /** The fixed public promise. Both landing pages lead with this sentence. */
 export const heroPromise =
-  "The enterprise advantage is now your people and agents, working as one team.";
+  "Workforce development, from onboarding to proof.";
 
 /**
  * The approved competitor contrast. The compare section and the FAQ share this
@@ -28,17 +28,17 @@ export const navGroups: NavGroup[] = [
     id: "platform",
     label: "Platform",
     links: [
-      { label: "The platform", note: "Your own LMS, ready agents and signed proof", href: "#platform" },
-      { label: "World of Workers", note: "Wildwork: ten department realms, ten realm workers", href: "#crew" },
+      { label: "The platform", note: "Onboarding, training, continuous learning and compliance", href: "#platform" },
+      { label: "World of Workers", note: "Wildworkers at work in learning, workflow and compliance", href: "#crew" },
       { label: "Build your own", note: "Build your own agents, bots and LMS on the foundation", href: "#build" },
-      { label: "Proof loop", note: "Fixed start, fitted practice and signed proof", href: "#proof" },
-      { label: "Controls and evidence", note: "Access, privacy and signed records", href: "#governance" },
+      { label: "Proof loop", note: "Onboarding, fitted practice and signed proof", href: "#proof" },
+      { label: "Controls and evidence", note: "Policy, access and signed records", href: "#governance" },
       { label: "Request a demo", note: "Bring one role family", href: "#demo" },
     ],
     featured: {
       kicker: "The platform",
       title: "Use the platform. Build on it.",
-      body: "Two connected engines, your own LMS, ready agents, enterprise controls and a company-owned record. It is one platform you can extend.",
+      body: "One workforce development platform: onboarding, training, continuous learning and compliance, with Wildworkers inside the work.",
       href: "#platform",
       cta: "See the platform",
     },
@@ -64,7 +64,7 @@ export const navGroups: NavGroup[] = [
     id: "workforce",
     label: "Workforce",
     links: [
-      { label: "World of Workers", note: "Wildwork: ten department realms, ten realm workers", href: "#crew" },
+      { label: "World of Workers", note: "Wildworkers at work in learning, workflow and compliance", href: "#crew" },
       { label: "My Workers", note: "Name and restyle your own worker", href: "/my-workers" },
       { label: "Workforce Map", note: "A read-only map of people, agents and handoffs", href: "/workforce-map" },
       { label: "Build your own", note: "Build your own agents, bots and LMS on the foundation", href: "#build" },
@@ -72,17 +72,17 @@ export const navGroups: NavGroup[] = [
     ],
     featured: {
       kicker: "The workers",
-      title: "Welcome to Wildwork.",
-      body: "Ten departments and ten realm workers. Meet the team, then see how people and agents work together on one map.",
+      title: "Wildworkers at work.",
+      body: "See five Wildworkers in action across workforce development, department workflow and compliance. Every Wildworker works across all three.",
       href: "#crew",
-      cta: "Explore the world",
+      cta: "Meet the workers",
     },
   },
   {
     id: "resources",
     label: "Resources",
     links: [
-      { label: "World of Workers", note: "Wildwork: ten department realms, ten realm workers", href: "#crew" },
+      { label: "World of Workers", note: "Wildworkers at work in learning, workflow and compliance", href: "#crew" },
       { label: "Build your own", note: "Build your own agents, bots and LMS on the foundation", href: "#build" },
       { label: "Controls and evidence", note: "Access, privacy and signed records", href: "#governance" },
       { label: "Request a demo", note: "Bring one role family", href: "#demo" },
@@ -96,6 +96,57 @@ export const navGroups: NavGroup[] = [
     },
   },
 ];
+
+export type WorkforcePillar = {
+  id: "wfd" | "wild" | "compliance";
+  n: string;
+  label: string;
+  title: string;
+  body: string;
+  chips: string[];
+};
+
+/** The landing lead: workforce development first, Wildworkers second, compliance third. */
+export const workforceStory: {
+  eyebrow: string;
+  title: string;
+  titleAccent: string;
+  lead: string;
+  note: string;
+  pillars: WorkforcePillar[];
+} = {
+  eyebrow: "What we do · Workforce development",
+  title: "Workforce development,",
+  titleAccent: "powered by Wildworkers.",
+  lead: "Wild Work Galaxy is a workforce development platform for onboarding, training and continuous learning. Wildworkers are AI teammates inside Wildwork that help departments communicate, complete tasks and keep work moving. Compliance is built in: every step leaves evidence and a named sign-off.",
+  note: "Your standards stay the source. Your people and your agents work on one record, and your company owns it.",
+  pillars: [
+    {
+      id: "wfd",
+      n: "01",
+      label: "Workforce development",
+      title: "Onboarding, training and continuous learning.",
+      body: "Start every person on a path built from your standards. Teach the role, practice real work and keep skills current as the work changes.",
+      chips: ["Onboarding", "Training", "Continuous learning"],
+    },
+    {
+      id: "wild",
+      n: "02",
+      label: "Wildworkers",
+      title: "AI teammates that keep work moving.",
+      body: "Wildworkers join every department. They help teams communicate, hand off work and finish tasks, and they work across learning and compliance too.",
+      chips: ["Department communication", "Workflow", "Task completion"],
+    },
+    {
+      id: "compliance",
+      n: "03",
+      label: "Compliance",
+      title: "Evidence built into the record.",
+      body: "Policies, approvals and dated, signed records stay linked to the work, ready for review.",
+      chips: ["Policy", "Evidence", "Signed records"],
+    },
+  ],
+};
 
 export type WhoPoint = { n: string; title: string; body: string };
 
@@ -896,7 +947,7 @@ export const buildOnGwg: {
   eyebrow: "Build on Wild Work Galaxy",
   title: "Build your own agents, bots and LMS.",
   titleAccent: "On one foundation.",
-  lead: "We know how people learn, how your CRMs, tools and agents work, and how teams communicate. Better agent-to-agent communication helps people and agents work better together. Build on our foundation inside your security rules, or plug in what you build in another app.",
+  lead: "We know how people learn and how work moves between departments. Build on a workforce development foundation inside your security rules, or plug in what you build in another app.",
   doors: [
     {
       n: "01",
@@ -937,7 +988,7 @@ export const buildStudio: BuildStudio = {
     { label: "Agents and bots" },
     { label: "Curriculum and classrooms" },
     { label: "Your own LMS" },
-    { label: "Communication workflows" },
+    { label: "Department workflows" },
   ],
   howLabel: "How you build",
   steps: [
@@ -1122,11 +1173,11 @@ export const platformOverview: {
   offers: [
     {
       title: "Your own LMS",
-      body: "Video, audio, text, drills and projects built from your standards. Your named experts review, approve and sign off.",
+      body: "Onboarding, training and continuous-learning paths built from your standards. Your named experts review, approve and sign off.",
     },
     {
       title: "Wildwork AI workforce",
-      body: "Ten department realm workers. Every employee names one and picks its look and voice.",
+      body: "Ten department Wildworkers. They help teams communicate, complete tasks and keep the record. Every one works across learning and compliance too.",
     },
     {
       title: "Agents, bots and builds",
@@ -1149,6 +1200,6 @@ export const proofOverview = {
   title: "Your standards.",
   titleAccent: "Proven at work.",
   fixed: "Fixed start. Not a fixed course.",
-  lead: "A documented baseline sets the start. From there, the path adapts to what the person knows, the evidence they produce and the standard they must meet. A named expert reviews the work and signs the record.",
+  lead: "Start onboarding from a documented baseline. Training follows what each person knows, the standard and the evidence they produce. Continuous learning keeps skills current as work changes, and a named expert signs the record.",
   note: "Your people and your agents, on one standard and one record.",
 };

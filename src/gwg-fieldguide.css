@@ -945,7 +945,7 @@
   grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
   gap: clamp(22px, 4vw, 64px);
   align-items: end;
-  margin-bottom: clamp(34px, 4.4vw, 58px);
+  margin-bottom: clamp(24px, 2.8vw, 38px);
 }
 
 .gx2.gx2-lite .gx2-crew__intro {
@@ -1021,10 +1021,181 @@
   line-height: 1.6;
 }
 
+.gx2.gx2-lite .gx2-crew-band h2.gx2-crew__title--wfd {
+  font-size: clamp(40px, 4.3vw, 60px);
+  line-height: 0.97;
+  letter-spacing: -0.036em;
+}
+
+/* Three pillars: workforce development and Wildworkers lead, compliance closes. */
+.gx2-pillars {
+  display: grid;
+  grid-template-columns: minmax(0, 1.28fr) minmax(0, 1.12fr) minmax(0, 0.82fr);
+  gap: 14px;
+  margin: 0 0 clamp(26px, 3.2vw, 42px);
+  padding: 0;
+  list-style: none;
+}
+
+.gx2-pillar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  overflow: hidden;
+  padding: 18px 20px 17px;
+  border: 1.5px solid var(--fg-ink);
+  border-radius: 22px;
+  color: var(--fg-ink);
+  background: var(--fg-cream);
+  box-shadow: 4px 5px 0 var(--fg-ink);
+}
+
+.gx2-pillar::after {
+  content: "";
+  position: absolute;
+  top: -34px;
+  right: -34px;
+  width: 96px;
+  height: 96px;
+  border: 2px dashed currentColor;
+  border-radius: 50%;
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+.gx2-pillar--wfd {
+  background: linear-gradient(148deg, #fffaf0 0%, #fae8b9 100%);
+}
+
+.gx2-pillar--wild {
+  background: linear-gradient(148deg, #f1faf7 0%, #d8ede6 100%);
+}
+
+.gx2-pillar--compliance {
+  color: var(--fg-cream);
+  background: linear-gradient(150deg, #24365e 0%, #17233d 100%);
+  box-shadow: 4px 5px 0 var(--fg-gold);
+}
+
+.gx2-pillar__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2px;
+}
+
+.gx2-pillar__n {
+  font-family: var(--gx2-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--fg-ink-soft);
+}
+
+.gx2-pillar--compliance .gx2-pillar__n {
+  color: rgb(248 240 225 / 70%);
+}
+
+.gx2-pillar__icon {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  border: 1.5px solid var(--fg-ink);
+  border-radius: 50%;
+  background: var(--fg-cream);
+  color: var(--fg-rust);
+}
+
+.gx2-pillar--wild .gx2-pillar__icon {
+  color: var(--fg-teal);
+}
+
+.gx2-pillar--compliance .gx2-pillar__icon {
+  border-color: var(--fg-ink);
+  background: var(--fg-gold);
+  color: var(--fg-ink);
+}
+
+.gx2-pillar__label {
+  font-family: var(--gx2-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--fg-rust);
+}
+
+.gx2-pillar--wild .gx2-pillar__label {
+  color: var(--fg-teal);
+}
+
+.gx2-pillar--compliance .gx2-pillar__label {
+  color: var(--fg-gold);
+}
+
+.gx2-pillar h3 {
+  max-width: 330px;
+  color: var(--fg-ink);
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(21px, 1.9vw, 26px);
+  font-weight: 600;
+  letter-spacing: -0.024em;
+  line-height: 1.03;
+}
+
+.gx2-pillar--compliance h3 {
+  color: var(--fg-cream);
+  font-size: clamp(19px, 1.6vw, 22px);
+}
+
+.gx2-pillar p {
+  max-width: 370px;
+  margin: 0;
+  color: var(--fg-ink-soft);
+  font-size: 13px;
+  line-height: 1.52;
+}
+
+.gx2-pillar--compliance p {
+  color: rgb(248 240 225 / 78%);
+}
+
+.gx2-pillar__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: auto 0 0;
+  padding: 6px 0 0;
+  list-style: none;
+}
+
+.gx2-pillar__chips li {
+  padding: 4px 8px;
+  border: 1px solid rgb(23 35 61 / 18%);
+  border-radius: 999px;
+  background: rgb(255 250 240 / 74%);
+  color: var(--fg-ink);
+  font-family: var(--gx2-mono);
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.gx2-pillar--compliance .gx2-pillar__chips li {
+  border-color: rgb(248 240 225 / 30%);
+  background: rgb(248 240 225 / 8%);
+  color: var(--fg-cream);
+}
+
 /* ---------- "At work" spotlight ------------------------------------------ */
 
 .gw-spot {
-  margin: 0 0 clamp(46px, 5.4vw, 78px);
+  margin: 0 0 4px;
   padding-bottom: 4px;
   font-family: var(--gx2-sans);
 }
@@ -1053,6 +1224,99 @@
 
 .gw-spot__label svg {
   color: var(--fg-rust);
+}
+
+.gw-spot__bar {
+  margin-bottom: 10px;
+}
+
+.gw-spot__dims {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.82fr) minmax(0, 1.1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.gw-dim {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px 11px 11px;
+  border: 1.5px solid rgb(23 35 61 / 22%);
+  border-radius: 18px;
+  background: var(--fg-cream);
+}
+
+.gw-dim--workforce {
+  border-color: rgb(201 143 30 / 55%);
+  background: linear-gradient(145deg, #fff9ea, #fae8b9);
+}
+
+.gw-dim--workflow {
+  border-color: rgb(15 158 148 / 45%);
+  background: linear-gradient(145deg, #f1faf7, #dceee8);
+}
+
+.gw-dim--compliance {
+  border-color: var(--fg-ink);
+  background: linear-gradient(145deg, #23345a, #17233d);
+}
+
+.gw-dim__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+}
+
+.gw-dim__label {
+  color: var(--fg-rust);
+  font-family: var(--gx2-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.gw-dim--workflow .gw-dim__label {
+  color: var(--fg-teal);
+}
+
+.gw-dim--compliance .gw-dim__label {
+  color: var(--fg-gold);
+}
+
+.gw-dim__summary {
+  color: var(--fg-ink-soft);
+  font-family: var(--gx2-sans);
+  font-size: 10.5px;
+  line-height: 1.35;
+}
+
+.gw-dim--compliance .gw-dim__summary {
+  color: rgb(248 240 225 / 72%);
+}
+
+.gw-dim__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.gw-dim .gw-spot__tab {
+  padding: 4px 12px 4px 4px;
+}
+
+.gw-dim .gw-spot__tab-pic {
+  width: 30px;
+  height: 30px;
+}
+
+.gw-dim .gw-spot__tab-pic svg {
+  width: 27px;
+  height: 27px;
 }
 
 .gw-spot__tabs {
@@ -1514,7 +1778,9 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  margin-top: 18px;
+  width: 100%;
+  max-width: 980px;
+  margin: 18px auto 0;
   color: var(--fg-ink-soft);
   font-family: "Fraunces", Georgia, serif;
   font-size: 14px;
@@ -1530,6 +1796,63 @@
   font-size: 11px;
   font-style: normal;
   flex: none;
+}
+
+.gw-spot__others {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 14px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 14px auto 0;
+  padding: 11px 18px;
+  border: 1px dashed rgb(23 35 61 / 24%);
+  border-radius: 16px;
+  background: rgb(255 248 232 / 58%);
+}
+
+.gw-spot__others > b {
+  color: var(--fg-rust);
+  font-family: var(--gx2-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.gw-spot__others ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gw-spot__others li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 0 10px;
+  color: var(--fg-ink);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.gw-spot__others li + li {
+  border-left: 1px solid rgb(23 35 61 / 22%);
+}
+
+.gw-spot__others li span {
+  font-weight: 700;
+}
+
+.gw-spot__others li small {
+  color: var(--fg-ink-soft);
+  font-size: 11px;
 }
 
 /* ---------- Wildwork atlas ------------------------------------------------ */
@@ -2719,6 +3042,45 @@
   line-height: 1.66;
 }
 
+.gx2.gx2-lite .gx2-band--governance .gx2-governance__points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gx2.gx2-lite .gx2-band--governance .gx2-governance__points li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 5px 5px;
+  border: 1px solid rgb(248 240 225 / 28%);
+  border-radius: 999px;
+  background: rgb(248 240 225 / 7%);
+  color: var(--fg-cream);
+  font-family: var(--gx2-sans);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.gx2.gx2-lite .gx2-band--governance .gx2-governance__points li span {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--fg-gold);
+  color: var(--fg-ink);
+  font-family: var(--gx2-mono);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
 .gx2.gx2-lite .gx2-band--governance .gx2-lean__minis.gx2-governance__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3468,6 +3830,100 @@
   .gx2.gx2-lite .gx2-hero__tape {
     width: 64px;
     height: 20px;
+  }
+}
+
+/* Field-guide palette wins over legacy workforce rules on these new blocks. */
+.gx2.gx2-lite .gx2-crew__intro p.gx2-crew__eyebrow {
+  color: var(--fg-rust);
+}
+
+.gx2.gx2-lite .gx2-crew-band .gw-spot__foot {
+  width: 100%;
+  max-width: 980px;
+  margin: 18px auto 0;
+}
+
+.gx2.gx2-lite .gx2-pillar h3 {
+  color: var(--fg-ink);
+}
+
+.gx2.gx2-lite .gx2-pillar p {
+  color: var(--fg-ink-soft);
+}
+
+.gx2.gx2-lite .gx2-pillar--compliance h3 {
+  color: var(--fg-cream);
+}
+
+.gx2.gx2-lite .gx2-pillar--compliance p {
+  color: rgb(248 240 225 / 78%);
+}
+
+@media (max-width: 1020px) {
+  .gx2-pillars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gx2-pillar--compliance {
+    grid-column: 1 / -1;
+  }
+
+  .gw-spot__dims {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gw-dim--compliance {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  .gx2.gx2-lite .gx2-crew-band h2.gx2-crew__title--wfd {
+    font-size: clamp(36px, 10.8vw, 52px);
+  }
+}
+
+@media (max-width: 680px) {
+  .gx2-pillars {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gx2-pillar--compliance {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 620px) {
+  .gw-spot__dims {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gw-dim--compliance {
+    grid-column: auto;
+  }
+
+  .gw-dim__tabs {
+    width: 100%;
+  }
+
+  .gw-dim .gw-spot__tab {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding-right: 10px;
+  }
+
+  .gw-spot__others {
+    width: 100%;
+    padding: 11px 12px;
+  }
+
+  .gw-spot__others ul {
+    gap: 2px 0;
+  }
+
+  .gw-spot__others li + li {
+    border-left: 0;
   }
 }
 

@@ -568,16 +568,16 @@ export default function Landing() {
           <div className="gx2-shell gx2-hero__grid">
             <div className="gx2-hero__copy">
               <p className="gx2-hero__eyebrow">
-                <span aria-hidden="true">✦</span> Wildwork · Workforce development
+                <span aria-hidden="true">✦</span> Wild Work Galaxy · Workforce development
               </p>
               <h1 id="gx2-hero-title" className="gx2-hero__statement">
-                The enterprise advantage is now your <span className="gx2-hero__mark">people and agents</span>, working as one
-                team.
+                Workforce development, from <span className="gx2-hero__mark">onboarding to proof</span>.
               </h1>
               <p className="gx2-hero__lead">
-                The cost of human coordination and workforce development is one of the largest
-                costs a company carries. Wild Work Galaxy makes each person—and the whole company—more productive by
-                joining human and AI workforces.
+                Wild Work Galaxy is a workforce development platform for onboarding, training and
+                continuous learning. Wildworkers are AI teammates inside Wildwork that help
+                departments communicate, complete tasks and keep work moving. Compliance is built
+                in: every step leaves evidence and a named sign-off.
               </p>
               <p className="gx2-hero__lead gx2-hero__lead--sub">
                 Build your own agents, bots, curriculum and LMS on our foundation, or plug in what your
@@ -614,7 +614,7 @@ export default function Landing() {
                 </span>
                 <div>
                   <b>Tutor</b>
-                  <small>Learning &amp; Development</small>
+                  <small>Onboarding &amp; training</small>
                 </div>
               </div>
               <div className="gx2-hero__slip gx2-hero__slip--record">
@@ -628,7 +628,7 @@ export default function Landing() {
           </div>
         </section>
 
-        <WorldOfWorkersSection demoMode />
+        <WorldOfWorkersSection />
 
         <section id="build" className="gx2-band gx2-band--dark gx2-band--build" data-reveal>
           <div className="gx2-shell">
@@ -721,17 +721,25 @@ export default function Landing() {
 
         <section id="governance" className="gx2-band gx2-band--governance" data-reveal>
           <div className="gx2-shell">
-            <p className="gx2-sec-eyebrow">Enterprise trust</p>
+            <p className="gx2-sec-eyebrow">Compliance and trust</p>
             <h2>
-              Enterprise controls
+              Compliance built in.
               <br />
-              <span>and evidence.</span>
+              <span>Evidence you can show.</span>
             </h2>
             <p className="gx2-band__lead">
-              Your data stays isolated and access follows roles. Automation may look up or draft,
-              never sign or approve. Every record keeps its standard, evidence and a named
-              signature.
+              Policies and access follow roles, and every training path and task keeps its standard,
+              evidence and a named signature. Automation may look up or draft, never sign or
+              approve. Export dated records a third party can verify.
             </p>
+            <ul className="gx2-governance__points" aria-label="Compliance at work">
+              {compliance.points.map((point) => (
+                <li key={point.title}>
+                  <span>{point.tag}</span>
+                  {point.title}
+                </li>
+              ))}
+            </ul>
             <div className="gx2-lean__minis gx2-lv-govgrid gx2-governance__grid">
               <div className="gx2-governance__card">
                 <GovernanceVisual items={governance} compact />
@@ -773,7 +781,7 @@ export default function Landing() {
               <a href="#crew" onClick={jump}>World of Workers</a>
               <a href="#build" onClick={jump}>Build your own LMS</a>
               <a href="#platform" onClick={jump}>Platform</a>
-              <a href="#governance" onClick={jump}>Controls</a>
+              <a href="#governance" onClick={jump}>Compliance</a>
               <Link to="/my-workers">My Workers</Link>
               <Link to="/workforce-map">Workforce Map</Link>
               <Link to={demoHref}>Sample workspace</Link>

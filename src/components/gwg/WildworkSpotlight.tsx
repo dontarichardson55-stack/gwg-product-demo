@@ -6,20 +6,25 @@ import {
   Clock3,
   Sparkles,
 } from "lucide-react";
-import { ProofCrewCharacter, type ProofCrewName } from "./proofCrew";
+import { ProofCrewCharacter } from "./proofCrew";
 import { WildworkAtWorkScene, type SpotlightWorkerId } from "./WildworkAtWorkScene";
-import { WILDWORK_SPOTLIGHT } from "../../data/wildworkSpotlight";
+import {
+  OTHER_WILDWORKERS,
+  WILDWORK_DIMENSIONS,
+  WILDWORK_SPOTLIGHT,
+} from "../../data/wildworkSpotlight";
 
 /**
- * "At work" spotlight for the World of Workers landing section.
+ * "At work" spotlight for the workforce development section.
  *
- * Pick a realm worker to isolate it from the full atlas: its own at-work scene
- * and first-person benefit sit beside a work product it prepares, with the human
- * approval step still visible. Only the selected panel is rendered, so the
- * page keeps its short copy and screen readers get one clear tab panel.
+ * Five Wildworkers are grouped into three clickable dimensions: workforce
+ * development (Tutor and Harbor), department workflow (Dispatch) and
+ * compliance (Clause and Ledger). Pick a worker to see its own at-work scene,
+ * first-person line and the work product it prepares. Only the selected panel
+ * is rendered, so the page stays short and screen readers get one tab panel.
  */
 export function WildworkSpotlight() {
-  const [activeId, setActiveId] = useState<ProofCrewName>("dub");
+  const [activeId, setActiveId] = useState<SpotlightWorkerId>("dub");
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const active =
     WILDWORK_SPOTLIGHT.find((item) => item.id === activeId) ?? WILDWORK_SPOTLIGHT[0]!;
@@ -49,42 +54,64 @@ export function WildworkSpotlight() {
       <div className="gw-spot__bar">
         <p className="gw-spot__label">
           <Sparkles size={14} strokeWidth={2} aria-hidden="true" />
-          At work in Wildwork
+          Wildworkers at work · pick a worker
         </p>
-        <div className="gw-spot__tabs" role="tablist" aria-label="Wildwork workers at work">
-          {WILDWORK_SPOTLIGHT.map((item, index) => {
-            const selected = item.id === active.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                role="tab"
-                id={`gw-spot-tab-${item.id}`}
-                aria-selected={selected}
-                aria-controls="gw-spot-panel"
-                tabIndex={selected ? 0 : -1}
-                ref={(node) => {
-                  tabRefs.current[index] = node;
-                }}
-                className={`gw-spot__tab${selected ? " is-active" : ""}`}
-                style={
-                  {
-                    "--tab-accent": item.palette.accent,
-                    "--tab-sky1": item.palette.sky1,
-                    "--tab-sky2": item.palette.sky2,
-                  } as CSSProperties
-                }
-                onClick={() => setActiveId(item.id)}
-                onKeyDown={(event) => onTabKeyDown(event, index)}
-              >
-                <span className="gw-spot__tab-pic" aria-hidden="true">
-                  <ProofCrewCharacter name={item.id} size={40} decorative />
-                </span>
-                <span className="gw-spot__tab-name">{item.name}</span>
-              </button>
-            );
-          })}
-        </div>
+      </div>
+
+      <div
+        className="gw-spot__dims"
+        role="tablist"
+        aria-label="Wildworkers by dimension"
+      >
+        {WILDWORK_DIMENSIONS.map((dimension) => (
+          <div
+            key={dimension.id}
+            className={`gw-dim gw-dim--${dimension.id}`}
+            role="presentation"
+          >
+            <div className="gw-dim__head">
+              <span className="gw-dim__label">{dimension.label}</span>
+              <small className="gw-dim__summary">{dimension.summary}</small>
+            </div>
+            <div className="gw-dim__tabs">
+              {dimension.workerIds.map((workerId) => {
+                const item = WILDWORK_SPOTLIGHT.find((entry) => entry.id === workerId);
+                if (!item) return null;
+                const index = WILDWORK_SPOTLIGHT.findIndex((entry) => entry.id === item.id);
+                const selected = item.id === active.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    id={`gw-spot-tab-${item.id}`}
+                    aria-selected={selected}
+                    aria-controls="gw-spot-panel"
+                    tabIndex={selected ? 0 : -1}
+                    ref={(node) => {
+                      tabRefs.current[index] = node;
+                    }}
+                    className={`gw-spot__tab${selected ? " is-active" : ""}`}
+                    style={
+                      {
+                        "--tab-accent": item.palette.accent,
+                        "--tab-sky1": item.palette.sky1,
+                        "--tab-sky2": item.palette.sky2,
+                      } as CSSProperties
+                    }
+                    onClick={() => setActiveId(item.id)}
+                    onKeyDown={(event) => onTabKeyDown(event, index)}
+                  >
+                    <span className="gw-spot__tab-pic" aria-hidden="true">
+                      <ProofCrewCharacter name={item.id} size={38} decorative />
+                    </span>
+                    <span className="gw-spot__tab-name">{item.name}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
       </div>
 
       <div
@@ -97,10 +124,12 @@ export function WildworkSpotlight() {
       >
         <div className="gw-spot__scene">
           <div className="gw-spot__art">
-            <WildworkAtWorkScene id={active.id as SpotlightWorkerId} />
+            <WildworkAtWorkScene id={active.id} />
           </div>
           <div className="gw-spot__tag">
-            <span>{active.realm}</span>
+            <span>
+              {active.dimensionLabel} · {active.useCase}
+            </span>
             <b>
               {active.name} · {active.department}
             </b>
@@ -113,7 +142,9 @@ export function WildworkSpotlight() {
               </span>
               <span>
                 <b>{active.name}</b>
-                <small>{active.species}</small>
+                <small>
+                  {active.species} · {active.realm}
+                </small>
               </span>
             </footer>
           </blockquote>
@@ -171,10 +202,24 @@ export function WildworkSpotlight() {
           <p className="gw-spot__caption">{active.atWork}</p>
         </div>
       </div>
+
       <p className="gw-spot__foot">
         <span aria-hidden="true">✦</span>
-        The worker prepares the work. A named person still decides.
+        Every Wildworker works across onboarding, training, continuous learning,
+        workflow and compliance. A named person still decides.
       </p>
+
+      <div className="gw-spot__others">
+        <b>Also in Wildwork</b>
+        <ul aria-label="More Wildworkers">
+          {OTHER_WILDWORKERS.map((worker) => (
+            <li key={worker.id}>
+              <span>{worker.name}</span>
+              <small>{worker.department}</small>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }
