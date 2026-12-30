@@ -7,8 +7,9 @@
  * scheduled jobs a department teaches its worker. No network, no model call
  * and no writes: the demo uses this module to show how the team works.
  */
-import type { ProofCrewName } from "../components/gwg/proofCrew";
+import type { ProofCrewName, SuiteCrewName } from "../components/gwg/proofCrew";
 import { WORKER_FOUNDATIONS } from "../convex/workerPersonalizationPolicy";
+import { SUITE_CREW_AT_WORK } from "../data/wildworkSuite";
 import { realmFor } from "../data/workerWorlds";
 
 export type DepartmentRouteKind = "answer" | "handoff" | "approval";
@@ -327,4 +328,145 @@ export const EXTERNAL_CONNECTIONS: readonly { name: string; kind: string; note: 
   { name: "Finance and procurement", kind: "Record", note: "Workers prepare entries and purchases for an authorized approver." },
   { name: "Team chat", kind: "Channel", note: "Workers answer from approved sources and hand off with context." },
   { name: "External agent or bot", kind: "Worker", note: "A worker built in another app can plug in with the same access and approval rules." },
+];
+
+/* -------------------------------------------------------------------------- */
+/* Suite specialists — fourteen GWG-owned guides                              */
+/* -------------------------------------------------------------------------- */
+
+export type SuiteRoute = {
+  workerId: SuiteCrewName;
+  workerName: string;
+  department: string;
+  realm: string;
+  kind: DepartmentRouteKind;
+  reply: string;
+  handoffTo: string | null;
+  steps: readonly string[];
+  compliance: string;
+};
+
+const SUITE_RULES: Readonly<
+  Record<SuiteCrewName, { defaultHandoff: string | null; reply: string; compliance: string }>
+> = {
+  gauge: {
+    defaultHandoff: "Tutor · Learning & Development",
+    reply: "I fixed the starting point from real tasks and recorded what the learner already knows and how they learn best. Tutor gets the baseline and the next step.",
+    compliance: "The baseline is recorded before practice starts.",
+  },
+  compass: {
+    defaultHandoff: "Tutor · Learning & Development",
+    reply: "I drafted the role path from the fixed start and the standard. Each step names the evidence the learner will produce for a named reviewer.",
+    compliance: "A named expert approves the path before it reaches the learner.",
+  },
+  forge: {
+    defaultHandoff: "Named reviewer",
+    reply: "I drafted the classroom from your written standard: a briefing, an applied drill and a short review, each tied to its source. Your expert shapes and publishes it.",
+    compliance: "Nothing publishes until a named expert approves it.",
+  },
+  sage: {
+    defaultHandoff: "Tutor · Learning & Development",
+    reply: "I read the attempt and offered one hint and the source, not the answer. The learner tries again and the hint stays in the record.",
+    compliance: "The coach gives hints only and cannot sign.",
+  },
+  recall: {
+    defaultHandoff: "Tutor · Learning & Development",
+    reply: "I scheduled one short review at the right moment and brought back the exact step the learner missed last week.",
+    compliance: "Reviews stay short enough to fit inside the working day.",
+  },
+  atlas: {
+    defaultHandoff: null,
+    reply: "I answered from the approved policy only and cited the section. No approved source, no answer.",
+    compliance: "Answers cite approved sources and stay read-only.",
+  },
+  signal: {
+    defaultHandoff: "Workforce Map",
+    reply: "I grouped the repeated errors and stalled steps and named the one training fix with the highest value.",
+    compliance: "Work evidence is read in aggregate; no individual is singled out.",
+  },
+  weaver: {
+    defaultHandoff: "Department owner",
+    reply: "I laid the work out by department and owner so every handoff is visible in one read-only view.",
+    compliance: "The Workforce Map is read-only; every change happens at the owner.",
+  },
+  sentinel: {
+    defaultHandoff: "Named reviewer",
+    reply: "I flagged the incident signal and prepared the response plan with an owner and a due time. It waits for a person to approve.",
+    compliance: "A named person approves every response action.",
+  },
+  meter: {
+    defaultHandoff: "Named reviewer",
+    reply: "I compared the operations signals and wrote one verdict with the evidence beside it. The decision stays with a named reviewer.",
+    compliance: "Verdicts are proposed; named people decide.",
+  },
+  verifier: {
+    defaultHandoff: "Named reviewer",
+    reply: "I checked the evidence packet and the scorecards and brought the record to the two-person gate. A named reviewer signs.",
+    compliance: "Two named people sign before a credential is issued.",
+  },
+  steward: {
+    defaultHandoff: "Named reviewer",
+    reply: "I checked the roles, the required approvals and the dated record. Every entry names the person who decided and when.",
+    compliance: "A named person approves; corrections are new entries.",
+  },
+  companion: {
+    defaultHandoff: "Named reviewer",
+    reply: "I drafted a build plan from approved blocks and a ready flow. Your team builds it and a named expert approves the release.",
+    compliance: "Your team builds; the record stays.",
+  },
+  bridge: {
+    defaultHandoff: "Named reviewer",
+    reply: "I mapped the directory, work tasks and signed records so approved work moves in and signed records move out.",
+    compliance: "Connected systems follow the same role access and human approval rules.",
+  },
+};
+
+/** Ask a GWG-owned suite specialist. Same stops: draft, hand off, stop for a named reviewer. */
+export function routeSuiteMessage(
+  workerId: SuiteCrewName,
+  message: string,
+): SuiteRoute {
+  const crew = SUITE_CREW_AT_WORK.find((row) => row.id === workerId);
+  if (!crew) throw new Error(`No suite specialist exists for ${workerId}.`);
+  const rules = SUITE_RULES[workerId];
+  const text = message.trim() || "Please give me a status update.";
+  const asksApproval = APPROVAL_PATTERN.test(text);
+  const asksHandoff = HANDOFF_PATTERN.test(text);
+
+  let kind: DepartmentRouteKind = "answer";
+  let handoffTo: string | null = null;
+
+  if (asksApproval) {
+    kind = "approval";
+    handoffTo = "Named reviewer";
+  } else if (asksHandoff) {
+    kind = "handoff";
+    handoffTo = rules.defaultHandoff ?? "Named reviewer";
+  }
+
+  return {
+    workerId,
+    workerName: crew.name,
+    department: crew.role,
+    realm: crew.groupLabel,
+    kind,
+    reply: `${crew.name}: ${rules.reply} You asked: “${text.slice(0, 140)}${text.length > 140 ? "…" : ""}”`,
+    handoffTo,
+    steps: [
+      `${crew.windowTitle} · ${crew.windowMeta}`,
+      ...crew.rows.map((row) => `${row.label} — ${row.meta}`),
+      crew.footer,
+    ],
+    compliance: rules.compliance,
+  };
+}
+
+/** Sample requests an employee can send to a suite specialist in the team room. */
+export const SUITE_PROMPTS: readonly { label: string; workerId: SuiteCrewName; text: string }[] = [
+  { label: "Ask Forge for a lesson draft", workerId: "forge", text: "Draft a classroom lesson from the quality standard and send it for expert approval." },
+  { label: "Ask Gauge for a baseline", workerId: "gauge", text: "Build a starting check for a new quality reviewer from real tasks." },
+  { label: "Ask Weaver for the map", workerId: "weaver", text: "Show the handoff from Sales to Legal in the Workforce Map." },
+  { label: "Ask Steward about the record", workerId: "steward", text: "Who approved the vendor review and when? Show the dated record." },
+  { label: "Ask Verifier for the two-person gate", workerId: "verifier", text: "Check the evidence packet and prepare the credential for sign-off." },
+  { label: "Ask Companion for a build plan", workerId: "companion", text: "Draft a service desk flow build plan from approved blocks." },
 ];

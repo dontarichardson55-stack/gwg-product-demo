@@ -22,13 +22,15 @@ import { WorkerBuildPanel, type CompanyWorker } from "./WorkerBuildPanel";
 import { WorkerTwinBuilder } from "./WorkerTwinBuilder";
 import { WorkerProposalFlow } from "./WorkerProposalFlow";
 import { WorkerVoiceDemo } from "./WorkerVoiceDemo";
+import { WildworkSuiteDemo } from "./WildworkSuiteDemo";
 import { WorldBotsPanel } from "./WorldBotsPanel";
 
-type WorkerTab = "thesis" | "foundations" | "team" | "bots" | "add" | "voice";
+type WorkerTab = "thesis" | "foundations" | "suite" | "team" | "bots" | "add" | "voice";
 
 const TABS: [WorkerTab, string, string][] = [
   ["thesis", "One AI workforce", "Why Wildwork"],
   ["foundations", "Departments", "Ten realm workers"],
+  ["suite", "Suite guides", "14 GWG specialists"],
   ["team", "Team room", "Work across teams"],
   ["bots", "Bots", "11 ready-made bots"],
   ["add", "Build & plug in", "My Workers + company build"],
@@ -71,6 +73,9 @@ function ThesisTab({ onGo }: { onGo: (tab: WorkerTab) => void }) {
           <div className="fw-world__actions">
             <button type="button" className="fw-button fw-button--solid" onClick={() => onGo("foundations")}>
               Meet the ten department workers <ChevronRight />
+            </button>
+            <button type="button" className="fw-button fw-button--ghost" onClick={() => onGo("suite")}>
+              Meet the fourteen suite guides <ChevronRight />
             </button>
             <button type="button" className="fw-button fw-button--ghost" onClick={() => onGo("team")}>
               Open the team room <ChevronRight />
@@ -139,9 +144,14 @@ function ThesisTab({ onGo }: { onGo: (tab: WorkerTab) => void }) {
             <li><Check /> The department job, tools and learning standard stay the same.</li>
             <li><Check /> Your team builds new workers on our foundation inside your security rules, or plugs in an agent or bot built in another app.</li>
           </ul>
-          <button type="button" className="fw-button fw-button--gold" onClick={() => onGo("add")}>
-            Build or plug in a worker <Plus />
-          </button>
+          <div className="fw-world__actions">
+            <button type="button" className="fw-button fw-button--gold" onClick={() => onGo("add")}>
+              Build or plug in a worker <Plus />
+            </button>
+            <button type="button" className="fw-button fw-button--ghost" onClick={() => onGo("suite")}>
+              Meet the fourteen suite guides <ChevronRight />
+            </button>
+          </div>
         </div>
       </div>
 
@@ -339,6 +349,7 @@ function AddWorkerTab({
 
 function tabFromQuery(requested: string | null): WorkerTab {
   if (requested === "foundations" || requested === "departments") return "foundations";
+  if (requested === "suite" || requested === "specialists") return "suite";
   if (requested === "team") return "team";
   if (requested === "bots") return "bots";
   if (requested === "voice") return "voice";
@@ -393,6 +404,7 @@ export function WorldOfWorkersDemo() {
       >
         {tab === "thesis" ? <ThesisTab onGo={setTab} /> : null}
         {tab === "foundations" ? <FoundationsTab onGo={setTab} /> : null}
+        {tab === "suite" ? <WildworkSuiteDemo /> : null}
         <div hidden={tab !== "team"}>
           <TeamTab companyWorkers={companyWorkers} />
         </div>

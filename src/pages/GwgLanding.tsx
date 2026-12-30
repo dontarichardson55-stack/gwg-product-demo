@@ -13,7 +13,20 @@ import {
 } from "lucide-react";
 import { GwgLogo } from "../components/gwg/bits";
 import { WildworkHeroScene } from "../components/gwg/WildworkHeroScene";
-import { ProofCrewCharacter } from "../components/gwg/proofCrew";
+import {
+  BuildGuides,
+  ComplianceGuides,
+  SectionGuide,
+  WorkerPuck,
+} from "../components/gwg/LandingGuides";
+import {
+  DEMO_GUIDE,
+  FOOTER_CREW,
+  GUEST_GUIDE,
+  HERO_CREW,
+  HERO_CREW_LABELS,
+  wildworkerMeta,
+} from "../data/landingGuides";
 import DemoRequestForm from "../components/DemoRequestForm";
 import { GUEST_TOUR_OPTIONS } from "../lib/guestTours";
 import { WorldOfWorkersSection } from "../components/gwg/ProofCrewLanding";
@@ -21,16 +34,13 @@ import {
   BuildStudioVisual,
   ComplianceVisual,
   GovernanceVisual,
-  LoopVisual,
 } from "../components/gwg/LandingVisuals";
 import {
   buildOnGwg,
   compliance,
   governance,
   navGroups,
-  pillars,
   platformOverview,
-  proofOverview,
   type NavLink,
 } from "../data/gwgLandingData";
 import "@fontsource-variable/archivo";
@@ -141,12 +151,17 @@ function GuestWalkthroughSection() {
       data-reveal
     >
       <div className="gx2-shell">
-        <p className="gx2-sec-eyebrow">Guest preview</p>
-        <h2 id="gx2-guest-title">
-          See the work
-          <br />
-          <span>before you sign in.</span>
-        </h2>
+        <div className="gx2-guest__head">
+          <div>
+            <p className="gx2-sec-eyebrow">Guest preview</p>
+            <h2 id="gx2-guest-title">
+              See the work
+              <br />
+              <span>before you sign in.</span>
+            </h2>
+          </div>
+          <SectionGuide worker={GUEST_GUIDE.worker} line={GUEST_GUIDE.line} />
+        </div>
         <p className="gx2-guest__fine">
           No account needed · No customer records · No credentials or configuration shown
         </p>
@@ -565,6 +580,11 @@ export default function Landing() {
 
       <main id="gx2-main" tabIndex={-1}>
         <section className="gx2-hero" aria-labelledby="gx2-hero-title">
+          <div className="gx2-shell">
+            <figure className="gx2-hero__world">
+              <WildworkHeroScene />
+            </figure>
+          </div>
           <div className="gx2-shell gx2-hero__grid">
             <div className="gx2-hero__copy">
               <p className="gx2-hero__eyebrow">
@@ -602,29 +622,23 @@ export default function Landing() {
               </div>
               <p className="gx2-hero__fine">Demo note: illustrative view.</p>
             </div>
-            <figure className="gx2-hero__media gx2-hero__board">
-              <div className="gx2-hero__poster">
-                <WildworkHeroScene />
-              </div>
-              <span className="gx2-hero__tape gx2-hero__tape--one" aria-hidden="true" />
-              <span className="gx2-hero__tape gx2-hero__tape--two" aria-hidden="true" />
-              <div className="gx2-hero__slip gx2-hero__slip--worker">
-                <span className="gx2-hero__slippic" aria-hidden="true">
-                  <ProofCrewCharacter name="dub" size={52} decorative />
-                </span>
-                <div>
-                  <b>Tutor</b>
-                  <small>Onboarding &amp; training</small>
-                </div>
-              </div>
-              <div className="gx2-hero__slip gx2-hero__slip--record">
-                <span className="gx2-hero__slip-top">
-                  <ShieldCheck size={13} strokeWidth={2} aria-hidden="true" /> Signed record
-                </span>
-                <b>Quality check · 96</b>
-                <small>Named reviewer</small>
-              </div>
-            </figure>
+            <aside className="gx2-hero__crew" aria-label="Meet your Wildworkers">
+              <p className="gx2-hero__crew-kicker">Meet your Wildworkers</p>
+              <ul className="gx2-hero__crewlist">
+                {HERO_CREW.map((id) => (
+                  <li key={id}>
+                    <WorkerPuck id={id} size={46} />
+                    <span>
+                      <b>{wildworkerMeta(id).name}</b>
+                      <small>{HERO_CREW_LABELS[id]}</small>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="gx2-hero__crewfoot">
+                <b>24</b> Wildworkers · <b>10</b> realm · <b>14</b> suite
+              </p>
+            </aside>
           </div>
         </section>
 
@@ -651,14 +665,18 @@ export default function Landing() {
                 <BuildStudioVisual />
               </div>
             </div>
+            <BuildGuides />
             <ul className="gx2-lv-doors gx2-lv-doors--three">
               {buildOnGwg.doors.map((door, index) => {
                 const Icon = doorIcons[index] ?? Sparkles;
                 return (
                   <li key={door.n}>
-                    <span className="gx2-lv-doors__icon">
-                      <Icon size={18} strokeWidth={1.8} aria-hidden="true" />
-                    </span>
+                    <div className="gx2-lv-doors__top">
+                      <span className="gx2-lv-doors__icon">
+                        <Icon size={18} strokeWidth={1.8} aria-hidden="true" />
+                      </span>
+                      <WorkerPuck id={door.worker} size={42} />
+                    </div>
                     <b>{door.title}</b>
                     <small>{door.body}</small>
                   </li>
@@ -686,7 +704,10 @@ export default function Landing() {
             <ul className="gx2-offers">
               {platformOverview.offers.map((offer) => (
                 <li key={offer.title}>
-                  <b>{offer.title}</b>
+                  <span className="gx2-offers__who">
+                    <WorkerPuck id={offer.worker} size={44} />
+                    <b>{offer.title}</b>
+                  </span>
                   <small>{offer.body}</small>
                 </li>
               ))}
@@ -700,38 +721,20 @@ export default function Landing() {
           </div>
         </section>
 
-        <section id="proof" className="gx2-band gx2-band--proof" data-reveal>
-          <div className="gx2-shell gx2-lean__split gx2-lean__split--center gx2-proof__grid">
-            <div className="gx2-lean__copy">
-              <p className="gx2-sec-eyebrow">How Wild Work Galaxy works</p>
-              <h2>
-                {proofOverview.title}
-                <br />
-                <span>{proofOverview.titleAccent}</span>
-              </h2>
-              <p>{proofOverview.fixed}</p>
-              <p>{proofOverview.lead}</p>
-              <p>{proofOverview.note}</p>
-            </div>
-            <div className="gx2-proof__visual">
-              <LoopVisual items={pillars} compact />
-            </div>
-          </div>
-        </section>
-
         <section id="governance" className="gx2-band gx2-band--governance" data-reveal>
           <div className="gx2-shell">
-            <p className="gx2-sec-eyebrow">Compliance and trust</p>
-            <h2>
-              Compliance built in.
-              <br />
-              <span>Evidence you can show.</span>
-            </h2>
-            <p className="gx2-band__lead">
-              Policies and access follow roles, and every training path and task keeps its standard,
-              evidence and a named signature. Automation may look up or draft, never sign or
-              approve. Export dated records a third party can verify.
-            </p>
+            <div className="gx2-governance__head">
+              <div className="gx2-governance__copy">
+                <p className="gx2-sec-eyebrow">Compliance and trust</p>
+                <h2>
+                  {compliance.title}
+                  <br />
+                  <span>{compliance.titleAccent}</span>
+                </h2>
+                <p className="gx2-band__lead">{compliance.lead}</p>
+              </div>
+              <ComplianceGuides />
+            </div>
             <ul className="gx2-governance__points" aria-label="Compliance at work">
               {compliance.points.map((point) => (
                 <li key={point.title}>
@@ -755,6 +758,7 @@ export default function Landing() {
           <div className="gx2-shell">
             <div className="gx2-demo__panel" data-reveal>
               <div className="gx2-demo__intro">
+                <SectionGuide worker={DEMO_GUIDE.worker} line={DEMO_GUIDE.line} />
                 <p className="gx2-sec-eyebrow">Request a demo</p>
                 <h2 id="gx2-demo-title">
                   Bring one role.
@@ -775,8 +779,22 @@ export default function Landing() {
 
       <footer className="gx2-foot">
         <div className="gx2-shell">
+          <div className="gx2-foot__brandrow">
+            <Link to="/" className="gx2-brand gx2-brand--foot" aria-label="Wild Work Galaxy home">
+              <GwgLogo size={40} />
+              <span className="gx2-brand__type">
+                <strong>Wild Work Galaxy</strong>
+              </span>
+            </Link>
+            <ul className="gx2-foot__crew" aria-label="Wildworkers">
+              {FOOTER_CREW.map((id) => (
+                <li key={id}>
+                  <WorkerPuck id={id} size={38} />
+                </li>
+              ))}
+            </ul>
+          </div>
           <div className="gx2-lean__footrow">
-            <strong>Wild Work Galaxy</strong>
             <div className="gx2-lean__footlinks">
               <a href="#crew" onClick={jump}>World of Workers</a>
               <a href="#build" onClick={jump}>Build your own LMS</a>

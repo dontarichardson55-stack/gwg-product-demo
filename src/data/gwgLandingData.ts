@@ -1,3 +1,5 @@
+import type { WildworkerName } from "../components/gwg/proofCrew";
+
 export type NavLink = {
   label: string;
   note?: string;
@@ -31,7 +33,6 @@ export const navGroups: NavGroup[] = [
       { label: "The platform", note: "Onboarding, training, continuous learning and compliance", href: "#platform" },
       { label: "World of Workers", note: "Wildworkers at work in learning, workflow and compliance", href: "#crew" },
       { label: "Build your own", note: "Build your own agents, bots and LMS on the foundation", href: "#build" },
-      { label: "Proof loop", note: "Onboarding, fitted practice and signed proof", href: "#proof" },
       { label: "Controls and evidence", note: "Policy, access and signed records", href: "#governance" },
       { label: "Request a demo", note: "Bring one role family", href: "#demo" },
     ],
@@ -134,7 +135,7 @@ export const workforceStory: {
       n: "02",
       label: "Wildworkers",
       title: "AI teammates that keep work moving.",
-      body: "Ten realm workers join every department. Twelve suite specialists carry Classroom Studio, ready flows, the Workforce Map and controls. They help teams communicate, hand off work and finish tasks.",
+      body: "Ten realm workers join every department. Fourteen suite specialists carry Classroom Studio, the Workforce Map, controls and proof.",
       chips: ["Department communication", "Workflow", "Task completion"],
     },
     {
@@ -542,40 +543,6 @@ export const classroomHighlights = [
   { title: "Run it live or in replay", body: "Open the room live with your learners, or export the outline and an offline pack." },
 ];
 
-export type Pillar = {
-  n: string;
-  id: string;
-  title: string;
-  body: string;
-};
-
-export const pillars: Pillar[] = [
-  {
-    n: "01",
-    id: "measure",
-    title: "Fixed start",
-    body: "A documented baseline, agreed before practice, so progress is measured against something real.",
-  },
-  {
-    n: "02",
-    id: "personalize",
-    title: "Practice that fits",
-    body: "Practice starts from what each person already knows and follows the role, the standard and the evidence they produce.",
-  },
-  {
-    n: "03",
-    id: "reinforce",
-    title: "Help and review",
-    body: "A Wildwork worker gives one precise hint at the hard step and a short review inside the working day.",
-  },
-  {
-    n: "04",
-    id: "prove",
-    title: "Signed proof",
-    body: "A named reviewer measures the work against your standard and signs. Your company owns the record.",
-  },
-];
-
 export type PersonalizedLearner = {
   initials: string;
   name: string;
@@ -711,7 +678,7 @@ export type GovernanceItem = { title: string; body: string };
 export const governance: GovernanceItem[] = [
   {
     title: "Isolated company spaces",
-    body: "Each company gets its own space. Boundaries cover work signals and records, so one company's data never informs another's.",
+    body: "Each company gets its own space. Work signals and records stay inside it, so one company's data never informs another's.",
   },
   {
     title: "Access limited by role",
@@ -740,10 +707,10 @@ export const compliance: {
   note: string;
 } = {
   eyebrow: "Compliance",
-  title: "Compliance is more than a certificate.",
-  titleAccent: "It is evidence you can show.",
+  title: "Compliance built in.",
+  titleAccent: "Evidence you can show.",
   lead:
-    "High-stakes work needs proof that people are trained, assessed and signed off against the standard. Wild Work Galaxy keeps that proof in one dated, company-owned record: the standard and its version, the fixed start, the work evidence, the reviewer's decision and the signature.",
+    "High-stakes work needs proof that people are trained and signed off against the standard. Wild Work Galaxy keeps one dated, company-owned record: the standard, the start, the evidence and the named signature.",
   points: [
     {
       tag: "Traceable",
@@ -933,7 +900,7 @@ export const processTools: ProcessTool[] = [
   },
 ];
 
-export type BuildDoor = { n: string; title: string; body: string; tag: string };
+export type BuildDoor = { n: string; title: string; body: string; tag: string; worker: WildworkerName };
 
 /** The foundation companies can build on without changing the core purpose. */
 export const buildOnGwg: {
@@ -954,18 +921,21 @@ export const buildOnGwg: {
       title: "Build on our foundation",
       body: "Compose agents, bots, curriculum and your own LMS inside your security rules.",
       tag: "Inside",
+      worker: "companion",
     },
     {
       n: "02",
       title: "Plug in your own stack",
       body: "Connect an agent or bot built in another app to the same workflow.",
       tag: "Connect",
+      worker: "bridge",
     },
     {
       n: "03",
       title: "Keep the record",
       body: "Human approval, named sign-off and dated records stay in place.",
       tag: "Prove",
+      worker: "verifier",
     },
   ],
   boundary:
@@ -1157,7 +1127,7 @@ export const starterFoundation = {
   lead: "Learning first, with senior operations and assurance review: 16 agents, 16 workflows and 12 companion bots.",
 };
 
-export type PlatformOffer = { title: string; body: string };
+export type PlatformOffer = { title: string; body: string; worker: WildworkerName };
 
 /** The platform band: what every customer gets on day one. */
 export const platformOverview: {
@@ -1174,32 +1144,29 @@ export const platformOverview: {
     {
       title: "Your own LMS",
       body: "Onboarding, training and continuous-learning paths built from your standards. Your named experts review, approve and sign off.",
+      worker: "forge",
     },
     {
       title: "Wildwork AI workforce",
       body: "Ten realm workers and fourteen suite specialists. They help teams learn, communicate, finish tasks and keep the record, from Classroom Studio to the Workforce Map.",
+      worker: "companion",
     },
     {
       title: "Agents, bots and builds",
       body: "16 agents, 16 workflows and 12 companion bots. Build your own or plug in another app.",
+      worker: "weaver",
     },
     {
       title: "Workforce Map",
       body: "People, agents and handoffs in one read-only view.",
+      worker: "bridge",
     },
     {
       title: "Enterprise connections",
       body: "Your systems stay. Approved tasks move in; signed records move out.",
+      worker: "sentinel",
     },
   ],
   catalogCta: "Full agent, bot and tool catalog",
 };
 
-/** The proof band: the fixed-start learning loop that produces signed proof. */
-export const proofOverview = {
-  title: "Your standards.",
-  titleAccent: "Proven at work.",
-  fixed: "Fixed start. Not a fixed course.",
-  lead: "Start onboarding from a documented baseline. Training follows what each person knows, the standard and the evidence they produce. Continuous learning keeps skills current as work changes, and a named expert signs the record.",
-  note: "Your people and your agents, on one standard and one record.",
-};

@@ -1,6 +1,8 @@
 import { GraduationCap, ShieldCheck, Workflow } from "lucide-react";
 import { WildworkSpotlight } from "./WildworkSpotlight";
 import { WildworkSuite } from "./WildworkSuite";
+import { WorkerPuck } from "./LandingGuides";
+import { PILLAR_WORKERS } from "../../data/landingGuides";
 import { workforceStory } from "../../data/gwgLandingData";
 
 const PILLAR_ICONS = {
@@ -55,6 +57,11 @@ export function WorldOfWorkersSection() {
               >
                 <div className="gx2-pillar__top">
                   <span className="gx2-pillar__n">{pillar.n}</span>
+                  <WorkerPuck
+                    id={PILLAR_WORKERS[pillar.id]}
+                    size={46}
+                    className="gx2-pillar__puck"
+                  />
                   <span className="gx2-pillar__icon" aria-hidden="true">
                     <Icon size={18} strokeWidth={1.9} />
                   </span>

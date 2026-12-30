@@ -49,7 +49,7 @@ const navGroups: { label: string; items: NavItem[] }[] = [
       { id: "learning", label: "Learning" },
       { id: "upskilling", label: "Practice", count: "06" },
       { id: "evidence", label: "Evidence" },
-      { id: "workers", label: "World of Workers", count: "10" },
+      { id: "workers", label: "World of Workers", count: "24" },
     ],
   },
   {
@@ -419,7 +419,7 @@ const searchItems: { label: string; meta: string; target: StudioSection }[] = [
   { label: "Practice Studio", meta: "Build · practice design", target: "platform" },
   { label: "Work tools", meta: "Build · real work & approved automation", target: "process" },
   { label: "Build on GWG", meta: "Build · AI helpers, records, your own network", target: "build" },
-  { label: "Wildwork", meta: "World of Workers · ten departments and Wildwork workers", target: "workers" },
+  { label: "Wildwork", meta: "World of Workers · ten departments, fourteen suite guides and Wildwork workers", target: "workers" },
   { label: "Open-source bridges", meta: "Build · AutoGPT, n8n, Twenty, Huginn, email checks", target: "bridges" },
 ];
 
