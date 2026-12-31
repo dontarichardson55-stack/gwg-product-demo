@@ -99,7 +99,7 @@ const TRACKS = [
     id: "classrooms",
     label: "Curriculum",
     summary:
-      "Bring one written standard. GWG drafts video, audio, text, drills and team projects for experts to approve.",
+      "Bring one written standard. Pyxis drafts video, audio, text, drills and team projects for experts to approve.",
     steps: [
       {
         title: "Bring the standard",
@@ -168,7 +168,7 @@ const BUILDS = [
       "Focused helpers that look up approved standards, draft lessons and answer from approved sources.",
     meta: "12 presets · 17 approved tools",
     gate: "Second administrator approves; a named reviewer signs.",
-    view: "Build on GWG - Tools and helpers",
+    view: "Build on Pyxis - Tools and helpers",
   },
   {
     id: "flows",
@@ -202,7 +202,7 @@ const BUILDS = [
       "Signed records and approved lookups in your systems, with a dated version and a verification ID.",
     meta: "4 lookup tools · 0 write tools",
     gate: "Read or draft only. People approve writes.",
-    view: "Build on GWG - Records in your systems",
+    view: "Build on Pyxis - Records in your systems",
   },
 ];
 
@@ -235,7 +235,7 @@ export function walkthroughPayload(trackId) {
     demo: true,
     service: "demo-worker",
     version: "2026.12",
-    title: "Build on GWG",
+    title: "Build on Pyxis",
     subtitle: "Guided walkthrough",
     notice:
       "Limited read-only demo. Curated examples only; no live runs, no account data and no customer records.",
