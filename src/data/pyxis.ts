@@ -132,7 +132,7 @@ export const PYXIS_FOR: readonly PyxisForTab[] = [
 /** At-work section framing (the tab stage itself lives in WildworkSpotlight). */
 export const AT_WORK = {
   eyebrow: "Pyxis for you",
-  title: "Your Wild Worker gets ahead of your day.",
+  title: "Your Wild Worker has the work ready before you start.",
   lead: "Hand it a standard, a template or the way you write, and it picks up the job from there: onboarding a new starter, marking up a contract or drafting the note you would have written.",
   label: "Wild Workers at work · pick a worker",
   foot: "Every Wild Worker works across onboarding, training, continuous learning, workflow and compliance. A named person still decides.",
@@ -451,7 +451,7 @@ export type PillarExample = {
 /** The landing pillar section: one Wild Worker finishing a real task per pillar. */
 export const PILLARS_STORY = {
   eyebrow: "Three pillars · Three Wild Workers at work",
-  title: "Your Wild Worker gets ahead of your day.",
+  title: "Your Wild Worker has the work ready before you start.",
   lead: "Every Wild Worker works across all three pillars. Pick a pillar to see one finish a real task.",
   complianceLine:
     "Compliance is built in on every task: Steward keeps one dated record, and a named reviewer signs it.",
