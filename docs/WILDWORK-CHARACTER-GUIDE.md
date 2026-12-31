@@ -38,8 +38,8 @@ Sources used for the mapping: `docs/GWG-AGENT-CATALOG.md`,
 
 | Wing | Count | Purpose | Where it appears |
 | --- | --- | --- | --- |
-| Realm workers | 10 | One worker per department, with a department landscape and a fixed Pyxis foundation | Header world scene, `WildworkSpotlight` (five featured + five named in "Also in Wildwork"), section guides, demo workspace, My Workers, team room |
-| Suite specialists | 14 | One guide per suite area, from baseline to connections, all 16 catalog agents mapped | Header world scene (14 outer + 10 inner), `WildworkSuite` constellation with a click-through work window, build and compliance guides, demo "Suite guides" tab, My Workers suite section, team room roster, this guide and coverage map |
+| Realm workers | 10 | One worker per department, with a department landscape and a fixed Pyxis foundation | Starwood hero world (Tutor and Dispatch), `WildworkSpotlight` (five featured + five named in "Also in Wildwork"), section guides, demo workspace, My Workers, team room |
+| Suite specialists | 14 | One guide per suite area, from baseline to connections, all 16 catalog agents mapped | Suite roster and `WildworkSuite` constellation with a click-through work window, build and compliance guides, demo "Suite guides" tab, My Workers suite section, team room roster, this guide and coverage map |
 
 Every character is drawn in-house as flat vector art in
 `src/components/gwg/proofCrew.tsx` (no gradients on characters, no stock art,

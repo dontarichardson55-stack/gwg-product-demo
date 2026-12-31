@@ -53,6 +53,7 @@
     width: 100%;
     height: auto;
     aspect-ratio: 760 / 560;
+    max-height: 620px;
   }
 
   .px-forest__sky,
