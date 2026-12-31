@@ -1,0 +1,851 @@
+/* Calm Wild Worker guide rail for the owner console and backend consoles.
+   The guide pops in when the tab or route changes, then makes its own move
+   for about 1.5 seconds every 18 seconds. It rests the rest of the time. */
+
+.sw-guide.sw-rail {
+  display: block;
+  padding: 0.8rem 1.05rem 0.8rem 0.85rem;
+  overflow: hidden;
+}
+
+.sw-rail__body {
+  position: relative;
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.3rem 1rem;
+  animation: sw-rail-enter 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.sw-rail__stagecol {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.sw-guide.sw-rail .sw-guide__stage {
+  width: 84px;
+  height: 84px;
+}
+
+.sw-guide.sw-rail .sw-guide__stage .sw-guide__portrait {
+  width: 84px;
+  height: 84px;
+  animation: none;
+}
+
+.sw-rail__move {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.24rem;
+  color: var(--sw-gold-ink);
+  font-family: var(--sw-mono);
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.sw-rail__move::before {
+  content: "";
+  flex: none;
+  width: 4px;
+  height: 4px;
+  clip-path: var(--sw-star);
+  background: var(--sw-gold);
+}
+
+.sw-guide--night .sw-rail__move {
+  color: var(--sw-gold);
+}
+
+/* The rail keeps the small sparks, but they rest instead of flickering. */
+.sw-guide.sw-rail .sw-guide__firefly,
+.sw-guide.sw-rail .sw-guide__spark {
+  animation: none;
+  opacity: 0.55;
+}
+
+.sw-guide.sw-rail .sw-guide__spark {
+  transform: none;
+}
+
+/* Moves appear with the pop, then fade away so the guide stays calm. */
+.sw-guide.sw-rail .sw-tm {
+  animation: sw-rail-prop-pop 18s ease-in-out infinite;
+}
+
+.sw-guide.sw-rail[data-gesture="cards"] .sw-guide__stage .sw-guide__portrait {
+  animation: sw-rail-cards 18s ease-in-out infinite;
+}
+
+.sw-guide.sw-rail[data-gesture="level"] .sw-guide__stage .sw-guide__portrait {
+  animation: sw-rail-level 18s ease-in-out infinite;
+}
+
+.sw-guide.sw-rail[data-gesture="seal"] .sw-guide__stage .sw-guide__portrait {
+  animation: sw-rail-seal 18s ease-in-out infinite;
+}
+
+.sw-guide.sw-rail[data-gesture="flags"] .sw-guide__stage .sw-guide__portrait {
+  animation: sw-rail-flags 18s ease-in-out infinite;
+}
+
+.sw-guide.sw-rail[data-gesture="lantern"] .sw-guide__stage .sw-guide__portrait {
+  animation: sw-rail-lantern 18s ease-in-out infinite;
+}
+
+.sw-guide.sw-rail[data-gesture="shield"] .sw-guide__stage .sw-guide__portrait {
+  animation: sw-rail-shield 18s ease-in-out infinite;
+}
+
+.sw-guide.sw-rail[data-gesture="badge"] .sw-guide__stage .sw-guide__portrait {
+  animation: sw-rail-badge 18s ease-in-out infinite;
+}
+
+.sw-guide.sw-rail[data-gesture="abacus"] .sw-guide__stage .sw-guide__portrait {
+  animation: sw-rail-abacus 18s ease-in-out infinite;
+}
+
+.sw-guide.sw-rail[data-gesture="blocks"] .sw-guide__stage .sw-guide__portrait {
+  animation: sw-rail-blocks 18s ease-in-out infinite;
+}
+
+.sw-guide.sw-rail[data-gesture="dial"] .sw-guide__stage .sw-guide__portrait {
+  animation: sw-rail-dial 18s ease-in-out infinite;
+}
+
+.sw-guide.sw-rail[data-gesture="parcel"] .sw-guide__stage .sw-guide__portrait {
+  animation: sw-rail-parcel 18s ease-in-out infinite;
+}
+
+.sw-guide.sw-rail[data-gesture="playbook"] .sw-guide__stage .sw-guide__portrait {
+  animation: sw-rail-playbook 18s ease-in-out infinite;
+}
+
+.sw-guide.sw-rail[data-gesture="rulebook"] .sw-guide__stage .sw-guide__portrait {
+  animation: sw-rail-rulebook 18s ease-in-out infinite;
+}
+
+/* Calm versions of the four dashboard moves, used on the rail. */
+.sw-guide.sw-rail .sw-tm--cards .sw-tm__card--a {
+  animation: sw-rail-tm-card-a 18s ease-in-out infinite;
+}
+
+.sw-guide.sw-rail .sw-tm--cards .sw-tm__card--b {
+  animation: sw-rail-tm-card-b 18s ease-in-out infinite;
+}
+
+.sw-guide.sw-rail .sw-tm--cards .sw-tm__spark {
+  animation: sw-rail-tm-card-spark 18s ease-in-out infinite;
+}
+
+.sw-guide.sw-rail .sw-tm--level .sw-tm__beam {
+  animation: sw-rail-tm-beam 18s ease-in-out infinite;
+}
+
+.sw-guide.sw-rail .sw-tm--level .sw-tm__bubble {
+  animation: sw-rail-tm-bubble 18s ease-in-out infinite;
+}
+
+.sw-guide.sw-rail .sw-tm--seal .sw-tm__ring {
+  animation: sw-rail-tm-ring 18s ease-out infinite;
+}
+
+.sw-guide.sw-rail .sw-tm--seal .sw-tm__seal {
+  animation: sw-rail-tm-seal 18s ease-in-out infinite;
+}
+
+.sw-guide.sw-rail .sw-tm--seal .sw-tm__seal-star {
+  animation: sw-rail-tm-seal-star 18s ease-in-out infinite;
+}
+
+.sw-guide.sw-rail .sw-tm--flags .sw-tm__flag {
+  animation: sw-rail-tm-flag 18s ease-in-out infinite;
+}
+
+/* New character moves for the owner console and backend rails. */
+.sw-guide.sw-rail .sw-tm--lantern .sw-tm__lantern-glow {
+  position: absolute;
+  right: -4px;
+  bottom: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 231 166 / 85%) 0%, rgb(239 191 62 / 42%) 36%, transparent 70%);
+  animation: sw-rail-pulse 18s ease-in-out infinite;
+}
+
+.sw-guide.sw-rail .sw-tm--lantern .sw-tm__lantern-glow::before,
+.sw-guide.sw-rail .sw-tm--lantern .sw-tm__lantern-glow::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2px;
+  height: 46px;
+  margin: -23px 0 0 -1px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, transparent, rgb(239 191 62 / 70%) 35%, var(--sw-gold) 50%, rgb(239 191 62 / 70%) 65%, transparent);
+}
+
+.sw-guide.sw-rail .sw-tm--lantern .sw-tm__lantern-glow::after {
+  transform: rotate(90deg);
+}
+
+.sw-guide.sw-rail .sw-tm--lantern .sw-tm__lantern-spark {
+  position: absolute;
+  top: 20px;
+  right: 9px;
+  width: 7px;
+  height: 7px;
+  clip-path: var(--sw-star);
+  background: var(--sw-gold);
+  animation: sw-rail-star-pop 18s ease-in-out infinite;
+}
+
+.sw-guide.sw-rail .sw-tm--shield .sw-tm__shield-ring {
+  position: absolute;
+  right: -5px;
+  bottom: 0;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgb(239 191 62 / 70%);
+  border-radius: 50%;
+  opacity: 0;
+  animation: sw-rail-ring-pulse 18s ease-out infinite;
+}
+
+.sw-guide.sw-rail .sw-tm--shield .sw-tm__shield {
+  position: absolute;
+  right: -1px;
+  bottom: 5px;
+  width: 24px;
+  height: 27px;
+  clip-path: polygon(50% 0%, 100% 16%, 100% 60%, 50% 100%, 0% 60%, 0% 16%);
+  background: linear-gradient(160deg, #fff7d6, var(--sw-gold) 58%, #b78a1e);
+  animation: sw-rail-hop 18s ease-in-out infinite;
+}
+
+.sw-guide.sw-rail .sw-tm--shield .sw-tm__shield::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  width: 6px;
+  height: 10px;
+  border-right: 2px solid #5e450a;
+  border-bottom: 2px solid #5e450a;
+  transform: rotate(40deg);
+}
+
+.sw-guide.sw-rail .sw-tm--badge .sw-tm__badge {
+  position: absolute;
+  right: 1px;
+  bottom: 11px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff7d6, var(--sw-gold) 65%, #c79a26);
+  box-shadow: 0 4px 8px -5px rgb(12 34 35 / 40%);
+  transform-origin: 50% -20%;
+  animation: sw-rail-wave 18s ease-in-out infinite;
+}
+
+.sw-guide.sw-rail .sw-tm--badge .sw-tm__badge::before,
+.sw-guide.sw-rail .sw-tm--badge .sw-tm__badge::after {
+  content: "";
+  position: absolute;
+  top: 20px;
+  width: 6px;
+  height: 13px;
+  background: var(--sw-teal);
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 50% 72%, 0% 100%);
+}
+
+.sw-guide.sw-rail .sw-tm--badge .sw-tm__badge::before {
+  left: 4px;
+  transform: rotate(12deg);
+}
+
+.sw-guide.sw-rail .sw-tm--badge .sw-tm__badge::after {
+  right: 4px;
+  background: var(--sw-pine);
+  transform: rotate(-12deg);
+}
+
+.sw-guide.sw-rail .sw-tm--badge .sw-tm__badge-star {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  clip-path: var(--sw-star);
+  background: #7a570f;
+  animation: sw-rail-star-pop 18s ease-in-out infinite;
+}
+
+.sw-guide.sw-rail .sw-tm--abacus .sw-tm__abacus {
+  position: absolute;
+  right: -1px;
+  bottom: 5px;
+  width: 32px;
+  height: 24px;
+  border: 2px solid var(--sw-gold);
+  border-radius: 4px;
+  background:
+    linear-gradient(180deg, transparent 30%, var(--sw-gold-ink) 30% 34%, transparent 34% 64%, var(--sw-gold-ink) 64% 68%, transparent 68%),
+    #fff6dc;
+  box-shadow: 0 4px 8px -5px rgb(12 34 35 / 38%);
+}
+
+.sw-guide.sw-rail .sw-tm--abacus .sw-tm__bead {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  box-shadow: 0 1px 1px rgb(12 34 35 / 25%);
+}
+
+.sw-guide.sw-rail .sw-tm--abacus .sw-tm__bead--a {
+  right: 20px;
+  bottom: 19px;
+  background: var(--sw-teal);
+  animation: sw-rail-bead-a 18s ease-in-out infinite;
+}
+
+.sw-guide.sw-rail .sw-tm--abacus .sw-tm__bead--b {
+  right: 11px;
+  bottom: 19px;
+  background: var(--sw-gold);
+  animation: sw-rail-bead-b 18s ease-in-out infinite;
+}
+
+.sw-guide.sw-rail .sw-tm--abacus .sw-tm__bead--c {
+  right: 15px;
+  bottom: 11px;
+  background: var(--sw-pine);
+  animation: sw-rail-bead-a 18s ease-in-out infinite;
+}
+
+.sw-guide.sw-rail .sw-tm--blocks .sw-tm__block {
+  position: absolute;
+  bottom: 5px;
+  width: 15px;
+  height: 15px;
+  border-radius: 4px;
+  box-shadow: 0 4px 8px -5px rgb(12 34 35 / 38%);
+}
+
+.sw-guide.sw-rail .sw-tm--blocks .sw-tm__block--teal {
+  right: 22px;
+  background: linear-gradient(150deg, #7fe0d2, var(--sw-teal));
+  animation: sw-rail-block-a 18s ease-in-out infinite;
+}
+
+.sw-guide.sw-rail .sw-tm--blocks .sw-tm__block--gold {
+  right: 2px;
+  background: linear-gradient(150deg, #fff0b8, var(--sw-gold));
+  animation: sw-rail-block-b 18s ease-in-out infinite;
+}
+
+.sw-guide.sw-rail .sw-tm--blocks .sw-tm__block-spark {
+  position: absolute;
+  right: 14px;
+  bottom: 24px;
+  width: 7px;
+  height: 7px;
+  clip-path: var(--sw-star);
+  background: var(--sw-gold);
+  animation: sw-rail-star-pop 18s ease-in-out infinite;
+}
+
+.sw-guide.sw-rail .sw-tm--dial .sw-tm__dial {
+  position: absolute;
+  right: -1px;
+  bottom: 5px;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--sw-gold);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #fff6dc 0 58%, var(--sw-gold) 59% 100%);
+  box-shadow: 0 4px 8px -5px rgb(12 34 35 / 38%);
+  animation: sw-rail-pulse 18s ease-in-out infinite;
+}
+
+.sw-guide.sw-rail .sw-tm--dial .sw-tm__dial::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px dashed rgb(138 100 16 / 55%);
+  border-radius: 50%;
+}
+
+.sw-guide.sw-rail .sw-tm--dial .sw-tm__dial-needle {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  width: 2px;
+  height: 9px;
+  margin-left: -1px;
+  border-radius: 2px;
+  background: var(--sw-copper);
+  transform-origin: 50% 100%;
+  animation: sw-rail-needle 18s ease-in-out infinite;
+}
+
+.sw-guide.sw-rail .sw-tm--dial .sw-tm__dial-pin {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border-radius: 50%;
+  background: var(--sw-ink);
+}
+
+.sw-guide.sw-rail .sw-tm--parcel .sw-tm__parcel {
+  position: absolute;
+  right: 2px;
+  bottom: 6px;
+  width: 22px;
+  height: 18px;
+  border: 1px solid rgb(138 100 16 / 45%);
+  border-radius: 3px;
+  background-color: #e9cf9f;
+  background-image:
+    linear-gradient(90deg, transparent 42%, var(--sw-gold) 42% 58%, transparent 58%),
+    linear-gradient(0deg, transparent 42%, var(--sw-gold) 42% 58%, transparent 58%);
+  box-shadow: 0 4px 8px -5px rgb(12 34 35 / 38%);
+  animation: sw-rail-hop 18s ease-in-out infinite;
+}
+
+.sw-guide.sw-rail .sw-tm--parcel .sw-tm__parcel-tick {
+  position: absolute;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--sw-gold-ink);
+  animation: sw-rail-nudge-left 18s ease-in-out infinite;
+}
+
+.sw-guide.sw-rail .sw-tm--parcel .sw-tm__parcel-tick--a {
+  right: 28px;
+  bottom: 16px;
+  width: 8px;
+}
+
+.sw-guide.sw-rail .sw-tm--parcel .sw-tm__parcel-tick--b {
+  right: 26px;
+  bottom: 9px;
+  width: 6px;
+}
+
+.sw-guide.sw-rail .sw-tm--playbook .sw-tm__playbook {
+  position: absolute;
+  right: 1px;
+  bottom: 5px;
+  width: 26px;
+  height: 21px;
+  border: 1px solid rgb(138 100 16 / 45%);
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--sw-gold) 0 18%, #f6d478 18% 100%);
+  box-shadow: 0 4px 8px -5px rgb(12 34 35 / 38%);
+  animation: sw-rail-pulse 18s ease-in-out infinite;
+}
+
+.sw-guide.sw-rail .sw-tm--playbook .sw-tm__playbook::before {
+  content: "";
+  position: absolute;
+  inset: 4px 4px 4px 8px;
+  border-radius: 1px;
+  background: linear-gradient(180deg, transparent 0 22%, rgb(38 55 68 / 35%) 22% 30%, transparent 30% 58%, rgb(38 55 68 / 35%) 58% 66%, transparent 66%);
+}
+
+.sw-guide.sw-rail .sw-tm--playbook .sw-tm__playbook-page {
+  position: absolute;
+  right: 3px;
+  bottom: 8px;
+  width: 19px;
+  height: 15px;
+  border-radius: 2px;
+  background: #fff6dc;
+  box-shadow: 0 2px 4px rgb(12 34 35 / 24%);
+  transform-origin: 0 50%;
+  animation: sw-rail-page 18s ease-in-out infinite;
+}
+
+.sw-guide.sw-rail .sw-tm--playbook .sw-tm__playbook-page::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  background: repeating-linear-gradient(180deg, rgb(38 55 68 / 35%) 0 1px, transparent 1px 4px);
+}
+
+.sw-guide.sw-rail .sw-tm--playbook .sw-tm__playbook-spark {
+  position: absolute;
+  right: -2px;
+  bottom: 23px;
+  width: 7px;
+  height: 7px;
+  clip-path: var(--sw-star);
+  background: var(--sw-gold);
+  animation: sw-rail-star-pop 18s ease-in-out infinite;
+}
+
+.sw-guide.sw-rail .sw-tm--rulebook .sw-tm__rulebook {
+  position: absolute;
+  right: 2px;
+  bottom: 5px;
+  width: 22px;
+  height: 27px;
+  border: 1px solid rgb(239 191 62 / 55%);
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--sw-pine) 0 76%, #fff6dc 76% 100%);
+  box-shadow: 0 4px 8px -5px rgb(12 34 35 / 38%);
+  animation: sw-rail-hop 18s ease-in-out infinite;
+}
+
+.sw-guide.sw-rail .sw-tm--rulebook .sw-tm__rulebook::before {
+  content: "";
+  position: absolute;
+  inset: 5px 8px 5px 4px;
+  border-top: 1.5px solid var(--sw-gold);
+  border-bottom: 1.5px solid var(--sw-gold);
+  opacity: 0.85;
+}
+
+.sw-guide.sw-rail .sw-tm--rulebook .sw-tm__rulebook-tick {
+  position: absolute;
+  right: 8px;
+  bottom: 28px;
+  width: 7px;
+  height: 7px;
+  clip-path: var(--sw-star);
+  background: var(--sw-gold);
+  animation: sw-rail-star-pop 18s ease-in-out infinite;
+}
+
+/* The calm cycle: 0.9% to 8.8% of 18 seconds is about 1.5 seconds of motion. */
+@keyframes sw-rail-enter {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes sw-rail-prop-pop {
+  0%, 1.2%, 9.2%, 100% { opacity: 0; }
+  2.5%, 7.8% { opacity: 1; }
+}
+
+@keyframes sw-rail-pulse {
+  0%, 0.9%, 8.8%, 100% { scale: 1; }
+  1.8% { scale: 0.94; }
+  3.4% { scale: 1.08; }
+  6.2% { scale: 0.98; }
+}
+
+@keyframes sw-rail-hop {
+  0%, 0.9%, 8.8%, 100% { translate: 0 0; }
+  1.8% { translate: 0 2px; }
+  3.4% { translate: 0 -4px; }
+  4.8% { translate: 0 1px; }
+  6.2% { translate: 0 -2px; }
+}
+
+@keyframes sw-rail-wave {
+  0%, 0.9%, 8.8%, 100% { rotate: 0deg; }
+  1.8% { rotate: 3deg; }
+  3.4% { rotate: -9deg; }
+  4.8% { rotate: 8deg; }
+  6.2% { rotate: -4deg; }
+}
+
+@keyframes sw-rail-star-pop {
+  0%, 1.4%, 8.8%, 100% { scale: 0.4; rotate: 0deg; }
+  3.4% { scale: 1.15; rotate: 25deg; }
+  5.4% { scale: 0.9; rotate: 48deg; }
+  7.2% { scale: 1; rotate: 66deg; }
+}
+
+@keyframes sw-rail-ring-pulse {
+  0%, 1.4%, 9%, 100% { scale: 0.55; opacity: 0; }
+  3.4% { scale: 1; opacity: 0.85; }
+  7.8% { scale: 1.28; opacity: 0; }
+}
+
+@keyframes sw-rail-nudge-left {
+  0%, 0.9%, 8.8%, 100% { translate: 0 0; }
+  3.4% { translate: -4px 0; }
+  4.8% { translate: 2px 0; }
+  6.2% { translate: -2px 0; }
+}
+
+@keyframes sw-rail-bead-a {
+  0%, 0.9%, 8.8%, 100% { translate: 0 0; }
+  3.4% { translate: -4px 0; }
+  4.8% { translate: 2px 0; }
+  6.2% { translate: -2px 0; }
+}
+
+@keyframes sw-rail-bead-b {
+  0%, 0.9%, 8.8%, 100% { translate: 0 0; }
+  3.4% { translate: 3px 0; }
+  4.8% { translate: -2px 0; }
+  6.2% { translate: 2px 0; }
+}
+
+@keyframes sw-rail-block-a {
+  0%, 0.9%, 8.8%, 100% { translate: 0 0; }
+  1.8% { translate: -2px 0; }
+  3.4% { translate: 4px -2px; }
+  4.8% { translate: 0 0; }
+  6.2% { translate: 3px -1px; }
+}
+
+@keyframes sw-rail-block-b {
+  0%, 0.9%, 8.8%, 100% { translate: 0 0; }
+  1.8% { translate: 2px 0; }
+  3.4% { translate: -4px -2px; }
+  4.8% { translate: 0 0; }
+  6.2% { translate: -3px -1px; }
+}
+
+@keyframes sw-rail-needle {
+  0%, 0.9%, 8.8%, 100% { transform: rotate(-35deg); }
+  1.8% { transform: rotate(-42deg); }
+  3.4% { transform: rotate(38deg); }
+  5.2% { transform: rotate(8deg); }
+  6.8% { transform: rotate(24deg); }
+}
+
+@keyframes sw-rail-page {
+  0%, 1.8%, 8.8%, 100% { transform: rotate(0); }
+  3.4% { transform: rotate(-18deg); }
+  4.8% { transform: rotate(-82deg); }
+  6.2% { transform: rotate(-148deg); }
+  7.4% { transform: rotate(-160deg); }
+}
+
+@keyframes sw-rail-cards {
+  0%, 0.9%, 8.8%, 100% { transform: none; }
+  1.7% { transform: translateY(2px) scale(0.97); }
+  3.2% { transform: translateY(-4px) rotate(-3deg) scale(1.01); }
+  4.8% { transform: translateY(-1px) rotate(3deg); }
+  6.2% { transform: translateY(-3px) rotate(-1.5deg); }
+}
+
+@keyframes sw-rail-level {
+  0%, 0.9%, 8.8%, 100% { transform: none; }
+  1.7% { transform: rotate(1.5deg); }
+  3.4% { transform: rotate(-2.5deg); }
+  6% { transform: rotate(2.5deg); }
+}
+
+@keyframes sw-rail-seal {
+  0%, 0.9%, 8.8%, 100% { transform: none; }
+  1.7% { transform: translateY(2px) scaleY(0.98); }
+  3.4% { transform: translateY(3px) scaleY(0.97); }
+  4.8% { transform: translateY(-2px); }
+}
+
+@keyframes sw-rail-flags {
+  0%, 0.9%, 8.8%, 100% { transform: none; }
+  1.7% { transform: translateY(1px); }
+  3.2% { transform: translate(2px, -3px) rotate(3deg); }
+  4.8% { transform: rotate(-2deg); }
+  6.2% { transform: translate(2px, -2px) rotate(2deg); }
+}
+
+@keyframes sw-rail-lantern {
+  0%, 0.9%, 8.8%, 100% { transform: none; }
+  1.7% { transform: translateY(1px); }
+  3.4% { transform: rotate(-2.5deg) translateY(-1px); }
+  6% { transform: rotate(2.5deg); }
+}
+
+@keyframes sw-rail-shield {
+  0%, 0.9%, 8.8%, 100% { transform: none; }
+  1.7% { transform: translateY(2px) scale(0.98); }
+  3.4% { transform: translateY(-2px); }
+  6% { transform: translateY(1px); }
+}
+
+@keyframes sw-rail-badge {
+  0%, 0.9%, 8.8%, 100% { transform: none; }
+  1.7% { transform: rotate(1.5deg); }
+  3.4% { transform: rotate(-3deg) translateY(-2px); }
+  6% { transform: rotate(3deg); }
+}
+
+@keyframes sw-rail-abacus {
+  0%, 0.9%, 8.8%, 100% { transform: none; }
+  1.7% { transform: rotate(1deg); }
+  3.4% { transform: rotate(-2deg) translateX(-2px); }
+  6% { transform: rotate(2deg) translateX(2px); }
+}
+
+@keyframes sw-rail-blocks {
+  0%, 0.9%, 8.8%, 100% { transform: none; }
+  1.7% { transform: translateY(2px) scale(0.98); }
+  3.4% { transform: translateY(-3px); }
+  6% { transform: translateY(1px); }
+}
+
+@keyframes sw-rail-dial {
+  0%, 0.9%, 8.8%, 100% { transform: none; }
+  1.7% { transform: rotate(-1deg); }
+  3.4% { transform: rotate(2.5deg); }
+  6% { transform: rotate(-2deg); }
+}
+
+@keyframes sw-rail-parcel {
+  0%, 0.9%, 8.8%, 100% { transform: none; }
+  1.7% { transform: translateY(2px) scaleY(0.98); }
+  3.4% { transform: translateY(-4px) rotate(-2deg); }
+  6% { transform: translateY(1px) rotate(1.5deg); }
+}
+
+@keyframes sw-rail-playbook {
+  0%, 0.9%, 8.8%, 100% { transform: none; }
+  1.7% { transform: rotate(1deg); }
+  3.4% { transform: rotate(2deg) translateX(1px); }
+  6% { transform: rotate(-2deg); }
+}
+
+@keyframes sw-rail-rulebook {
+  0%, 0.9%, 8.8%, 100% { transform: none; }
+  1.7% { transform: translateY(1px); }
+  3.4% { transform: rotate(-1.5deg) translateY(2px); }
+  4.8% { transform: translateY(-2px); }
+  6.2% { transform: translateY(1px); }
+}
+
+/* The four dashboard moves, slowed into the calm cycle. */
+@keyframes sw-rail-tm-card-a {
+  0%, 1.4%, 9.2%, 100% { transform: translate(0, 0) rotate(-7deg); }
+  3.4% { transform: translate(12px, -9px) rotate(7deg); }
+  4.6% { transform: translate(0, 0) rotate(-4deg); }
+  6% { transform: translate(9px, -5px) rotate(4deg); }
+  7.6% { transform: translate(0, 0) rotate(-7deg); }
+}
+
+@keyframes sw-rail-tm-card-b {
+  0%, 1.4%, 9.2%, 100% { transform: translate(0, 0) rotate(5deg); }
+  3.4% { transform: translate(-6px, -4px) rotate(-7deg); }
+  4.6% { transform: translate(0, 0) rotate(3deg); }
+  6% { transform: translate(-4px, -2px) rotate(-4deg); }
+  7.6% { transform: translate(0, 0) rotate(5deg); }
+}
+
+@keyframes sw-rail-tm-card-spark {
+  0%, 1.8%, 9%, 100% { opacity: 0; transform: scale(0.5) rotate(0); }
+  3.4% { opacity: 1; transform: scale(1) rotate(25deg); }
+  5.6% { opacity: 0.9; transform: scale(0.85) rotate(55deg); }
+  7.6% { opacity: 0; transform: scale(0.5) rotate(70deg); }
+}
+
+@keyframes sw-rail-tm-beam {
+  0%, 0.9%, 8.8%, 100% { transform: rotate(0); }
+  3.4% { transform: rotate(-4deg); }
+  6% { transform: rotate(3.5deg); }
+}
+
+@keyframes sw-rail-tm-bubble {
+  0%, 0.9%, 8.8%, 100% { transform: translateX(0); }
+  3.4% { transform: translateX(-15px); }
+  6% { transform: translateX(12px); }
+}
+
+@keyframes sw-rail-tm-seal {
+  0%, 1%, 8.8%, 100% { transform: translateY(0) rotate(-8deg) scale(1); }
+  1.8% { transform: translateY(2px) rotate(-4deg) scale(0.96); }
+  3.4% { transform: translateY(-1px) rotate(0) scale(1.02); }
+  4.6% { transform: translateY(2px) rotate(0) scale(0.86); }
+  6.2% { transform: translateY(-1px) rotate(0) scale(1.04); }
+}
+
+@keyframes sw-rail-tm-ring {
+  0%, 1.6%, 9%, 100% { transform: scale(0.55); opacity: 0; }
+  3.6% { opacity: 0.8; }
+  7.8% { transform: scale(1.25); opacity: 0; }
+  8.8% { transform: scale(1.25); opacity: 0; }
+}
+
+@keyframes sw-rail-tm-seal-star {
+  0%, 1.6%, 8.8%, 100% { transform: scale(1) rotate(0); }
+  3.4% { transform: scale(0.75) rotate(18deg); }
+  4.8% { transform: scale(1.1) rotate(-8deg); }
+}
+
+@keyframes sw-rail-tm-flag {
+  0%, 1%, 8.8%, 100% { transform: rotate(0) skewY(0); }
+  3.4% { transform: rotate(-10deg) skewY(-6deg); }
+  4.8% { transform: rotate(6deg) skewY(4deg); }
+  6.2% { transform: rotate(-5deg) skewY(-3deg); }
+}
+
+@media (max-width: 720px) {
+  .sw-guide.sw-rail {
+    padding: 0.75rem 0.85rem 0.8rem 0.7rem;
+  }
+
+  .sw-rail__body {
+    grid-template-columns: 78px minmax(0, 1fr);
+    align-items: start;
+    gap: 0.2rem 0.7rem;
+  }
+
+  .sw-rail__stagecol {
+    grid-row: 1 / span 2;
+  }
+
+  .sw-guide.sw-rail .sw-guide__stage {
+    width: 70px;
+    height: 70px;
+  }
+
+  .sw-guide.sw-rail .sw-guide__stage .sw-guide__portrait {
+    width: 66px;
+    height: 66px;
+  }
+
+  .sw-guide.sw-rail .sw-guide__stage .sw-tm {
+    scale: 0.84;
+    transform-origin: 50% 82%;
+  }
+
+  .sw-guide.sw-rail .sw-guide__action {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+    margin-top: 0.15rem;
+  }
+
+  .sw-rail__move {
+    gap: 0.2rem;
+    font-size: 8px;
+    letter-spacing: 0.02em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sw-guide.sw-rail .sw-rail__body,
+  .sw-guide.sw-rail .sw-guide__stage .sw-guide__portrait,
+  .sw-guide.sw-rail .sw-tm,
+  .sw-guide.sw-rail .sw-tm *,
+  .sw-guide.sw-rail .sw-guide__firefly,
+  .sw-guide.sw-rail .sw-guide__spark {
+    animation: none !important;
+  }
+
+  .sw-guide.sw-rail .sw-tm {
+    opacity: 1;
+  }
+}

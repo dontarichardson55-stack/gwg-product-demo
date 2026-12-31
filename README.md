@@ -11,30 +11,33 @@ is illustrative.
 
 ## What it shows
 
-- **`/` — Landing page.** The GWG suite, Classroom and Studio, connections,
-  the build layer, personalized learning, controls and evidence, a demo
-  request form and common questions.
-- **`/guest` — Classroom.** An illustrative four-stage route: briefing,
-  practice drill, manager checkpoint and signed evidence, with a learner route
-  card and a cited demo chat.
-- **`/walkthrough` — Studio.** An illustrative company workspace with people,
-  programs, learning, practice, evidence, classroom studio, process tools, the
-  build layer, a read-only build walkthrough and administration. `/dashboard`
-  points to the same workspace.
-- **`/auth`, `/content`, `/verify`** — Notices that explain why sign-in,
-  content and verification are outside the public demo.
+The Worker opens the Starwood platform showcase at `/platform/`:
 
-The landing page has one call to action: request a demo. The form collects a
-work email, company, role family, team size and an optional note. It stores no
-learner data, password or token.
+- **`/platform/` — Platform showcase.** A static sample of the platform with
+  the Starwood theme and Wild Worker guides: the dashboard dock, 19 workspace
+  pages, 10 owner console tabs, 9 backend routes and 5 public pages (sign-in,
+  verify, page not found, owner sign-in and guest). Every control is inert
+  sample data; it submits nothing and stores nothing.
+- **Clean app paths** such as `/programs`, `/owner?tab=billing`,
+  `/admin/engineering/finops`, `/auth`, `/verify` and `/guest` redirect to the
+  matching showcase view and keep any query string. Unknown paths land on the
+  themed page-not-found view. `/`, `/index.html` and `/platform` redirect to
+  `/platform/`.
+- **Assets and API routes** keep their own paths: `/assets/`, `/platform/assets/`,
+  `/fonts/`, `/audio/`, `/logo.svg`, `/api/demo-request` and
+  `/api/build-walkthrough`.
 
-The build walkthrough view reads a curated payload from
-`GET /api/build-walkthrough?track=<id>` (`overview`, `agents`, `flows`,
-`classrooms` or `practice`). The Worker serves read-only JSON, accepts no free
-text and reads no database. The Worker and the view both import one shared
-source module, `shared/buildWalkthrough.js`, which is listed in
-`deploy.json`. When the route is not reachable, such as a plain Vite dev
-server, the view uses the same module as its fallback.
+The showcase source lives in `showcase/` (`main.tsx`, `index.html` and
+`vite.build.config.ts`). Its Starwood components, guides and theme are copies
+in `src/` that match the platform repository.
+
+The older standalone Vite app in `src/` still builds to `dist/` (for example
+the demo request form and the build walkthrough view). `POST /api/demo-request`
+stores a work email, company, role family and optional note in D1 so a GWG lead
+can reply; it never receives learner data. `GET /api/build-walkthrough?track=<id>`
+(`overview`, `agents`, `flows`, `classrooms` or `practice`) serves read-only
+JSON from `shared/buildWalkthrough.js`, which the view also imports. The Worker
+accepts no free text on that route and reads no database.
 
 ## Run and build
 
@@ -50,10 +53,12 @@ npm ci
 npm run build
 ```
 
-`npm run build` runs the voice clip check, the type check and writes the static
-site to `dist/`. `npm run check:voice` runs the voice clip check on its own: it
-verifies that the 85 clips in `public/audio/voices/` match the current voice
-policy and script lines. `npm run typecheck` runs the type check on its own.
+`npm run build` runs the voice clip check, the type check, builds the existing
+demo app, then builds the Starwood showcase to `dist/platform/`. The Worker
+serves `/platform/` from there. `npm run check:voice` runs the voice clip check
+on its own: it verifies that the 85 clips in `public/audio/voices/` match the
+current voice policy and script lines. `npm run typecheck` runs the type check
+on its own.
 
 ## Demo data
 

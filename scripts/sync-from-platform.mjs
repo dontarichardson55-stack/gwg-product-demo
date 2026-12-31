@@ -27,6 +27,12 @@ const shared = [
   "src/lib/utils.ts",
   "src/lib/guestTours.ts",
   "src/assets/logo.svg",
+  "src/gwg-starwood.css",
+  "src/components/gwg/StarwoodGuides.tsx",
+  "src/components/gwg/StarwoodGuideDock.css",
+  "src/components/gwg/StarwoodGuideRail.css",
+  "src/components/gwg/StarwoodSky.tsx",
+  "src/data/starwoodGuides.ts",
 ];
 
 for (const file of shared) {

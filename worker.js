@@ -131,6 +131,71 @@ function handleBuildWalkthrough(request, url) {
   });
 }
 
+const WORKSPACE_CLEAN_PATHS = new Set([
+  "/profile", "/learning", "/coach", "/programs", "/scorecards",
+  "/workforce-intelligence", "/workforce-map", "/my-workers", "/team",
+  "/activity", "/compare-learning", "/admin/integrations", "/instruments",
+  "/compliance", "/evaluation", "/pretest", "/credentials", "/proof", "/admin",
+]);
+const BACKEND_CLEAN_PATHS = [
+  "/admin/engineering", "/admin/engineering/finops", "/admin/engineering/mli",
+  "/admin/engineering/deployment-delivery", "/admin/engineering/pipeline",
+  "/admin/engineering/compliance", "/admin/engineering/notifications",
+  "/admin/engineering/reliability", "/admin/engineering/platform",
+];
+const OWNER_TABS = new Set([
+  "overview", "companies", "admissions", "billing", "bots", "services",
+  "staff", "approvals", "audit", "config",
+]);
+
+// Every page-like path resolves to the Starwood platform showcase. This keeps
+// clean app links, old standalone paths and unknown URLs on the themed pages
+// instead of the retired cream/navy standalone screens.
+function platformShowcaseUrl(pathname, searchParams) {
+  const cleaned = pathname.replace(/\/+$/, "") || "/";
+  const query = (view, extra = {}) => {
+    const next = new URLSearchParams({ view, ...extra });
+    return `/platform/?${next.toString()}`;
+  };
+  if (cleaned === "/" || cleaned === "/dashboard" || cleaned === "/walkthrough") {
+    return query("dashboard");
+  }
+  if (cleaned === "/owner/sign-in" || cleaned === "/owner-signin") {
+    return query("public", { page: "ownerSignIn" });
+  }
+  if (cleaned === "/owner") {
+    const tab = searchParams.get("tab") ?? "overview";
+    return query("owner", { tab: OWNER_TABS.has(tab) ? tab : "overview" });
+  }
+  if (cleaned.startsWith("/owner/")) {
+    const tab = cleaned.slice("/owner/".length);
+    return query("owner", { tab: OWNER_TABS.has(tab) ? tab : "overview" });
+  }
+  if (cleaned.startsWith("/admin/engineering")) {
+    const backend = [...BACKEND_CLEAN_PATHS]
+      .sort((a, b) => b.length - a.length)
+      .find((path) => cleaned === path || cleaned.startsWith(`${path}/`)) ?? "/admin/engineering";
+    return query("backend", { path: backend });
+  }
+  if (WORKSPACE_CLEAN_PATHS.has(cleaned)) return query("workspace", { path: cleaned });
+  if (cleaned === "/guest" || cleaned === "/studio") return query("public", { page: "guest" });
+  if (cleaned === "/verify") return query("public", { page: "verify" });
+  if (cleaned === "/auth" || cleaned === "/signin" || cleaned === "/login") return query("public", { page: "auth" });
+  return query("public", { page: "notFound" });
+}
+
+function redirectTo(location) {
+  const headers = new Headers(SECURITY_HEADERS);
+  headers.set("location", location);
+  headers.set("cache-control", "no-store");
+  return new Response(null, { status: 302, headers });
+}
+
+function isStaticAssetPath(pathname) {
+  if (pathname === "/logo.svg" || pathname === "/favicon.ico") return true;
+  return pathname.startsWith("/fonts/") || pathname.startsWith("/assets/") || pathname.startsWith("/audio/");
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -146,6 +211,28 @@ export default {
         return handleBuildWalkthrough(request, url);
       } catch {
         return json({ error: "The walkthrough is unavailable. Try again." }, 500);
+      }
+    }
+
+    // The public demo link opens the Starwood platform showcase. Clean app
+    // paths redirect to the matching showcase view, and every other page-like
+    // path lands on the themed not-found view. API routes and static assets
+    // keep their existing behaviour.
+    if (request.method === "GET" || request.method === "HEAD") {
+      if (url.pathname === "/" || url.pathname === "/index.html") {
+        return redirectTo(`/platform/${url.search}`);
+      }
+      if (url.pathname === "/platform") {
+        return redirectTo(`/platform/${url.search}`);
+      }
+      if (url.pathname.startsWith("/platform/")) {
+        const inner = url.pathname.slice("/platform".length);
+        if (inner === "/index.html") return redirectTo(`/platform/${url.search}`);
+        if (inner !== "/" && !inner.startsWith("/assets/")) {
+          return redirectTo(platformShowcaseUrl(inner, url.searchParams));
+        }
+      } else if (!isStaticAssetPath(url.pathname)) {
+        return redirectTo(platformShowcaseUrl(url.pathname, url.searchParams));
       }
     }
 
