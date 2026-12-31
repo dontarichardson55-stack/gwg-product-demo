@@ -6,123 +6,64 @@
    Values are literal so the sheet works with or without the .px theme tokens.
    ========================================================================== */
 
-.px-world {
-  position: relative;
-  width: 100%;
-  height: 100%;
+/* Forest-galaxy hero world ------------------------------------------------ */
+
+.px-forest {
+  position: absolute;
+  inset: 0;
   overflow: hidden;
-  background: #fbf5e7;
+  pointer-events: none;
   user-select: none;
+  background: #fbf7ee;
 }
 
-/* Public demo hero: the banner sits in the flow above the hero copy and sets
-   its own height, so it never depends on the .px theme or a fixed hero stage. */
-.gx2-hero__world {
-  width: 100%;
-  min-width: 0;
-  overflow: hidden;
-  border-radius: 30px;
-}
-
-.gx2-hero__world .px-world {
-  height: auto;
-  aspect-ratio: 1600 / 860;
-}
-
-.px-world__art {
+.px-forest__sky {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
 }
 
-.px-world.is-compact {
+.px-forest__side {
+  position: absolute;
+  bottom: 0;
+  display: block;
+  width: clamp(260px, 28vw, 420px);
   height: auto;
-  aspect-ratio: 1280 / 740;
+  overflow: visible;
 }
 
-.px-world__caps {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
+.px-forest__side--left {
+  left: clamp(-18px, -0.8vw, 0px);
 }
 
-.px-world__cap {
-  position: absolute;
-  top: var(--cap-y);
-  left: var(--cap-x);
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  max-width: none;
-  padding: 6px 12px 6px 10px;
-  border: 1px solid rgb(38 55 68 / 14%);
-  border-radius: 999px;
-  background: rgb(255 252 244 / 90%);
-  box-shadow: 0 12px 24px -18px rgb(31 46 51 / 50%);
-  color: #2b3b44;
-  font-size: clamp(9px, 0.8vw, 12px);
-  font-weight: 500;
-  line-height: 1.2;
-  white-space: nowrap;
-  transform: translate(-50%, -100%);
-  backdrop-filter: blur(4px);
+.px-forest__side--right {
+  right: clamp(-18px, -0.8vw, 0px);
 }
 
-.px-world__cap i {
-  flex: none;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--px-gold, #efbf3e);
-  box-shadow: 0 0 0 3px rgb(239 191 62 / 28%);
-}
-
-.px-world.is-compact .px-world__caps {
+.px-forest__compact {
   display: none;
 }
 
-/* Story captions under the banner on tablets and phones. The compound
-   selector keeps the padding when a page reset styles bare lists (.gx2 ul). */
-.px-world + .px-world__legend {
-  display: grid;
-  gap: 7px;
-  margin: 0;
-  padding: 14px 20px 16px;
-  border-top: 1px solid rgb(31 46 51 / 8%);
-  background: #fbf5e7;
-  color: #2b3b44;
-  font-family: "Instrument Sans", "Archivo Variable", Archivo, "Helvetica Neue", Arial, sans-serif;
-  font-size: 12.5px;
-  font-weight: 500;
-  line-height: 1.35;
-  list-style: none;
-}
-
-.px-world__legend li {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-}
-
-.px-world__legend i {
-  flex: none;
-  width: 7px;
-  height: 7px;
-  margin-top: 5px;
-  border-radius: 50%;
-  background: var(--px-gold, #efbf3e);
-  box-shadow: 0 0 0 3px rgb(239 191 62 / 28%);
-}
-
 @media (max-width: 1100px) {
-  .px-world__fade {
+  .px-forest {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 760 / 560;
+  }
+
+  .px-forest__sky,
+  .px-forest__side {
     display: none;
   }
-}
 
-@media (max-width: 640px) {
-  .gx2-hero__world {
-    border-radius: 22px;
+  .px-forest__compact {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
 }
 

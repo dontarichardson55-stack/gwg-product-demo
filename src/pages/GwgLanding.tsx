@@ -3,7 +3,6 @@ import { Link, useNavigate } from "react-router";
 import { ArrowRight, ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { GwgLogo } from "../components/gwg/bits";
 import { WildworkHeroScene } from "../components/gwg/WildworkHeroScene";
-import { HeroBackdrop } from "../components/gwg/HeroBackdrop";
 import { SecurityWatch } from "../components/gwg/SecurityWatch";
 import { SectionGuide, WorkerPuck } from "../components/gwg/LandingGuides";
 import {
@@ -559,13 +558,10 @@ export default function Landing() {
 
       <main id="gx2-main" tabIndex={-1}>
         <section className="gx2-hero" aria-labelledby="gx2-hero-title">
-          <div className="gx2-shell">
-            <figure className="gx2-hero__world">
-              <WildworkHeroScene />
-            </figure>
-          </div>
+          <figure className="gx2-hero__world">
+            <WildworkHeroScene />
+          </figure>
           <div className="gx2-shell gx2-hero__grid">
-            <HeroBackdrop />
             <div className="gx2-hero__copy">
               <p className="gx2-hero__eyebrow">
                 <span aria-hidden="true">✦</span> Pyxis · World of Workers
@@ -607,7 +603,7 @@ export default function Landing() {
               <ul className="gx2-hero__crewlist">
                 {HERO_CREW.map((id) => (
                   <li key={id}>
-                    <WorkerPuck id={id} size={46} />
+                    <WorkerPuck id={id} size={32} />
                     <span>
                       <b>{wildworkerMeta(id).name}</b>
                       <small>{HERO_CREW_LABELS[id]}</small>

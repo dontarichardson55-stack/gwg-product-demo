@@ -63,34 +63,6 @@ export const FEATURED_CAST: readonly {
   { id: "scout", label: "Marketing" },
 ];
 
-/** Story captions placed in the world beside the featured Wild Workers. */
-export type WorldCaption = {
-  id: ProofCrewName;
-  /** Short line that explains the job while the character acts it out. */
-  text: string;
-  /** Caption anchor in the 1600 x 860 banner viewBox. */
-  x: number;
-  y: number;
-  /** words on one line before wrapping; kept short for the scene. */
-  side: "left" | "right";
-};
-
-export const LANDING_WORLD_CAPTIONS: readonly WorldCaption[] = [
-  { id: "stan", text: "Clause checks the clause before anyone signs.", x: 520, y: 738, side: "left" },
-  { id: "doer", text: "Dispatch carries the handoff to the next owner.", x: 1000, y: 456, side: "left" },
-  { id: "dub", text: "Tutor turns your standard into today's lesson.", x: 1068, y: 516, side: "left" },
-  { id: "tally", text: "Ledger ties every number to its record.", x: 1238, y: 558, side: "left" },
-  { id: "gapz", text: "Harbor welcomes every new starter.", x: 1396, y: 600, side: "left" },
-];
-
-export const WORKERS_WORLD_CAPTIONS: readonly WorldCaption[] = [
-  { id: "stan", text: "Clause reads the contract against your playbook.", x: 520, y: 738, side: "left" },
-  { id: "doer", text: "Dispatch moves the request to the next owner.", x: 1000, y: 456, side: "left" },
-  { id: "dub", text: "Tutor builds the lesson from your own standard.", x: 1068, y: 516, side: "left" },
-  { id: "tally", text: "Ledger follows the invoice to its owner.", x: 1238, y: 558, side: "left" },
-  { id: "gapz", text: "Harbor answers people's questions and cites the source.", x: 1396, y: 600, side: "left" },
-];
-
 /** "Pyxis for" persona chooser, shown under the hero on both pages. */
 export type PyxisForTab = {
   id: "you" | "team" | "company";

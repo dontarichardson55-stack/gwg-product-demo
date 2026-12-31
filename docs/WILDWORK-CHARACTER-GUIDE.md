@@ -278,15 +278,20 @@ that still described only ten department workers.
    foundations. Only the ten realm workers remain in
    `PERSONAL_WORKER_CHARACTERS` and `WORKER_FOUNDATIONS`; do not add suite ids
    there without a deliberate policy, lookup and test change.
-9. **Header world and white page.** `WildworkHeroScene` is the landing header
-   scene: the new ringed-world logo sits in a sunlit made-believe deep-forest
-   wilderness of giant trunks, layered canopies, ferns and a treehouse city of
-   timber halls, lookout towers, a tiered-roof library, glasshouses and rope
-   bridges while all 24 Wildworkers orbit it in two rings (14 outer, 10 inner). Outside colored scene cards, the page
-   background is white: every band, the demo panel, the guest band and the
-   footer are white, with ink text. Pillars are white cards; only character
-   pucks, scene cards, the suite constellation and footer crew keep color.
-   Mobile swaps the rings for a tidy orb grid.
+9. **Header world and white page.** `WildworkHeroScene` wraps `PyxisWorld`,
+   which renders `ForestGalaxyHero`: a quiet forest-galaxy clearing that wraps
+   the centered intro. On the left, one old tree holds a timber archive
+   treehouse with a moss roof, brass telescope and glowing dimension door, with
+   Tutor the owl on a branch. On the right, one tall tree holds a
+   copper-roofed lantern lookout with an arched window, with Dispatch the
+   courier crossing a short rope bridge. One ringed planet, one crescent moon,
+   faint orbit arcs and a few stars sit in the sky. The world has no captions,
+   pills, legend lists or separate banner card. Below 1100px the desktop side
+   trees give way to one compact scene under the copy. Outside colored scene
+   cards, the page background is white: every band, the demo panel, the guest
+   band and the footer are white, with ink text. Pillars are white cards; only
+   character pucks, scene cards, the suite constellation and footer crew keep
+   color.
 10. **New brand mark.** `src/assets/logo.svg` and `public/logo.svg` share one
     flat badge: an ink rounded square with a gold ringed Wildworker planet
     (simple face, teal ring moon) and cream stars. It is used in the header,
@@ -300,10 +305,11 @@ that still described only ten department workers.
     the three pillars. The repetitive "How Wild Work Galaxy works / Your
     standards. Proven at work." band is removed, and compliance copy is
     shortened while keeping the four evidence points and the two visual cards.
-12. **Hero backdrop and security watch.** `HeroBackdrop.tsx` adds a pale
-    world-and-galaxy backdrop behind the hero introduction words on white
-    (orbits, ringed planet, crescent moon, forest canopies, treehouses, rope
-    bridges and three low hero pucks), so the copy stays easy to read. `SecurityWatch.tsx` is a small
+12. **Hero world and security watch.** `ForestGalaxyHero.tsx` draws the
+    top-of-page world behind the centered intro copy on both landings: two
+    detailed treehouses, two Wild Workers, one ringed planet, one crescent
+    moon, sparse stars and ferns. It uses inline SVG only (no images, no
+    captions) and carries a full `role="img"` label. `SecurityWatch.tsx` is a small
     section between compliance and the demo form: eyebrow `Security watch`
     (`/ 04`, demo becomes `/ 05`), heading `On task. Information protected.`,
     three chips (stays on task, protects information, named sign-off) and a
@@ -323,13 +329,13 @@ that still described only ten department workers.
 | `src/components/gwg/WildworkSpotlight.tsx` | Five realm workers at work across three dimensions + "Also in Wildwork" |
 | `src/components/gwg/WildworkSuite.tsx` | Suite constellation tablist and specialist dossier |
 | `src/components/gwg/ProofCrewLanding.tsx` | Section composition: head, three pillars, spotlight, suite constellation |
-| `src/components/gwg/WildworkHeroScene.tsx` | Header world scene: new logo lockup in a made-believe landscape with all 24 Wildworkers in two rings (14 outer, 10 inner) and a mobile orb grid |
-| `src/components/gwg/HeroBackdrop.tsx` | Soft world-and-galaxy backdrop behind the hero introduction (decorative, no visible copy) |
+| `src/components/gwg/WildworkHeroScene.tsx` | Header world wrapper: renders `PyxisWorld`, which hands Tutor and Dispatch to the hero scene |
+| `src/components/gwg/ForestGalaxyHero.tsx` | Sparse forest-galaxy hero world: two detailed treehouses, Tutor and Dispatch, one ringed planet, one crescent moon, stars and ferns, with a compact scene below 1100px |
 | `src/components/gwg/SecurityWatch.tsx` | Small Sentinel security section with copy, chips and a colored watch scene |
 | `src/data/landingGuides.ts` | Build, compliance, demo, guest, pillar, hero and footer guide ids, lines and palette/meta lookups |
 | `src/components/gwg/LandingGuides.tsx` | `WorkerPuck`, `BuildGuides`, `ComplianceGuides` and `SectionGuide` |
 | `src/components/gwg/WildworkAtWorkScene.tsx` | Five bespoke realm at-work scenes (unchanged) |
-| `src/gwg-fieldguide.css` | Field-guide theme, suite constellation styles, white page overrides, header world scene and guide styles |
+| `src/gwg-fieldguide.css` | Field-guide theme, suite constellation styles, white page overrides, centered hero wrapper and guide styles |
 | `src/data/gwgLandingData.ts` | Shared landing data (pillars, story note, platform offers with worker faces, compliance and governance copy) |
 | `src/assets/logo.svg`, `public/logo.svg` | New ringed-world Wild Work Galaxy logo mark |
 | `tests/wildwork-suite.test.ts` | Suite roster, 16-agent/12-bot coverage, naming, guardrail, hero order and product wiring checks |
