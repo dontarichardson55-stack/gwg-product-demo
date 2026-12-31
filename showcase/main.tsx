@@ -2,7 +2,9 @@
    It renders the real Pyxis landing page and Wild Workers page, then the
    Starwood-themed dashboard, workspace pages and public pages, so the whole
    platform can be viewed without a Convex deployment. It builds to /platform/
-   on the public product demo. No internal consoles and no customer records. */
+   on the public product demo. No internal consoles and no customer records.
+   LOCKED: the landing view is the real Pyxis Landing page. Do not replace it
+   unless the owner asks. */
 import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router";

@@ -23,6 +23,9 @@ import "@/gwg-pyxis.css";
 /**
  * Public landing page for Pyxis — World of Workers.
  *
+ * LOCKED: the owner approved this landing page. Keep it as it is; do not
+ * replace or redesign it unless the owner asks.
+ *
  * The landing stays short and carries only what a buyer needs: the promise,
  * one Wild Worker finishing a real task in each of the three pillars
  * (workforce development, department workflow and compliance), why Pyxis is

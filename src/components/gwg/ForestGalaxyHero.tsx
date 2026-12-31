@@ -9,9 +9,9 @@ import "../../gwg-world.css";
  * moss roof, a brass telescope and a glowing dimension door between its roots,
  * with Tutor the owl reading on a branch below. The right tree carries a
  * copper-roofed lantern lookout and a short rope bridge, with Dispatch the
- * courier running a parcel across it. Above them sit one ringed planet, one
- * crescent moon, faint orbit arcs and a few stars. No labels, no badges and no
- * crowd of extra props.
+ * courier running a parcel across it. Above them sit one make-believe sun of
+ * curling flames, one crescent moon, faint orbit arcs and a few stars. No
+ * labels, no badges and no crowd of extra props.
  */
 
 const INK = "#263744";
@@ -1053,7 +1053,81 @@ function StarwoodLookout({ dispatch }: { dispatch: ReactNode }) {
 }
 
 /* --------------------------------------------------------------------------
-   Sky, planet, moon, orbits and stars
+   Make-believe sun: a crown of curling flames around a star heart. It has no
+   rings and no straight rays, so it reads as neither a planet nor a regular
+   sun.
+   -------------------------------------------------------------------------- */
+
+const SUN_BACK_RAYS = [0, 36, 72, 108, 144, 180, 216, 252, 288, 324] as const;
+const SUN_FRONT_RAYS = [18, 54, 90, 126, 162, 198, 234, 270, 306, 342] as const;
+
+function SunFlame({ scale, fill }: { scale: number; fill: string }) {
+  return (
+    <g transform={`scale(${scale})`}>
+      <path
+        d="M -14 -28 C -30 -44 -28 -66 -14 -82 C -4 -93 8 -100 22 -108 C 16 -95 16 -84 22 -72 C 30 -56 22 -40 8 -28 Z"
+        fill={fill}
+        stroke={INK}
+        strokeWidth="2.4"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M -6 -52 C -8 -64 -2 -76 8 -86"
+        fill="none"
+        stroke="#FFF4CC"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        opacity="0.85"
+      />
+    </g>
+  );
+}
+
+function MakeBelieveSun({ id }: { id: (name: string) => string }) {
+  return (
+    <>
+      <defs>
+        <radialGradient id={id("sunGlow")} cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor="#FFE7A0" stopOpacity="0.9" />
+          <stop offset="0.46" stopColor="#FBDC8C" stopOpacity="0.34" />
+          <stop offset="1" stopColor="#FBDC8C" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id={id("sunCore")} cx="0.38" cy="0.3" r="0.78">
+          <stop offset="0" stopColor="#FFFBE6" />
+          <stop offset="0.5" stopColor="#FADC8A" />
+          <stop offset="1" stopColor="#EFA84A" />
+        </radialGradient>
+      </defs>
+      {/* soft glow */}
+      <circle r="140" fill={`url(#${id("sunGlow")})`} />
+      {/* short coral flames between the long gold ones */}
+      {SUN_FRONT_RAYS.map((angle, index) => (
+        <g key={`sun-front-${angle}`} transform={`rotate(${angle})`}>
+          <SunFlame scale={index % 2 ? 0.66 : 0.74} fill={index % 2 ? "#F4B452" : "#EE9458"} />
+        </g>
+      ))}
+      {/* long golden flames, the crown of the sun */}
+      {SUN_BACK_RAYS.map((angle, index) => (
+        <g key={`sun-back-${angle}`} transform={`rotate(${angle})`}>
+          <SunFlame scale={index % 2 ? 0.9 : 1} fill={index % 2 ? "#F2AE48" : "#F7C556"} />
+        </g>
+      ))}
+      {/* star heart */}
+      <circle r="35" fill={`url(#${id("sunCore")})`} stroke={INK} strokeWidth="2.6" />
+      <Star4 x={0} y={0} r={16} fill="#FFF9E4" />
+      <Star4 x={0} y={0} r={7} fill="#E8835E" />
+      <ellipse cx="-12" cy="-14" rx="10" ry="5.5" transform="rotate(-32 -12 -14)" fill="#FFFFFF" opacity="0.45" />
+      {/* drifting sparks */}
+      <Star4 x={-98} y={-60} r={7} fill="#EFBF3E" />
+      <Star4 x={88} y={66} r={5} fill="#EFBF3E" opacity={0.95} />
+      <circle cx="-78" cy="76" r="3.2" fill="#F0A24A" />
+      <circle cx="58" cy="-122" r="2.6" fill="#B9871C" opacity="0.75" />
+    </>
+  );
+}
+
+/* --------------------------------------------------------------------------
+   Sky, sun, moon, orbits and stars
    -------------------------------------------------------------------------- */
 
 function StarwoodSky() {
@@ -1091,18 +1165,10 @@ function StarwoodSky() {
           <stop offset="0.7" stopColor="#F4E2B8" stopOpacity="0.5" />
           <stop offset="1" stopColor="#F4E2B8" stopOpacity="0" />
         </linearGradient>
-        <radialGradient id={id("planet")} cx="0.34" cy="0.26" r="0.86">
-          <stop offset="0" stopColor="#FCE9AC" />
-          <stop offset="0.52" stopColor="#F0C356" />
-          <stop offset="1" stopColor="#D08A2A" />
-        </radialGradient>
         <radialGradient id={id("moon")} cx="0.5" cy="0.5" r="0.5">
           <stop offset="0" stopColor="#FBE2A5" stopOpacity="0.55" />
           <stop offset="1" stopColor="#FBE2A5" stopOpacity="0" />
         </radialGradient>
-        <clipPath id={id("planetClip")}>
-          <circle r="55" />
-        </clipPath>
       </defs>
 
       <rect width="1440" height="860" fill={`url(#${id("dawn")})`} />
@@ -1123,11 +1189,6 @@ function StarwoodSky() {
         <ellipse cx="720" cy="430" rx="664" ry="326" transform="rotate(-5 720 430)" />
         <ellipse cx="720" cy="430" rx="512" ry="246" transform="rotate(4 720 430)" opacity="0.72" />
       </g>
-      <g fill="none" stroke="#15786F" strokeOpacity="0.26" strokeWidth="2.4" strokeLinecap="round">
-        <path d="M 986 246 C 1064 190 1194 140 1338 128" />
-        <path d="M 1044 302 C 1128 262 1244 224 1372 214" opacity="0.6" />
-      </g>
-
       {/* stars, kept off the headline */}
       <g>
         <Star4 x={302} y={84} r={7} fill="#EFBF3E" />
@@ -1166,24 +1227,9 @@ function StarwoodSky() {
         <circle cx="1012" cy="82" r="1.8" />
       </g>
 
-      {/* ringed planet */}
-      <g transform="translate(1180 168) rotate(-18)">
-        <ellipse rx="102" ry="27" fill="none" stroke="#15786F" strokeOpacity="0.4" strokeWidth="8" />
-        <ellipse rx="102" ry="27" fill="none" stroke="#F6E3AC" strokeOpacity="0.85" strokeWidth="2.2" />
-        <circle r="55" fill={`url(#${id("planet")})`} stroke={INK} strokeWidth="2.2" />
-        <g clipPath={`url(#${id("planetClip")})`}>
-          <path d="M -54 -24 C -20 -38 22 -38 54 -22 C 24 -26 -18 -26 -54 -24 Z" fill="#FFF2C8" opacity="0.55" />
-          <path d="M -60 -6 C -20 -18 22 -18 60 -4" fill="none" stroke="#FFF1C2" strokeWidth="8" strokeLinecap="round" opacity="0.34" />
-          <path d="M -62 16 C -20 30 22 30 62 14" fill="none" stroke="#B9741F" strokeWidth="7" strokeLinecap="round" opacity="0.32" />
-          <path d="M -56 36 C -18 46 20 44 54 34" fill="none" stroke="#B9741F" strokeWidth="5" strokeLinecap="round" opacity="0.25" />
-          <circle cx="-20" cy="-22" r="10" fill="#FFF4CE" opacity="0.6" />
-          <circle cx="20" cy="10" r="7" fill="#B9741F" opacity="0.26" />
-          <circle cx="-24" cy="20" r="4.4" fill="#B9741F" opacity="0.24" />
-        </g>
-        <path d="M -102 0 A 102 27 0 0 0 102 0" fill="none" stroke="#15786F" strokeOpacity="0.6" strokeWidth="7" />
-        <path d="M -102 0 A 102 27 0 0 0 102 0" fill="none" stroke="#F6E3AC" strokeOpacity="0.9" strokeWidth="2.2" />
-        <circle cx="98" cy="-30" r="5.4" fill="#F6E3AC" stroke={INK} strokeWidth="1.4" />
-        <Star4 x={-108} y={-44} r={5} fill="#FBE08A" />
+      {/* make-believe sun */}
+      <g transform="translate(1180 168)">
+        <MakeBelieveSun id={id} />
       </g>
 
       {/* crescent moon */}
@@ -1227,11 +1273,6 @@ function StarwoodCompact({ tutor, dispatch }: { tutor: ReactNode; dispatch: Reac
           <stop offset="0" stopColor="#FBE2A5" stopOpacity="0.6" />
           <stop offset="1" stopColor="#FBE2A5" stopOpacity="0" />
         </radialGradient>
-        <radialGradient id={id("planet")} cx="0.34" cy="0.26" r="0.86">
-          <stop offset="0" stopColor="#FCE9AC" />
-          <stop offset="0.52" stopColor="#F0C356" />
-          <stop offset="1" stopColor="#D08A2A" />
-        </radialGradient>
         <linearGradient id={id("ground")} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#9BCBB6" />
           <stop offset="1" stopColor="#78B29D" />
@@ -1269,15 +1310,9 @@ function StarwoodCompact({ tutor, dispatch }: { tutor: ReactNode; dispatch: Reac
         <path d="M 8 -25 A 27 27 0 1 0 24 20 A 20 20 0 1 1 8 -25 Z" fill="#FFFDF6" stroke="#17233d" strokeOpacity="0.25" strokeWidth="1.5" />
       </g>
 
-      {/* ringed planet in the open sky between the two trees */}
-      <g transform="translate(392 104) rotate(-18)">
-        <ellipse rx="70" ry="18" fill="none" stroke="#15786F" strokeOpacity="0.42" strokeWidth="6" />
-        <ellipse rx="70" ry="18" fill="none" stroke="#F6E3AC" strokeOpacity="0.85" strokeWidth="1.8" />
-        <circle r="38" fill={`url(#${id("planet")})`} stroke={INK} strokeWidth="2" />
-        <path d="M -38 -8 C -14 -18 14 -18 38 -6" fill="none" stroke="#FFF1C2" strokeWidth="6" strokeLinecap="round" opacity="0.42" />
-        <path d="M -40 12 C -14 22 14 22 40 10" fill="none" stroke="#B9741F" strokeWidth="5" strokeLinecap="round" opacity="0.3" />
-        <path d="M -70 0 A 70 18 0 0 0 70 0" fill="none" stroke="#15786F" strokeOpacity="0.62" strokeWidth="5" />
-        <path d="M -70 0 A 70 18 0 0 0 70 0" fill="none" stroke="#F6E3AC" strokeOpacity="0.9" strokeWidth="1.8" />
+      {/* make-believe sun in the open sky between the two trees */}
+      <g transform="translate(392 100) scale(0.68)">
+        <MakeBelieveSun id={id} />
       </g>
 
       {/* a small path of stars linking the two worlds */}
@@ -1333,7 +1368,7 @@ export function ForestGalaxyHero({
     <div
       className={`px-forest px-forest--${variant}`}
       role="img"
-      aria-label="The Wild World: a quiet forest-galaxy clearing at dawn. On the left, a great old tree holds a timber archive treehouse with a moss roof, a brass telescope and a glowing dimension door between its roots, while Tutor the owl sits on a branch with a lesson scroll. On the right, a tall tree holds a copper-roofed lantern lookout with an arched window and hanging star lanterns, while Dispatch the courier runs a parcel across a short rope bridge toward the deck. Between the trees hang a ringed planet, a crescent moon, faint orbit lines and a few stars. Ferns and starflowers grow at the foot of the trees."
+      aria-label="The Wild World: a quiet forest-galaxy clearing at dawn. On the left, a great old tree holds a timber archive treehouse with a moss roof, a brass telescope and a glowing dimension door between its roots, while Tutor the owl sits on a branch with a lesson scroll. On the right, a tall tree holds a copper-roofed lantern lookout with an arched window and hanging star lanterns, while Dispatch the courier runs a parcel across a short rope bridge toward the deck. Between the trees hangs a make-believe sun made of curling flames with a star heart, a crescent moon, faint orbit lines and a few stars. Ferns and starflowers grow at the foot of the trees."
     >
       <StarwoodSky />
       <svg
