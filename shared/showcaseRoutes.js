@@ -54,3 +54,20 @@ export function showcaseQueryFor(pathname) {
   const query = new URLSearchParams({ view, ...extra });
   return `?${query.toString()}`;
 }
+
+// Guest walkthrough tours start on the surface that fits the visitor's question.
+// The landing page, the Worker and the showcase all read this one table.
+export const GUEST_TOUR_VIEWS = {
+  classroom: { view: "workspace", path: "/classroom" },
+  learner: { view: "workspace", path: "/learning" },
+  manager: { view: "dashboard" },
+  evidence: { view: "workspace", path: "/scorecards" },
+};
+
+/** The showcase query string for a guest tour id, or null for an unknown tour. */
+export function guestTourQueryFor(tourId) {
+  if (typeof tourId !== "string" || !Object.hasOwn(GUEST_TOUR_VIEWS, tourId)) return null;
+  const { view, ...extra } = GUEST_TOUR_VIEWS[tourId];
+  const query = new URLSearchParams({ view, ...extra });
+  return `?${query.toString()}`;
+}

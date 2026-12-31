@@ -36,8 +36,6 @@ const shared = [
   "src/components/gwg/PyxisKit.tsx",
   "src/components/gwg/TeamRoom.tsx",
   "src/components/gwg/LandingVisuals.tsx",
-  "src/components/gwg/bits.tsx",
-  "src/gwg-next.css",
   "src/gwg-workforce.css",
   "src/lib/hashTarget.ts",
   "src/lib/usePublicPage.ts",

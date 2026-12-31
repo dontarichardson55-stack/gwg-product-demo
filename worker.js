@@ -7,7 +7,7 @@
 // show how companies build on GWG. The walkthrough reads no database, accepts
 // no free text and answers only GET for five fixed tracks.
 import { walkthroughPayload } from "./shared/buildWalkthrough.js";
-import { showcaseQueryFor } from "./shared/showcaseRoutes.js";
+import { guestTourQueryFor, showcaseQueryFor } from "./shared/showcaseRoutes.js";
 
 const SECURITY_HEADERS = {
   "content-security-policy": [
@@ -135,7 +135,11 @@ function handleBuildWalkthrough(request, url) {
 // Every page-like path resolves to the customer-facing Starwood showcase. The
 // route table lives in shared/showcaseRoutes.js so the Worker and the showcase
 // agree on every workspace page and on the retired internal paths.
-function platformShowcaseUrl(pathname) {
+function platformShowcaseUrl(pathname, search = "") {
+  if (pathname.replace(/\/+$/, "") === "/guest") {
+    const tour = guestTourQueryFor(new URLSearchParams(search).get("tour") ?? "");
+    if (tour) return `/platform/${tour}`;
+  }
   return `/platform/${showcaseQueryFor(pathname)}`;
 }
 
@@ -148,6 +152,8 @@ function redirectTo(location) {
 
 function isStaticAssetPath(pathname) {
   if (pathname === "/logo.svg" || pathname === "/favicon.ico" || pathname === "/manifest.webmanifest") return true;
+  // The public agent catalog is a prebuilt static page linked from the landing.
+  if (pathname === "/agent-catalog.html") return true;
   return pathname.startsWith("/fonts/") || pathname.startsWith("/assets/") || pathname.startsWith("/audio/");
 }
 
@@ -183,11 +189,12 @@ export default {
       if (url.pathname.startsWith("/platform/")) {
         const inner = url.pathname.slice("/platform".length);
         if (inner === "/index.html") return redirectTo(`/platform/${url.search}`);
+        if (inner === "/agent-catalog.html") return redirectTo("/agent-catalog.html");
         if (inner !== "/" && !inner.startsWith("/assets/")) {
           return redirectTo(platformShowcaseUrl(inner));
         }
       } else if (!isStaticAssetPath(url.pathname)) {
-        return redirectTo(platformShowcaseUrl(url.pathname));
+        return redirectTo(platformShowcaseUrl(url.pathname, url.search));
       }
     }
 

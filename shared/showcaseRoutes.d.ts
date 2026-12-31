@@ -8,3 +8,8 @@ export function showcaseViewFor(pathname: string): ShowcaseView;
 
 /** The showcase query string for a path, for example `?view=workspace&path=%2Fclassroom`. */
 export function showcaseQueryFor(pathname: string): string;
+
+export const GUEST_TOUR_VIEWS: Readonly<Record<"classroom" | "learner" | "manager" | "evidence", ShowcaseView>>;
+
+/** The showcase query string for a guest tour id, or null for an unknown tour. */
+export function guestTourQueryFor(tourId: string): string | null;

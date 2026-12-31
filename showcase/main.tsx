@@ -20,7 +20,7 @@ import {
   workspaceGuideFor,
   type StarwoodGuideContent,
 } from "../src/data/starwoodGuides";
-import { WORKSPACE_PAGES, showcaseQueryFor } from "../shared/showcaseRoutes.js";
+import { WORKSPACE_PAGES, guestTourQueryFor, showcaseQueryFor } from "../shared/showcaseRoutes.js";
 import {
   Activity,
   ArrowLeft,
@@ -1762,13 +1762,8 @@ function PublicPageMock() {
    /dashboard, /classroom and /verify. This showcase keeps every page on the
    /platform/ index, so it maps each clean path to its showcase view with the
    same shared route table the demo Worker uses. In-page hash links such as
-   #demo and #platform keep their normal scroll behaviour. */
-const TOUR_VIEWS: Record<string, string> = {
-  classroom: "?view=workspace&path=%2Fclassroom",
-  learner: "?view=workspace&path=%2Flearning",
-  manager: "?view=dashboard",
-  evidence: "?view=workspace&path=%2Fscorecards",
-};
+   #demo and #platform keep their normal scroll behaviour, and the prebuilt
+   /agent-catalog.html page opens as its own static page. */
 
 document.addEventListener(
   "click",
@@ -1780,6 +1775,7 @@ document.addEventListener(
     const url = new URL(anchor.href, location.href);
     if (url.origin !== location.origin) return;
     if (url.pathname.startsWith("/assets/") || url.pathname.startsWith("/fonts/") || url.pathname.startsWith("/audio/") || url.pathname.startsWith("/api/")) return;
+    if (url.pathname === "/agent-catalog.html" || url.pathname === "/platform/agent-catalog.html") return;
 
     // Hash-only links on the current page, such as #demo or #platform, scroll normally.
     if (url.hash && url.pathname === location.pathname && url.search === location.search) return;
@@ -1819,7 +1815,7 @@ document.addEventListener(
       return;
     }
     if (url.pathname === "/guest") {
-      const tour = TOUR_VIEWS[url.searchParams.get("tour") ?? ""];
+      const tour = guestTourQueryFor(url.searchParams.get("tour") ?? "");
       location.assign(tour ?? showcaseQueryFor("/guest"));
       return;
     }
