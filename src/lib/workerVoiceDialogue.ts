@@ -1,5 +1,5 @@
 /**
- * Browser helpers for Wildwork worker voices.
+ * Browser helpers for Wild Worker voices.
  *
  * Library voices map one-to-one to the pinned Kokoro-82M voice ids (Apache-2.0)
  * used by GWG classroom narration. The public demo plays MP3 clips rendered
@@ -71,7 +71,7 @@ export function voiceLabel(id: string | null | undefined): string {
 
 /** Sample line played by "Hear voice" on each library voice card. */
 export const WORKER_VOICE_SAMPLE_TEXT =
-  "Hello. I am your Wildwork worker. I meet you where the work happens and point to the next step.";
+  "Hello. I am your Wild Worker. I meet you where the work happens and point to the next step.";
 
 /**
  * Scripted lines for the public demo, keyed by the clip name in its MP3 file.
@@ -80,9 +80,9 @@ export const WORKER_VOICE_SAMPLE_TEXT =
  */
 export const WORKER_REPLY_LINES = {
   "opening":
-    "Hi. I am your Wildwork worker. Type a message, or use the microphone if your browser offers it.",
+    "Hi. I am your Wild Worker. Type a message, or use the microphone if your browser offers it.",
   "greeting":
-    "Hello. I am your Wildwork worker. Tell me what you are working on and I will point to the next step.",
+    "Hello. I am your Wild Worker. Tell me what you are working on and I will point to the next step.",
   "sign":
     "I can prepare the record for sign-off, but I never sign. A named reviewer signs after checking the evidence. What should I draft for you?",
   "learning-tutor":
@@ -110,7 +110,7 @@ export const WORKER_REPLY_LINES = {
   "marketing-spark":
     "I draft campaign briefs and content plans against the brand standard, then send them to the brand owner for approval. What are we launching?",
   "fallback":
-    "I am your Wildwork worker. My department foundation fixes what I can do. Ask about the next step in your work.",
+    "I am your Wild Worker. My department foundation fixes what I can do. Ask about the next step in your work.",
 } as const;
 
 export type WorkerReplyClip = keyof typeof WORKER_REPLY_LINES;
@@ -215,7 +215,7 @@ export function workerReplyClip(foundationKey: string, userText: string): Worker
   }
 }
 
-/** One deterministic reply from a Wildwork worker, keyed to its department foundation. */
+/** One deterministic reply from a Wild Worker, keyed to its department foundation. */
 export function workerReply(foundationKey: string, userText: string): string {
   return WORKER_REPLY_LINES[workerReplyClip(foundationKey, userText)];
 }

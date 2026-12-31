@@ -36,7 +36,7 @@ export function Brand({ size = 32 }: { size?: number }) {
     <div className="fw-brand">
       <GwgLogo size={size} />
       <span className="fw-brand__type">
-        <span className="fw-brand__name">GWG</span>
+        <span className="fw-brand__name">Pyxis</span>
         <span className="fw-brand__descriptor">Workforce development infrastructure</span>
       </span>
     </div>
@@ -55,7 +55,7 @@ function StudyBar({
       <div className="fw-studybar__brand">
         <GwgLogo size={16} />
         <strong>
-          GWG<span className="fw-studybar__brand-long"> / Fieldwork</span>
+          Pyxis<span className="fw-studybar__brand-long"> / Fieldwork</span>
         </strong>
       </div>
       <nav className="fw-studybar__nav" aria-label="Design study screens">
@@ -144,7 +144,7 @@ export function LegacyLandingStudy({ onScreen }: { onScreen: (next: Screen) => v
   return (
     <div className="fw-landing">
       <header className="fw-shell fw-nav">
-        <Link to="/" aria-label="GWG home">
+        <Link to="/" aria-label="Pyxis home">
           <Brand size={34} />
         </Link>
         <nav className="fw-nav__links" aria-label="Landing sections">
@@ -174,7 +174,7 @@ export function LegacyLandingStudy({ onScreen }: { onScreen: (next: Screen) => v
                 <em>Prove</em> the progress.
               </h1>
               <p className="fw-hero__lead">
-                GWG gives every desk a <strong>personal route</strong> from baseline to
+                Pyxis gives every desk a <strong>personal route</strong> from baseline to
                 demonstrated capability — the practice, the manager context and the dated
                 evidence to show what changed.
               </p>
@@ -213,7 +213,7 @@ export function LegacyLandingStudy({ onScreen }: { onScreen: (next: Screen) => v
                   </div>
                   <div className="fw-seal">
                     <span>
-                      GWG
+                      Pyxis
                       <br />
                       record
                     </span>
@@ -341,7 +341,7 @@ export function LegacyLandingStudy({ onScreen }: { onScreen: (next: Screen) => v
                 <em>Three useful views.</em>
               </blockquote>
               <p>
-                Most learning systems report activity. GWG reports capability — and gives
+                Most learning systems report activity. Pyxis reports capability — and gives
                 each person who needs it a different, defensible view of the same truth.
               </p>
             </div>
@@ -462,7 +462,7 @@ export function LegacyLandingStudy({ onScreen }: { onScreen: (next: Screen) => v
                 Evidence that survives the <em>Monday review.</em>
               </h2>
               <p>
-                A scorecard is useful only if someone can defend it. GWG records the
+                A scorecard is useful only if someone can defend it. Pyxis records the
                 standard, the task and the person who signed it off — then seals it.
               </p>
               <a href="#deployment" className="fw-proof__link">
@@ -482,7 +482,7 @@ export function LegacyLandingStudy({ onScreen }: { onScreen: (next: Screen) => v
                 </div>
                 <div className="fw-seal">
                   <span>
-                    GWG
+                    Pyxis
                     <br />
                     record
                   </span>
@@ -561,7 +561,7 @@ export function LegacyLandingStudy({ onScreen }: { onScreen: (next: Screen) => v
             <div className="fw-footer__brand">
               <GwgLogo size={26} />
               <span className="fw-brand__type">
-                <span className="fw-brand__name">GWG</span>
+                <span className="fw-brand__name">Pyxis</span>
                 <span className="fw-brand__descriptor">
                   Workforce development infrastructure
                 </span>
@@ -587,7 +587,7 @@ export function LegacyLandingStudy({ onScreen }: { onScreen: (next: Screen) => v
             </div>
           </div>
           <div className="fw-footer__legal">
-            <span>© 2026 GWG · Fieldwork</span>
+            <span>© 2026 Pyxis · Fieldwork</span>
             <span>No Fracht system connected · Sample data</span>
           </div>
         </div>
@@ -695,7 +695,7 @@ export function LegacyClassroomStudy() {
     <div className="fw-app fw-classroom">
       <header className="fw-appbar">
         <div className="fw-appbar__left">
-          <Link to="/" className="fw-appbar__brand" aria-label="GWG home">
+          <Link to="/" className="fw-appbar__brand" aria-label="Pyxis home">
             <Brand size={25} />
           </Link>
           <div className="fw-appbar__context">
@@ -1081,7 +1081,7 @@ export function LegacyStudioStudy({ onScreen }: { onScreen: (next: Screen) => vo
   return (
     <div className="fw-studio">
       <aside className="fw-studio__rail">
-        <Link to="/" aria-label="GWG home">
+        <Link to="/" aria-label="Pyxis home">
           <Brand size={27} />
         </Link>
         <div className="fw-studio__context">

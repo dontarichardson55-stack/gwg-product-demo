@@ -35,7 +35,7 @@ function fallbackFor(topics: OriTopic[]): OriReply {
       .join(", ")}. Try one of those. This demo uses scripted answers, so it responds immediately and never retrieves live data.`,
     sources: [
       { id: "01", title: "Demo notes", meta: "Scripted · demo only · no live AI" },
-      { id: "02", title: "GWG product guide", meta: "Ori · cited answers" },
+      { id: "02", title: "Pyxis product guide", meta: "Ori · cited answers" },
     ],
   };
 }

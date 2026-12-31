@@ -50,7 +50,7 @@ const SOURCE_LABELS: Record<WalkthroughSource, string> = {
 };
 
 /**
- * Guided walkthrough of what teams can build on GWG.
+ * Guided walkthrough of what teams can build on Pyxis.
  *
  * The view reads the curated, read-only payload from GET /api/build-walkthrough
  * and falls back to the same shared content module when that route is not
@@ -138,14 +138,14 @@ export function BuildWalkthrough({
     <div className="fw-panel fw-platform fw-tour">
       <div className="fw-studio__title fw-panel__title">
         <div>
-          <p className="fw-kicker">Build on GWG · Guided walkthrough</p>
+          <p className="fw-kicker">Build on Pyxis · Guided walkthrough</p>
           <h1>
             See how a team builds.
             <br />
             <em>Then see what it keeps.</em>
           </h1>
           <p>
-            A guided tour of what your teams can build on GWG and how a release earns its
+            A guided tour of what your teams can build on Pyxis and how a release earns its
             approval. Pick a track, walk the four steps and open the matching working view.
           </p>
         </div>
@@ -378,7 +378,7 @@ export function BuildWalkthrough({
             type="button"
             onClick={() => onOpenSection?.("build")}
           >
-            Open Build on GWG views <ArrowRight />
+            Open Build on Pyxis views <ArrowRight />
           </button>
           <button className="fw-button fw-button--ghost" type="button" onClick={reload}>
             Reload walkthrough <RefreshCw />

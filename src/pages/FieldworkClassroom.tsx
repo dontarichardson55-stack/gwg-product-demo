@@ -704,7 +704,7 @@ function SealPanel({
 
   const download = () => {
     const record = [
-      "GWG / FIELDWORK — EVIDENCE RECORD",
+      "Pyxis / FIELDWORK — EVIDENCE RECORD",
       "",
       `Record: ${seal.record}`,
       `Learner: ${learner.name}`,
@@ -765,7 +765,7 @@ function SealPanel({
           </div>
           <div className="fw-seal">
             <span>
-              GWG
+              Pyxis
               <br />
               record
             </span>
@@ -890,7 +890,7 @@ export function ClassroomStudy() {
     <div className="fw-app fw-classroom">
       <header className="fw-appbar">
         <div className="fw-appbar__left">
-          <Link to="/" className="fw-appbar__brand" aria-label="GWG home">
+          <Link to="/" className="fw-appbar__brand" aria-label="Pyxis home">
             <Brand size={25} />
           </Link>
           <div className="fw-appbar__context">

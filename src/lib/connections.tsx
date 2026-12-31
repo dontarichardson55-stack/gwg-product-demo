@@ -3,7 +3,7 @@ import { createContext, useContext, useState, type ReactNode } from "react";
 /**
  * Shared demo connection state.
  *
- * Administration, Ori (GWG's copilot) and the guest classroom all read the same
+ * Administration, Ori (Pyxis's copilot) and the guest classroom all read the same
  * switchboard, so disconnecting a tool in one place is visible everywhere.
  * The state is intentionally in memory: the public demo resets on refresh.
  */

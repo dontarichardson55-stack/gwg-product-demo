@@ -29,10 +29,10 @@ export default function DemoNotice({
     <div className="gwg26 gwl-notice">
       <header className="gwl-notice__bar">
         <div className="gwl-shell gwl-notice__inner">
-          <Link to="/" className="gwl-brand" aria-label="GWG home">
+          <Link to="/" className="gwl-brand" aria-label="Pyxis home">
             <GwgLogo size={30} className="gwl-brand__mark" />
             <span className="gwl-brand__type">
-              <strong>GWG</strong>
+              <strong>Pyxis</strong>
               <small>Workforce development infrastructure</small>
             </span>
           </Link>

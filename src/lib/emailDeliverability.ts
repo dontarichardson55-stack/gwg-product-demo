@@ -1,12 +1,12 @@
 /**
- * Email deliverability checks for GWG forms and intake.
+ * Email deliverability checks for Pyxis forms and intake.
  *
  * Clean-room adaptation of the workflow used by check-if-email-exists
  * (reacherhq/check-if-email-exists, MIT): syntax check, role-account check,
  * disposable-domain check, then a domain mail-record check before any message
  * is accepted. No code is copied from that project; the original is a Rust
  * service with an HTTP wrapper, while this is a small pure TypeScript helper
- * for the GWG demo and intake review screen.
+ * for the Pyxis demo and intake review screen.
  *
  * This module never touches the network. Callers may pass a mail-record
  * resolver; when none is passed the domain check reports "unknown" instead of

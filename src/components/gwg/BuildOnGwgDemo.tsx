@@ -67,7 +67,7 @@ const SERVICES = [
   },
   {
     id: "backend",
-    name: "GWG application",
+    name: "Pyxis application",
     zone: "Public",
     reach: "Approved app actions only",
     detail: "Runs the app, company access checks, activity records and approved connections.",
@@ -287,17 +287,17 @@ export function BuildOnGwgDemo({
     <div className="fw-panel fw-platform fw-build">
       <div className="fw-studio__title fw-panel__title">
         <div>
-          <p className="fw-kicker">Build on GWG</p>
+          <p className="fw-kicker">Build on Pyxis</p>
           <h1>
             A foundation to build on.
             <br />
             <em>Room to make it yours.</em>
           </h1>
           <p>
-            GWG keeps its original purpose while your company builds on top. These
+            Pyxis keeps its original purpose while your company builds on top. These
             working views show the options: connect your own tools and helpers, use
             approved records in your systems, build with approved blocks, share in a
-            reviewed partner directory and run GWG in your own network. Every figure
+            reviewed partner directory and run Pyxis in your own network. Every figure
             is illustrative.
           </p>
         </div>
@@ -353,7 +353,7 @@ export function BuildOnGwgDemo({
         </button>
       </div>
 
-      <div className="fw-platform__tabs" role="tablist" aria-label="Build on GWG">
+      <div className="fw-platform__tabs" role="tablist" aria-label="Build on Pyxis">
         {TABS.map(([key, label]) => (
           <button
             key={key}
@@ -839,7 +839,7 @@ await kit.draftPractice(standardId, "quality check");
               <div className="fw-panel__block-head">
                 <div>
                   <span className="fw-mono">Your own network</span>
-                  <h2>Run GWG inside your own network.</h2>
+                  <h2>Run Pyxis inside your own network.</h2>
                 </div>
                 <span className="fw-panel__demo">Select a service</span>
               </div>
@@ -890,7 +890,7 @@ await kit.draftPractice(standardId, "quality check");
               </div>
             </div>
             <p className="fw-panel__note">
-              Demo only: running GWG in your own network is infrastructure, not a managed
+              Demo only: running Pyxis in your own network is infrastructure, not a managed
               service. Each setup needs an operator for access, secure connections, the AI
               model and backups. No third-party certification is claimed.
             </p>

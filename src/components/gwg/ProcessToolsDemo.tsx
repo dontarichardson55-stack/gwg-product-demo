@@ -196,7 +196,7 @@ export function ProcessToolsDemo() {
             <em>to better practice.</em>
           </h1>
           <p>
-            Working views of how GWG connects real work to practice: repeated
+            Working views of how Pyxis connects real work to practice: repeated
             tasks, approved automations, written standards turned into practice
             drafts, improvement loops and the limits around coaching and proof.
             Every figure and record is illustrative.
@@ -397,7 +397,7 @@ export function ProcessToolsDemo() {
             )}
           </section>
           <p className="fw-panel__note">
-            GWG keeps the kind of task, action and outcome, never the learner's private answers.
+            Pyxis keeps the kind of task, action and outcome, never the learner's private answers.
           </p>
         </>
       ) : null}

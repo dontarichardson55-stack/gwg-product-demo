@@ -23,7 +23,7 @@ const BASE = import.meta.env.BASE_URL || "/";
  * Three local interactions on illustrative data using one general quality-check
  * example across four sample teams: drive the deck, play the neural narration
  * with a synced transcript, and mark the practice board. Each narration line is
- * a pre-generated MP3 from the GWG media worker's local neural voice (Clear
+ * a pre-generated MP3 from the Pyxis media worker's local neural voice (Clear
  * preset); no browser speech synthesis is used. Everything is component state —
  * no persistence, and nothing from a real company system.
  */
@@ -241,7 +241,7 @@ export default function ClassroomTour() {
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
             <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground">
-              Slide narration · GWG narrator voice + transcript
+              Slide narration · Pyxis narrator voice + transcript
             </span>
             <p className="mt-1 text-xs text-muted-foreground">
               {revealed} of {slide.narration.length} lines
@@ -297,7 +297,7 @@ export default function ClassroomTour() {
           </p>
         ) : (
           <p className="mt-3 font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground/70">
-            Neural narration · GWG voice {CLASSROOM_TOUR_NARRATOR.label} · generated locally
+            Neural narration · Pyxis voice {CLASSROOM_TOUR_NARRATOR.label} · generated locally
           </p>
         )}
       </div>

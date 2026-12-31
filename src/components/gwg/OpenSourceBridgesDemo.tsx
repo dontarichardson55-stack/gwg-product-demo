@@ -36,7 +36,7 @@ type BridgeTab = "autogpt" | "n8n" | "twenty" | "email" | "huginn";
 
 const TABS: [BridgeTab, string, string, typeof Sparkles][] = [
   ["autogpt", "AutoGPT", "Plan to approved steps", Sparkles],
-  ["n8n", "n8n", "Workflow to GWG blocks", Workflow],
+  ["n8n", "n8n", "Workflow to Pyxis blocks", Workflow],
   ["twenty", "Twenty", "Read-only CRM lookup", Database],
   ["email", "check-if-email-exists", "Deliverability check", MailCheck],
   ["huginn", "Huginn", "Monitor to event record", Radar],
@@ -56,15 +56,15 @@ const REPO_SUMMARY: Record<
   n8n: {
     repo: "n8n-io/n8n",
     license: "Sustainable Use License (fair-code, not OSI-approved)",
-    used: "Exported workflow JSON is mapped to GWG blocks. No n8n source code and no n8n runtime are shipped.",
-    guardrail: "GWG never executes the workflow. Code, shell and unrecognized nodes are blocked; writes wait for a person.",
+    used: "Exported workflow JSON is mapped to Pyxis blocks. No n8n source code and no n8n runtime are shipped.",
+    guardrail: "Pyxis never executes the workflow. Code, shell and unrecognized nodes are blocked; writes wait for a person.",
     status: "Import bridge only",
   },
   twenty: {
     repo: "twentyhq/twenty",
     license: "Mostly AGPLv3; some folders carry commercial or MIT terms",
     used: "Read-only lookup shapes for people, companies and opportunities, plus draft notes.",
-    guardrail: "No AGPL code is copied into GWG. Lookups never write back; notes are drafts a person approves.",
+    guardrail: "No AGPL code is copied into Pyxis. Lookups never write back; notes are drafts a person approves.",
     status: "Read-only connector",
   },
   email: {
@@ -77,7 +77,7 @@ const REPO_SUMMARY: Record<
   huginn: {
     repo: "huginn/huginn",
     license: "MIT",
-    used: "Monitor agent export converted into one dated GWG event record.",
+    used: "Monitor agent export converted into one dated Pyxis event record.",
     guardrail: "Only read-only watchers become records. Command, shell and script agents are blocked.",
     status: "MIT adaptation",
   },
@@ -140,7 +140,7 @@ function AutoGptPanel() {
               setResult(parseAutoGptPlan(goal, plan));
             }}
           >
-            <ArrowRight /> Map to GWG steps
+            <ArrowRight /> Map to Pyxis steps
           </button>
           <button
             type="button"
@@ -168,7 +168,7 @@ function AutoGptPanel() {
           <div className="fw-bridges__empty">
             <Sparkles />
             <b>Map a plan to see the reviewer gate</b>
-            <p>Each plan line becomes a GWG step marked read-only, draft for review or blocked.</p>
+            <p>Each plan line becomes a Pyxis step marked read-only, draft for review or blocked.</p>
           </div>
         ) : !result.ok ? (
           <ResultError error={result.error} />
@@ -201,7 +201,7 @@ function AutoGptPanel() {
                 <div>
                   <b>Named reviewer gate</b>
                   <p>
-                    GWG does not run this plan automatically. A named reviewer approves each draft; blocked
+                    Pyxis does not run this plan automatically. A named reviewer approves each draft; blocked
                     steps must be rewritten with approved blocks before they can be used.
                   </p>
                 </div>
@@ -241,7 +241,7 @@ function N8nPanel() {
         </div>
         <div className="fw-bridges__actions">
           <button type="button" className="fw-button fw-button--solid" onClick={() => setResult(parseN8nWorkflow(json))}>
-            <ArrowRight /> Import as GWG blocks
+            <ArrowRight /> Import as Pyxis blocks
           </button>
           <button type="button" className="fw-button fw-button--ghost" onClick={() => { setJson(DEFAULT_N8N_SAMPLE); setResult(null); }}>
             <RefreshCw /> Reset sample
@@ -255,8 +255,8 @@ function N8nPanel() {
         {!result ? (
           <div className="fw-bridges__empty">
             <Workflow />
-            <b>Import a workflow to see its GWG blocks</b>
-            <p>GWG reads the export as data. It never runs the n8n workflow or copies n8n code.</p>
+            <b>Import a workflow to see its Pyxis blocks</b>
+            <p>Pyxis reads the export as data. It never runs the n8n workflow or copies n8n code.</p>
           </div>
         ) : !result.ok ? (
           <ResultError error={result.error} />
@@ -284,7 +284,7 @@ function N8nPanel() {
               ))}
             </ol>
             <p className="fw-bridges__hint">
-              Source types are shown for traceability. GWG stores the mapped plan, not the n8n workflow.
+              Source types are shown for traceability. Pyxis stores the mapped plan, not the n8n workflow.
             </p>
           </>
         )}
@@ -350,7 +350,7 @@ function TwentyPanel() {
           <div className="fw-bridges__empty">
             <Database />
             <b>Choose a Twenty object and run a read-only lookup</b>
-            <p>GWG reads the fields it needs and never writes back to Twenty.</p>
+            <p>Pyxis reads the fields it needs and never writes back to Twenty.</p>
           </div>
         ) : !result.ok ? (
           <ResultError error={result.error} />
@@ -437,7 +437,7 @@ function EmailPanel() {
           </div>
         </div>
         <p className="fw-bridges__hint">
-          The demo uses a sample mail-record resolver. In production, GWG adds a real domain mail lookup
+          The demo uses a sample mail-record resolver. In production, Pyxis adds a real domain mail lookup
           inside the intake review screen.
         </p>
       </div>
@@ -543,7 +543,7 @@ function HuginnPanel() {
         </div>
         <div className="fw-bridges__actions">
           <button type="button" className="fw-button fw-button--solid" onClick={() => { setApproved(false); setResult(parseHuginnMonitor(json)); }}>
-            <ArrowRight /> Convert to GWG record
+            <ArrowRight /> Convert to Pyxis record
           </button>
         </div>
       </div>
@@ -618,19 +618,19 @@ export function OpenSourceBridgesDemo() {
   return (
     <div className="fw-bridges">
       <header className="fw-bridges__head">
-        <p className="fw-bridges__eyebrow">Build on GWG · open-source bridges</p>
-        <h1 className="fw-bridges__title">Use the best open source. Keep GWG&apos;s approval standard.</h1>
+        <p className="fw-bridges__eyebrow">Build on Pyxis · open-source bridges</p>
+        <h1 className="fw-bridges__title">Use the best open source. Keep Pyxis&apos;s approval standard.</h1>
         <p className="fw-bridges__lead">
-          GWG studied five open-source projects that solve real parts of the work: planning, workflow
+          Pyxis studied five open-source projects that solve real parts of the work: planning, workflow
           automation, customer records, email checks and monitoring. Each bridge below maps the useful idea
-          into GWG blocks and keeps the rule that automation may read or draft, people approve, and a named
+          into Pyxis blocks and keeps the rule that automation may read or draft, people approve, and a named
           reviewer signs.
         </p>
         <div className="fw-bridges__principle">
           <ShieldCheck />
           <span>
-            <b>What GWG extracted:</b> clean-room adapters and workflows, not copied source. Where a license
-            does not allow copying (n8n, Twenty, parts of AutoGPT), GWG connects by import or read-only lookup
+            <b>What Pyxis extracted:</b> clean-room adapters and workflows, not copied source. Where a license
+            does not allow copying (n8n, Twenty, parts of AutoGPT), Pyxis connects by import or read-only lookup
             only.
           </span>
         </div>
@@ -667,7 +667,7 @@ export function OpenSourceBridgesDemo() {
           </div>
           <div className="fw-bridges__repometa">
             <div>
-              <small>What GWG uses</small>
+              <small>What Pyxis uses</small>
               <p>{summary.used}</p>
             </div>
             <div>

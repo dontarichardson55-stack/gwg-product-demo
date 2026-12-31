@@ -28,7 +28,7 @@ function formatTime(value: number) {
 /**
  * Narrated audio lessons for the virtual classroom.
  *
- * Plays the platform narrator presets (generated locally by the GWG media
+ * Plays the platform narrator presets (generated locally by the Pyxis media
  * worker neural voice engine) across every briefing, problem question and
  * scenario clip. Everything stays in this browser tab: no requests, no
  * persistence and no customer records.
@@ -181,7 +181,7 @@ export function ClassroomNarration() {
         <div
           className="fw-audio__voices"
           role="group"
-          aria-label="Choose a GWG voice"
+          aria-label="Choose a Pyxis voice"
         >
           {CLASSROOM_NARRATION.voices.map((item) => (
             <button

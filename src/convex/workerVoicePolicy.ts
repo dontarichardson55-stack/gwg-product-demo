@@ -2,7 +2,7 @@
  * Worker voice policy — pure data and pure checks.
  *
  * Every Wild Worker speaks with one voice. An employee can choose a voice
- * from the GWG library (pinned Kokoro-82M voice ids used by the media worker)
+ * from the Pyxis library (pinned Kokoro-82M voice ids used by the media worker)
  * or enroll their own private voice from a recorded sample.
  *
  * No runtime, network, request context, reads or writes: the backend mutations
@@ -23,7 +23,7 @@ export type WorkerVoiceProfile = {
   speed?: number;
 };
 
-/** On-file GWG voices use the same Kokoro-82M engine as classroom narration. */
+/** On-file Pyxis voices use the same Kokoro-82M engine as classroom narration. */
 export const WORKER_VOICES: readonly WorkerVoiceProfile[] = [
   {
     id: "clear",

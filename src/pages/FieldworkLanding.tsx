@@ -94,13 +94,13 @@ export function LandingStudy({ onScreen }: { onScreen: (next: Screen) => void })
   return (
     <div className="fw-landing">
       <header className="fw-shell fw-nav">
-        <Link to="/" aria-label="GWG home">
+        <Link to="/" aria-label="Pyxis home">
           <Brand size={34} />
         </Link>
         <nav className="fw-nav__links" aria-label="Landing sections">
           <a href="#route">The route</a>
           <a href="#people">Who it serves</a>
-          <a href="#why">Why GWG</a>
+          <a href="#why">Why Pyxis</a>
           <a href="#proof">The evidence</a>
         </nav>
         <div className="fw-nav__actions">
@@ -124,7 +124,7 @@ export function LandingStudy({ onScreen }: { onScreen: (next: Screen) => void })
                 <em>Progress</em> you can prove.
               </h1>
               <p className="fw-hero__lead">
-                GWG starts with the learner: a <strong>path that fits their role</strong>,
+                Pyxis starts with the learner: a <strong>path that fits their role</strong>,
                 their starting point and the way they learn best — from onboarding through
                 role-based training and continuous learning, with dated evidence of what
                 changed.
@@ -164,7 +164,7 @@ export function LandingStudy({ onScreen }: { onScreen: (next: Screen) => void })
                   </div>
                   <div className="fw-seal">
                     <span>
-                      GWG
+                      Pyxis
                       <br />
                       record
                     </span>
@@ -292,7 +292,7 @@ export function LandingStudy({ onScreen }: { onScreen: (next: Screen) => void })
                 <em>Three useful views.</em>
               </blockquote>
               <p>
-                Most learning systems report activity. GWG reports what people can do,
+                Most learning systems report activity. Pyxis reports what people can do,
                 and gives each person who needs it a clear view of the same record.
               </p>
             </div>
@@ -337,7 +337,7 @@ export function LandingStudy({ onScreen }: { onScreen: (next: Screen) => void })
         <section className="fw-section" id="why">
           <div className="fw-shell">
             <div className="fw-section__head">
-              <p className="fw-section__label">04 / Why GWG</p>
+              <p className="fw-section__label">04 / Why Pyxis</p>
               <h2>
                 Built around people.
                 <br />
@@ -345,7 +345,7 @@ export function LandingStudy({ onScreen }: { onScreen: (next: Screen) => void })
               </h2>
               <p className="fw-section__note">
                 Most platforms break the SOP into tools and walk every learner down one
-                linear path. GWG starts with the person, uses today's technology to
+                linear path. Pyxis starts with the person, uses today's technology to
                 expand what they can do, and shapes the route around how they learn.
               </p>
             </div>
@@ -443,7 +443,7 @@ export function LandingStudy({ onScreen }: { onScreen: (next: Screen) => void })
               </h2>
               <p>
                 Completion is a milestone. Development is the goal. A scorecard is useful
-                only if someone can defend it, so GWG records the standard, the task and
+                only if someone can defend it, so Pyxis records the standard, the task and
                 the person who signed it off — then seals it, ready to review and export.
               </p>
               <a href="#deployment" className="fw-proof__link">
@@ -463,7 +463,7 @@ export function LandingStudy({ onScreen }: { onScreen: (next: Screen) => void })
                 </div>
                 <div className="fw-seal">
                   <span>
-                    GWG
+                    Pyxis
                     <br />
                     record
                   </span>
@@ -563,7 +563,7 @@ export function LandingStudy({ onScreen }: { onScreen: (next: Screen) => void })
             </div>
           </div>
           <div className="fw-footer__legal">
-            <span>© 2026 GWG · Fieldwork</span>
+            <span>© 2026 Pyxis · Fieldwork</span>
             <span>Illustrative demo · No customer data</span>
           </div>
         </div>

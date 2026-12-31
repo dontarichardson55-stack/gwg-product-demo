@@ -77,7 +77,7 @@ export default function Guest() {
 
       <header className="sticky top-0 z-40 border-b border-border/60 bg-white/85 backdrop-blur-md">
         <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4">
-          <Link to="/" aria-label="GWG demo home">
+          <Link to="/" aria-label="Pyxis demo home">
             <BrandWordmark compact />
           </Link>
           <div className="flex items-center gap-2">
@@ -107,7 +107,7 @@ export default function Guest() {
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
           A limited, interactive look at the priority tools, using one general quality-check example
-          across four sample teams. The Virtual Classroom adds Ori, GWG’s learning guide, which answers from illustrative written standards,
+          across four sample teams. The Virtual Classroom adds Ori, Pyxis’s learning guide, which answers from illustrative written standards,
           quality rules and connected systems. Every learner, score, date and record on this page is illustrative,
           was not supplied by a real company, and does not describe a real company's systems of record.
         </p>

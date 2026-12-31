@@ -76,7 +76,7 @@ const SUGGESTIONS = [
   "What stops a DG acceptance?",
   "Where is FRA-4412?",
   "How do I raise a DG hold?",
-  "How do I use GWG?",
+  "How do I use Pyxis?",
   "What does HR system show for me?",
   "What changed in guide Rev 7.2?",
 ];
@@ -156,7 +156,7 @@ export default function ClassroomCopilot({
   ];
 
   const welcomeText = connectedCount
-    ? "I’m Ori, your learning guide. I answer from your company guides, the compliance rules attached to your role, and the applications GWG is connected to through API. Every answer shows its sources and the reads behind it."
+    ? "I’m Ori, your learning guide. I answer from your company guides, the compliance rules attached to your role, and the applications Pyxis is connected to through API. Every answer shows its sources and the reads behind it."
     : "I’m Ori, your learning guide. No external systems are connected in this demo, so I’ll only explain the workspace and the connection boundary. Reconnect a tool in Administration, then ask about a guide, a shipment or a learning record.";
 
   const [messages, setMessages] = useState<CopilotMessage[]>(() => [
@@ -202,7 +202,7 @@ export default function ClassroomCopilot({
       const names = keys.map((key) => CONNECTION_META[key].name);
       return {
         headline: `${formatList(names)} ${keys.length === 1 ? "is" : "are"} disconnected.`,
-        text: `I can’t retrieve the sources for **${topic}** while ${formatList(names)} ${keys.length === 1 ? "is" : "are"} disconnected. Reconnect in **Administration → Connected tools**, then ask again. GWG will not answer from a source it cannot reach.`,
+        text: `I can’t retrieve the sources for **${topic}** while ${formatList(names)} ${keys.length === 1 ? "is" : "are"} disconnected. Reconnect in **Administration → Connected tools**, then ask again. Pyxis will not answer from a source it cannot reach.`,
         sources: [
           { label: "Administration · Connected tools", detail: "Connection disabled in this demo", kind: "app" },
         ],
@@ -216,11 +216,11 @@ export default function ClassroomCopilot({
       return {
         headline: "Use the scoped write action — not a free-text note.",
         text:
-          "In Forwarding system, the DG panel exposes **Place DG acceptance hold**. GWG has a write-scoped connection for that action. It stages the write, shows the shipment and the reason, then asks for a second confirmation before anything changes. The action is attributed in the audit log.",
+          "In Forwarding system, the DG panel exposes **Place DG acceptance hold**. Pyxis has a write-scoped connection for that action. It stages the write, shows the shipment and the reason, then asks for a second confirmation before anything changes. The action is attributed in the audit log.",
         sources: [
           { label: "DEMO-AIR-DG-014 §7.4", detail: "Hold, correction and release", kind: "sop" },
           { label: "Forwarding system API guide", detail: "DG hold · scoped write", kind: "app" },
-          { label: "GWG audit policy", detail: "Attributed operational actions", kind: "compliance" },
+          { label: "Pyxis audit policy", detail: "Attributed operational actions", kind: "compliance" },
         ],
         apiCalls: [
           { system: "document system", action: "retrieve hold procedure", latencyMs: 38, access: "read" },
@@ -273,16 +273,16 @@ export default function ClassroomCopilot({
 
     if (lower.includes("how do i use") || lower.includes("use gwg") || lower.includes("learning path") || lower.includes("where do i") || lower.includes("navigate") || lower.includes("upload") || lower.includes("gwg help")) {
       return {
-        headline: "GWG is the workspace around the work.",
+        headline: "Pyxis is the workspace around the work.",
         text:
           "Your **learning path** shows what is due and what comes next. The **Virtual Classroom** is where you practise, ask Ori and capture the decision. **Evidence** holds the dated scorecard and manager review. Managers can assign learning or open a review; admins manage the connected tools. Ori sits beside the classroom so a question does not take you out of the work.",
         sources: [
-          { label: "GWG product guide", detail: "Learning path · classroom · evidence", kind: "sop" },
-          { label: "GWG access policy", detail: "Employee, manager and admin views", kind: "compliance" },
-          { label: "GWG learning path", detail: "Illustrative next assignment", kind: "sop" },
+          { label: "Pyxis product guide", detail: "Learning path · classroom · evidence", kind: "sop" },
+          { label: "Pyxis access policy", detail: "Employee, manager and admin views", kind: "compliance" },
+          { label: "Pyxis learning path", detail: "Illustrative next assignment", kind: "sop" },
         ],
         apiCalls: [
-          { system: "GWG learning path", action: "read next assignment", latencyMs: 14, access: "read" },
+          { system: "Pyxis learning path", action: "read next assignment", latencyMs: 14, access: "read" },
         ],
         action: { kind: "open-learning", label: "Open my learning path" },
       };
@@ -294,14 +294,14 @@ export default function ClassroomCopilot({
       return {
         headline: "The learning record follows the person.",
         text:
-          "HR system shows **M. Brunner** in Air Export, DG acceptance at **82%**, next review **scheduled**. GWG reads the worker, role and learning record through the HRIS API; it does not write back to HR system.",
+          "HR system shows **M. Brunner** in Air Export, DG acceptance at **82%**, next review **scheduled**. Pyxis reads the worker, role and learning record through the HRIS API; it does not write back to HR system.",
         sources: [
           { label: "HR system · M. Brunner", detail: "Illustrative worker and learning record", kind: "hr" },
-          { label: "GWG evidence · DEMO-SC-001", detail: "46 → 82 · 28 learners covered", kind: "sop" },
+          { label: "Pyxis evidence · DEMO-SC-001", detail: "46 → 82 · 28 learners covered", kind: "sop" },
         ],
         apiCalls: [
           { system: "HR system", action: "get worker + role", latencyMs: 88, access: "read" },
-          { system: "GWG evidence", action: "read measured scorecard", latencyMs: 12, access: "read" },
+          { system: "Pyxis evidence", action: "read measured scorecard", latencyMs: 12, access: "read" },
         ],
         action: { kind: "open-evidence", label: "Open the evidence" },
       };
@@ -316,11 +316,11 @@ export default function ClassroomCopilot({
           "I retrieve only what your role can see: your own learning record, the guides for your division and the shipments assigned to you. A manager sees team aggregates; compliance sees the audit view. Every read is scoped and logged.",
         sources: [
           { label: "identity provider · group scope", detail: "Illustrative role and group membership", kind: "hr" },
-          { label: "GWG access policy", detail: "Role, division and assignment scopes", kind: "compliance" },
+          { label: "Pyxis access policy", detail: "Role, division and assignment scopes", kind: "compliance" },
         ],
         apiCalls: [
           { system: "identity provider", action: "resolve role + groups", latencyMs: 24, access: "read" },
-          { system: "GWG policy", action: "filter by permission", latencyMs: 9, access: "read" },
+          { system: "Pyxis policy", action: "filter by permission", latencyMs: 9, access: "read" },
         ],
         action: { kind: "open-admin", label: "Manage connections" },
       };
@@ -340,7 +340,7 @@ export default function ClassroomCopilot({
         ],
         apiCalls: [
           { system: "document system", action: "read revision diff", latencyMs: 47, access: "read" },
-          { system: "GWG index", action: "re-map competencies", latencyMs: 19, access: "read" },
+          { system: "Pyxis index", action: "re-map competencies", latencyMs: 19, access: "read" },
         ],
         action: { kind: "open-sop", label: "Open the guide" },
       };
@@ -359,7 +359,7 @@ export default function ClassroomCopilot({
             ? `${connectedCount} of ${tools.length} systems connected.`
             : "No systems connected.",
         text: connectedCount
-          ? `${formatList(connectedNames)} ${connectedCount === 1 ? "is" : "are"} connected to this workspace. ${connectionState} GWG reads at request time and only writes where the workflow requires it.`
+          ? `${formatList(connectedNames)} ${connectedCount === 1 ? "is" : "are"} connected to this workspace. ${connectionState} Pyxis reads at request time and only writes where the workflow requires it.`
           : "No systems are connected in this demo. Ori will not answer from a source it cannot reach. Connect a tool in **Administration → Connected tools** to restore its reads.",
         sources: connectedCount
           ? connectedTools.map((tool): Source => ({
@@ -381,7 +381,7 @@ export default function ClassroomCopilot({
       headline: "Ask a question that crosses the work.",
       text: connectedCount
         ? "Try a procedure, a live shipment or your learning record. I’ll answer from the Guide library, the compliance rule attached to your role and the connected app — and show the sources behind the answer."
-        : "Ask how GWG works, or reconnect a tool in Administration. I won’t cite a system that is disconnected.",
+        : "Ask how Pyxis works, or reconnect a tool in Administration. I won’t cite a system that is disconnected.",
       sources: [
         { label: "Guide library", detail: connections.documents ? "148 controlled documents" : "document system disconnected", kind: "sop" },
         { label: "Compliance rules", detail: "DGR 2026 · role-aware policy", kind: "compliance" },
@@ -442,7 +442,7 @@ export default function ClassroomCopilot({
           "The write is staged, not committed. In production, the DG supervisor receives the confirmation and the action is attributed in the audit log. This demo does not change Forwarding system.",
         sources: [
           { label: "Forwarding system · FRA-4412", detail: "Illustrative shipment · hold staged", kind: "app" },
-          { label: "GWG audit policy", detail: "Write requires a second confirmation", kind: "compliance" },
+          { label: "Pyxis audit policy", detail: "Write requires a second confirmation", kind: "compliance" },
         ],
         apiCalls: [
           { system: "Forwarding system · write scope", action: "stage DG hold", latencyMs: 0, access: "staged" },
@@ -478,7 +478,7 @@ export default function ClassroomCopilot({
             <div>
               <p className="font-display text-lg font-bold tracking-tight">Ori</p>
               <p className="mt-0.5 text-[10px] leading-4 text-white/60">
-                Ori, GWG’s learning guide · for every employee · grounded in company guides, compliance and the apps you already use.
+                Ori, Pyxis’s learning guide · for every employee · grounded in company guides, compliance and the apps you already use.
               </p>
             </div>
           </div>
@@ -724,7 +724,7 @@ export default function ClassroomCopilot({
               <div className="mt-2 flex items-center gap-1 text-[8px] text-muted-foreground">
                 <span className="rounded border border-border bg-background px-1.5 py-0.5">Guides</span>
                 <ArrowRight className="size-2.5" />
-                <span className="rounded border border-border bg-background px-1.5 py-0.5">GWG index</span>
+                <span className="rounded border border-border bg-background px-1.5 py-0.5">Pyxis index</span>
                 <ArrowRight className="size-2.5" />
                 <span className="rounded border border-primary/25 bg-primary/5 px-1.5 py-0.5 text-primary">Ori</span>
               </div>
@@ -743,13 +743,13 @@ export default function ClassroomCopilot({
             </div>
 
             <p className="mt-3 text-[9px] leading-4 text-muted-foreground">
-              Demo connectors are simulated. No Fracht, Forwarding system, HR system or document system record is contacted. In production, GWG uses scoped API credentials and per-role access.
+              Demo connectors are simulated. No Fracht, Forwarding system, HR system or document system record is contacted. In production, Pyxis uses scoped API credentials and per-role access.
             </p>
 
             <div className="mt-3 flex items-start gap-2 rounded-lg border border-border/60 bg-muted/30 p-2.5">
               <Cloud className="mt-0.5 size-3.5 shrink-0 text-primary" />
               <p className="text-[9px] leading-4 text-muted-foreground">
-                <span className="font-semibold text-foreground">Interoperability is the point.</span> GWG sits between the systems of record and the work, so the learner does not have to copy data from Forwarding system into the classroom.
+                <span className="font-semibold text-foreground">Interoperability is the point.</span> Pyxis sits between the systems of record and the work, so the learner does not have to copy data from Forwarding system into the classroom.
               </p>
             </div>
           </div>

@@ -2302,14 +2302,14 @@ export default function Walkthrough() {
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 pb-3">
             <div className="flex items-center gap-2">
               <span className="flex size-8 items-center justify-center rounded-lg border border-primary/20 bg-primary/5 text-primary"><Bot className="size-4" /></span>
-              <div><p className="text-sm font-semibold">GWG Coach</p><p className="font-mono text-[8px] uppercase tracking-[0.12em] text-muted-foreground">Illustrative · not live AI</p></div>
+              <div><p className="text-sm font-semibold">Pyxis Coach</p><p className="font-mono text-[8px] uppercase tracking-[0.12em] text-muted-foreground">Illustrative · not live AI</p></div>
             </div>
             <span className="rounded-full border border-border bg-muted/40 px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.12em] text-muted-foreground">{coachStyle} mode</span>
           </div>
           <div className="mt-4 flex-1 space-y-3 overflow-y-auto pr-1">
             {coachMessages.map((message, index) => (
               <div key={`${message.role}-${index}`} className={cn("max-w-[88%] rounded-xl border p-3 text-xs leading-5", message.role === "user" ? "ml-auto border-primary/20 bg-primary/5" : "border-border/60 bg-background/50")}>
-                <p className="mb-1 font-mono text-[8px] uppercase tracking-[0.12em] text-muted-foreground">{message.role === "user" ? "You" : "GWG Coach"}</p>
+                <p className="mb-1 font-mono text-[8px] uppercase tracking-[0.12em] text-muted-foreground">{message.role === "user" ? "You" : "Pyxis Coach"}</p>
                 <p>{message.text}</p>
               </div>
             ))}
@@ -2588,7 +2588,7 @@ export default function Walkthrough() {
     <div className="min-h-screen bg-[#f5f7fb] text-foreground">
       <header className="sticky top-0 z-40 border-b border-border/70 bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-[1500px] items-center gap-3 px-4 sm:px-6">
-          <Link to="/" aria-label="GWG demo home" className="shrink-0">
+          <Link to="/" aria-label="Pyxis demo home" className="shrink-0">
             <BrandWordmark compact />
           </Link>
           <div className="hidden items-center gap-2 sm:flex">
@@ -2670,7 +2670,7 @@ export default function Walkthrough() {
           <div className="border-b border-border/60 px-4 py-4">
             <p className="font-display text-sm font-bold">Your company</p>
             <p className="mt-1 font-mono text-[8px] uppercase tracking-[0.14em] text-muted-foreground">150+ offices · 50+ countries</p>
-            <p className="mt-2 text-[10px] leading-4 text-muted-foreground">A complete, open demo of the GWG workspace. Every record is illustrative.</p>
+            <p className="mt-2 text-[10px] leading-4 text-muted-foreground">A complete, open demo of the Pyxis workspace. Every record is illustrative.</p>
           </div>
           <nav className="flex-1 space-y-5 overflow-y-auto px-2 py-4">
             {NAV_GROUPS.map((group) => (

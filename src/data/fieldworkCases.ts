@@ -191,7 +191,7 @@ const sharedTopics = (sealCode: string, reviewer: string, date: string): OriTopi
     worked:
       "Ori can read the quality check standard and quote §4.2. Changing the record requires a second confirmation; the read itself is logged.",
     sources: [
-      { id: "01", title: "GWG product guide", meta: "Ori · read / write boundary" },
+      { id: "01", title: "Pyxis product guide", meta: "Ori · read / write boundary" },
       { id: "02", title: "Access policy", meta: "Learner · manager · admin" },
       { id: "03", title: "Activity record", meta: "Every read is attributed" },
     ],

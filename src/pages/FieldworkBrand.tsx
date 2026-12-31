@@ -5,7 +5,7 @@ export function Brand({ size = 32 }: { size?: number }) {
     <div className="fw-brand">
       <GwgLogo size={size} />
       <span className="fw-brand__type">
-        <span className="fw-brand__name">GWG</span>
+        <span className="fw-brand__name">Pyxis</span>
         <span className="fw-brand__descriptor">Workforce development infrastructure</span>
       </span>
     </div>
