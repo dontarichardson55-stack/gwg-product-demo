@@ -153,7 +153,8 @@ function redirectTo(location) {
 function isStaticAssetPath(pathname) {
   if (pathname === "/logo.svg" || pathname === "/favicon.ico" || pathname === "/manifest.webmanifest") return true;
   // The public agent catalog is a prebuilt static page linked from the landing.
-  if (pathname === "/agent-catalog.html") return true;
+  // Static asset hosting redirects .html to the clean path and serves it there.
+  if (pathname === "/agent-catalog.html" || pathname === "/agent-catalog") return true;
   return pathname.startsWith("/fonts/") || pathname.startsWith("/assets/") || pathname.startsWith("/audio/");
 }
 
@@ -189,7 +190,7 @@ export default {
       if (url.pathname.startsWith("/platform/")) {
         const inner = url.pathname.slice("/platform".length);
         if (inner === "/index.html") return redirectTo(`/platform/${url.search}`);
-        if (inner === "/agent-catalog.html") return redirectTo("/agent-catalog.html");
+        if (inner === "/agent-catalog.html" || inner === "/agent-catalog") return redirectTo("/agent-catalog");
         if (inner !== "/" && !inner.startsWith("/assets/")) {
           return redirectTo(platformShowcaseUrl(inner));
         }

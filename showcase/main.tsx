@@ -1775,7 +1775,14 @@ document.addEventListener(
     const url = new URL(anchor.href, location.href);
     if (url.origin !== location.origin) return;
     if (url.pathname.startsWith("/assets/") || url.pathname.startsWith("/fonts/") || url.pathname.startsWith("/audio/") || url.pathname.startsWith("/api/")) return;
-    if (url.pathname === "/agent-catalog.html" || url.pathname === "/platform/agent-catalog.html") return;
+    if (
+      url.pathname === "/agent-catalog.html" ||
+      url.pathname === "/agent-catalog" ||
+      url.pathname === "/platform/agent-catalog.html" ||
+      url.pathname === "/platform/agent-catalog"
+    ) {
+      return;
+    }
 
     // Hash-only links on the current page, such as #demo or #platform, scroll normally.
     if (url.hash && url.pathname === location.pathname && url.search === location.search) return;
