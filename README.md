@@ -20,9 +20,9 @@ The Worker opens the Starwood platform showcase at `/platform/`:
   sample data; it submits nothing and stores nothing.
 - **Clean app paths** such as `/programs`, `/owner?tab=billing`,
   `/admin/engineering/finops`, `/auth`, `/verify` and `/guest` redirect to the
-  matching showcase view and keep any query string. Unknown paths land on the
-  themed page-not-found view. `/`, `/index.html` and `/platform` redirect to
-  `/platform/`.
+  matching showcase view. Unknown paths land on the themed page-not-found view.
+  `/`, `/index.html`, `/platform` and `/platform/index.html` redirect to
+  `/platform/` and keep any showcase query string.
 - **Assets and API routes** keep their own paths: `/assets/`, `/platform/assets/`,
   `/fonts/`, `/audio/`, `/logo.svg`, `/api/demo-request` and
   `/api/build-walkthrough`.

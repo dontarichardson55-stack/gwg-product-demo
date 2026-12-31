@@ -7,6 +7,7 @@
 // show how companies build on GWG. The walkthrough reads no database, accepts
 // no free text and answers only GET for five fixed tracks.
 import { walkthroughPayload } from "./shared/buildWalkthrough.js";
+import { showcaseQueryFor } from "./shared/showcaseRoutes.js";
 
 const SECURITY_HEADERS = {
   "content-security-policy": [
@@ -131,57 +132,11 @@ function handleBuildWalkthrough(request, url) {
   });
 }
 
-const WORKSPACE_CLEAN_PATHS = new Set([
-  "/profile", "/learning", "/coach", "/programs", "/scorecards",
-  "/workforce-intelligence", "/workforce-map", "/my-workers", "/team",
-  "/activity", "/compare-learning", "/admin/integrations", "/instruments",
-  "/compliance", "/evaluation", "/pretest", "/credentials", "/proof", "/admin",
-]);
-const BACKEND_CLEAN_PATHS = [
-  "/admin/engineering", "/admin/engineering/finops", "/admin/engineering/mli",
-  "/admin/engineering/deployment-delivery", "/admin/engineering/pipeline",
-  "/admin/engineering/compliance", "/admin/engineering/notifications",
-  "/admin/engineering/reliability", "/admin/engineering/platform",
-];
-const OWNER_TABS = new Set([
-  "overview", "companies", "admissions", "billing", "bots", "services",
-  "staff", "approvals", "audit", "config",
-]);
-
-// Every page-like path resolves to the Starwood platform showcase. This keeps
-// clean app links, old standalone paths and unknown URLs on the themed pages
-// instead of the retired cream/navy standalone screens.
+// Every page-like path resolves to the Starwood platform showcase. The route
+// tables live in shared/showcaseRoutes.js so the Worker and the showcase agree
+// on every workspace, owner and backend path.
 function platformShowcaseUrl(pathname, searchParams) {
-  const cleaned = pathname.replace(/\/+$/, "") || "/";
-  const query = (view, extra = {}) => {
-    const next = new URLSearchParams({ view, ...extra });
-    return `/platform/?${next.toString()}`;
-  };
-  if (cleaned === "/" || cleaned === "/dashboard" || cleaned === "/walkthrough") {
-    return query("dashboard");
-  }
-  if (cleaned === "/owner/sign-in" || cleaned === "/owner-signin") {
-    return query("public", { page: "ownerSignIn" });
-  }
-  if (cleaned === "/owner") {
-    const tab = searchParams.get("tab") ?? "overview";
-    return query("owner", { tab: OWNER_TABS.has(tab) ? tab : "overview" });
-  }
-  if (cleaned.startsWith("/owner/")) {
-    const tab = cleaned.slice("/owner/".length);
-    return query("owner", { tab: OWNER_TABS.has(tab) ? tab : "overview" });
-  }
-  if (cleaned.startsWith("/admin/engineering")) {
-    const backend = [...BACKEND_CLEAN_PATHS]
-      .sort((a, b) => b.length - a.length)
-      .find((path) => cleaned === path || cleaned.startsWith(`${path}/`)) ?? "/admin/engineering";
-    return query("backend", { path: backend });
-  }
-  if (WORKSPACE_CLEAN_PATHS.has(cleaned)) return query("workspace", { path: cleaned });
-  if (cleaned === "/guest" || cleaned === "/studio") return query("public", { page: "guest" });
-  if (cleaned === "/verify") return query("public", { page: "verify" });
-  if (cleaned === "/auth" || cleaned === "/signin" || cleaned === "/login") return query("public", { page: "auth" });
-  return query("public", { page: "notFound" });
+  return `/platform/${showcaseQueryFor(pathname, searchParams)}`;
 }
 
 function redirectTo(location) {
@@ -192,7 +147,7 @@ function redirectTo(location) {
 }
 
 function isStaticAssetPath(pathname) {
-  if (pathname === "/logo.svg" || pathname === "/favicon.ico") return true;
+  if (pathname === "/logo.svg" || pathname === "/favicon.ico" || pathname === "/manifest.webmanifest") return true;
   return pathname.startsWith("/fonts/") || pathname.startsWith("/assets/") || pathname.startsWith("/audio/");
 }
 

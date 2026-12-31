@@ -15,7 +15,13 @@ import {
 import { PyxisPortrait } from "../src/components/gwg/PyxisPortraits";
 import { DASHBOARD_CREW, ownerGuideFor } from "../src/data/starwoodGuides";
 import {
-  Activity, AlertTriangle, ArrowLeft, ArrowRight, Award, Bell, Bot, Building2,
+  BACKEND_PAGES,
+  OWNER_TABS,
+  WORKSPACE_PAGES,
+  showcaseQueryFor,
+} from "../shared/showcaseRoutes.js";
+import {
+  Activity, ArrowLeft, ArrowRight, Award, Bell, Bot, Building2,
   CheckCircle2, ClipboardCheck, CreditCard, FileCheck2, FileText, FlaskConical,
   Gauge, GitBranch, GraduationCap, History, KeyRound, LayoutDashboard, LogOut,
   Map as MapIcon, Menu, Palette, Plus, Radar, Scale, ScanSearch, Search, Settings,
@@ -102,27 +108,7 @@ function PreviewNav() {
 /* Workspace shell and dashboard                                              */
 /* -------------------------------------------------------------------------- */
 
-const workspacePages = [
-  ["/profile", "Profile", "Your role path, starting trace and next measured step.", "Set a goal"],
-  ["/learning", "Learning", "Short lessons, practice drills and applied tasks built from your written standard.", "Open lesson"],
-  ["/coach", "Learning Coach", "A coaching guide that reads your record and asks the next useful question.", "Start a session"],
-  ["/programs", "Programs", "Each program moves from a fixed start to dated evidence.", "New program"],
-  ["/scorecards", "Scorecards", "Dated, sealed records held for two different approvers.", "Open scorecards"],
-  ["/workforce-intelligence", "Workforce Intel", "Recorded evidence shows where skills grow and where gaps stay open.", "Open report"],
-  ["/workforce-map", "Workforce Map", "People and agents on one read-only map, with every handoff named.", "Open map"],
-  ["/my-workers", "My Workers", "Name your Wild Worker, choose its look and sound, and keep its job clear.", "Build a worker"],
-  ["/team", "Team", "Roster, roles, assignments and the evidence each team member holds.", "Manage team"],
-  ["/activity", "Activity", "A dated feed of reviews, observations and completed practice.", "Open activity"],
-  ["/compare-learning", "Compare", "Compare cohorts on the same measured standard without pooling guesses.", "Compare cohorts"],
-  ["/admin/integrations", "Integrations", "Connected services show what is recorded and what is still unknown.", "Open connections"],
-  ["/instruments", "Instruments", "Survey instruments and rubrics, with recorded reliability evidence.", "Open instruments"],
-  ["/compliance", "Compliance", "Policy evidence lines up with dates, owners and review decisions.", "Open compliance"],
-  ["/evaluation", "Evaluation", "Curriculum and assessment quality checks with named reviewers.", "Open evaluation"],
-  ["/pretest", "Pretest", "A fixed starting check so every later score compares like with like.", "Open pretest"],
-  ["/credentials", "Credentials", "Sealed scorecards and verification IDs ready to share.", "Open credentials"],
-  ["/proof", "Proof Center", "Evidence-backed due diligence without learner-level exposure.", "Open proof center"],
-  ["/admin", "Admin", "Company roles, approvals and workspace settings stay separate and dated.", "Open admin"],
-] as const;
+const workspacePages = WORKSPACE_PAGES as readonly (readonly [string, string, string, string])[];
 
 function NavItem({ label, step, active, Icon, href }: { label: string; step: string; active?: boolean; Icon: typeof Target; href: string }) {
   return (
@@ -514,12 +500,24 @@ function WorkspacePageMock() {
 /* Owner console                                                              */
 /* -------------------------------------------------------------------------- */
 
-const tabs = [
-  ["overview", "Overview", Gauge], ["companies", "Companies & users", Building2], ["admissions", "Signup queue", UserPlus],
-  ["billing", "Billing & revenue", CreditCard], ["bots", "Bots & traces", Bot], ["services", "Services & jobs", Activity],
-  ["staff", "Pyxis team", Users], ["approvals", "Approval queue", ShieldCheck], ["audit", "Audit trail", History],
-  ["config", "Prompt & config versions", GitBranch],
-] as const;
+const tabMeta: Record<string, { label: string; Icon: typeof Gauge }> = {
+  overview: { label: "Overview", Icon: Gauge },
+  companies: { label: "Companies & users", Icon: Building2 },
+  admissions: { label: "Signup queue", Icon: UserPlus },
+  billing: { label: "Billing & revenue", Icon: CreditCard },
+  bots: { label: "Bots & traces", Icon: Bot },
+  services: { label: "Services & jobs", Icon: Activity },
+  staff: { label: "Pyxis team", Icon: Users },
+  approvals: { label: "Approval queue", Icon: ShieldCheck },
+  audit: { label: "Audit trail", Icon: History },
+  config: { label: "Prompt & config versions", Icon: GitBranch },
+};
+
+/* The tab keys come from the shared showcase route table; this map holds only
+   the console labels and icons. */
+const tabs = OWNER_TABS.map(
+  (key) => [key, tabMeta[key]?.label ?? key, tabMeta[key]?.Icon ?? Gauge] as const,
+);
 
 type OwnerTab = (typeof tabs)[number][0];
 
@@ -596,7 +594,7 @@ function OpsStatus({ children }: { children: React.ReactNode }) {
   return <span className="ops-status inline-flex rounded-md border border-border bg-muted px-2 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.08em]">{children}</span>;
 }
 
-function OwnerTabDetail({ tab, demo }: { tab: OwnerTab; demo: (typeof ownerDemos)[Exclude<OwnerTab, "overview">] }) {
+function OwnerTabDetail({ demo }: { demo: (typeof ownerDemos)[Exclude<OwnerTab, "overview">] }) {
   return (
     <>
       <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -729,7 +727,7 @@ function OwnerConsole() {
               </div>
             </>
           ) : (
-            <OwnerTabDetail tab={activeTab} demo={demo} />
+            <OwnerTabDetail demo={demo} />
           )}
           <footer className="starwood-ops__footer mt-10 border-t border-border pt-5 text-[11px] leading-5 text-muted-foreground">Pyxis INTERNAL · No learner vectors, chat bodies, API keys, or integration credentials are exposed here. Health and usage describe stored evidence; unknown is not healthy and missing billing is not free.</footer>
         </main>
@@ -742,17 +740,7 @@ function OwnerConsole() {
 /* Backend consoles                                                           */
 /* -------------------------------------------------------------------------- */
 
-const backendPages = [
-  ["/admin/engineering", "Engineering"],
-  ["/admin/engineering/finops", "FinOps"],
-  ["/admin/engineering/mli", "MLI integrity"],
-  ["/admin/engineering/deployment-delivery", "Deployment delivery"],
-  ["/admin/engineering/pipeline", "Pipeline"],
-  ["/admin/engineering/compliance", "Compliance"],
-  ["/admin/engineering/notifications", "Notifications"],
-  ["/admin/engineering/reliability", "Reliability"],
-  ["/admin/engineering/platform", "Platform"],
-] as const;
+const backendPages = BACKEND_PAGES as readonly (readonly [string, string])[];
 
 const backendDemos: Record<string, {
   eyebrow: string; title: string; lead: string; metrics: [string, string, string][]; panel: string; rows: [string, string][];
@@ -1038,27 +1026,10 @@ function PublicPageMock() {
 
 /* Real Starwood guide actions are React Router links to clean app paths such
    as /programs, /pretest, /verify, /guest, /studio and /owner?tab=services.
-   This showcase keeps all pages on the /platform/ index, so map each clean
-   path to its showcase URL before React Router handles the click. Unknown
-   paths land on the Starwood page-not-found view, never an old-theme page. */
-function showcaseTargetFor(pathname: string, params: URLSearchParams) {
-  const p = pathname.replace(/\/+$/, "") || "/";
-  const query = (viewName: string, extra: Record<string, string> = {}) =>
-    `?view=${viewName}${Object.entries(extra).map(([k, v]) => `&${k}=${encodeURIComponent(v)}`).join("")}`;
-  if (p === "/" || p === "/dashboard" || p === "/walkthrough") return query("dashboard");
-  if (p === "/owner/sign-in" || p === "/owner-signin") return query("public", { page: "ownerSignIn" });
-  if (p === "/owner") return query("owner", { tab: params.get("tab") ?? "overview" });
-  if (p.startsWith("/owner/")) return query("owner", { tab: p.slice("/owner/".length) || "overview" });
-  if (p.startsWith("/admin/engineering")) {
-    const backendPath = [...backendPages].sort((a, b) => b[0].length - a[0].length).find(([bp]) => p === bp || p.startsWith(`${bp}/`))?.[0] ?? "/admin/engineering";
-    return query("backend", { path: backendPath });
-  }
-  if (workspacePages.some(([wp]) => wp === p)) return query("workspace", { path: p });
-  if (p === "/guest" || p === "/studio") return query("public", { page: "guest" });
-  if (p === "/verify") return query("public", { page: "verify" });
-  if (p === "/auth" || p === "/signin" || p === "/login") return query("public", { page: "auth" });
-  return query("public", { page: "notFound" });
-}
+   This showcase keeps all pages on the /platform/ index, so it maps each clean
+   path to its showcase URL with the same shared route table the demo Worker
+   uses. Unknown paths land on the Starwood page-not-found view, never an
+   old-theme page. */
 
 document.addEventListener(
   "click",
@@ -1073,7 +1044,7 @@ document.addEventListener(
     if (url.pathname.startsWith("/assets/") || url.pathname.startsWith("/fonts/") || url.pathname.startsWith("/api/")) return;
     event.preventDefault();
     event.stopPropagation();
-    location.assign(showcaseTargetFor(url.pathname, url.searchParams));
+    location.assign(showcaseQueryFor(url.pathname, url.searchParams));
   },
   true,
 );

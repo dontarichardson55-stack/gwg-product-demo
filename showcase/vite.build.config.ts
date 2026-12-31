@@ -6,7 +6,7 @@ import { defineConfig } from "vite";
 
 // Builds the Starwood platform showcase to dist/platform, served at /platform/
 // by the demo Worker. The showcase imports the Starwood components and theme
-// copied into src/ so the standalone demo and the platform share one look.
+// in src/ so the standalone demo and the platform share one look.
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.resolve(here, "..");
 
@@ -15,7 +15,6 @@ export default defineConfig({
   base: "/platform/",
   plugins: [react(), tailwindcss()],
   resolve: {
-    alias: { "@": path.join(repo, "src") },
     // The showcase entry imports demo source from src/. Dedupe keeps one
     // React and one router in the bundle.
     dedupe: [

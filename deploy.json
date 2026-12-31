@@ -11,6 +11,11 @@
       "name": "shared/buildWalkthrough.js",
       "type": "esm",
       "path": "./shared/buildWalkthrough.js"
+    },
+    {
+      "name": "shared/showcaseRoutes.js",
+      "type": "esm",
+      "path": "./shared/showcaseRoutes.js"
     }
   ],
   "assetsDirectory": "./dist",
