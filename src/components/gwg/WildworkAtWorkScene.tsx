@@ -4,9 +4,10 @@ import { useId } from "react";
  * At-work illustrations for the featured Wild Workers.
  *
  * Each scene is drawn as its own workplace, not an enlarged realm landscape:
- * an onboarding welcome desk for Harbor, a lesson studio for Tutor, a harbor
- * dispatch counter for Dispatch, a policy review chamber for Clause and an
- * evidence-pack desk for Ledger. Hand-built SVG keeps every scene sharp,
+ * an onboarding welcome desk for Harbor, a lesson studio for Tutor, a dispatch
+ * counter for Dispatch, a policy review chamber for Clause and an
+ * evidence-pack desk for Ledger. The windows and portholes look out on the
+ * forest treehouse city. Hand-built SVG keeps every scene sharp,
  * offline and in the same ink, gold and teal field-guide style as the rest of
  * the landing.
  */
@@ -31,17 +32,17 @@ const SCENE_META: Record<SpotlightWorkerId, { title: string; description: string
   gapz: {
     title: "Harbor at the onboarding welcome desk",
     description:
-      "Harbor, the fuzzy purple Wild Worker, points a gold ruler at a Day 1 checklist from a welcoming lobby desk with a purple harbor porthole, welcome folder, name badge and tablet.",
+      "Harbor, the fuzzy purple Wild Worker, points a gold ruler at a Day 1 checklist from a welcoming lobby desk with a round porthole framing forest treehouses at sunrise, welcome folder, name badge and tablet.",
   },
   doer: {
-    title: "Dispatch at the harbor operations desk",
+    title: "Dispatch at the delivery operations desk",
     description:
-      "Dispatch scans a packed parcel at a harbor counter while a route board confirms the handoff.",
+      "Dispatch scans a packed parcel at a parcel counter while a route board confirms the handoff and a window frames the forest treehouse city.",
   },
   stan: {
     title: "Clause in the contract review chamber",
     description:
-      "Clause, the heron, marks one clause in a contract under a brass lamp, with law books and snowy peaks behind.",
+      "Clause, the heron, marks one clause in a contract under a brass lamp, with law books and forest treehouses behind.",
   },
   tally: {
     title: "Ledger at the compliance evidence desk",
@@ -99,7 +100,7 @@ function GapzAtWork({ u }: { u: string }) {
       </g>
       <circle cx="124" cy="116" r="104" fill={`url(#${u}-gapz-glow)`} />
 
-      {/* Porthole with a cove sunrise */}
+      {/* Porthole with a forest treehouse sunrise */}
       <g>
         <circle cx="68" cy="100" r="53" fill="#3a2670" opacity="0.22" />
         <circle cx="68" cy="100" r="48" fill={`url(#${u}-gapz-sky)`} stroke={INK} strokeWidth="4" />
@@ -107,17 +108,35 @@ function GapzAtWork({ u }: { u: string }) {
           <circle cx="68" cy="100" r="44" />
         </clipPath>
         <g clipPath={`url(#${u}-gapz-port)`}>
-          <circle cx="78" cy="104" r="14" fill="#ffd978" />
           <circle cx="78" cy="104" r="22" fill="#ffd978" opacity="0.22" />
-          <path d="M24 112 C40 104 52 106 62 102 C74 98 92 100 112 92 V144 H24 Z" fill="#4c3a86" opacity="0.75" />
-          <path d="M24 122 C46 114 74 118 112 110 V144 H24 Z" fill="#2e6f95" />
-          <path d="M24 132 C52 124 84 128 112 122 V144 H24 Z" fill="#1f5680" />
-          <path d="M94 112 L97 86 L103 86 L106 112 Z" fill="#f7ead0" stroke={INK} strokeWidth="1.6" />
-          <rect x="96" y="81" width="8" height="6" rx="1.5" fill={CORAL} stroke={INK} strokeWidth="1.4" />
-          <path d="M100 82 L113 75 M100 82 L87 75" stroke={GOLD} strokeWidth="1.4" opacity="0.7" />
-          <path d="M46 124 H66 L62 131 H50 Z" fill={INK} />
-          <path d="M57 122 V111 L66 122 Z" fill={CREAM} />
-          <path d="M50 126 H64 L62 129 H52 Z" fill={CORAL} opacity="0.85" />
+          <circle cx="78" cy="104" r="14" fill="#ffd978" />
+          <path d="M24 112 C34 102 44 104 52 98 C62 92 78 96 88 92 C98 88 108 94 112 90 V144 H24 Z" fill="#3f5f86" opacity="0.7" />
+          <rect x="38" y="78" width="6" height="44" fill="#2f426c" opacity="0.85" />
+          <rect x="82" y="74" width="7" height="48" fill="#2f426c" opacity="0.85" />
+          <g fill="#3f7d72">
+            <circle cx="42" cy="80" r="12" />
+            <circle cx="54" cy="76" r="10" />
+            <circle cx="86" cy="74" r="13" />
+            <circle cx="98" cy="78" r="10" />
+          </g>
+          <g fill="#5aa38f" opacity="0.8">
+            <circle cx="40" cy="76" r="6" />
+            <circle cx="84" cy="70" r="6" />
+            <circle cx="96" cy="74" r="5" />
+          </g>
+          <rect x="52" y="106" width="24" height="18" rx="1.5" fill="#f3dfba" />
+          <path d="M49 106 L64 91 L79 106 Z" fill="#4f8f7c" />
+          <path d="M64 91 L76 106" stroke="#3fa79c" strokeWidth="2" fill="none" />
+          <circle cx="64" cy="113" r="4" fill="#ffe7a3" stroke={INK} strokeWidth="1.2" />
+          <rect x="61" y="116" width="6" height="8" rx="2" fill="#7a5a43" />
+          <rect x="82" y="112" width="18" height="13" rx="1.5" fill="#f2dab0" />
+          <path d="M79 112 L91 101 L103 112 Z" fill="#8a7bc8" />
+          <circle cx="91" cy="118" r="3.2" fill="#ffe7a3" stroke={INK} strokeWidth="1.1" />
+          <path d="M76 111 Q 79 117 82 111" fill="none" stroke="#b9885a" strokeWidth="1.8" />
+          <path d="M24 128 C40 120 56 126 72 122 C88 118 100 124 112 118 V144 H24 Z" fill="#2f6f7c" />
+          <path d="M24 136 C44 130 74 134 112 128 V144 H24 Z" fill="#24535e" />
+          <circle cx="70" cy="114" r="1.6" fill="#ffd56e" />
+          <circle cx="99" cy="114" r="1.6" fill="#ffd56e" />
         </g>
         <path d="M68 52 V148 M20 100 H116" stroke={INK} strokeWidth="2" opacity="0.55" />
         {Array.from({ length: 8 }).map((_, index) => {
@@ -551,7 +570,7 @@ function DubAtWork({ u }: { u: string }) {
 }
 
 /* --------------------------------------------------------------------------
-   2. Dispatch — the harbor operations counter
+   2. Dispatch — the delivery operations counter
    -------------------------------------------------------------------------- */
 
 function DoerAtWork({ u }: { u: string }) {
@@ -567,11 +586,6 @@ function DoerAtWork({ u }: { u: string }) {
           <stop offset="0.45" stopColor="#e48875" />
           <stop offset="0.78" stopColor="#ffd09a" />
           <stop offset="1" stopColor="#ffedc8" />
-        </linearGradient>
-        <linearGradient id={`${u}-sea`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ef9c7f" />
-          <stop offset="0.35" stopColor="#2f8aa3" />
-          <stop offset="1" stopColor="#0c4767" />
         </linearGradient>
         <linearGradient id={`${u}-counter`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#c99355" />
@@ -592,32 +606,52 @@ function DoerAtWork({ u }: { u: string }) {
         <path d="M0 16 H400 M0 150 H190 M184 16 V170" />
       </g>
 
-      {/* Harbor window */}
+      {/* Forest treehouse window */}
       <g>
         <rect x="18" y="20" width="148" height="112" rx="9" fill={`url(#${u}-sky)`} stroke={INK} strokeWidth="3.2" />
         <circle cx="118" cy="70" r="26" fill="#ffe8b1" opacity="0.35" />
         <circle cx="118" cy="70" r="15" fill="#fff1cc" />
-        <rect x="18" y="106" width="148" height="26" fill={`url(#${u}-sea)`} />
-        <g fill="#17324c" opacity="0.86">
-          <path d="M18 106 L24 90 L28 106 Z M150 106 L156 86 L162 106 Z" />
-          <path d="M34 92 H70 L64 100 H40 Z" />
-          <path d="M132 94 H160 L155 101 H136 Z" />
-          <rect x="48" y="74" width="5" height="24" />
-          <path d="M50 74 L82 68" stroke="#17324c" strokeWidth="2.4" />
-          <rect x="142" y="76" width="4" height="24" />
-          <path d="M144 76 L112 80" stroke="#17324c" strokeWidth="2.4" />
+        <g fill="#ffe8b1" opacity="0.8">
+          <circle cx="34" cy="36" r="1.6" />
+          <circle cx="60" cy="46" r="1.3" />
+          <circle cx="146" cy="34" r="1.6" />
+          <circle cx="156" cy="50" r="1.2" />
+          <circle cx="80" cy="34" r="1.2" />
         </g>
-        <g fill="#f7c463">
-          <rect x="40" y="82" width="22" height="8" rx="1.5" />
-          <rect x="46" y="72" width="12" height="8" rx="1.5" />
-          <rect x="112" y="88" width="16" height="6" rx="1.5" />
+        <circle cx="42" cy="44" r="6" fill="#ffe08a" />
+        <ellipse cx="42" cy="44" rx="11" ry="3" fill="none" stroke="#ffe8b1" strokeWidth="1.6" opacity="0.75" />
+        <rect x="34" y="58" width="7" height="66" fill="#163f45" />
+        <rect x="132" y="52" width="8" height="72" fill="#163f45" />
+        <g fill="#1f6b63">
+          <circle cx="36" cy="60" r="14" />
+          <circle cx="52" cy="56" r="12" />
+          <circle cx="134" cy="56" r="15" />
+          <circle cx="152" cy="62" r="12" />
         </g>
-        <g stroke="#ffd3a2" strokeWidth="1.8" strokeLinecap="round" opacity="0.75">
-          <path d="M28 116 H54 M68 120 H96 M118 116 H138 M34 126 H60 M106 128 H132" />
+        <g fill="#2f8a7c" opacity="0.85">
+          <circle cx="34" cy="55" r="7" />
+          <circle cx="130" cy="50" r="7" />
+          <circle cx="148" cy="57" r="6" />
         </g>
-        <g fill="#17324c">
-          <path d="M84 124 C88 116 96 116 100 124 Z" />
-          <path d="M92 120 V104 M92 106 L98 110" stroke="#17324c" strokeWidth="2" strokeLinecap="round" />
+        <rect x="50" y="84" width="28" height="20" rx="1.5" fill="#f3dfba" />
+        <path d="M47 84 L64 67 L81 84 Z" fill="#4f8f7c" />
+        <path d="M64 67 L78 84" stroke="#3fa79c" strokeWidth="2.2" fill="none" />
+        <circle cx="64" cy="91" r="4.4" fill="#ffe7a3" stroke={INK} strokeWidth="1.4" />
+        <rect x="61" y="96" width="6" height="8" rx="2" fill="#7a5a43" />
+        <rect x="102" y="84" width="24" height="20" rx="1.5" fill="#f2dab0" />
+        <path d="M98 84 L106 72 H122 L130 84 Z" fill="#a1563f" />
+        <path d="M103 72 L109 62 H119 L125 72 Z" fill="#b7674c" />
+        <rect x="108" y="89" width="11" height="10" rx="2" fill="#f8e3ac" stroke={INK} strokeWidth="1.2" />
+        <path d="M54 104 V122 M74 104 V120 M106 104 V118 M122 104 V116" stroke="#7a5a43" strokeWidth="2" />
+        <path d="M78 88 Q 90 98 102 86" fill="none" stroke="#b9885a" strokeWidth="2" />
+        <path d="M78 84 Q 90 94 102 82" fill="none" stroke="#b9885a" strokeWidth="1.4" opacity="0.7" />
+        <path d="M18 120 C40 112 62 118 84 114 C108 110 140 116 166 108 V132 H18 Z" fill="#0f3c3e" />
+        <path d="M18 126 C44 120 70 124 98 120 C124 116 146 122 166 116 V132 H18 Z" fill="#0a2c31" />
+        <g fill="#ffd56e">
+          <circle cx="82" cy="94" r="2" />
+          <circle cx="98" cy="92" r="2" />
+          <circle cx="44" cy="78" r="1.6" />
+          <circle cx="140" cy="80" r="1.6" />
         </g>
         <path d="M92 20 V132 M18 76 H166" stroke={INK} strokeWidth="2.8" opacity="0.86" />
         <rect x="10" y="130" width="164" height="8" rx="3" fill="#d8a668" stroke={INK} strokeWidth="2.2" />
@@ -797,11 +831,6 @@ function StanAtWork({ u }: { u: string }) {
           <stop offset="0.55" stopColor="#2f83a8" />
           <stop offset="1" stopColor="#c8f0fa" />
         </linearGradient>
-        <linearGradient id={`${u}-peak`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#6fc9e2" />
-          <stop offset="0.5" stopColor="#2f7ea3" />
-          <stop offset="1" stopColor="#0d3c5c" />
-        </linearGradient>
         <linearGradient id={`${u}-desk`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#3f7e94" />
           <stop offset="1" stopColor="#17465c" />
@@ -821,7 +850,7 @@ function StanAtWork({ u }: { u: string }) {
         <path d="M0 24 H400 M0 176 H400 M110 24 V176" />
       </g>
 
-      {/* Tall arched window with crystal peaks */}
+      {/* Tall arched window with forest treehouses */}
       <g>
         <path
           d="M226 150 V56 C226 30 246 12 272 12 C298 12 318 30 318 56 V150 Z"
@@ -831,11 +860,43 @@ function StanAtWork({ u }: { u: string }) {
         />
         <circle cx="298" cy="42" r="17" fill="#fff3c9" opacity="0.35" />
         <circle cx="298" cy="42" r="9" fill="#fff8dc" />
-        <path d="M226 142 L250 86 L266 112 L280 74 L314 142 Z" fill={`url(#${u}-peak)`} />
-        <path d="M250 86 L240 100 L250 97 L258 106 L266 97 Z" fill="#e6fbff" opacity="0.88" />
-        <path d="M280 74 L270 91 L280 87 L289 98 L298 86 Z" fill="#e6fbff" opacity="0.75" />
-        <path d="M318 142 L292 108 L272 142 Z" fill="#236f92" />
-        <path d="M226 150 C252 138 290 144 318 136 V150 Z" fill="#bfeffa" />
+        <g fill="#fff3c9" opacity="0.8">
+          <circle cx="238" cy="26" r="1.5" />
+          <circle cx="252" cy="42" r="1.2" />
+          <circle cx="308" cy="22" r="1.5" />
+          <circle cx="246" cy="58" r="1.1" />
+          <circle cx="310" cy="60" r="1.2" />
+        </g>
+        <path d="M226 142 C240 128 252 132 264 120 C278 108 292 120 304 114 C310 110 314 114 318 112 V150 H226 Z" fill="#1b5566" />
+        <rect x="240" y="76" width="7" height="66" fill="#1d3b48" />
+        <rect x="298" y="68" width="8" height="74" fill="#1d3b48" />
+        <g fill="#2f7a76">
+          <circle cx="244" cy="74" r="14" />
+          <circle cx="256" cy="70" r="11" />
+          <circle cx="302" cy="66" r="15" />
+          <circle cx="290" cy="70" r="10" />
+        </g>
+        <g fill="#3f968a" opacity="0.85">
+          <circle cx="242" cy="69" r="6" />
+          <circle cx="300" cy="61" r="7" />
+          <circle cx="288" cy="66" r="5" />
+        </g>
+        <rect x="254" y="102" width="28" height="21" rx="1.5" fill="#f3dfba" />
+        <path d="M251 102 L268 86 L285 102 Z" fill="#4f8f7c" />
+        <path d="M268 86 L282 102" stroke="#3fa79c" strokeWidth="2.2" fill="none" />
+        <circle cx="268" cy="110" r="4.4" fill="#ffe7a3" stroke={INK} strokeWidth="1.4" />
+        <rect x="265" y="114" width="6" height="9" rx="2" fill="#7a5a43" />
+        <rect x="286" y="104" width="22" height="19" rx="1.5" fill="#f2dab0" />
+        <path d="M282 104 L297 91 L312 104 Z" fill="#b7674c" />
+        <rect x="292" y="110" width="10" height="9" rx="2" fill="#f8e3ac" stroke={INK} strokeWidth="1.2" />
+        <path d="M282 106 Q 291 116 301 104" fill="none" stroke="#b9885a" strokeWidth="2" />
+        <path d="M258 123 V138 M278 123 V138 M290 123 V138 M306 123 V136" stroke="#7a5a43" strokeWidth="2" />
+        <path d="M226 144 C246 136 264 142 284 136 C300 132 310 138 318 134 V150 H226 Z" fill="#0f3544" />
+        <path d="M226 148 C250 142 280 146 318 140 V150 H226 Z" fill="#0a2735" />
+        <g fill="#ffd56e">
+          <circle cx="287" cy="116" r="1.8" />
+          <circle cx="300" cy="114" r="1.8" />
+        </g>
         <path d="M272 12 V150 M226 70 H318 M226 110 H318" stroke={INK} strokeWidth="2.4" />
         <rect x="218" y="149" width="108" height="9" rx="3" fill="#c59f6d" stroke={INK} strokeWidth="2.2" />
       </g>
@@ -1033,10 +1094,6 @@ function TallyAtWork({ u }: { u: string }) {
           <stop offset="0.75" stopColor="#8fd3f4" />
           <stop offset="1" stopColor="#1f78c9" />
         </linearGradient>
-        <linearGradient id={`${u}-sea`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#2a7ed0" />
-          <stop offset="1" stopColor="#0b3d7d" />
-        </linearGradient>
         <linearGradient id={`${u}-desk`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#d0a063" />
           <stop offset="1" stopColor="#85552c" />
@@ -1065,7 +1122,7 @@ function TallyAtWork({ u }: { u: string }) {
         <path d="M0 18 H400 M0 176 H400 M118 18 V176" />
       </g>
 
-      {/* Porthole with moonlit atoll */}
+      {/* Porthole with a moonlit treehouse canopy */}
       <g>
         <circle cx="318" cy="66" r="48" fill="#0c1b45" opacity="0.65" />
         <circle cx="318" cy="66" r="44" fill={`url(#${u}-porthole)`} stroke={INK} strokeWidth="3.2" />
@@ -1081,25 +1138,33 @@ function TallyAtWork({ u }: { u: string }) {
             <circle cx="352" cy="30" r="1.5" />
             <circle cx="288" cy="56" r="1.2" />
           </g>
-          <g fill="#ffffff" opacity="0.5">
-            <ellipse cx="298" cy="56" rx="22" ry="5" />
-            <ellipse cx="306" cy="52" rx="12" ry="4" />
+          <path d="M278 84 C288 76 298 80 306 74 C316 68 328 76 338 72 C346 70 352 74 358 72 V106 H278 Z" fill="#164a86" />
+          <rect x="292" y="58" width="5" height="46" fill="#123a6b" />
+          <rect x="338" y="54" width="6" height="50" fill="#123a6b" />
+          <g fill="#1f6f8a">
+            <circle cx="296" cy="56" r="10" />
+            <circle cx="306" cy="52" r="8" />
+            <circle cx="341" cy="52" r="11" />
+            <circle cx="332" cy="56" r="8" />
           </g>
-          <rect x="274" y="86" width="92" height="28" fill={`url(#${u}-sea)`} />
-          <ellipse cx="322" cy="94" rx="31" ry="8" fill="#f4d791" />
-          <ellipse cx="322" cy="92" rx="25" ry="5.5" fill="#2a8bd4" />
-          <path d="M336 88 C334 76 342 68 350 64" fill="none" stroke="#5a381c" strokeWidth="3.6" strokeLinecap="round" />
-          <g fill="#1f7a52">
-            <path d="M350 64 C360 58 370 62 374 70 C364 68 356 68 350 64 Z" />
-            <path d="M350 64 C342 54 330 54 324 62 C334 60 344 62 350 64 Z" />
-            <path d="M350 64 C350 52 362 46 372 52 C362 54 356 58 350 64 Z" />
+          <g fill="#2f95b4" opacity="0.85">
+            <circle cx="294" cy="52" r="4.5" />
+            <circle cx="339" cy="48" r="5" />
+            <circle cx="330" cy="52" r="3.5" />
           </g>
-          <g stroke="#c9f0ff" strokeWidth="1.6" strokeLinecap="round" fill="none" opacity="0.7">
-            <path d="M282 100 H298 M312 104 H330 M342 100 H356 M288 110 H306" />
-          </g>
-          <g fill="none" stroke="#fff" strokeWidth="1.4" opacity="0.6">
-            <path d="M280 47 C286 43 292 43 298 47" />
-            <path d="M344 66 C350 62 356 62 362 66" />
+          <rect x="300" y="82" width="22" height="17" rx="1.5" fill="#f3dfba" />
+          <path d="M298 82 L311 68 L324 82 Z" fill="#4f8f7c" />
+          <circle cx="311" cy="89" r="3.6" fill="#ffe7a3" stroke={INK} strokeWidth="1.2" />
+          <rect x="308" y="92" width="6" height="7" rx="2" fill="#7a5a43" />
+          <rect x="328" y="84" width="18" height="14" rx="1.5" fill="#f2dab0" />
+          <path d="M325 84 L337 74 L349 84 Z" fill="#8a7bc8" />
+          <circle cx="337" cy="91" r="3" fill="#ffe7a3" stroke={INK} strokeWidth="1.1" />
+          <path d="M322 86 Q 325 92 328 86" fill="none" stroke="#b9885a" strokeWidth="1.8" />
+          <path d="M301 99 V112 M321 99 V112 M328 98 V110 M346 98 V110" stroke="#0c2a4b" strokeWidth="2" />
+          <path d="M278 98 C292 90 306 96 320 92 C336 88 348 94 358 90 V106 H278 Z" fill="#0d3560" />
+          <g fill="#ffd56e">
+            <circle cx="323" cy="94" r="1.5" />
+            <circle cx="344" cy="92" r="1.5" />
           </g>
         </g>
         <circle cx="318" cy="66" r="44" fill="none" stroke={INK} strokeWidth="2.4" />

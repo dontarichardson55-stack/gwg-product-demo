@@ -199,14 +199,17 @@ export function HeroBackdrop() {
 
           {/* library tower */}
           <rect x="1320" y="340" width="62" height="54" rx="4" fill="#f2dab0" />
-          <path d="M1312 340 C 1330 304 1372 304 1390 340 Z" fill="#a1563f" />
+          <path d="M1310 340 L1322 324 H1378 L1390 340 Z" fill="#a1563f" />
+          <path d="M1322 324 L1332 310 H1368 L1378 324 Z" fill="#b7674c" />
+          <path d="M1310 340 H1390 M1322 324 H1378" fill="none" />
+          <path d="M1326 332 H1374 M1332 318 H1368" stroke="#d98e6e" strokeWidth="2" strokeOpacity="0.55" fill="none" />
           <rect x="1332" y="356" width="18" height="24" rx="8" fill="#f8e3ac" />
           <rect x="1356" y="354" width="20" height="28" rx="3" fill="#bfe2dc" />
           <path d="M1366 354 v28 M1356 368 h20" />
           <path d="M1322 404 v-16 M1336 404 v-16 M1352 404 v-16 M1368 404 v-16 M1382 404 v-16" />
           <path d="M1316 392 h70" stroke="#b9885a" strokeWidth="5" />
-          <path d="M1350 300 v-12" />
-          <circle cx="1350" cy="286" r="5" fill="#efbf3e" />
+          <path d="M1350 310 v-12" />
+          <path d="M1350 298 l9 3 l-9 3 Z" fill="#efbf3e" />
 
           {/* glasshouse on the right */}
           <rect x="1404" y="356" width="34" height="36" rx="3" fill="#c6e7e1" fillOpacity="0.9" />
