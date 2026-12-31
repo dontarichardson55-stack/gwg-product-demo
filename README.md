@@ -13,23 +13,28 @@ is illustrative.
 
 The Worker opens the Starwood platform showcase at `/platform/`:
 
-- **`/platform/` — Landing page.** The customer-facing home page of the demo
-  with the Starwood theme and Wild Worker guides. The logo and the Home links
-  return here from every page, and "Open dashboard" enters the workspace.
+- **`/platform/` — Landing page.** The Pyxis · World of Workers landing page,
+  the same page as the signed-in platform: forest-galaxy hero, the Wild Worker
+  cast, pillars, trust and the demo request form. The logo and the Home links
+  return here from every page. The demo request form posts to
+  `/api/demo-request`.
+- **`/platform/?view=wildworkers` — Wild Workers page.** The public crew page
+  with the full roster, routines, teams and trust band.
 - **Workspace demo.** The dashboard, virtual classroom, learning path,
   programs, scorecards, evidence and proof, and the other workspace pages. Each
   page keeps the Starwood theme and shows its Wild Worker guide with a favorite
   trick and replay button. The top bar and sidebar move between the landing
-  page and the dashboard.
+  page and the dashboard. "Guest preview" opens the guest page, which links to
+  the dashboard and the themed workspace pages.
 - **Public pages** for sign-in, verify a scorecard, guest workspace and page not
-  found. Every control is inert sample data; it submits nothing and stores
-  nothing.
+  found. Every control is inert sample data unless noted; nothing else is
+  stored.
 - **Clean app paths** such as `/dashboard`, `/classroom`, `/learning`,
-  `/scorecards` and `/verify` redirect to the matching showcase view. Unknown
-  paths, and retired internal paths such as `/owner` and `/admin/engineering`,
-  land on the themed page-not-found view. `/`, `/index.html`, `/platform` and
-  `/platform/index.html` redirect to `/platform/` and keep any showcase query
-  string.
+  `/scorecards`, `/wild-workers` and `/verify` redirect to the matching
+  showcase view. Unknown paths, and retired internal paths such as `/owner`
+  and `/admin/engineering`, land on the themed page-not-found view. `/`,
+  `/index.html`, `/platform` and `/platform/index.html` redirect to
+  `/platform/` and keep any showcase query string.
 - **Assets and API routes** keep their own paths: `/assets/`, `/platform/assets/`,
   `/fonts/`, `/audio/`, `/logo.svg`, `/api/demo-request` and
   `/api/build-walkthrough`.

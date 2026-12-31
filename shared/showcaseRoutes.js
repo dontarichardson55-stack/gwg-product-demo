@@ -40,6 +40,7 @@ export function showcaseViewFor(pathname) {
   const view = (name, extra = {}) => ({ view: name, ...extra });
   if (cleaned === "/") return view("landing");
   if (cleaned === "/dashboard" || cleaned === "/walkthrough") return view("dashboard");
+  if (cleaned === "/wild-workers") return view("wildworkers");
   if (WORKSPACE_CLEAN_PATHS.has(cleaned)) return view("workspace", { path: cleaned });
   if (cleaned === "/guest" || cleaned === "/studio") return view("public", { page: "guest" });
   if (cleaned === "/verify") return view("public", { page: "verify" });

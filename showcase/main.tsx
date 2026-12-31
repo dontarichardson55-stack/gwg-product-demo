@@ -1,5 +1,6 @@
-/* Customer-facing showcase for the Starwood platform theme and Wild Worker guides.
-   It mirrors the real landing page, dashboard and workspace pages so the whole
+/* Customer-facing showcase for the Pyxis platform.
+   It renders the real Pyxis landing page and Wild Workers page, then the
+   Starwood-themed dashboard, workspace pages and public pages, so the whole
    platform can be viewed without a Convex deployment. It builds to /platform/
    on the public product demo. No internal consoles and no customer records. */
 import React, { useState } from "react";
@@ -11,7 +12,8 @@ import {
   StarwoodPageGuide,
   StarwoodPublicGuide,
 } from "../src/components/gwg/StarwoodGuides";
-import { StarwoodLanding } from "../src/components/gwg/StarwoodLanding";
+import Landing from "../src/pages/Landing";
+import WildWorkers from "../src/pages/WildWorkers";
 import { StarwoodSky } from "../src/components/gwg/StarwoodSky";
 import {
   DASHBOARD_CREW,
@@ -60,7 +62,11 @@ const rawView = query().get("view");
 const view =
   rawView === "page"
     ? "workspace"
-    : rawView === "dashboard" || rawView === "workspace" || rawView === "public" || rawView === "landing"
+    : rawView === "dashboard" ||
+        rawView === "workspace" ||
+        rawView === "public" ||
+        rawView === "landing" ||
+        rawView === "wildworkers"
       ? rawView
       : "landing";
 
@@ -85,6 +91,7 @@ function BrandMark({ size = 28 }: { size?: number }) {
 
 const previewLinks = [
   ["landing", "Home", "?view=landing"],
+  ["wildworkers", "Wild Workers", "?view=wildworkers"],
   ["dashboard", "Dashboard", "?view=dashboard"],
   ["classroom", "Classroom", "?view=workspace&path=%2Fclassroom"],
   ["learning", "Learning path", "?view=workspace&path=%2Flearning"],
@@ -98,8 +105,8 @@ function PreviewNav() {
   const workspacePath = params.get("path") ?? "/programs";
   const publicPage = params.get("page") ?? "guest";
   const activeKey =
-    view === "landing"
-      ? "landing"
+    view === "landing" || view === "wildworkers"
+      ? view
       : view === "dashboard"
         ? "dashboard"
         : view === "workspace"
@@ -1751,10 +1758,18 @@ function PublicPageMock() {
 /* App                                                                        */
 /* -------------------------------------------------------------------------- */
 
-/* Real Starwood guide actions are links to clean app paths such as /programs,
-   /pretest, /verify, /guest, /classroom and /scorecards. This showcase keeps
-   every page on the /platform/ index, so it maps each clean path to its
-   showcase view with the same shared route table the demo Worker uses. */
+/* Real public links use clean app paths such as /guest, /wild-workers,
+   /dashboard, /classroom and /verify. This showcase keeps every page on the
+   /platform/ index, so it maps each clean path to its showcase view with the
+   same shared route table the demo Worker uses. In-page hash links such as
+   #demo and #platform keep their normal scroll behaviour. */
+const TOUR_VIEWS: Record<string, string> = {
+  classroom: "?view=workspace&path=%2Fclassroom",
+  learner: "?view=workspace&path=%2Flearning",
+  manager: "?view=dashboard",
+  evidence: "?view=workspace&path=%2Fscorecards",
+};
+
 document.addEventListener(
   "click",
   (event) => {
@@ -1764,11 +1779,51 @@ document.addEventListener(
     if (anchor.target && anchor.target !== "_self") return;
     const url = new URL(anchor.href, location.href);
     if (url.origin !== location.origin) return;
-    if (url.pathname === "/platform" || url.pathname.startsWith("/platform/") || url.pathname === "/") return;
-    if (url.pathname.startsWith("/assets/") || url.pathname.startsWith("/fonts/") || url.pathname.startsWith("/api/")) return;
+    if (url.pathname.startsWith("/assets/") || url.pathname.startsWith("/fonts/") || url.pathname.startsWith("/audio/") || url.pathname.startsWith("/api/")) return;
+
+    // Hash-only links on the current page, such as #demo or #platform, scroll normally.
+    if (url.hash && url.pathname === location.pathname && url.search === location.search) return;
+
+    // Links that already point at a showcase URL keep their normal navigation.
+    if (url.pathname === "/platform" || url.pathname === "/platform/") {
+      if (url.search || !url.hash) return;
+      // "/platform/#platform" lands on the showcase landing page section.
+      event.preventDefault();
+      event.stopPropagation();
+      if (view === "landing") {
+        document.getElementById(url.hash.slice(1))?.scrollIntoView({ block: "start" });
+      } else {
+        location.assign(`?view=landing${url.hash}`);
+      }
+      return;
+    }
+    if (url.pathname.startsWith("/platform/")) {
+      const inner = url.pathname.slice("/platform".length);
+      if (!inner || inner === "/index.html") return;
+      // A clean path under /platform/ (for example /platform/classroom) maps like the Worker.
+      event.preventDefault();
+      event.stopPropagation();
+      location.assign(showcaseQueryFor(inner) + url.hash);
+      return;
+    }
+
     event.preventDefault();
     event.stopPropagation();
-    location.assign(showcaseQueryFor(url.pathname));
+    if (url.pathname === "/" || url.pathname === "/index.html") {
+      if (!url.hash && view === "landing") {
+        history.replaceState(null, "", location.pathname + location.search);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      location.assign(`?view=landing${url.hash}`);
+      return;
+    }
+    if (url.pathname === "/guest") {
+      const tour = TOUR_VIEWS[url.searchParams.get("tour") ?? ""];
+      location.assign(tour ?? showcaseQueryFor("/guest"));
+      return;
+    }
+    location.assign(showcaseQueryFor(url.pathname) + url.hash);
   },
   true,
 );
@@ -1776,7 +1831,9 @@ document.addEventListener(
 createRoot(document.getElementById("root")!).render(
   <BrowserRouter>
     {view === "landing" ? (
-      <StarwoodLanding homeHref="?view=landing" />
+      <Landing />
+    ) : view === "wildworkers" ? (
+      <WildWorkers />
     ) : (
       <>
         <PreviewNav />

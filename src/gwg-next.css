@@ -16809,13 +16809,3 @@
     transform: translate(-50%, -50%) !important;
   }
 }
-
-/* On the demo landing the hero headline is the full tagline, so it sets
-   smaller than the short statement the older rules assume. */
-.gx2.gx2-lite .gx2-hero .gx2-hero__statement {
-  max-width: 760px;
-  font-size: clamp(31px, 3.5vw, 54px);
-  letter-spacing: -0.03em;
-  line-height: 1.04;
-}
-

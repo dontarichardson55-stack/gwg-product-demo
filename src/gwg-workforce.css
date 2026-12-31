@@ -2560,7 +2560,6 @@
   }
 }
 
-
 /* On narrow screens the highlighted phrase may wrap so it never clips. */
 @media (max-width: 760px) {
   .gx2-hero h1 span {
@@ -2671,11 +2670,4 @@
   .gx2 .gx2-crew__botchip b {
     white-space: normal;
   }
-}
-
-/* Wild World banner: the first hero shell holds only the scene, so it spans
-   the same width as the hero grid below it instead of the narrow text shell. */
-.gx2.gx2-lite .gx2-hero > .gx2-shell:not(.gx2-hero__grid) {
-  display: block;
-  max-width: 1240px;
 }

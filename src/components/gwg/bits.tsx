@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
+import { ProofCrewCharacter } from "@/components/gwg/proofCrew";
 import logo from "@/assets/logo.svg";
 
 /* ---------- Brand ---------- */
@@ -170,6 +171,8 @@ export function Empty({
   const Icon = icon;
   return (
     <div className="card-tech flex flex-col items-center gap-3 rounded-lg px-6 py-10 text-center">
+      {/* Dub is the only Proof Crew character allowed in empty states. */}
+      <ProofCrewCharacter name="dub" size={44} decorative />
       {Icon && <Icon className="size-7 text-muted-foreground/70" />}
       <p className="max-w-sm text-sm text-muted-foreground">{message}</p>
     </div>

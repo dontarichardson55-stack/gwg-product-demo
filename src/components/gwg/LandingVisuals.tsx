@@ -30,6 +30,7 @@ import {
   Repeat2,
   ScanLine,
   ShieldCheck,
+  SlidersHorizontal,
   Sparkles,
   Target,
   Type,
@@ -1621,7 +1622,25 @@ export function StudioVisual({ compact = false }: { compact?: boolean } = {}) {
   );
 }
 
+export const ruleIcons = [Building2, Users, SlidersHorizontal, FileCheck2];
+export const ruleStates = ["Enforced", "Restricted", "Limited", "Verifiable"];
 
+export const roleMatrix = [
+  { role: "Administrator", cells: ["all", "all", "approve", "no"] },
+  { role: "Manager", cells: ["team", "team", "no", "no"] },
+  { role: "Member", cells: ["own", "own", "no", "no"] },
+  { role: "Named reviewer", cells: ["team", "review", "no", "sign"] },
+];
+
+export const roleLabels: Record<string, string> = {
+  all: "All",
+  team: "Team",
+  own: "Own",
+  review: "Review",
+  approve: "Approve",
+  sign: "Sign",
+  no: "—",
+};
 
 /** Company connections map: a hub and a six-card connection list. */
 export function IntegrationsVisual({ items, compact = false }: { items: IntegrationItem[]; compact?: boolean }) {
@@ -2987,4 +3006,24 @@ export function StarterSuiteVisual({
    Compliance — evidence a reviewer or inspector can follow
    ========================================================================== */
 
+export const complianceRows = [
+  {
+    name: "Quality check · Sample team",
+    standard: "Written standard v4.2 · 12 of 12 criteria",
+    state: "Signed",
+    tone: "ok",
+  },
+  {
+    name: "Recertification · 24-month cycle",
+    standard: "Review date on record · next due 12 Mar",
+    state: "On track",
+    tone: "ok",
+  },
+  {
+    name: "High-risk control · approval step",
+    standard: "Practice open · review booked",
+    state: "In review",
+    tone: "wait",
+  },
+];
 

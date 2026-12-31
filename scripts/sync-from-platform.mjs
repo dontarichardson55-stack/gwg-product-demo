@@ -26,13 +26,21 @@ const shared = [
   "src/assets/logo.svg",
   "src/gwg-starwood.css",
   "src/components/gwg/StarwoodGuides.tsx",
-  "src/components/gwg/StarwoodLanding.tsx",
-  "src/components/gwg/StarwoodLanding.css",
   "src/components/gwg/StarwoodGuideDock.css",
   "src/components/gwg/StarwoodGuideRail.css",
   "src/components/gwg/StarwoodSky.tsx",
   "src/data/starwoodGuides.ts",
   "src/data/starwoodGuidesPublic.ts",
+  "src/pages/Landing.tsx",
+  "src/pages/WildWorkers.tsx",
+  "src/components/gwg/PyxisKit.tsx",
+  "src/components/gwg/TeamRoom.tsx",
+  "src/components/gwg/LandingVisuals.tsx",
+  "src/components/gwg/bits.tsx",
+  "src/gwg-next.css",
+  "src/gwg-workforce.css",
+  "src/lib/hashTarget.ts",
+  "src/lib/usePublicPage.ts",
 ];
 
 for (const file of shared) {

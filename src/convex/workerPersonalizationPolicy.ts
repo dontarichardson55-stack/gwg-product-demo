@@ -1,15 +1,15 @@
 /**
  * Worker personalization policy — pure data and pure checks.
  *
- * Pyxis gives every organization a department realm worker: each one has a fixed
+ * GWG gives every organization a department realm worker: each one has a fixed
  * job, workflow, abilities, tools and routines. An employee may personalize
  * ONLY three things on their own Wild Worker:
  *
  *   1. the display name;
- *   2. the character (one of the ten approved Pyxis Pyxis looks);
- *   3. the voice (one of the Pyxis library voices, or the employee's own voice).
+ *   2. the character (one of the ten approved GWG Pyxis looks);
+ *   3. the voice (one of the GWG library voices, or the employee's own voice).
  *
- * Everything else is fixed by Pyxis and is never stored per personal worker, so
+ * Everything else is fixed by GWG and is never stored per personal worker, so
  * a rename, restyle or new voice can never change the job, workflow or
  * learning standard.
  *
@@ -49,7 +49,7 @@ export type WorkerFoundation = {
   /** Short name for the department job, shown as the foundation tag. */
   focus: string;
   defaultCharacter: PersonalWorkerCharacter;
-  /** Fixed: what this department worker does in Pyxis. */
+  /** Fixed: what this department worker does in GWG. */
   function: string;
   /** Fixed: the workflow steps. Never editable by an employee. */
   workflow: readonly string[];
@@ -397,7 +397,7 @@ export type WorkerCharacterCheck =
   | { ok: true; value: PersonalWorkerCharacter }
   | { ok: false; code: "invalid_character"; message: string };
 
-/** Only the ten approved Pyxis Pyxis looks are allowed. */
+/** Only the ten approved GWG Pyxis looks are allowed. */
 export function validateWorkerCharacter(raw: string): WorkerCharacterCheck {
   const value = raw.trim().toLowerCase();
   if ((PERSONAL_WORKER_CHARACTERS as readonly string[]).includes(value)) {
