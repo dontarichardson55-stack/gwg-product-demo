@@ -13,16 +13,23 @@ is illustrative.
 
 The Worker opens the Starwood platform showcase at `/platform/`:
 
-- **`/platform/` — Platform showcase.** A static sample of the platform with
-  the Starwood theme and Wild Worker guides: the dashboard dock, 19 workspace
-  pages, 10 owner console tabs, 9 backend routes and 5 public pages (sign-in,
-  verify, page not found, owner sign-in and guest). Every control is inert
-  sample data; it submits nothing and stores nothing.
-- **Clean app paths** such as `/programs`, `/owner?tab=billing`,
-  `/admin/engineering/finops`, `/auth`, `/verify` and `/guest` redirect to the
-  matching showcase view. Unknown paths land on the themed page-not-found view.
-  `/`, `/index.html`, `/platform` and `/platform/index.html` redirect to
-  `/platform/` and keep any showcase query string.
+- **`/platform/` — Landing page.** The customer-facing home page of the demo
+  with the Starwood theme and Wild Worker guides. The logo and the Home links
+  return here from every page, and "Open dashboard" enters the workspace.
+- **Workspace demo.** The dashboard, virtual classroom, learning path,
+  programs, scorecards, evidence and proof, and the other workspace pages. Each
+  page keeps the Starwood theme and shows its Wild Worker guide with a favorite
+  trick and replay button. The top bar and sidebar move between the landing
+  page and the dashboard.
+- **Public pages** for sign-in, verify a scorecard, guest workspace and page not
+  found. Every control is inert sample data; it submits nothing and stores
+  nothing.
+- **Clean app paths** such as `/dashboard`, `/classroom`, `/learning`,
+  `/scorecards` and `/verify` redirect to the matching showcase view. Unknown
+  paths, and retired internal paths such as `/owner` and `/admin/engineering`,
+  land on the themed page-not-found view. `/`, `/index.html`, `/platform` and
+  `/platform/index.html` redirect to `/platform/` and keep any showcase query
+  string.
 - **Assets and API routes** keep their own paths: `/assets/`, `/platform/assets/`,
   `/fonts/`, `/audio/`, `/logo.svg`, `/api/demo-request` and
   `/api/build-walkthrough`.

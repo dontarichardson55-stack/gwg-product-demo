@@ -1,0 +1,49 @@
+/* Showcase-only details: small interactive touches for the customer pages.
+   Shared Starwood styling lives in src/gwg-starwood.css and the guide sheets. */
+
+.sc-option {
+  cursor: pointer;
+}
+
+.sc-option:focus-visible {
+  outline: 2px solid var(--sw-gold);
+  outline-offset: 2px;
+}
+
+.sc-option[aria-pressed="true"] {
+  box-shadow: inset 3px 0 0 var(--sw-gold);
+}
+
+.gwg-workspace-v2 .workspace-page [data-slot="button"]:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.sc-path-step {
+  position: relative;
+  display: flex;
+  gap: 0.85rem;
+  padding: 0.85rem 0.9rem;
+  border: 1px solid rgb(38 55 68 / 10%);
+  border-radius: 16px;
+  background: rgb(255 253 248 / 62%);
+}
+
+.sc-path-step[data-state="now"] {
+  border-color: rgb(21 120 111 / 34%);
+  background: linear-gradient(135deg, rgb(228 239 233 / 80%), rgb(255 253 248 / 90%));
+  box-shadow: 0 16px 30px -26px rgb(12 34 35 / 45%);
+}
+
+.sc-path-step[data-state="locked"] {
+  opacity: 0.72;
+}
+
+.sc-record-row {
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.sc-record-row:hover {
+  border-color: rgb(21 120 111 / 30%);
+  background-color: rgb(255 253 248 / 86%);
+}

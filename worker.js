@@ -132,11 +132,11 @@ function handleBuildWalkthrough(request, url) {
   });
 }
 
-// Every page-like path resolves to the Starwood platform showcase. The route
-// tables live in shared/showcaseRoutes.js so the Worker and the showcase agree
-// on every workspace, owner and backend path.
-function platformShowcaseUrl(pathname, searchParams) {
-  return `/platform/${showcaseQueryFor(pathname, searchParams)}`;
+// Every page-like path resolves to the customer-facing Starwood showcase. The
+// route table lives in shared/showcaseRoutes.js so the Worker and the showcase
+// agree on every workspace page and on the retired internal paths.
+function platformShowcaseUrl(pathname) {
+  return `/platform/${showcaseQueryFor(pathname)}`;
 }
 
 function redirectTo(location) {
@@ -184,10 +184,10 @@ export default {
         const inner = url.pathname.slice("/platform".length);
         if (inner === "/index.html") return redirectTo(`/platform/${url.search}`);
         if (inner !== "/" && !inner.startsWith("/assets/")) {
-          return redirectTo(platformShowcaseUrl(inner, url.searchParams));
+          return redirectTo(platformShowcaseUrl(inner));
         }
       } else if (!isStaticAssetPath(url.pathname)) {
-        return redirectTo(platformShowcaseUrl(url.pathname, url.searchParams));
+        return redirectTo(platformShowcaseUrl(url.pathname));
       }
     }
 

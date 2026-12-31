@@ -16,7 +16,14 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     // The showcase entry imports demo source from src/. Dedupe keeps one
-    // React and one router in the bundle.
+    // React and one router in the bundle. The showcase bundles only the public
+    // guide copy, never internal console guides from the signed-in platform.
+    alias: [
+      {
+        find: /^(?:\.\.\/)+(?:src\/)?data\/starwoodGuides$/,
+        replacement: path.join(repo, "src/data/starwoodGuidesPublic.ts"),
+      },
+    ],
     dedupe: [
       "react",
       "react/jsx-runtime",

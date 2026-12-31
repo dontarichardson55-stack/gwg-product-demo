@@ -31,23 +31,51 @@ export type GuideGesture =
   | "rulebook";
 
 /**
- * Each Wild Worker's own small trademark move. Guides on rails inherit the
- * move from the character, so the same worker always makes the same gesture.
+ * Each Wild Worker's own small trademark move. Every one of the 24 workers has
+ * a favorite trick, so a guide always has a move to show attention or help.
  */
-export const WORKER_GESTURES: Partial<Record<WildworkerName, GuideGesture>> = {
+export const WORKER_GESTURES: Record<WildworkerName, GuideGesture> = {
   dub: "cards",
-  gauge: "level",
-  verifier: "seal",
-  handy: "flags",
-  sentinel: "lantern",
-  steward: "shield",
-  gapz: "badge",
-  tally: "abacus",
-  companion: "blocks",
-  meter: "dial",
   doer: "parcel",
   coach: "playbook",
+  gapz: "badge",
   stan: "rulebook",
+  proofer: "cards",
+  sig: "seal",
+  handy: "flags",
+  tally: "abacus",
+  scout: "badge",
+  gauge: "level",
+  compass: "dial",
+  forge: "playbook",
+  sage: "cards",
+  recall: "dial",
+  atlas: "rulebook",
+  signal: "flags",
+  weaver: "blocks",
+  sentinel: "lantern",
+  meter: "dial",
+  verifier: "seal",
+  companion: "blocks",
+  bridge: "parcel",
+  steward: "shield",
+};
+
+/** Short names for each trademark move, shown beside the character. */
+export const GESTURE_LABELS: Readonly<Record<GuideGesture, string>> = {
+  cards: "Card shuffle",
+  level: "Level sway",
+  seal: "Seal stamp",
+  flags: "Flag wave",
+  lantern: "Lantern glow",
+  shield: "Shield tap",
+  badge: "Badge wave",
+  abacus: "Abacus click",
+  blocks: "Block snap",
+  dial: "Dial sweep",
+  parcel: "Parcel hop",
+  playbook: "Page flip",
+  rulebook: "Rulebook tap",
 };
 
 export type StarwoodGuideContent = {
@@ -61,8 +89,8 @@ export type StarwoodGuideContent = {
   action?: StarwoodGuideAction;
 };
 
-export function gestureFor(guide: StarwoodGuideContent): GuideGesture | undefined {
-  return WORKER_GESTURES[guide.worker];
+export function gestureFor(guide: StarwoodGuideContent): GuideGesture {
+  return WORKER_GESTURES[guide.worker] ?? "cards";
 }
 
 export type StarwoodPageGuideEntry = {
@@ -582,6 +610,12 @@ export const WORKSPACE_FALLBACK_GUIDE: StarwoodGuideContent = {
   example: "Example: pick one program, record a starting check and let the dated scorecard show what changed.",
   action: { label: "Open dashboard", to: "/dashboard" },
 };
+
+/** True for the platform backend console routes that use the calm guide rail. */
+export function isBackendConsolePath(pathname: string): boolean {
+  const clean = pathname.split("?")[0].replace(/\/+$/, "") || "/";
+  return clean === "/admin/engineering" || clean.startsWith("/admin/engineering/");
+}
 
 export function workspaceGuideFor(pathname: string): StarwoodGuideContent {
   const clean = pathname.split("?")[0].replace(/\/+$/, "") || "/";

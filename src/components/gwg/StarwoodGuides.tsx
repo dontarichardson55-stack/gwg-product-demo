@@ -11,6 +11,7 @@ import { PyxisPortrait } from "./PyxisPortraits";
 import {
   PUBLIC_GUIDES,
   gestureFor,
+  isBackendConsolePath,
   workspaceGuideFor,
   type GuideGesture,
   type PublicGuideKey,
@@ -161,6 +162,11 @@ function crewMeta(worker: WildworkerName): CrewMeta {
     : SUITE_CREW[worker as keyof typeof SUITE_CREW];
 }
 
+/** Name and role for any Wild Worker, for surfaces outside this file. */
+export function starwoodWorkerMeta(worker: WildworkerName): CrewMeta {
+  return crewMeta(worker);
+}
+
 // The pill already says "Example"; strip the data prefix so the sentence shows once.
 function exampleText(guide: StarwoodGuideContent): string {
   return guide.example.replace(/^Example:\s*/i, "");
@@ -241,7 +247,9 @@ function GuideActionLink({ action }: { action: StarwoodGuideAction }) {
 
 /**
  * One Wild Worker guide. The character stands beside the words with no bubble.
- * Used on workspace rails, owner tabs, backend pages and entry pages.
+ * Used on workspace pages, entry pages and the public site. Every guide keeps
+ * its favorite trick: the prop moves, the character pops for attention, and a
+ * small button replays the trick on demand.
  */
 export function StarwoodGuide({
   guide,
@@ -253,15 +261,31 @@ export function StarwoodGuide({
   className?: string;
 }) {
   const meta = crewMeta(guide.worker);
+  const gesture = gestureFor(guide);
+  const [pop, setPop] = useState(0);
+  const move = GESTURE_MOVES[gesture];
   return (
     <aside
-      className={cn("sw-guide", tone === "night" && "sw-guide--night", className)}
+      className={cn("sw-guide", "sw-guide--pop", tone === "night" && "sw-guide--night", className)}
       aria-label={`${meta.name}, ${guide.label}`}
       data-worker={guide.worker}
+      data-gesture={gesture}
     >
-      <GuideStage guide={guide} />
+      <div key={pop} className="sw-guide__stagecol">
+        <GuideStage guide={guide} gesture={gesture} />
+        <span className="sw-guide__move">{move.label}</span>
+      </div>
       <div className="sw-guide__copy">
         <GuideWords guide={guide} meta={meta} />
+        <button
+          type="button"
+          className="sw-guide__replay"
+          onClick={() => setPop((value) => value + 1)}
+          aria-label={`Replay ${meta.name}'s ${move.label}`}
+        >
+          <Sparkles className="size-3" aria-hidden="true" />
+          <span>Show trick</span>
+        </button>
       </div>
       {guide.action && <GuideActionLink action={guide.action} />}
     </aside>
@@ -458,7 +482,7 @@ export function StarwoodGuideDock({
  * Route-aware guide for the workspace shell and standalone backend consoles.
  * Pass `pathname` when the shell already knows the route; otherwise the
  * current router location is used, so pages never repeat route strings.
- * Backend consoles under /admin/engineering get the calm rail guide.
+ * Backend consoles get the calm rail guide when the data module marks the route.
  */
 export function StarwoodPageGuide({
   pathname,
@@ -472,7 +496,7 @@ export function StarwoodPageGuide({
   const location = useLocation();
   const path = pathname ?? location.pathname;
   const clean = path.split("?")[0].replace(/\/+$/, "") || "/";
-  const backendRail = clean === "/admin/engineering" || clean.startsWith("/admin/engineering/");
+  const backendRail = isBackendConsolePath(clean);
   const guide = workspaceGuideFor(path);
   if (backendRail) {
     return (
