@@ -1,26 +1,17 @@
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import { Link, useNavigate } from "react-router";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Blocks,
-  ChevronDown,
-  Database,
-  Menu,
-  ShieldCheck,
-  Sparkles,
-  X,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { GwgLogo } from "../components/gwg/bits";
 import { WildworkHeroScene } from "../components/gwg/WildworkHeroScene";
 import { HeroBackdrop } from "../components/gwg/HeroBackdrop";
 import { SecurityWatch } from "../components/gwg/SecurityWatch";
+import { SectionGuide, WorkerPuck } from "../components/gwg/LandingGuides";
 import {
-  BuildGuides,
-  ComplianceGuides,
-  SectionGuide,
-  WorkerPuck,
-} from "../components/gwg/LandingGuides";
+  PyxisPillars,
+  PyxisStack,
+  PyxisTrustCompact,
+  PyxisWhy,
+} from "../components/gwg/PyxisLandingShort";
 import {
   DEMO_GUIDE,
   FOOTER_CREW,
@@ -31,26 +22,12 @@ import {
 } from "../data/landingGuides";
 import DemoRequestForm from "../components/DemoRequestForm";
 import { GUEST_TOUR_OPTIONS } from "../lib/guestTours";
-import { WorldOfWorkersSection } from "../components/gwg/ProofCrewLanding";
-import {
-  BuildStudioVisual,
-  ComplianceVisual,
-  GovernanceVisual,
-} from "../components/gwg/LandingVisuals";
-import {
-  buildOnGwg,
-  compliance,
-  governance,
-  navGroups,
-  platformOverview,
-  type NavLink,
-} from "../data/gwgLandingData";
+import { navGroups, type NavLink } from "../data/gwgLandingData";
 import "@fontsource-variable/archivo";
 import "../gwg-next.css";
 import "../gwg-workforce.css";
 import "../gwg-fieldguide.css";
-
-const doorIcons = [Sparkles, Database, Blocks];
+import "../gwg-pyxis.css";
 
 // The demo has no guest portal, so each guest walkthrough entry opens the
 // matching public demo surface instead of the platform's /guest?tour= links.
@@ -404,8 +381,8 @@ export default function Landing() {
           <Link to="/" className="gx2-brand">
             <GwgLogo size={34} />
             <span className="gx2-brand__type">
-              <strong>Wild Work Galaxy</strong>
-              <small>Workforce development</small>
+              <strong>Pyxis</strong>
+              <small>World of Workers</small>
             </span>
           </Link>
 
@@ -487,8 +464,8 @@ export default function Landing() {
             >
               <GwgLogo size={30} />
               <span className="gx2-brand__type">
-                <strong>Wild Work Galaxy</strong>
-                <small>Workforce development</small>
+                <strong>Pyxis</strong>
+                <small>World of Workers</small>
               </span>
             </Link>
             <button
@@ -591,20 +568,20 @@ export default function Landing() {
             <HeroBackdrop />
             <div className="gx2-hero__copy">
               <p className="gx2-hero__eyebrow">
-                <span aria-hidden="true">✦</span> Wild Work Galaxy · Workforce development
+                <span aria-hidden="true">✦</span> Pyxis · World of Workers
               </p>
               <h1 id="gx2-hero-title" className="gx2-hero__statement">
-                Workforce development, from <span className="gx2-hero__mark">onboarding to proof</span>.
+                The competitive advantage now is how well your people and agents{" "}
+                <span className="gx2-hero__mark">work together</span>.
               </h1>
               <p className="gx2-hero__lead">
-                Wild Work Galaxy is a workforce development platform for onboarding, training and
-                continuous learning. Wildworkers are AI teammates inside Wildwork that help
-                departments communicate, complete tasks and keep work moving. Compliance is built
-                in: every step leaves evidence and a named sign-off.
+                Pyxis helps your agents and employees communicate and complete tasks — with
+                approval — so work keeps moving without stoppage. We take on the cost of human
+                coordination and workforce development, and make your people and your whole
+                company more productive.
               </p>
               <p className="gx2-hero__lead gx2-hero__lead--sub">
-                Build your own agents, bots, curriculum and LMS on our foundation, or plug in what your
-                team builds elsewhere.
+                Wild Workers are AI teammates inside Pyxis, each with a name, a job and a standard.
               </p>
               <div className="gx2-hero__actions">
                 <Link to={startHref} onClick={() => jumpTo("demo")} className="gx2-btn gx2-btn--signal">
@@ -612,21 +589,21 @@ export default function Landing() {
                   <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
                 </Link>
                 <a
-                  href="#crew"
+                  href="#at-work"
                   className="gx2-btn gx2-btn--outline"
                   onClick={(event) => {
                     event.preventDefault();
-                    jumpTo("crew");
+                    jumpTo("at-work");
                   }}
                 >
-                  Explore Wildwork
+                  Meet the Wild Workers
                   <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
                 </a>
               </div>
               <p className="gx2-hero__fine">Demo note: illustrative view.</p>
             </div>
-            <aside className="gx2-hero__crew" aria-label="Meet your Wildworkers">
-              <p className="gx2-hero__crew-kicker">Meet your Wildworkers</p>
+            <aside className="gx2-hero__crew" aria-label="Meet your Wild Workers">
+              <p className="gx2-hero__crew-kicker">Meet your Wild Workers</p>
               <ul className="gx2-hero__crewlist">
                 {HERO_CREW.map((id) => (
                   <li key={id}>
@@ -639,123 +616,18 @@ export default function Landing() {
                 ))}
               </ul>
               <p className="gx2-hero__crewfoot">
-                <b>24</b> Wildworkers · <b>10</b> realm · <b>14</b> suite
+                <b>24</b> Wild Workers · <b>10</b> realm · <b>14</b> suite
               </p>
             </aside>
           </div>
         </section>
 
-        <WorldOfWorkersSection />
-
-        <section id="build" className="gx2-band gx2-band--dark gx2-band--build" data-reveal>
-          <div className="gx2-shell">
-            <p className="gx2-sec-eyebrow">Build on Wild Work Galaxy</p>
-            <div className="gx2-lean__split gx2-lean__split--even gx2-lean__split--center gx2-build__grid">
-              <div className="gx2-lean__copy">
-                <h2>
-                  {buildOnGwg.title}
-                  <br />
-                  <span>{buildOnGwg.titleAccent}</span>
-                </h2>
-                <p>{buildOnGwg.lead}</p>
-                <p className="gx2-build__fixed">One purpose · Two engines · One record</p>
-                <div className="gx2-build__boundary">
-                  <ShieldCheck size={17} strokeWidth={1.9} aria-hidden="true" />
-                  <p>{buildOnGwg.boundary}</p>
-                </div>
-              </div>
-              <div className="gx2-build__visual">
-                <BuildStudioVisual />
-              </div>
-            </div>
-            <BuildGuides />
-            <ul className="gx2-lv-doors gx2-lv-doors--three">
-              {buildOnGwg.doors.map((door, index) => {
-                const Icon = doorIcons[index] ?? Sparkles;
-                return (
-                  <li key={door.n}>
-                    <div className="gx2-lv-doors__top">
-                      <span className="gx2-lv-doors__icon">
-                        <Icon size={18} strokeWidth={1.8} aria-hidden="true" />
-                      </span>
-                      <WorkerPuck id={door.worker} size={42} />
-                    </div>
-                    <b>{door.title}</b>
-                    <small>{door.body}</small>
-                  </li>
-                );
-              })}
-            </ul>
-            <Link to="/walkthrough?view=build" className="gx2-btn gx2-btn--outline gx2-lv-doors__cta">
-              Build options
-              <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
-            </Link>
-          </div>
-        </section>
-
-        <section id="platform" className="gx2-band gx2-band--platform" data-reveal>
-          <div className="gx2-shell">
-            <div className="gx2-platform__head">
-              <p className="gx2-sec-eyebrow">The platform</p>
-              <h2>
-                {platformOverview.title}
-                <br />
-                <span>{platformOverview.titleAccent}</span>
-              </h2>
-              <p>{platformOverview.lead}</p>
-            </div>
-            <ul className="gx2-offers">
-              {platformOverview.offers.map((offer) => (
-                <li key={offer.title}>
-                  <span className="gx2-offers__who">
-                    <WorkerPuck id={offer.worker} size={44} />
-                    <b>{offer.title}</b>
-                  </span>
-                  <small>{offer.body}</small>
-                </li>
-              ))}
-            </ul>
-            <p className="gx2-agents__more">
-              <a href="/agent-catalog.html" className="gx2-link">
-                {platformOverview.catalogCta}
-                <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
-              </a>
-            </p>
-          </div>
-        </section>
-
-        <section id="governance" className="gx2-band gx2-band--governance" data-reveal>
-          <div className="gx2-shell">
-            <div className="gx2-governance__head">
-              <div className="gx2-governance__copy">
-                <p className="gx2-sec-eyebrow">Compliance and trust</p>
-                <h2>
-                  {compliance.title}
-                  <br />
-                  <span>{compliance.titleAccent}</span>
-                </h2>
-                <p className="gx2-band__lead">{compliance.lead}</p>
-              </div>
-              <ComplianceGuides />
-            </div>
-            <ul className="gx2-governance__points" aria-label="Compliance at work">
-              {compliance.points.map((point) => (
-                <li key={point.title}>
-                  <span>{point.tag}</span>
-                  {point.title}
-                </li>
-              ))}
-            </ul>
-            <div className="gx2-lean__minis gx2-lv-govgrid gx2-governance__grid">
-              <div className="gx2-governance__card">
-                <GovernanceVisual items={governance} compact />
-              </div>
-              <div className="gx2-governance__card">
-                <ComplianceVisual pack={compliance.pack} compact />
-              </div>
-            </div>
-          </div>
-        </section>
+        <div className="px px-gx2-embed">
+          <PyxisPillars />
+          <PyxisWhy />
+          <PyxisStack />
+          <PyxisTrustCompact />
+        </div>
 
         <SecurityWatch />
 
@@ -785,13 +657,14 @@ export default function Landing() {
       <footer className="gx2-foot">
         <div className="gx2-shell">
           <div className="gx2-foot__brandrow">
-            <Link to="/" className="gx2-brand gx2-brand--foot" aria-label="Wild Work Galaxy home">
+            <Link to="/" className="gx2-brand gx2-brand--foot" aria-label="Pyxis — World of Workers, home">
               <GwgLogo size={40} />
               <span className="gx2-brand__type">
-                <strong>Wild Work Galaxy</strong>
+                <strong>Pyxis</strong>
+                <small>World of Workers</small>
               </span>
             </Link>
-            <ul className="gx2-foot__crew" aria-label="Wildworkers">
+            <ul className="gx2-foot__crew" aria-label="Wild Workers">
               {FOOTER_CREW.map((id) => (
                 <li key={id}>
                   <WorkerPuck id={id} size={38} />
@@ -801,8 +674,9 @@ export default function Landing() {
           </div>
           <div className="gx2-lean__footrow">
             <div className="gx2-lean__footlinks">
-              <a href="#crew" onClick={jump}>World of Workers</a>
+              <a href="#at-work" onClick={jump}>Wild Workers at work</a>
               <a href="#build" onClick={jump}>Build your own LMS</a>
+              <Link to="/walkthrough?view=build">Build options</Link>
               <a href="#platform" onClick={jump}>Platform</a>
               <a href="#governance" onClick={jump}>Compliance</a>
               <Link to="/my-workers">My Workers</Link>
@@ -810,7 +684,7 @@ export default function Landing() {
               <Link to={demoHref}>Sample workspace</Link>
               <Link to={startHref} onClick={() => jumpTo("demo")}>{startLabel}</Link>
             </div>
-            <p className="gx2-lean__fine">© 2026 Wild Work Galaxy.</p>
+            <p className="gx2-lean__fine">© 2026 Pyxis · World of Workers.</p>
           </div>
         </div>
       </footer>

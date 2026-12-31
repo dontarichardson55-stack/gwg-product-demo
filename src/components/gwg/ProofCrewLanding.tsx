@@ -15,12 +15,12 @@ const PILLAR_ICONS = {
  * Public landing section: who we are and what we do.
  *
  * The story leads with workforce development: onboarding, training and
- * continuous learning. Wildworkers come second, as the AI teammates that
+ * continuous learning. Wild Workers come second, as the AI teammates that
  * improve department communication, workflow and task completion. Compliance
  * closes the row with policy, evidence and signed records. The spotlight below
  * lets a visitor click through five realm workers in those three dimensions,
  * names the other realm workers, then opens the suite constellation: fourteen
- * GWG suite specialists covering the learning engine, work engine, trust and
+ * Pyxis suite specialists covering the learning engine, work engine, trust and
  * proof, and the build and connect layer.
  */
 export function WorldOfWorkersSection() {
@@ -47,7 +47,7 @@ export function WorldOfWorkersSection() {
           </div>
         </div>
 
-        <ol className="gx2-pillars" aria-label="What Wild Work Galaxy does">
+        <ol className="gx2-pillars" aria-label="What Pyxis does">
           {workforceStory.pillars.map((pillar) => {
             const Icon = PILLAR_ICONS[pillar.id];
             return (

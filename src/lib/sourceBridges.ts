@@ -1,18 +1,18 @@
 /**
- * Open-source bridges for the GWG platform.
+ * Open-source bridges for the Pyxis platform.
  *
  * Clean-room adapters that translate the concepts of four open-source projects
- * into GWG's approval-first model. No third-party source code is copied here:
+ * into Pyxis' approval-first model. No third-party source code is copied here:
  *
  *  - AutoGPT (MIT outside its platform folder; PolyForm Shield inside it):
- *    turn a goal and plan into GWG steps where every write or draft waits for
+ *    turn a goal and plan into Pyxis steps where every write or draft waits for
  *    a named reviewer.
  *  - n8n (Sustainable Use License, fair-code, not OSI-approved): parse an
- *    exported workflow and map its nodes to GWG blocks. GWG never runs n8n
+ *    exported workflow and map its nodes to Pyxis blocks. Pyxis never runs n8n
  *    code; a person imports the plan.
  *  - Twenty (mostly AGPLv3, some commercial parts): read-only lookups against
  *    CRM objects, plus draft notes that a person approves.
- *  - Huginn (MIT): turn a monitor agent into a dated GWG event record.
+ *  - Huginn (MIT): turn a monitor agent into a dated Pyxis event record.
  *
  * Every function is pure. Nothing is sent over a network and nothing is
  * executed. A named reviewer approves any draft or change.
@@ -104,7 +104,7 @@ const N8N_BLOCKS: { match: RegExp; gwgBlock: string; approval: BridgeApproval; t
     gwgBlock: "Human review required",
     approval: "blocked",
     title: "Custom code is not imported",
-    note: "Code nodes and shell steps are blocked. Rewrite the job with approved GWG blocks.",
+    note: "Code nodes and shell steps are blocked. Rewrite the job with approved Pyxis blocks.",
   },
 ];
 
@@ -112,7 +112,7 @@ const N8N_DEFAULT = {
   gwgBlock: "Human review required",
   approval: "blocked" as BridgeApproval,
   title: "Unrecognized step",
-  note: "GWG cannot map this node type. A person reviews it before it joins a build.",
+  note: "Pyxis cannot map this node type. A person reviews it before it joins a build.",
 };
 
 export function mapN8nNodeType(nodeType: string): { gwgBlock: string; approval: BridgeApproval; title: string; note: string } {
@@ -122,7 +122,7 @@ export function mapN8nNodeType(nodeType: string): { gwgBlock: string; approval: 
 }
 
 /**
- * Parse an exported n8n workflow (name, nodes, connections) into a GWG plan.
+ * Parse an exported n8n workflow (name, nodes, connections) into a Pyxis plan.
  * Works with the common export shape: { name, nodes: [{ name, type }], connections }.
  */
 export function parseN8nWorkflow(jsonText: string): ParseResult<BridgePlan> {
@@ -167,7 +167,7 @@ export function parseN8nWorkflow(jsonText: string): ParseResult<BridgePlan> {
     `${steps.length} nodes${links ? `, ${links} linked` : ""}. ` +
     `${drafts} step${drafts === 1 ? "" : "s"} draft for a named reviewer` +
     `${blocked ? `; ${blocked} blocked until rewritten with approved blocks` : ""}. ` +
-    "GWG imports the plan, not the n8n workflow.";
+    "Pyxis imports the plan, not the n8n workflow.";
   return {
     ok: true,
     value: {
@@ -208,7 +208,7 @@ const TWENTY_FIELDS: Record<TwentyObject, string[]> = {
 export function buildTwentyLookup(object: string, query: string): ParseResult<TwentyLookupPlan> {
   const key = object.trim().toLowerCase() as TwentyObject;
   if (!(TWENTY_OBJECTS as readonly string[]).includes(key)) {
-    return { ok: false, error: "Choose one of the Twenty objects GWG reads: people, companies or opportunities." };
+    return { ok: false, error: "Choose one of the Twenty objects Pyxis reads: people, companies or opportunities." };
   }
   const cleanQuery = query.trim().slice(0, 80);
   if (cleanQuery.length < 2) {
@@ -262,7 +262,7 @@ export type HuginnMonitorRecord = {
 };
 
 /**
- * Convert a Huginn monitor agent export into one dated GWG event record.
+ * Convert a Huginn monitor agent export into one dated Pyxis event record.
  * Monitoring agents are read-only observers. Command and script agents are blocked.
  */
 export function parseHuginnMonitor(jsonText: string): ParseResult<HuginnMonitorRecord> {
@@ -287,7 +287,7 @@ export function parseHuginnMonitor(jsonText: string): ParseResult<HuginnMonitorR
         agentType,
         schedule,
         status: "blocked",
-        summary: "Command and script agents are blocked. Only read-only monitoring agents become GWG event records.",
+        summary: "Command and script agents are blocked. Only read-only monitoring agents become Pyxis event records.",
         event: null,
       },
     };
@@ -295,7 +295,7 @@ export function parseHuginnMonitor(jsonText: string): ParseResult<HuginnMonitorR
   if (!HUGINN_SAFE_EVENT_TYPES.test(agentType)) {
     return {
       ok: false,
-      error: "GWG accepts read-only monitoring agents from Huginn: website, RSS, weather, digest or mailbox watchers.",
+      error: "Pyxis accepts read-only monitoring agents from Huginn: website, RSS, weather, digest or mailbox watchers.",
     };
   }
   const finding =
@@ -311,7 +311,7 @@ export function parseHuginnMonitor(jsonText: string): ParseResult<HuginnMonitorR
       agentType,
       schedule,
       status: "record",
-      summary: `Huginn monitor "${agentName}" becomes one dated GWG event record. A person reviews the finding before any action.`,
+      summary: `Huginn monitor "${agentName}" becomes one dated Pyxis event record. A person reviews the finding before any action.`,
       event: {
         observedAt: text(agent.last_check_at) || new Date().toISOString().slice(0, 10),
         finding: finding.slice(0, 240),
@@ -353,7 +353,7 @@ function classifyAutoGptStep(instruction: string): Pick<AutoGptStep, "mode" | "g
   return { mode: "read_only", gwgBlock: "Read-only lookup" };
 }
 
-/** Parse a plain goal + plan (one step per line) from AutoGPT into GWG steps. */
+/** Parse a plain goal + plan (one step per line) from AutoGPT into Pyxis steps. */
 export function parseAutoGptPlan(goalText: string, planText: string): ParseResult<AutoGptBridgePlan> {
   const goal = goalText.trim().slice(0, 200);
   if (goal.length < 4) return { ok: false, error: "Write the goal in a few words so the plan has a purpose." };
@@ -377,7 +377,7 @@ export function parseAutoGptPlan(goalText: string, planText: string): ParseResul
   const summary =
     `${steps.length} step${steps.length === 1 ? "" : "s"} for "${goal}". ` +
     `${drafts} draft for a named reviewer${blocked ? `; ${blocked} blocked and must be rewritten` : ""}. ` +
-    "GWG never runs the plan automatically.";
+    "Pyxis never runs the plan automatically.";
   return {
     ok: true,
     value: {

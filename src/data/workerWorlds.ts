@@ -1,5 +1,5 @@
 /**
- * The World of Workers — "Wildwork".
+ * The World of Workers — "Pyxis".
  *
  * Ten company departments, ten realm workers. Each realm is a department with
  * a landscape, a worker and a real job that connects to the other departments.
@@ -7,7 +7,7 @@
  * fixed job each worker carries lives in workerPersonalizationPolicy.ts, so
  * names, jobs and realms stay in step.
  *
- * The galaxy's second wing — fourteen GWG suite specialists — lives in
+ * The galaxy's second wing — fourteen Pyxis suite specialists — lives in
  * wildworkSuite.ts. They carry the rest of the platform (learning engine,
  * work engine, proof, trust and build layer) and are not personalizable, so
  * the ten realm foundations and approved looks stay fixed.
@@ -30,7 +30,7 @@ export type WorkerRealm = {
   id: ProofCrewName;
   /** The company department this realm worker serves. */
   department: string;
-  /** The default Wild Work Galaxy name of the realm worker. */
+  /** The default Pyxis name of the realm worker. */
   workerName: string;
   dimension: string;
   realm: string;
@@ -42,9 +42,9 @@ export type WorkerRealm = {
 };
 
 export const WORKER_WORLD = {
-  name: "Wildwork",
+  name: "Pyxis",
   eyebrow: "The World of Workers",
-  lead: "Give every department a Wildwork worker that learns how your company works, communicates and decides—and who it works with.",
+  lead: "Give every department a Wild Worker with a job, a name and a standard — and a shared room for the work it hands on.",
   note: "Ten departments, ten realm workers, plus fourteen suite specialists for the whole platform. Each employee names a realm worker and picks its look and voice.",
 } as const;
 

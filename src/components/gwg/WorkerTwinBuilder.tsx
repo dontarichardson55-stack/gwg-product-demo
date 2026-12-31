@@ -34,7 +34,7 @@ export function voiceProfileLabel(id: string): string {
   return findWorkerVoice(id)?.label ?? "Clear";
 }
 
-/** Step 01 of the demo tab: name a Wildwork worker and see the fixed department foundation. */
+/** Step 01 of the demo tab: name a Wild Worker and see the fixed department foundation. */
 export function WorkerTwinBuilder() {
   const [twins, setTwins] = useState<Twin[]>(SEED_TWINS);
   const [foundationKey, setFoundationKey] = useState<string>(WORKER_FOUNDATIONS[0].key);
@@ -66,7 +66,7 @@ export function WorkerTwinBuilder() {
     const checkedVoice = validateWorkerVoice(voice);
     if (!checkedVoice.ok) return setMessage(checkedVoice.message);
     if (twins.some((twin) => twin.name.toLowerCase() === checkedName.value.toLowerCase())) {
-      return setMessage("You already have a Wildwork worker with that name. Choose another name.");
+      return setMessage("You already have a Wild Worker with that name. Choose another name.");
     }
     const twin: Twin = {
       id: `twin-${Date.now()}`,
@@ -92,7 +92,7 @@ export function WorkerTwinBuilder() {
     const checkedName = validateWorkerName(editName);
     if (!checkedName.ok) return setMessage(checkedName.message);
     if (twins.some((twin) => twin.id !== twinId && twin.name.toLowerCase() === checkedName.value.toLowerCase())) {
-      return setMessage("You already have a Wildwork worker with that name.");
+      return setMessage("You already have a Wild Worker with that name.");
     }
     setTwins((rows) =>
       rows.map((twin) =>
@@ -112,15 +112,15 @@ export function WorkerTwinBuilder() {
     <div className="fw-world__split fw-world__split--wide">
       <section className="fw-world__panel" aria-labelledby="fw-add-twin-title">
         <p className="fw-world__kicker">Step 01 · My Workers</p>
-        <h3 id="fw-add-twin-title" className="fw-world__h3">Name your Wildwork worker, choose its look and voice</h3>
+        <h3 id="fw-add-twin-title" className="fw-world__h3">Name your Wild Worker, choose its look and voice</h3>
         <p className="fw-world__cardcopy">
-          Start with one of the ten GWG department foundations. You can change the name, the character and the
+          Start with one of the ten Pyxis department foundations. You can change the name, the character and the
           voice at any time. The job, workflow, abilities, tools, routines and learning standard never change.
         </p>
 
         <div className="fw-world__field">
           <span>Foundation (fixed)</span>
-          <div className="fw-world__chips" role="radiogroup" aria-label="Choose a GWG foundation">
+          <div className="fw-world__chips" role="radiogroup" aria-label="Choose a Pyxis foundation">
             {WORKER_FOUNDATIONS.map((row) => (
               <button
                 key={row.key}
@@ -203,20 +203,20 @@ export function WorkerTwinBuilder() {
         {message ? <p className="fw-world__success" role="status">{message}</p> : null}
 
         <button type="button" className="fw-button fw-button--solid" onClick={saveTwin}>
-          <Plus /> Save my Wildwork worker
+          <Plus /> Save my Wild Worker
         </button>
       </section>
 
       <section className="fw-world__panel fw-world__panel--dark" aria-labelledby="fw-twins-title">
         <p className="fw-world__kicker fw-world__kicker--gold">My Workers</p>
-        <h3 id="fw-twins-title" className="fw-world__h3">My Wildwork workers ({twins.length})</h3>
+        <h3 id="fw-twins-title" className="fw-world__h3">My Wild Workers ({twins.length})</h3>
         <p className="fw-world__cardcopy">
-          Each employee names a Wildwork worker from a department foundation. Rename, restyle or change the voice at any time;
+          Each employee names a Wild Worker from a department foundation. Rename, restyle or change the voice at any time;
           its abilities stay fixed.
         </p>
         <div className="fw-world__twins">
           {twins.length === 0 ? (
-            <p className="fw-world__empty">No Wildwork workers yet. Pick a department foundation and give your worker a name.</p>
+            <p className="fw-world__empty">No Wild Workers yet. Pick a department foundation and give your worker a name.</p>
           ) : (
             twins.map((twin) => {
               const row = findFoundation(twin.foundationKey);

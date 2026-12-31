@@ -1,7 +1,7 @@
 /**
  * Neural narration for the demo guest classroom tour (`ClassroomTour`).
  *
- * Each slide narration line has one pre-generated MP3 from the GWG media
+ * Each slide narration line has one pre-generated MP3 from the Pyxis media
  * worker's local neural voice engine (Kokoro-82M, Clear preset), stored under
  * `public/audio/classroom/tour`. `tests/classroom-audio.test.ts` fails when a
  * line in `guestSample.ts` changes and its audio drifts.

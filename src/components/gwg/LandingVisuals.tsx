@@ -1,6 +1,5 @@
 import { useState, type CSSProperties, type ReactNode } from "react";
 import {
-  Activity,
   ArrowRight,
   AudioLines,
   BadgeCheck,
@@ -31,7 +30,6 @@ import {
   Repeat2,
   ScanLine,
   ShieldCheck,
-  SlidersHorizontal,
   Sparkles,
   Target,
   Type,
@@ -55,7 +53,6 @@ import {
 } from "../../data/gwgLandingData";
 
 type LoopItem = { n: string; id: string; title: string; body: string };
-type GovernanceItem = { title: string; body: string };
 type IntegrationItem = {
   name: string;
   category: string;
@@ -73,7 +70,7 @@ function VizChrome({
   return (
     <div className="gx2-viz__bar">
       <span className="gx2-viz__brand">
-        <b>Wild Work Galaxy</b>
+        <b>Pyxis</b>
         <i aria-hidden="true" />
       </span>
       <span className="gx2-viz__label">{label}</span>
@@ -129,7 +126,7 @@ const evidenceChain = [
   "Named reviewer signs",
 ];
 
-/** How a Wild Work Galaxy path starts: a baseline check on real work, then a fitted path. */
+/** How a Pyxis path starts: a baseline check on real work, then a fitted path. */
 function MiniFlow({
   items,
   label,
@@ -269,7 +266,7 @@ export function ApiClip() {
     <div
       className="gx2-clip gx2-clip--apis"
       role="img"
-      aria-label="APIs clip: your systems exchange tasks and signed records with Wild Work Galaxy through documented APIs, a signed payload, single sign-on and open standards."
+      aria-label="APIs clip: your systems exchange tasks and signed records with Pyxis through documented APIs, a signed payload, single sign-on and open standards."
     >
       <div className="gx2-clip__bar">
         <span>
@@ -303,7 +300,7 @@ export function ApiClip() {
             <span className="gx2-api__glyph is-dark" aria-hidden="true">
               <Layers size={12} strokeWidth={2} />
             </span>
-            <b>Wild Work Galaxy</b>
+            <b>Pyxis</b>
           </span>
         </div>
         <div className="gx2-api__code" aria-hidden="true">
@@ -376,13 +373,13 @@ export function ApiClip() {
 
 const buildOutputIcons = [Sparkles, ListChecks, GraduationCap, Target];
 
-/** Build studio clip: what a company can build on Wild Work Galaxy and the four steps that release it. */
+/** Build studio clip: what a company can build on Pyxis and the four steps that release it. */
 export function BuildStudioVisual() {
   return (
     <div
       className="gx2-clip gx2-clip--build"
       role="img"
-      aria-label="Build on Wild Work Galaxy: build agents and bots, curriculum and classrooms, your own LMS, and communication workflows by picking a foundation, adding sources and tools, getting expert approval, then releasing and recording every run."
+      aria-label="Build on Pyxis: build agents and bots, curriculum and classrooms, your own LMS, and communication workflows by picking a foundation, adding sources and tools, getting expert approval, then releasing and recording every run."
     >
       <div className="gx2-clip__bar">
         <span>
@@ -1076,7 +1073,7 @@ export function CompareVisual({ compact = false }: { compact?: boolean } = {}) {
     <div
       className="gx2-diff"
       role="group"
-      aria-label="What you already run compared with the Wild Work Galaxy two-engine model"
+      aria-label="What you already run compared with the Pyxis two-engine model"
     >
       <article className="gx2-diff__card gx2-diff__card--base">
         <header>
@@ -1354,7 +1351,7 @@ export function LoopVisual({ items, compact = false }: { items: LoopItem[]; comp
     <div
       className="gx2-viz gx2-engine"
       role="group"
-      aria-label="Wild Work Galaxy learning engine example"
+      aria-label="Pyxis learning engine example"
     >
       <VizChrome label="Learning engine / one standard" />
       <div className="gx2-engine__head">
@@ -1624,235 +1621,7 @@ export function StudioVisual({ compact = false }: { compact?: boolean } = {}) {
   );
 }
 
-const ruleIcons = [Building2, Users, SlidersHorizontal, FileCheck2];
-const ruleStates = ["Enforced", "Restricted", "Limited", "Verifiable"];
 
-const roleMatrix = [
-  { role: "Administrator", cells: ["all", "all", "approve", "no"] },
-  { role: "Manager", cells: ["team", "team", "no", "no"] },
-  { role: "Member", cells: ["own", "own", "no", "no"] },
-  { role: "Named reviewer", cells: ["team", "review", "no", "sign"] },
-];
-
-const roleLabels: Record<string, string> = {
-  all: "All",
-  team: "Team",
-  own: "Own",
-  review: "Review",
-  approve: "Approve",
-  sign: "Sign",
-  no: "—",
-};
-
-const ledger = [
-  { time: "14:32", event: "Access check passed", actor: "Access rules", state: "Allowed" },
-  { time: "14:31", event: "Review decision recorded", actor: "Named reviewer", state: "Signed" },
-  { time: "14:30", event: "Draft prepared", actor: "Automation", state: "Drafted" },
-];
-
-/** Trust center: boundaries, role rights, control rules and the activity ledger. */
-export function GovernanceVisual({ items, compact = false }: { items: GovernanceItem[]; compact?: boolean }) {
-  if (compact) {
-    const access = [
-      [true, true, true, false],
-      [true, true, false, false],
-      [true, false, false, false],
-      [true, true, true, true],
-    ];
-    return (
-      <div
-        className="gx2-lv-gov"
-        role="img"
-        aria-label="Isolated company spaces, role access across read, team, draft and sign, draft-only automation and signed records"
-      >
-        <div className="gx2-lv-gov__head">
-          <span className="gx2-lv-gov__chip">
-            <LockKeyhole size={12} strokeWidth={2} aria-hidden="true" />
-            Isolated
-          </span>
-          <span className="gx2-lv-gov__chip">
-            <Users size={12} strokeWidth={2} aria-hidden="true" />
-            Role access
-          </span>
-        </div>
-        <div className="gx2-lv-gov__matrix" aria-hidden="true">
-          <div className="gx2-lv-gov__cols">
-            <i />
-            <i />
-            <b>Read</b>
-            <b>Team</b>
-            <b>Draft</b>
-            <b>Sign</b>
-          </div>
-          {access.map((cells, row) => (
-            <div className="gx2-lv-gov__row" key={row}>
-              <span className="gx2-lv-gov__avatar">
-                <UserCheck size={11} strokeWidth={2} />
-              </span>
-              <i />
-              {cells.map((on, cell) => (
-                <span
-                  className={`gx2-lv-gov__cell${on ? " is-on" : ""}`}
-                  key={cell}
-                />
-              ))}
-            </div>
-          ))}
-          <div className="gx2-lv-gov__trail">
-            {[0, 1, 2].map((row) => (
-              <span key={row}>
-                <i />
-                <b />
-                <em />
-              </span>
-            ))}
-          </div>
-        </div>
-        <div className="gx2-lv-gov__foot">
-          <span className="gx2-lv-gov__chip">
-            <SlidersHorizontal size={12} strokeWidth={2} aria-hidden="true" />
-            Draft only
-          </span>
-          <span className="gx2-lv-gov__chip is-signed">
-            <BadgeCheck size={12} strokeWidth={2} aria-hidden="true" />
-            Signed
-          </span>
-        </div>
-      </div>
-    );
-  }
-  return (
-    <div
-      className="gx2-viz gx2-trust"
-      role="group"
-      aria-label="Controls overview example"
-    >
-      <VizChrome label="Controls / Company trust center" />
-      <div className="gx2-trust__top">
-        <section className="gx2-trust__scope" aria-label="Access boundary">
-          <div className="gx2-trust__scopehead">
-            <span>Access boundary</span>
-            <b>
-              <ShieldCheck size={11} strokeWidth={2.2} aria-hidden="true" />
-              Enforced
-            </b>
-          </div>
-          <div className="gx2-trust__layers">
-            <div className="is-org">
-              <span>Organization</span>
-              <div className="is-dept">
-                <span>Department</span>
-                <div className="is-learner">
-                  <span>Learner</span>
-                  <div className="gx2-trust__core">
-                    <LockKeyhole
-                      size={13}
-                      strokeWidth={1.9}
-                      aria-hidden="true"
-                    />
-                    <small>Signed record</small>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <p>Boundaries are checked before any record leaves its company space.</p>
-        </section>
-
-        <section className="gx2-trust__rights" aria-label="Role access matrix">
-          <div className="gx2-trust__scopehead">
-            <span>Role access</span>
-            <b>
-              <KeyRound size={11} strokeWidth={2.2} aria-hidden="true" />
-              Limited by role
-            </b>
-          </div>
-          <table className="gx2-trust__matrix">
-            <thead>
-              <tr>
-                <th>Role</th>
-                <th>Space</th>
-                <th>Review</th>
-                <th>Approve</th>
-                <th>Sign</th>
-              </tr>
-            </thead>
-            <tbody>
-              {roleMatrix.map((row) => (
-                <tr key={row.role}>
-                  <th>{row.role}</th>
-                  {row.cells.map((cell, index) => (
-                    <td
-                      key={`${row.role}-${index}`}
-                      className={cell === "no" ? "is-off" : `is-${cell}`}
-                    >
-                      {roleLabels[cell] ?? cell}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </section>
-      </div>
-
-      <div className="gx2-trust__rules">
-        {items.map((item, index) => {
-          const Icon = ruleIcons[index] ?? Building2;
-          return (
-            <article className="gx2-trust__rule" key={item.title}>
-              <div className="gx2-trust__ruletop">
-                <span>
-                  <Icon size={13} strokeWidth={1.8} aria-hidden="true" />
-                </span>
-                <em>{ruleStates[index]}</em>
-              </div>
-              <h3>{item.title}</h3>
-              <p>{item.body}</p>
-            </article>
-          );
-        })}
-      </div>
-
-      <div className="gx2-trust__bottom">
-        <section className="gx2-trust__ledger" aria-label="Activity record">
-          <header>
-            <Activity size={13} strokeWidth={1.9} aria-hidden="true" />
-            <b>Activity record</b>
-            <span>128 events</span>
-          </header>
-          <div className="gx2-trust__events">
-            {ledger.map((row) => (
-              <div key={`${row.time}-${row.event}`}>
-                <b>{row.time}</b>
-                <span>{row.event}</span>
-                <small>{row.actor}</small>
-                <em>{row.state}</em>
-              </div>
-            ))}
-          </div>
-        </section>
-        <div className="gx2-trust__seal">
-          <ShieldCheck size={18} strokeWidth={1.8} aria-hidden="true" />
-          <span>
-            <b>Evidence intact</b>
-            <small>Record exported · verification ready</small>
-          </span>
-        </div>
-      </div>
-
-      <VizFoot>
-        <span>
-          <LockKeyhole size={12} strokeWidth={1.9} aria-hidden="true" /> Private
-          by design
-        </span>
-        <span>Role-limited access</span>
-        <span>Dated activity record</span>
-        <span className="gx2-viz__fine">Illustrative view</span>
-      </VizFoot>
-    </div>
-  );
-}
 
 /** Company connections map: a hub and a six-card connection list. */
 export function IntegrationsVisual({ items, compact = false }: { items: IntegrationItem[]; compact?: boolean }) {
@@ -1862,7 +1631,7 @@ export function IntegrationsVisual({ items, compact = false }: { items: Integrat
       <div
         className="gx2-lv-hub"
         role="img"
-        aria-label={`Wild Work Galaxy connection examples: ${shown.map((item) => item.name).join(", ")}`}
+        aria-label={`Pyxis connection examples: ${shown.map((item) => item.name).join(", ")}`}
       >
         <svg
           className="gx2-lv-hub__lines"
@@ -1901,7 +1670,7 @@ export function IntegrationsVisual({ items, compact = false }: { items: Integrat
         </svg>
         <span className="gx2-lv-hub__core">
           <Layers size={18} strokeWidth={1.9} aria-hidden="true" />
-          <b>Wild Work Galaxy</b>
+          <b>Pyxis</b>
         </span>
         {shown.map((item, index) => {
           const angle = (-90 + index * 60) * (Math.PI / 180);
@@ -1947,7 +1716,7 @@ export function IntegrationsVisual({ items, compact = false }: { items: Integrat
             className="gx2-fabric__svg"
             viewBox="0 0 440 340"
             role="img"
-            aria-label="Wild Work Galaxy connection map"
+            aria-label="Pyxis connection map"
           >
             <defs>
               <radialGradient id="gx2-fabric-hub" cx="50%" cy="40%" r="70%">
@@ -2006,7 +1775,7 @@ export function IntegrationsVisual({ items, compact = false }: { items: Integrat
               textAnchor="middle"
               className="gx2-fabric__hubname"
             >
-              Wild Work Galaxy
+              Pyxis
             </text>
             <text
               x="220"
@@ -2115,7 +1884,7 @@ export function InteropVisual() {
             <Network size={12} strokeWidth={1.9} aria-hidden="true" /> APIs · open
             standards
           </span>
-          <b className="gx2-interop__hubname">Wild Work Galaxy</b>
+          <b className="gx2-interop__hubname">Pyxis</b>
           <small>One standard · two engines · one record</small>
           <div className="gx2-interop__lanes">
             <span>
@@ -2698,7 +2467,7 @@ export function CurriculumVisual({ formats, compact = false }: { formats: Curric
 }
 
 /* ==========================================================================
-   Three examples of building in-house on Wild Work Galaxy
+   Three examples of building in-house on Pyxis
    ========================================================================== */
 
 function ExampleMock({ item }: { item: SolutionExample }) {
@@ -2777,7 +2546,7 @@ function ExampleMock({ item }: { item: SolutionExample }) {
         <b>Internal review screen · AI helper · records in your systems</b>
       </div>
       <div className="is-core">
-        <span>Wild Work Galaxy proof layer</span>
+        <span>Pyxis proof layer</span>
         <b>Classroom · learning engine · work engine · controls</b>
       </div>
       <div className="is-base">
@@ -2791,10 +2560,10 @@ function ExampleMock({ item }: { item: SolutionExample }) {
 const exampleShotLabels: Record<SolutionExample["visual"], string> = {
   classroom: "Classroom Studio / Built in-house",
   paths: "Shared library / Four sites",
-  stack: "Build on Wild Work Galaxy / Platform layers",
+  stack: "Build on Pyxis / Platform layers",
 };
 
-/** Tabbed showcase of three illustrative companies that build in-house on Wild Work Galaxy. */
+/** Tabbed showcase of three illustrative companies that build in-house on Pyxis. */
 export function ExamplesShowcase({ examples }: { examples: SolutionExample[] }) {
   const [active, setActive] = useState(examples[0]?.id ?? "");
   const item = examples.find((example) => example.id === active) ?? examples[0];
@@ -2805,7 +2574,7 @@ export function ExamplesShowcase({ examples }: { examples: SolutionExample[] }) 
       <div
         className="gx2-ex__tabs"
         role="tablist"
-        aria-label="Examples of companies building in-house on Wild Work Galaxy"
+        aria-label="Examples of companies building in-house on Pyxis"
       >
         {examples.map((example) => (
           <button
@@ -2838,7 +2607,7 @@ export function ExamplesShowcase({ examples }: { examples: SolutionExample[] }) 
             <p>{item.problem}</p>
           </div>
           <div className="gx2-ex__built">
-            <span>Built in-house on Wild Work Galaxy</span>
+            <span>Built in-house on Pyxis</span>
             {item.built.map((step) => (
               <div key={step.n}>
                 <i>{step.n}</i>
@@ -2857,7 +2626,7 @@ export function ExamplesShowcase({ examples }: { examples: SolutionExample[] }) 
 
         <div className="gx2-ex__shot">
           <div className="gx2-ex__shotbar">
-            <b>Wild Work Galaxy</b>
+            <b>Pyxis</b>
             <span>{exampleShotLabels[item.visual]}</span>
             <em>Illustrative view</em>
           </div>
@@ -2975,7 +2744,7 @@ export function PersonalizedVisual({
 }
 
 /* ==========================================================================
-   Build on Wild Work Galaxy — platform layers
+   Build on Pyxis — platform layers
    ========================================================================== */
 
 const stackIcons = [Wrench, Layers, Building2];
@@ -2986,9 +2755,9 @@ export function BuildStackVisual({ stack }: { stack: BuildStack }) {
     <div
       className="gx2-viz gx2-stack"
       role="group"
-      aria-label="How Wild Work Galaxy sits alongside existing systems"
+      aria-label="How Pyxis sits alongside existing systems"
     >
-      <VizChrome label="Build on Wild Work Galaxy / Platform layers" />
+      <VizChrome label="Build on Pyxis / Platform layers" />
       <div className="gx2-stack__body">
         {stack.layers.map((layer, index) => {
           const Icon = stackIcons[index] ?? Layers;
@@ -3077,20 +2846,20 @@ export function NewsGrid({ items }: { items: NewsItem[] }) {
 }
 
 /* ==========================================================================
-   Build on Wild Work Galaxy — agents, assistants and tools on a trusted platform
+   Build on Pyxis — agents, assistants and tools on a trusted platform
    ========================================================================== */
 
 const agentIcons = [Sparkles, Wrench, Layers];
 
-/** Agents, assistants and tools a company builds on top of the Wild Work Galaxy platform. */
+/** Agents, assistants and tools a company builds on top of the Pyxis platform. */
 export function AgentBuildVisual({ build }: { build: AgentBuild }) {
   return (
     <div
       className="gx2-viz gx2-agents"
       role="group"
-      aria-label="Agents and tools built on the Wild Work Galaxy platform"
+      aria-label="Agents and tools built on the Pyxis platform"
     >
-      <VizChrome label="Build on Wild Work Galaxy / Agents, tools and proof" />
+      <VizChrome label="Build on Pyxis / Agents, tools and proof" />
       <div className="gx2-agents__body">
         <div className="gx2-agents__layers">
           {build.layers.map((layer, index) => {
@@ -3133,7 +2902,7 @@ export function AgentBuildVisual({ build }: { build: AgentBuild }) {
             <span>
               <b>Nothing to build from zero.</b>
               <small>
-                The engines, teaching method and proof record come with Wild Work Galaxy.
+                The engines, teaching method and proof record come with Pyxis.
               </small>
             </span>
           </div>
@@ -3149,7 +2918,7 @@ export function AgentBuildVisual({ build }: { build: AgentBuild }) {
           and tools
         </span>
         <span>
-          <Layers size={12} strokeWidth={1.9} aria-hidden="true" /> Trusted Wild Work Galaxy
+          <Layers size={12} strokeWidth={1.9} aria-hidden="true" /> Trusted Pyxis
           foundation
         </span>
         <span>
@@ -3163,12 +2932,12 @@ export function AgentBuildVisual({ build }: { build: AgentBuild }) {
 }
 
 /* ==========================================================================
-   Wild Work Galaxy Flow Library — ready agents and bots for learning and operations
+   Pyxis Flow Library — ready agents and bots for learning and operations
    ========================================================================== */
 
 const starterIcons = [GraduationCap, FileText, Network, ShieldCheck, Target];
 
-/** Wild Work Galaxy Flow Library: ready agents grouped by category, plus build-your-own options. */
+/** Pyxis Flow Library: ready agents grouped by category, plus build-your-own options. */
 export function StarterSuiteVisual({
   categories,
   builder,
@@ -3180,7 +2949,7 @@ export function StarterSuiteVisual({
     <div
       className="gx2-viz gx2-starter"
       role="group"
-      aria-label="Wild Work Galaxy Flow Library: 16 ready agents across learning, knowledge, workflow and infrastructure, governance, and planning, with 12 companion bots, plus build-your-own agents, bots and workflow helpers."
+      aria-label="Pyxis Flow Library: 16 ready agents across learning, knowledge, workflow and infrastructure, governance, and planning, with 12 companion bots, plus build-your-own agents, bots and workflow helpers."
     >
       <div className="gx2-starter__grid">
         {categories.map((category, index) => {
@@ -3218,141 +2987,4 @@ export function StarterSuiteVisual({
    Compliance — evidence a reviewer or inspector can follow
    ========================================================================== */
 
-const complianceRows = [
-  {
-    name: "Quality check · Sample team",
-    standard: "Written standard v4.2 · 12 of 12 criteria",
-    state: "Signed",
-    tone: "ok",
-  },
-  {
-    name: "Recertification · 24-month cycle",
-    standard: "Review date on record · next due 12 Mar",
-    state: "On track",
-    tone: "ok",
-  },
-  {
-    name: "High-risk control · approval step",
-    standard: "Practice open · review booked",
-    state: "In review",
-    tone: "wait",
-  },
-];
 
-/** Compliance evidence: one record a reviewer or inspector can follow. */
-export function ComplianceVisual({ pack, compact = false }: { pack: string[]; compact?: boolean }) {
-  if (compact)
-    return (
-      <div
-        className="gx2-lv-pack"
-        role="img"
-        aria-label="An evidence pack with a complete checklist, 14 of 14 controls and a 100 percent seal"
-      >
-        <div className="gx2-lv-pack__doc">
-          <header>
-            <span className="gx2-lv-pack__seal">
-              <ShieldCheck size={17} strokeWidth={1.9} aria-hidden="true" />
-            </span>
-            <b>Evidence pack</b>
-            <em className="gx2-lv-pack__version">v4.2</em>
-          </header>
-          <ul aria-hidden="true">
-            {[0, 1, 2, 3, 4, 5, 6].map((row) => (
-              <li key={row}>
-                <Check size={11} strokeWidth={2.6} />
-                <i style={{ width: `${[94, 78, 88, 68, 82, 60, 74][row]}%` }} />
-              </li>
-            ))}
-          </ul>
-          <footer>
-            <span className="gx2-lv-pack__score">14/14</span>
-            <span className="gx2-lv-pack__qr" aria-hidden="true">
-              {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((cell) => (
-                <i key={cell} />
-              ))}
-            </span>
-            <span className="gx2-lv-pack__ring" aria-hidden="true">
-              <i>100%</i>
-            </span>
-          </footer>
-        </div>
-      </div>
-    );
-  return (
-    <div
-      className="gx2-viz gx2-comply"
-      role="group"
-      aria-label="Compliance evidence example"
-    >
-      <VizChrome label="Compliance / Evidence you can show" />
-      <div className="gx2-comply__body">
-        <section className="gx2-comply__left">
-          <div className="gx2-comply__score">
-            <div>
-              <p className="gx2-viz__k">Evidence covered</p>
-              <b>14 / 14</b>
-              <small>controls with a current record</small>
-            </div>
-            <div className="gx2-comply__ring" aria-hidden="true">
-              <span>100%</span>
-            </div>
-          </div>
-          <div className="gx2-comply__rows">
-            {complianceRows.map((row) => (
-              <div className="gx2-comply__row" key={row.name}>
-                <span className="gx2-comply__dot" aria-hidden="true" />
-                <div>
-                  <b>{row.name}</b>
-                  <small>{row.standard}</small>
-                </div>
-                <em className={`is-${row.tone}`}>{row.state}</em>
-              </div>
-            ))}
-          </div>
-          <p className="gx2-comply__fine">
-            Every row links to its standard, its evidence and its reviewer.
-          </p>
-        </section>
-        <aside className="gx2-comply__pack">
-          <p className="gx2-viz__k">One record · what a reviewer can see</p>
-          <ul>
-            {pack.map((item) => (
-              <li key={item}>
-                <FileCheck2 size={12} strokeWidth={1.9} aria-hidden="true" />
-                <span>{item}</span>
-                <Check size={11} strokeWidth={2.6} aria-hidden="true" />
-              </li>
-            ))}
-          </ul>
-          <div className="gx2-comply__verify">
-            <Fingerprint size={16} strokeWidth={1.8} aria-hidden="true" />
-            <div>
-              <small>Verification ID</small>
-              <b>WWG-VR-7F3K-92QM</b>
-            </div>
-            <BadgeCheck size={16} strokeWidth={1.9} aria-hidden="true" />
-          </div>
-          <div className="gx2-comply__export">
-            <span>Export · JSON · CSV · PDF</span>
-            <span>A third party can verify</span>
-          </div>
-        </aside>
-      </div>
-      <VizFoot>
-        <span>
-          <Fingerprint size={12} strokeWidth={1.9} aria-hidden="true" /> Named
-          reviewer signed
-        </span>
-        <span>
-          <LockKeyhole size={12} strokeWidth={1.9} aria-hidden="true" /> Company-owned
-          record
-        </span>
-        <span>
-          <FileCheck2 size={12} strokeWidth={1.9} aria-hidden="true" /> Standard
-          and version linked
-        </span>
-        <span className="gx2-viz__fine">Illustrative view · invented records</span>
-      </VizFoot>
-    </div>
-  );
-}

@@ -22,7 +22,7 @@ const CATEGORIES: readonly ("All" | WildworkBotCategory)[] = [
 
 /**
  * World of Workers bot library for the standalone demo.
- * Each bot reuses an existing GWG foundation and adds a named company draft.
+ * Each bot reuses an existing Pyxis foundation and adds a named company draft.
  */
 export function WorldBotsPanel({
   workers,
@@ -45,7 +45,7 @@ export function WorldBotsPanel({
       id: `company-worker-bot-${bot.id}-${Date.now()}`,
       name: bot.name,
       mode: "bot",
-      detail: `${bot.tagline} · ${foundation?.label ?? "GWG"} foundation`,
+      detail: `${bot.tagline} · ${foundation?.label ?? "Pyxis"} foundation`,
       status: "Draft · needs expert approval",
       workerId: bot.workerId,
       foundationKey: bot.foundationKey,
@@ -65,7 +65,7 @@ export function WorldBotsPanel({
             Start with a bot. Make the work yours.
           </h2>
           <p className="fw-world__lead">
-            Every bot runs on one of the ten GWG department foundations and uses our own Wildwork characters. Add one to
+            Every bot runs on one of the ten Pyxis department foundations and uses our own Wild Workers. Add one to
             your company workers, then a named expert approves it before release. Bots draft and route; people approve.
           </p>
         </div>
@@ -106,7 +106,7 @@ export function WorldBotsPanel({
               <p className="fw-bots__blurb">{bot.blurb}</p>
               <div className="fw-bots__foot">
                 <small>
-                  <Sparkles size={11} aria-hidden="true" /> {foundation?.label ?? "GWG"} foundation
+                  <Sparkles size={11} aria-hidden="true" /> {foundation?.label ?? "Pyxis"} foundation
                 </small>
                 <button
                   type="button"
@@ -130,7 +130,7 @@ export function WorldBotsPanel({
       ) : null}
 
       <p className="fw-world__note">
-        <Sparkles /> Demo only: added bots stay in this browser tab and join the team room. Every bot reuses a fixed GWG
+        <Sparkles /> Demo only: added bots stay in this browser tab and join the team room. Every bot reuses a fixed Pyxis
         foundation and stops for a named person before release.
       </p>
     </section>

@@ -6,7 +6,8 @@ import {
   Clock3,
   Sparkles,
 } from "lucide-react";
-import { ProofCrewCharacter, type SuiteCrewName } from "./proofCrew";
+import type { SuiteCrewName } from "./proofCrew";
+import { PyxisPortrait } from "./PyxisPortraits";
 import {
   SUITE_CREW_AT_WORK,
   SUITE_GROUPS,
@@ -18,10 +19,10 @@ const SUITE_INDEX = new Map(
 );
 
 /**
- * The suite constellation — fourteen GWG suite specialists inside Wildwork.
+ * The suite constellation — fourteen Pyxis suite specialists inside Pyxis.
  *
  * Realm workers (Tutor, Harbor, Dispatch, Clause, Ledger and the rest) carry
- * department work. The suite specialists carry the whole GWG platform:
+ * department work. The suite specialists carry the whole Pyxis platform:
  * baseline and learner profile, path planning, Classroom Studio, coaching,
  * review, approved-source answers, work signals, the Workforce Map, signed
  * proof, controls, Build Studio and connections.
@@ -80,7 +81,7 @@ export function WildworkSuite() {
         </div>
         <p className="gw-suite__lead">
           Ten realm workers cover your departments. Fourteen suite specialists
-          carry the rest of Wild Work Galaxy: Classroom Studio, ready flows,
+          carry the rest of Pyxis: Classroom Studio, ready flows,
           the Workforce Map, security watch, connections and proof.
         </p>
       </div>
@@ -88,17 +89,17 @@ export function WildworkSuite() {
       <div className="gw-suite__bar">
         <p className="gw-spot__label">
           <Sparkles size={14} strokeWidth={2} aria-hidden="true" />
-          Wildwork suite specialists · pick a specialist
+          Pyxis suite specialists · pick a specialist
         </p>
         <p className="gw-suite__count">
-          <b>14</b> suite specialists · <b>24</b> Wildworkers in all
+          <b>14</b> suite specialists · <b>24</b> Wild Workers in all
         </p>
       </div>
 
       <div
         className="gw-suite__groups"
         role="tablist"
-        aria-label="Wildwork suite specialists by platform area"
+        aria-label="Pyxis suite specialists by platform area"
       >
         {SUITE_GROUPS.map((group) => (
           <div
@@ -141,7 +142,7 @@ export function WildworkSuite() {
                     onKeyDown={(event) => onTabKeyDown(event, index)}
                   >
                     <span className="gw-suite__tab-pic" aria-hidden="true">
-                      <ProofCrewCharacter name={item.id} size={42} decorative />
+                      <PyxisPortrait name={item.id} size={42} decorative />
                     </span>
                     <span className="gw-suite__tab-copy">
                       <b>{item.name}</b>
@@ -179,7 +180,7 @@ export function WildworkSuite() {
             >
               ✦
             </span>
-            <ProofCrewCharacter name={active.id} size={170} decorative />
+            <PyxisPortrait name={active.id} size={170} decorative />
             <small className="gw-suite__prop">{active.prop}</small>
           </div>
 
@@ -194,7 +195,7 @@ export function WildworkSuite() {
             <p>“{active.line}”</p>
             <footer>
               <span className="gw-spot__speech-pic" aria-hidden="true">
-                <ProofCrewCharacter
+                <PyxisPortrait
                   name={active.id}
                   size={34}
                   decorative
@@ -230,7 +231,7 @@ export function WildworkSuite() {
             <div className="gw-spot__doc">
               <header className="gw-spot__doc-head">
                 <span className="gw-spot__seal" aria-hidden="true">
-                  <ProofCrewCharacter
+                  <PyxisPortrait
                     name={active.id}
                     size={44}
                     decorative

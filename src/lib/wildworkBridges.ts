@@ -1,9 +1,9 @@
 /**
- * Wildwork plug-in kits — the Wildwork-facing names for the GWG open-source
+ * Pyxis plug-in kits — the Pyxis-facing names for the Pyxis open-source
  * bridges that already exist in `sourceBridges.ts` and `emailDeliverability.ts`.
  *
  * The functions here do not reimplement parsing or checks. They reuse the
- * clean-room GWG adapters under one shape the Wildwork builder can queue as a
+ * clean-room Pyxis adapters under one shape the Pyxis builder can queue as a
  * company worker draft:
  *
  *   buildWildworkWorkerDraft({ source, ... }) -> WildworkWorkerDraft
@@ -101,12 +101,12 @@ export type WildworkPluginSourceInfo = {
   samplePayload: string;
   sampleGoal?: string;
   sampleObject?: "people" | "companies" | "opportunities";
-  /** The GWG foundation the draft starts from. The job stays fixed on that foundation. */
+  /** The Pyxis foundation the draft starts from. The job stays fixed on that foundation. */
   foundationKey: string;
   workerId: ProofCrewName;
 };
 
-/** The five bridge sources shown in the Wildwork builder, with safe samples. */
+/** The five bridge sources shown in the Pyxis builder, with safe samples. */
 export const WILDWORK_PLUGIN_SOURCES: readonly WildworkPluginSourceInfo[] = [
   {
     id: "n8n",
@@ -114,9 +114,9 @@ export const WILDWORK_PLUGIN_SOURCES: readonly WildworkPluginSourceInfo[] = [
     repo: "n8n-io/n8n",
     license: "Sustainable Use License · import as data only",
     adaptation: "import as data",
-    blurb: "Paste an exported workflow. Each node becomes a GWG block. Code and shell nodes stay blocked.",
+    blurb: "Paste an exported workflow. Each node becomes a Pyxis block. Code and shell nodes stay blocked.",
     inputLabel: "n8n workflow JSON",
-    inputHint: "Export the workflow from n8n, paste the JSON text, then test the import. GWG never runs the workflow.",
+    inputHint: "Export the workflow from n8n, paste the JSON text, then test the import. Pyxis never runs the workflow.",
     samplePayload: DEFAULT_N8N_SAMPLE,
     foundationKey: "operations-dispatch",
     workerId: "doer",
@@ -148,7 +148,7 @@ export const WILDWORK_PLUGIN_SOURCES: readonly WildworkPluginSourceInfo[] = [
     adaptation: "read-only connector",
     blurb: "Choose a CRM object and a search term. The worker reads the fields and drafts a note for a person.",
     inputLabel: "Lookup query",
-    inputHint: "Type at least two characters. GWG reads standard objects only and never writes back to Twenty.",
+    inputHint: "Type at least two characters. Pyxis reads standard objects only and never writes back to Twenty.",
     samplePayload: "Northwind",
     sampleObject: "companies",
     foundationKey: "sales-pitch",
@@ -184,7 +184,7 @@ export const WILDWORK_PLUGIN_SOURCES: readonly WildworkPluginSourceInfo[] = [
 
 export function pluginSourceInfo(source: WildworkImportSource): WildworkPluginSourceInfo {
   const info = WILDWORK_PLUGIN_SOURCES.find((row) => row.id === source);
-  if (!info) throw new Error(`Unsupported Wildwork import source: ${source}`);
+  if (!info) throw new Error(`Unsupported Pyxis import source: ${source}`);
   return info;
 }
 
@@ -266,8 +266,8 @@ function emailDraft(result: EmailCheckResult): WildworkImportResult {
 }
 
 /**
- * Run one existing bridge adapter and return a Wildwork worker draft.
- * This is the single entry point the Wildwork builder calls. It adds no
+ * Run one existing bridge adapter and return a Wild Worker draft.
+ * This is the single entry point the Pyxis builder calls. It adds no
  * execution, no network call and no write.
  */
 export async function buildWildworkWorkerDraft(input: WildworkImportInput): Promise<WildworkImportResult> {
@@ -285,7 +285,7 @@ export async function buildWildworkWorkerDraft(input: WildworkImportInput): Prom
       approval: step.mode,
       note:
         step.mode === "blocked"
-          ? "Shell, payment and deploy steps are blocked. Rewrite this step with approved GWG blocks."
+          ? "Shell, payment and deploy steps are blocked. Rewrite this step with approved Pyxis blocks."
           : step.mode === "draft_for_review"
             ? "Draft only. A named reviewer approves before anything sends or changes."
             : "Reads approved data only.",
@@ -311,7 +311,7 @@ export async function buildWildworkWorkerDraft(input: WildworkImportInput): Prom
         summary: parsed.value.summary,
         steps: fromBridgeSteps(parsed.value.steps),
       },
-      "A person imports the plan. GWG never runs n8n and never runs the workflow.",
+      "A person imports the plan. Pyxis never runs n8n and never runs the workflow.",
     );
   }
 

@@ -12,7 +12,7 @@ const HERO_PUCKS = [
  * Soft world-and-galaxy art behind the hero introduction.
  *
  * It sits behind the headline, lead and crew card as a pale backdrop so the
- * intro stays easy to read. Three Wildworker faces sit low on the right, next
+ * intro stays easy to read. Three Wild Worker faces sit low on the right, next
  * to the hills and the little boat, and all copy counts stay the same because
  * every mark here is decorative.
  */

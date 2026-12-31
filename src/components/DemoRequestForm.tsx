@@ -3,7 +3,7 @@ import { ArrowRight, Check, Loader2 } from "lucide-react";
 
 /**
  * Demo-site request form. The Worker stores the request in D1; this page has
- * no platform account and no learner data. A GWG lead replies to the work email.
+ * no platform account and no learner data. A Pyxis lead replies to the work email.
  */
 export default function DemoRequestForm() {
   const [orgLabel, setOrgLabel] = useState("");

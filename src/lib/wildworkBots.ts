@@ -1,9 +1,9 @@
 /**
  * World of Workers bots.
  *
- * Eleven ready-made bots built on the existing ten GWG department
+ * Eleven ready-made bots built on the existing ten Pyxis department
  * foundations. Each bot reuses the foundation's fixed job, workflow and
- * original Wildwork character. A bot only reads or drafts; a named person
+ * original Pyxis character. A bot only reads or drafts; a named person
  * approves before anything is sent, saved or released.
  *
  * The list is shared by the signed-in platform (My Workers) and the
@@ -161,14 +161,14 @@ export function findWildworkBot(id: string): WildworkBot | null {
   return WILDWORK_BOTS.find((bot) => bot.id === id) ?? null;
 }
 
-/** The existing GWG foundation each bot runs on. */
+/** The existing Pyxis foundation each bot runs on. */
 export function botFoundation(bot: WildworkBot): WorkerFoundation {
   const foundation = findFoundation(bot.foundationKey);
-  if (!foundation) throw new Error(`No GWG foundation exists for bot ${bot.id}.`);
+  if (!foundation) throw new Error(`No Pyxis foundation exists for bot ${bot.id}.`);
   return foundation;
 }
 
-/** The numbered workflow for a bot, taken from its fixed GWG foundation. */
+/** The numbered workflow for a bot, taken from its fixed Pyxis foundation. */
 export function botWorkflowLines(bot: WildworkBot): string[] {
   const steps = botFoundation(bot).workflow.map((step, index) => `${index + 1}. ${step}`);
   return [...steps, "A named person approves before anything is sent, saved or released."];

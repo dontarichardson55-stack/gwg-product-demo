@@ -2,8 +2,8 @@ import { cn } from "../../lib/utils";
 import type { PersonalWorkerCharacter } from "../../convex/workerPersonalizationPolicy";
 
 /**
- * GWG Wildwork — the ten department realm characters and fourteen GWG suite
- * specialists (24 Wildworkers in all).
+ * Pyxis Pyxis — the ten department realm characters and fourteen Pyxis suite
+ * specialists (24 Wild Workers in all).
  *
  * Design rules (all characters):
  * - flat vector, no shadows, no gradients
@@ -13,7 +13,7 @@ import type { PersonalWorkerCharacter } from "../../convex/workerPersonalization
  *
  * Rule of use: the ten realm workers (PROOF_CREW) are the personalizable
  * department workers with fixed foundations. The fourteen suite specialists
- * (SUITE_CREW) are GWG-owned guides for the rest of the platform. All 24
+ * (SUITE_CREW) are Pyxis-owned guides for the rest of the platform. All 24
  * appear on the public landing in the hero and suite constellation. The guest
  * walkthrough and empty states keep Tutor as the guide.
  */
@@ -35,7 +35,7 @@ export const PROOF_CREW_COLORS = {
 export type ProofCrewName = PersonalWorkerCharacter;
 
 /**
- * The fourteen GWG suite specialists. They are GWG-owned platform guides and
+ * The fourteen Pyxis suite specialists. They are Pyxis-owned platform guides and
  * are not personalizable through workerPersonalizationPolicy.ts, so the ten
  * realm looks stay fixed inside the product.
  */
@@ -55,7 +55,7 @@ export type SuiteCrewName =
   | "companion"
   | "bridge";
 
-/** Every illustrated Wildworker in the galaxy: ten realm workers and fourteen suite specialists. */
+/** Every illustrated Wild Worker in the galaxy: ten realm workers and fourteen suite specialists. */
 export type WildworkerName = ProofCrewName | SuiteCrewName;
 
 export const SUITE_CREW: Record<

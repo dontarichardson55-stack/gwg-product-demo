@@ -78,9 +78,9 @@ function DemoApp() {
                 <DemoNotice
                   eyebrow="My Workers"
                   title="My Workers lives inside the signed-in platform."
-                  body="In the full platform, each employee names a Wildwork worker from one of ten department foundations and chooses how it looks and sounds. Its job stays the same. My Workers also introduces the fourteen GWG-owned suite specialists: fixed guides for the rest of Wild Work Galaxy that cannot be personalized. Anyone can propose a worker for a new role; a company admin reviews and approves it, then the company team builds it on the GWG foundation inside the security rules or plugs in an external agent or bot. Open the World of Workers tab in the sample workspace to meet the ten realm workers, the suite guides and the team room."
+                  body="In the full platform, each employee names a Wild Worker from one of ten department foundations and chooses how it looks and sounds. Its job stays the same. My Workers also introduces the fourteen Pyxis-owned suite specialists: fixed guides for the rest of Pyxis that cannot be personalized. Anyone can propose a worker for a new role; a company admin reviews and approves it, then the company team builds it on the Pyxis foundation inside the security rules or plugs in an external agent or bot. Open the World of Workers tab in the sample workspace to meet the ten realm workers, the suite guides and the team room."
                   actionHref="/walkthrough?view=workers&tab=suite"
-                  actionLabel="Meet the Wildworkers"
+                  actionLabel="Meet the Wild Workers"
                 />
               }
             />

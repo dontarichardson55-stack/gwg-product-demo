@@ -1,5 +1,5 @@
 /**
- * Featured Wildwork workers for the landing spotlight.
+ * Featured Wild Workers for the landing spotlight.
  *
  * The landing leads with workforce development. Five clickable workers are
  * grouped into three dimensions: workforce development (Tutor and Harbor),
@@ -181,14 +181,14 @@ export const WILDWORK_DIMENSIONS: readonly WildworkDimension[] = [
 
 function dimensionFor(id: SpotlightDimensionId): WildworkDimension {
   const dimension = WILDWORK_DIMENSIONS.find((entry) => entry.id === id);
-  if (!dimension) throw new Error(`No Wildwork dimension exists for ${id}.`);
+  if (!dimension) throw new Error(`No Pyxis dimension exists for ${id}.`);
   return dimension;
 }
 
 export const WILDWORK_SPOTLIGHT: readonly WildworkSpotlightItem[] = FEATURED.map(
   (item) => {
     const crew = CREW_AT_WORK.find((entry) => entry.id === item.id);
-    if (!crew) throw new Error(`No Wildwork realm exists for worker ${item.id}.`);
+    if (!crew) throw new Error(`No Pyxis realm exists for worker ${item.id}.`);
     return {
       ...item,
       dimensionLabel: dimensionFor(item.dimensionId).label,
@@ -201,13 +201,13 @@ export const WILDWORK_SPOTLIGHT: readonly WildworkSpotlightItem[] = FEATURED.map
   },
 );
 
-/** A few more Wildworkers, listed by name only to keep the landing short. */
+/** A few more Wild Workers, listed by name only to keep the landing short. */
 export const OTHER_WILDWORKERS: ReadonlyArray<{
   id: ProofCrewName;
   name: string;
   department: string;
 }> = (["coach", "proofer", "sig", "handy", "scout"] as const).map((id) => {
   const crew = CREW_AT_WORK.find((entry) => entry.id === id);
-  if (!crew) throw new Error(`No Wildwork realm exists for worker ${id}.`);
+  if (!crew) throw new Error(`No Pyxis realm exists for worker ${id}.`);
   return { id, name: crew.name, department: crew.department };
 });

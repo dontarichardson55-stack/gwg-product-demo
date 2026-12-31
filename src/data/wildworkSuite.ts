@@ -1,21 +1,21 @@
 /**
- * The Wildwork suite specialists — the second wing of the galaxy.
+ * The Pyxis suite specialists — the second wing of the galaxy.
  *
  * The ten realm workers in workerWorlds.ts serve departments. These fourteen
- * specialists carry the rest of the GWG suite: the learning engine, the work
+ * specialists carry the rest of the Pyxis suite: the learning engine, the work
  * engine, proof and trust, and the enterprise build layer. Each one is a
- * deck of real suite work, tied to GWG docs:
+ * deck of real suite work, tied to Pyxis docs:
  *
  * - Learning engine: docs/customer/GWG_BOARD_ARCHITECTURE_NARRATIVE.md §4
  *   (assessment, learner profile, path, coaching, retrieval, classroom,
- *   remediation, scorecard, credentials) and GWG Compass / Forge / Coach.
+ *   remediation, scorecard, credentials) and Pyxis Compass / Forge / Coach.
  * - Work engine: Workforce Intelligence, Workforce Map, handoffs and work
- *   signals (docs/one-workforce-two-charts.md, GWG Signal / Atlas).
+ *   signals (docs/one-workforce-two-charts.md, Pyxis Signal / Atlas).
  * - Proof and trust: two-person review, verification IDs, governance and
- *   controls (GWG Verifier, GWG Steward, docs/manual/COMPANY_MANUAL.md).
+ *   controls (Pyxis Verifier, Pyxis Steward, docs/manual/COMPANY_MANUAL.md).
  * - Build and connect: 16 ready agents, 16 workflows, 12 companion bots,
  *   17 approved tools, 7 blocks, 12 presets, connections and records
- *   (docs/GWG-AGENT-CATALOG.md, GWG Companion).
+ *   (docs/GWG-AGENT-CATALOG.md, Pyxis Companion).
  *
  * All copy here is customer-facing and lands inside the public landing word
  * gate. Keep the language plain: no internal method names or banned terms.
@@ -43,7 +43,7 @@ export type SuiteCrewAtWork = {
   role: string;
   prop: string;
   species: string;
-  /** Which GWG suite product or ready flow the specialist carries. */
+  /** Which Pyxis suite product or ready flow the specialist carries. */
   gwg: string;
   groupId: SuiteGroupId;
   groupLabel: string;
@@ -104,7 +104,7 @@ const SUITE_SEEDS: readonly SuiteSeed[] = [
   {
     id: "gauge",
     species: "Gauge goat",
-    gwg: "GWG baseline & learner record",
+    gwg: "Pyxis baseline & learner record",
     groupId: "learn",
     useCase: "Fixed start",
     atWork: "Maps what each person knows and how they learn best before practice begins.",
@@ -125,7 +125,7 @@ const SUITE_SEEDS: readonly SuiteSeed[] = [
   {
     id: "compass",
     species: "Compass goose",
-    gwg: "GWG Compass",
+    gwg: "Pyxis Compass",
     groupId: "learn",
     useCase: "Role plan",
     atWork: "Builds an onboarding or role-change plan from role targets, gaps and approved blocks.",
@@ -146,7 +146,7 @@ const SUITE_SEEDS: readonly SuiteSeed[] = [
   {
     id: "forge",
     species: "Studio beaver",
-    gwg: "GWG Forge · GWG Craft · Classroom Studio",
+    gwg: "Pyxis Forge · Pyxis Craft · Classroom Studio",
     groupId: "learn",
     useCase: "Classroom Studio",
     atWork: "Turns one written standard into video, text, audio, drills and a team project, each tied to its source.",
@@ -155,7 +155,7 @@ const SUITE_SEEDS: readonly SuiteSeed[] = [
     windowMeta: "Quality check · Standard v4.2",
     rows: [
       { label: "Briefing video", meta: "3 scenes · source attached", state: "done" },
-      { label: "Applied drill", meta: "Scored practice · GWG Craft", state: "done" },
+      { label: "Applied drill", meta: "Scored practice · Pyxis Craft", state: "done" },
       { label: "Expert approval", meta: "Waits for a named reviewer", state: "active" },
     ],
     footer: "No draft publishes itself",
@@ -167,7 +167,7 @@ const SUITE_SEEDS: readonly SuiteSeed[] = [
   {
     id: "sage",
     species: "Sage red panda",
-    gwg: "GWG Coach",
+    gwg: "Pyxis Coach",
     groupId: "learn",
     useCase: "Coaching",
     atWork: "Gives one precise hint or clarifying question from approved sources. Never gives the answer and never signs.",
@@ -188,7 +188,7 @@ const SUITE_SEEDS: readonly SuiteSeed[] = [
   {
     id: "recall",
     species: "Recall elephant",
-    gwg: "GWG reinforcement reviews",
+    gwg: "Pyxis reinforcement reviews",
     groupId: "learn",
     useCase: "Short reviews",
     atWork: "Keeps skills current with short reviews over time and brings back the exact step each person needs.",
@@ -209,7 +209,7 @@ const SUITE_SEEDS: readonly SuiteSeed[] = [
   {
     id: "atlas",
     species: "Atlas elk",
-    gwg: "GWG Atlas",
+    gwg: "Pyxis Atlas",
     groupId: "learn",
     useCase: "Cited answers",
     atWork: "Answers from one approved standard and aggregate work evidence, citing every source it uses.",
@@ -230,7 +230,7 @@ const SUITE_SEEDS: readonly SuiteSeed[] = [
   {
     id: "signal",
     species: "Signal hare",
-    gwg: "GWG Signal · Pathfinder",
+    gwg: "Pyxis Signal · Pathfinder",
     groupId: "work",
     useCase: "Priorities",
     atWork: "Finds repeated tasks, recurring errors and stalled steps, then points to the highest-value training priorities.",
@@ -272,7 +272,7 @@ const SUITE_SEEDS: readonly SuiteSeed[] = [
   {
     id: "sentinel",
     species: "Sentinel meerkat",
-    gwg: "GWG Sentinel",
+    gwg: "Pyxis Sentinel",
     groupId: "work",
     useCase: "Security watch",
     atWork: "Keeps every worker on task and information protected, checks an incident against its alert rule and four-part guide, then drafts a response plan for a person to approve.",
@@ -293,7 +293,7 @@ const SUITE_SEEDS: readonly SuiteSeed[] = [
   {
     id: "meter",
     species: "Meter mole",
-    gwg: "GWG Meter",
+    gwg: "Pyxis Meter",
     groupId: "work",
     useCase: "Ops readout",
     atWork: "Reads structured operations signals and returns the same sound verdict every time, naming any missing source.",
@@ -314,7 +314,7 @@ const SUITE_SEEDS: readonly SuiteSeed[] = [
   {
     id: "verifier",
     species: "Verifier tortoise",
-    gwg: "GWG Verifier",
+    gwg: "Pyxis Verifier",
     groupId: "trust",
     useCase: "Signed proof",
     atWork: "Assembles the reviewer evidence packet and holds the record until two different people approve it.",
@@ -335,7 +335,7 @@ const SUITE_SEEDS: readonly SuiteSeed[] = [
   {
     id: "steward",
     species: "Steward lion",
-    gwg: "GWG Steward · Warden · governance",
+    gwg: "Pyxis Steward · Warden · governance",
     groupId: "trust",
     useCase: "Dated record",
     atWork: "Keeps roles, approvals, data requests and the dated record in order, and names every person who decided.",
@@ -356,7 +356,7 @@ const SUITE_SEEDS: readonly SuiteSeed[] = [
   {
     id: "companion",
     species: "Companion capybara",
-    gwg: "GWG Companion · Flow Library",
+    gwg: "Pyxis Companion · Flow Library",
     groupId: "build",
     useCase: "Build Studio",
     atWork: "Drafts a builder plan from approved blocks, ready agents, workflows and presets that a person approves and releases.",
@@ -364,7 +364,7 @@ const SUITE_SEEDS: readonly SuiteSeed[] = [
     windowTitle: "Build plan",
     windowMeta: "Service desk flow · Draft",
     rows: [
-      { label: "Foundation", meta: "GWG Dispatch flow", state: "done" },
+      { label: "Foundation", meta: "Pyxis Dispatch flow", state: "done" },
       { label: "Blocks", meta: "3 approved blocks added", state: "done" },
       { label: "Release", meta: "Expert review required", state: "active" },
     ],
@@ -377,7 +377,7 @@ const SUITE_SEEDS: readonly SuiteSeed[] = [
   {
     id: "bridge",
     species: "Bridge seal",
-    gwg: "GWG connections and records",
+    gwg: "Pyxis connections and records",
     groupId: "build",
     useCase: "Stay in step",
     atWork: "Connects identity, work systems and records, so approved tasks move in and signed records move out.",
@@ -402,7 +402,7 @@ export const SUITE_CREW_AT_WORK: readonly SuiteCrewAtWork[] = SUITE_GROUPS.flatM
   (group) =>
     group.workerIds.map((id) => {
       const seed = SUITE_SEEDS.find((entry) => entry.id === id);
-      if (!seed) throw new Error(`No Wildwork suite specialist data exists for ${id}.`);
+      if (!seed) throw new Error(`No Pyxis suite specialist data exists for ${id}.`);
       const meta = SUITE_CREW[id];
       return {
         ...seed,
@@ -415,39 +415,39 @@ export const SUITE_CREW_AT_WORK: readonly SuiteCrewAtWork[] = SUITE_GROUPS.flatM
 );
 
 export type SuiteCatalogEntry = {
-  /** Exact GWG agent name from docs/GWG-AGENT-CATALOG.md. */
+  /** Exact Pyxis agent name from docs/GWG-AGENT-CATALOG.md. */
   agent: string;
   /** Exact companion bot name, or null for the four agents that have no bot. */
   bot: string | null;
   /** Short, unique description of the workflow the agent runs. */
   workflow: string;
-  /** The named Wildworker that humanizes this agent on the landing. */
+  /** The named Wild Worker that humanizes this agent on the landing. */
   specialist: WildworkerName;
 };
 
 /**
  * Every one of the 16 catalog agents, 12 companion bots and 16 workflows,
- * mapped to a named Wildworker. Forge carries both GWG Forge and GWG Craft
- * (the two learning creation agents); Steward carries GWG Steward and GWG
+ * mapped to a named Wild Worker. Forge carries both Pyxis Forge and Pyxis Craft
+ * (the two learning creation agents); Steward carries Pyxis Steward and Pyxis
  * Warden (intake and vendor assurance); the realm workers Dispatch, Relay and
  * Ledger keep the three agent names they already share. No backend id, agent
  * or workflow name is changed here.
  */
 export const SUITE_CATALOG_COVERAGE: readonly SuiteCatalogEntry[] = [
-  { agent: "GWG Forge", bot: "GWG Forge Assistant", workflow: "Curriculum draft", specialist: "forge" },
-  { agent: "GWG Craft", bot: "GWG Craft Assistant", workflow: "Practice activity draft", specialist: "forge" },
-  { agent: "GWG Coach", bot: "GWG Coach Assistant", workflow: "Hint turn", specialist: "sage" },
-  { agent: "GWG Compass", bot: null, workflow: "Role plan", specialist: "compass" },
-  { agent: "GWG Atlas", bot: "GWG Atlas Assistant", workflow: "Approved-source answer", specialist: "atlas" },
-  { agent: "GWG Dispatch", bot: "GWG Dispatch Assistant", workflow: "Service desk triage plan", specialist: "doer" },
-  { agent: "GWG Sentinel", bot: "GWG Sentinel Assistant", workflow: "Incident response plan", specialist: "sentinel" },
-  { agent: "GWG Relay", bot: "GWG Relay Assistant", workflow: "Access request plan", specialist: "handy" },
-  { agent: "GWG Steward", bot: "GWG Steward Assistant", workflow: "Document intake plan", specialist: "steward" },
-  { agent: "GWG Meter", bot: "GWG Meter Assistant", workflow: "Operations readout verdict", specialist: "meter" },
-  { agent: "GWG Warden", bot: "GWG Warden Assistant", workflow: "Vendor review plan", specialist: "steward" },
-  { agent: "GWG Verifier", bot: "GWG Verifier Assistant", workflow: "Reviewer packet with two approvers", specialist: "verifier" },
-  { agent: "GWG Ledger", bot: null, workflow: "Evidence summary with one approver", specialist: "tally" },
-  { agent: "GWG Pathfinder", bot: null, workflow: "Skills gap view", specialist: "signal" },
-  { agent: "GWG Signal", bot: null, workflow: "Training priorities view", specialist: "signal" },
-  { agent: "GWG Companion", bot: "GWG Companion Assistant", workflow: "Builder plan", specialist: "companion" },
+  { agent: "Pyxis Forge", bot: "Pyxis Forge Assistant", workflow: "Curriculum draft", specialist: "forge" },
+  { agent: "Pyxis Craft", bot: "Pyxis Craft Assistant", workflow: "Practice activity draft", specialist: "forge" },
+  { agent: "Pyxis Coach", bot: "Pyxis Coach Assistant", workflow: "Hint turn", specialist: "sage" },
+  { agent: "Pyxis Compass", bot: null, workflow: "Role plan", specialist: "compass" },
+  { agent: "Pyxis Atlas", bot: "Pyxis Atlas Assistant", workflow: "Approved-source answer", specialist: "atlas" },
+  { agent: "Pyxis Dispatch", bot: "Pyxis Dispatch Assistant", workflow: "Service desk triage plan", specialist: "doer" },
+  { agent: "Pyxis Sentinel", bot: "Pyxis Sentinel Assistant", workflow: "Incident response plan", specialist: "sentinel" },
+  { agent: "Pyxis Relay", bot: "Pyxis Relay Assistant", workflow: "Access request plan", specialist: "handy" },
+  { agent: "Pyxis Steward", bot: "Pyxis Steward Assistant", workflow: "Document intake plan", specialist: "steward" },
+  { agent: "Pyxis Meter", bot: "Pyxis Meter Assistant", workflow: "Operations readout verdict", specialist: "meter" },
+  { agent: "Pyxis Warden", bot: "Pyxis Warden Assistant", workflow: "Vendor review plan", specialist: "steward" },
+  { agent: "Pyxis Verifier", bot: "Pyxis Verifier Assistant", workflow: "Reviewer packet with two approvers", specialist: "verifier" },
+  { agent: "Pyxis Ledger", bot: null, workflow: "Evidence summary with one approver", specialist: "tally" },
+  { agent: "Pyxis Pathfinder", bot: null, workflow: "Skills gap view", specialist: "signal" },
+  { agent: "Pyxis Signal", bot: null, workflow: "Training priorities view", specialist: "signal" },
+  { agent: "Pyxis Companion", bot: "Pyxis Companion Assistant", workflow: "Builder plan", specialist: "companion" },
 ];

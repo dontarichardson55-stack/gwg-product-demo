@@ -1,9 +1,9 @@
 /**
- * Landing guides — the named Wildworkers who walk a visitor through the
+ * Landing guides — the named Wild Workers who walk a visitor through the
  * build band, the compliance band and the closing sections.
  *
  * Only ids and short first-person lines live here. Names, roles, palettes and
- * character art come from the shared Wildworker data so the landing cannot
+ * character art come from the shared Wild Worker data so the landing cannot
  * drift from the product. Text stays inside the visible landing word gate.
  */
 import {
@@ -56,18 +56,6 @@ export const BUILD_GUIDES: readonly BuildGuide[] = [
   },
 ];
 
-/** Two compliance guides: controls and governance first, signed proof second. */
-export const COMPLIANCE_GUIDES: readonly GuideLine[] = [
-  {
-    worker: "steward",
-    line: "I keep roles, approvals and the dated record in order.",
-  },
-  {
-    worker: "verifier",
-    line: "I hold the record until a named reviewer signs.",
-  },
-];
-
 /** Worker who welcomes a visitor to the demo form. */
 export const DEMO_GUIDE: GuideLine = {
   worker: "dub",
@@ -101,14 +89,14 @@ export const SECURITY_WATCH = {
   tag: "Security watcher",
 } as const;
 
-/** One worker face per pillar: learning, Wildwork, compliance. */
+/** One worker face per pillar: learning, Pyxis, compliance. */
 export const PILLAR_WORKERS: Readonly<Record<"wfd" | "wild" | "compliance", WildworkerName>> = {
   wfd: "gauge",
   wild: "weaver",
   compliance: "steward",
 };
 
-/** A small row of Wildworker faces for the footer brand lockup. */
+/** A small row of Wild Worker faces for the footer brand lockup. */
 export const FOOTER_CREW: readonly WildworkerName[] = [
   "dub",
   "gapz",
@@ -120,20 +108,20 @@ export const FOOTER_CREW: readonly WildworkerName[] = [
   "bridge",
 ];
 
-/** Palette for any of the 24 Wildworkers, realm or suite. */
+/** Palette for any of the 24 Wild Workers, realm or suite. */
 export function wildworkerPalette(id: WildworkerName): RealmPalette {
   const realm = CREW_AT_WORK.find((entry) => entry.id === id);
   if (realm) return realm.palette;
   const suite = SUITE_CREW_AT_WORK.find((entry) => entry.id === id);
   if (suite) return suite.palette;
-  throw new Error(`No Wildworker palette exists for ${id}.`);
+  throw new Error(`No Wild Worker palette exists for ${id}.`);
 }
 
-/** Name and role for any of the 24 Wildworkers, realm or suite. */
+/** Name and role for any of the 24 Wild Workers, realm or suite. */
 export function wildworkerMeta(id: WildworkerName): { name: string; role: string } {
   const realm = (PROOF_CREW as Record<string, { name: string; role: string }>)[id];
   if (realm) return realm;
   const suite = (SUITE_CREW as Record<string, { name: string; role: string }>)[id];
   if (suite) return suite;
-  throw new Error(`No Wildworker metadata exists for ${id}.`);
+  throw new Error(`No Wild Worker metadata exists for ${id}.`);
 }

@@ -1,7 +1,7 @@
 /**
  * Worker voice policy — pure data and pure checks.
  *
- * Every Wildwork worker speaks with one voice. An employee can choose a voice
+ * Every Wild Worker speaks with one voice. An employee can choose a voice
  * from the GWG library (pinned Kokoro-82M voice ids used by the media worker)
  * or enroll their own private voice from a recorded sample.
  *
@@ -81,7 +81,7 @@ export const WORKER_VOICES: readonly WorkerVoiceProfile[] = [
 export const DEFAULT_WORKER_VOICE: WorkerVoiceId = "clear";
 
 export const WORKER_VOICE_RULES: readonly string[] = [
-  "Choose one of the GWG library voices or enroll your own voice.",
+  "Choose one of the Pyxis library voices or enroll your own voice.",
   "A voice changes how the worker sounds. It never changes what the worker does.",
   "Your own voice stays private to your account and is used only by your worker.",
 ];
@@ -102,6 +102,6 @@ export function validateWorkerVoice(raw: string): WorkerVoiceCheck {
   return {
     ok: false,
     code: "invalid_voice",
-    message: "Choose a GWG voice from the list or enroll your own voice.",
+    message: "Choose a Pyxis voice from the list or enroll your own voice.",
   };
 }

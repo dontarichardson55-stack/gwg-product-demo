@@ -1,9 +1,9 @@
 import type { CSSProperties } from "react";
-import { BadgeCheck, ShieldCheck, Sparkles } from "lucide-react";
-import { ProofCrewCharacter, type WildworkerName } from "./proofCrew";
+import { BadgeCheck, Sparkles } from "lucide-react";
+import type { WildworkerName } from "./proofCrew";
+import { PyxisPortrait } from "./PyxisPortraits";
 import {
   BUILD_GUIDES,
-  COMPLIANCE_GUIDES,
   wildworkerMeta,
   wildworkerPalette,
   type GuideLine,
@@ -33,7 +33,7 @@ export function WorkerPuck({
       }
       aria-hidden="true"
     >
-      <ProofCrewCharacter name={id} size={size} decorative />
+      <PyxisPortrait name={id} size={size} decorative />
     </span>
   );
 }
@@ -45,7 +45,7 @@ export function WorkerPuck({
  */
 export function BuildGuides() {
   return (
-    <div className="gx2-guides gx2-guides--build" role="group" aria-label="Wildworkers who guide your build">
+    <div className="gx2-guides gx2-guides--build" role="group" aria-label="Wild Workers who guide your build">
       <p className="gx2-guides__label">
         <Sparkles size={14} strokeWidth={2} aria-hidden="true" />
         Build guides
@@ -67,37 +67,6 @@ export function BuildGuides() {
           );
         })}
       </ol>
-    </div>
-  );
-}
-
-/**
- * Compliance guides — Steward explains the controls record and Verifier holds
- * the two-person sign-off. Short lines replace a long paragraph.
- */
-export function ComplianceGuides() {
-  return (
-    <div className="gx2-guides gx2-guides--compliance" role="group" aria-label="Wildworkers who guide compliance">
-      <p className="gx2-guides__label">
-        <ShieldCheck size={14} strokeWidth={2} aria-hidden="true" />
-        Compliance guides
-      </p>
-      <ul className="gx2-guides__pairs">
-        {COMPLIANCE_GUIDES.map((guide) => {
-          const meta = wildworkerMeta(guide.worker);
-          return (
-            <li key={guide.worker} className="gx2-cguide">
-              <WorkerPuck id={guide.worker} size={44} />
-              <div>
-                <p className="gx2-cguide__line">“{guide.line}”</p>
-                <small>
-                  <span>{meta.name}</span>
-                </small>
-              </div>
-            </li>
-          );
-        })}
-      </ul>
     </div>
   );
 }

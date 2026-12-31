@@ -1,7 +1,7 @@
 import { useId } from "react";
 
 /**
- * At-work illustrations for the featured Wildwork workers.
+ * At-work illustrations for the featured Wild Workers.
  *
  * Each scene is drawn as its own workplace, not an enlarged realm landscape:
  * an onboarding welcome desk for Harbor, a lesson studio for Tutor, a harbor
@@ -31,7 +31,7 @@ const SCENE_META: Record<SpotlightWorkerId, { title: string; description: string
   gapz: {
     title: "Harbor at the onboarding welcome desk",
     description:
-      "Harbor, the fuzzy purple Wildworker, points a gold ruler at a Day 1 checklist from a welcoming lobby desk with a purple harbor porthole, welcome folder, name badge and tablet.",
+      "Harbor, the fuzzy purple Wild Worker, points a gold ruler at a Day 1 checklist from a welcoming lobby desk with a purple harbor porthole, welcome folder, name badge and tablet.",
   },
   doer: {
     title: "Dispatch at the harbor operations desk",
@@ -218,7 +218,7 @@ function GapzAtWork({ u }: { u: string }) {
         <path d="M210 34 l22 -5 l2 8 l-22 5 Z" fill={GOLD} opacity="0.85" transform="rotate(-8 220 36)" />
       </g>
 
-      {/* Harbor, the fuzzy purple Wildworker, behind the desk */}
+      {/* Harbor, the fuzzy purple Wild Worker, behind the desk */}
       <g>
         {[0, 45, 90, 135, 180, 225, 270, 315].map((degree) => {
           const radians = (degree * Math.PI) / 180;

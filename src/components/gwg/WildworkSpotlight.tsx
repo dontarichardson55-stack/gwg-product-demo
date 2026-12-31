@@ -6,7 +6,7 @@ import {
   Clock3,
   Sparkles,
 } from "lucide-react";
-import { ProofCrewCharacter } from "./proofCrew";
+import { PyxisPortrait } from "./PyxisPortraits";
 import { WildworkAtWorkScene, type SpotlightWorkerId } from "./WildworkAtWorkScene";
 import {
   OTHER_WILDWORKERS,
@@ -17,7 +17,7 @@ import {
 /**
  * "At work" spotlight for the workforce development section.
  *
- * Five Wildworkers are grouped into three clickable dimensions: workforce
+ * Five Wild Workers are grouped into three clickable dimensions: workforce
  * development (Tutor and Harbor), department workflow (Dispatch) and
  * compliance (Clause and Ledger). Pick a worker to see its own at-work scene,
  * first-person line and the work product it prepares. Only the selected panel
@@ -54,14 +54,14 @@ export function WildworkSpotlight() {
       <div className="gw-spot__bar">
         <p className="gw-spot__label">
           <Sparkles size={14} strokeWidth={2} aria-hidden="true" />
-          Wildworkers at work · pick a worker
+          Wild Workers at work · pick a worker
         </p>
       </div>
 
       <div
         className="gw-spot__dims"
         role="tablist"
-        aria-label="Wildworkers by dimension"
+        aria-label="Wild Workers by dimension"
       >
         {WILDWORK_DIMENSIONS.map((dimension) => (
           <div
@@ -103,7 +103,7 @@ export function WildworkSpotlight() {
                     onKeyDown={(event) => onTabKeyDown(event, index)}
                   >
                     <span className="gw-spot__tab-pic" aria-hidden="true">
-                      <ProofCrewCharacter name={item.id} size={38} decorative />
+                      <PyxisPortrait name={item.id} size={40} decorative />
                     </span>
                     <span className="gw-spot__tab-name">{item.name}</span>
                   </button>
@@ -138,7 +138,7 @@ export function WildworkSpotlight() {
             <p>“{active.line}”</p>
             <footer>
               <span className="gw-spot__speech-pic" aria-hidden="true">
-                <ProofCrewCharacter name={active.id} size={34} decorative />
+                <PyxisPortrait name={active.id} size={40} decorative />
               </span>
               <span>
                 <b>{active.name}</b>
@@ -164,7 +164,7 @@ export function WildworkSpotlight() {
             <div className="gw-spot__doc">
               <header className="gw-spot__doc-head">
                 <span className="gw-spot__seal" aria-hidden="true">
-                  <ProofCrewCharacter name={active.id} size={44} decorative />
+                  <PyxisPortrait name={active.id} size={48} decorative />
                 </span>
                 <b>{active.name}</b>
                 <span className={`gw-spot__stamp is-${active.stampTone}`}>
@@ -205,13 +205,13 @@ export function WildworkSpotlight() {
 
       <p className="gw-spot__foot">
         <span aria-hidden="true">✦</span>
-        Every Wildworker works across onboarding, training, continuous learning,
+        Every Wild Worker works across onboarding, training, continuous learning,
         workflow and compliance. A named person still decides.
       </p>
 
       <div className="gw-spot__others">
-        <b>Also in Wildwork</b>
-        <ul aria-label="More Wildworkers">
+        <b>Also in the Wild Workers</b>
+        <ul aria-label="More Wild Workers">
           {OTHER_WILDWORKERS.map((worker) => (
             <li key={worker.id}>
               <span>{worker.name}</span>

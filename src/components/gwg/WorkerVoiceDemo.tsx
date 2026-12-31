@@ -299,9 +299,9 @@ export function WorkerVoiceDemo() {
       <div className="fw-world__sectionhead">
         <div>
           <p className="fw-world__kicker">Voice &amp; conversation</p>
-          <h2 className="fw-world__title">Give every Wildwork worker a voice. <span>Let people talk, not only type.</span></h2>
+          <h2 className="fw-world__title">Give every Wild Worker a voice. <span>Let people talk, not only type.</span></h2>
           <p className="fw-world__lead">
-            An employee can use a voice on file from the GWG library or enroll one from their own recorded
+            An employee can use a voice on file from the Pyxis library or enroll one from their own recorded
             sample. In the conversation room they can type, speak with the microphone, and hear the reply.
           </p>
         </div>
@@ -324,16 +324,16 @@ export function WorkerVoiceDemo() {
       <section className="fw-world__panel" aria-labelledby="fw-voices-title">
         <div className="fw-world__panelhead">
           <div>
-            <p className="fw-world__kicker">On file · GWG library</p>
-            <h3 id="fw-voices-title" className="fw-world__h3">Five voices on file, ready for any Wildwork worker</h3>
+            <p className="fw-world__kicker">On file · Pyxis library</p>
+            <h3 id="fw-voices-title" className="fw-world__h3">Five voices on file, ready for any Wild Worker</h3>
           </div>
           <button type="button" className="fw-button fw-button--ghost" onClick={stopAll}>
             <Square /> Stop audio
           </button>
         </div>
         <p className="fw-world__cardcopy">
-          Library voices use Kokoro-82M (Apache-2.0), the same neural voice engine as GWG classroom narration.
-          Each clip is rendered locally by the GWG media worker pipeline; this demo plays those recordings, so
+          Library voices use Kokoro-82M (Apache-2.0), the same neural voice engine as Pyxis classroom narration.
+          Each clip is rendered locally by the Pyxis media worker pipeline; this demo plays those recordings, so
           every browser hears the same natural voice. A voice changes how a worker sounds, never what it does.
         </p>
         <div className="fw-world__voicelib">
@@ -352,7 +352,7 @@ export function WorkerVoiceDemo() {
                 {isCustom ? (
                   <p>
                     Record a short sample with the microphone or upload an audio file. The sample stays in this
-                    browser tab; your Wildwork worker is saved with the voice choice &ldquo;My own voice&rdquo;.
+                    browser tab; your Wild Worker is saved with the voice choice &ldquo;My own voice&rdquo;.
                   </p>
                 ) : (
                   <p>
@@ -419,7 +419,7 @@ export function WorkerVoiceDemo() {
           })}
         </div>
         <p className="fw-world__note">
-          <ShieldCheck /> An employee&apos;s own voice stays private and is used only by their Wildwork worker. GWG
+          <ShieldCheck /> An employee&apos;s own voice stays private and is used only by their Wild Worker. Pyxis
           stores the voice choice with the worker. In this build a recorded or uploaded sample stays in the
           browser; private sample storage, consent and deletion are production steps.
         </p>
@@ -430,7 +430,7 @@ export function WorkerVoiceDemo() {
         <div className="fw-world__panelhead">
           <div>
             <p className="fw-world__kicker fw-world__kicker--gold">Conversation room</p>
-            <h3 id="fw-talk-title" className="fw-world__h3">Talk to your Wildwork worker, or type if you prefer</h3>
+            <h3 id="fw-talk-title" className="fw-world__h3">Talk to your Wild Worker, or type if you prefer</h3>
           </div>
           <label className="fw-world__toggle">
             <input
@@ -442,7 +442,7 @@ export function WorkerVoiceDemo() {
           </label>
         </div>
         <p className="fw-world__cardcopy">
-          Pick a Wildwork character, give the worker a name and one of the ten fixed department foundations, then ask a
+          Pick a Pyxis character, give the worker a name and one of the ten fixed department foundations, then ask a
           question. Use the microphone button to speak when the browser supports speech recognition; the typed
           box is always available. The demo replies with a short script keyed to the chosen foundation and plays it
           in the chosen Kokoro voice.
@@ -573,7 +573,7 @@ export function WorkerVoiceDemo() {
                 {listening ? <Square /> : <Mic />}
               </button>
               <input
-                aria-label="Message your Wildwork worker"
+                aria-label="Message your Wild Worker"
                 value={draft}
                 onChange={(event) => setDraft(event.target.value)}
                 placeholder={listening ? "Listening…" : "Ask about the next step, a hint, evidence or sign-off"}
@@ -603,7 +603,7 @@ export function WorkerVoiceDemo() {
                 <b>The employee picks or enrolls a voice</b>
                 <p>
                   Five library voices on file, or &ldquo;My own voice&rdquo; from a recorded or uploaded sample.
-                  The voice choice is saved on the Wildwork worker in My Workers.
+                  The voice choice is saved on the Wild Worker in My Workers.
                 </p>
               </div>
             </li>
@@ -622,7 +622,7 @@ export function WorkerVoiceDemo() {
               <div>
                 <b>People can listen, type or talk</b>
                 <p>
-                  Library voices render in the GWG media worker. For live spoken conversation, GWG adds a
+                  Library voices render in the Pyxis media worker. For live spoken conversation, Pyxis adds a
                   realtime voice adapter so a person can interrupt, ask again or switch to typing.
                 </p>
               </div>
@@ -649,7 +649,7 @@ export function WorkerVoiceDemo() {
                 <tr>
                   <th>Project</th>
                   <th>License</th>
-                  <th>Role in GWG</th>
+                  <th>Role in Pyxis</th>
                   <th>Status</th>
                 </tr>
               </thead>
@@ -666,7 +666,7 @@ export function WorkerVoiceDemo() {
             </table>
           </div>
           <p className="fw-world__note">
-            <Check /> Kokoro is already the engine behind GWG classroom narration in the media worker. LiveKit
+            <Check /> Kokoro is already the engine behind Pyxis classroom narration in the media worker. LiveKit
             Agents and Pipecat are the two strongest open-source choices for realtime speech-to-speech
             conversation; the voice cloning projects support an employee&apos;s own voice with consent.
           </p>

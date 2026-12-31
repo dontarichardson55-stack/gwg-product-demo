@@ -28,9 +28,9 @@ import { WorldBotsPanel } from "./WorldBotsPanel";
 type WorkerTab = "thesis" | "foundations" | "suite" | "team" | "bots" | "add" | "voice";
 
 const TABS: [WorkerTab, string, string][] = [
-  ["thesis", "One AI workforce", "Why Wildwork"],
+  ["thesis", "One AI workforce", "Why Pyxis"],
   ["foundations", "Departments", "Ten realm workers"],
-  ["suite", "Suite guides", "14 GWG specialists"],
+  ["suite", "Suite guides", "14 Pyxis specialists"],
   ["team", "Team room", "Work across teams"],
   ["bots", "Bots", "11 ready-made bots"],
   ["add", "Build & plug in", "My Workers + company build"],
@@ -44,19 +44,19 @@ const TABS: [WorkerTab, string, string][] = [
 function ThesisTab({ onGo }: { onGo: (tab: WorkerTab) => void }) {
   const points = [
     {
-      title: "It learns how you learn",
+      title: "Starts from what people already know",
       body: "We start with what each person knows and how they learn, then build paths from your standards. Your team can build agents, bots, curriculum and its own LMS on our foundation.",
     },
     {
-      title: "It learns how you communicate",
-      body: "Every Wildwork worker speaks with a voice the employee chooses. Workers share context across departments, so your people and agents communicate better too.",
+      title: "Speaks with a voice your people choose",
+      body: "Every Wild Worker speaks with a voice the employee chooses. Workers share context across departments, so your people and agents communicate better too.",
     },
     {
-      title: "It learns how you work",
+      title: "Sits inside the tools your teams use",
       body: "Each worker sits where the work happens: email, calendar, CRM and the tools your teams already use.",
     },
     {
-      title: "It learns how you decide",
+      title: "Leaves every decision with a named person",
       body: "People, agents and department workers share one room. Agents draft and route; a named reviewer approves and signs.",
     },
   ];
@@ -85,7 +85,7 @@ function ThesisTab({ onGo }: { onGo: (tab: WorkerTab) => void }) {
             </button>
           </div>
         </div>
-        <div className="fw-world__realm-pick" aria-label="Wildwork department realms">
+        <div className="fw-world__realm-pick" aria-label="Pyxis department realms">
           {CREW_AT_WORK.map((crew, index) => (
             <button
               key={crew.id}
@@ -118,8 +118,8 @@ function ThesisTab({ onGo }: { onGo: (tab: WorkerTab) => void }) {
 
       <div className="fw-world__split">
         <div className="fw-world__panel">
-          <p className="fw-world__kicker">The three levels of GWG</p>
-          <h3 className="fw-world__h3">Learn your people, connect your tools, keep it compliant.</h3>
+          <p className="fw-world__kicker">The three levels of Pyxis</p>
+          <h3 className="fw-world__h3">Know your people, work inside their tools, prove the work.</h3>
           <ol className="fw-world__flow">
             {CREW_LEVELS.map((step) => (
               <li key={step.n}>
@@ -137,7 +137,7 @@ function ThesisTab({ onGo }: { onGo: (tab: WorkerTab) => void }) {
           <h3 className="fw-world__h3">Every department has its own worker.</h3>
           <p className="fw-world__cardcopy">
             Accounting talks to Marketing. Sales talks to Legal. Each department has a realm worker with a fixed job,
-            workflow, tools and routines, and every employee names a personal Wildwork worker from that foundation.
+            workflow, tools and routines, and every employee names a personal Wild Worker from that foundation.
           </p>
           <ul className="fw-world__checks">
             <li><Check /> An employee can change a worker&apos;s name, look and voice on My Workers.</li>
@@ -187,15 +187,15 @@ function FoundationsTab({ onGo }: { onGo: (tab: WorkerTab) => void }) {
     <div className="fw-world__stack">
       <div className="fw-world__sectionhead">
         <div>
-          <p className="fw-world__kicker">Wildwork · ten departments, one AI workforce</p>
+          <p className="fw-world__kicker">Pyxis · ten departments, one AI workforce</p>
           <h2 className="fw-world__title">Ten department workers, one team</h2>
           <p className="fw-world__lead">
-            Every realm is a company department with its own worker, species and landscape. The job is fixed by GWG.
+            Every realm is a company department with its own worker, species and landscape. The job is fixed by Pyxis.
             The name, look and voice belong to the employee.
           </p>
         </div>
         <button type="button" className="fw-button fw-button--ghost" onClick={() => onGo("add")}>
-          Name your own Wildwork worker <ChevronRight />
+          Name your own Wild Worker <ChevronRight />
         </button>
       </div>
 
@@ -285,7 +285,7 @@ function FoundationsTab({ onGo }: { onGo: (tab: WorkerTab) => void }) {
           <p className="fw-world__kicker">Departments, not process steps</p>
           <h3 className="fw-world__h3">Accounting talks to Marketing. Sales talks to Legal.</h3>
           <p className="fw-world__cardcopy">
-            Wildwork gives every department its own worker and one shared way to work. Finance answers Sales with the
+            Pyxis gives every department its own worker and one shared way to work. Finance answers Sales with the
             invoice and its owner. Sales asks Legal for a contract check. Legal stops for a named reviewer. Each realm
             makes the handoff easy to see, so people and agents know who owns the next step.
           </p>
@@ -376,7 +376,7 @@ export function WorldOfWorkersDemo() {
       <header className="fw-world__bar">
         <div>
           <p className="fw-world__eyebrow">Platform tour · World of Workers</p>
-          <h1 className="fw-world__heading">Wildwork</h1>
+          <h1 className="fw-world__heading">Pyxis</h1>
         </div>
         <div className="fw-world__tabs" role="tablist" aria-label="World of Workers sections">
           {TABS.map(([id, label, hint]) => (

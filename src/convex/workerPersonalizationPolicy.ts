@@ -3,10 +3,10 @@
  *
  * GWG gives every organization a department realm worker: each one has a fixed
  * job, workflow, abilities, tools and routines. An employee may personalize
- * ONLY three things on their own Wildwork worker:
+ * ONLY three things on their own Wild Worker:
  *
  *   1. the display name;
- *   2. the character (one of the ten approved Wildwork looks);
+ *   2. the character (one of the ten approved GWG Pyxis looks);
  *   3. the voice (one of the GWG library voices, or the employee's own voice).
  *
  * Everything else is fixed by GWG and is never stored per personal worker, so
@@ -211,18 +211,18 @@ export const WORKER_FOUNDATIONS: readonly WorkerFoundation[] = [
 ];
 
 export const WORKER_PERSONALIZATION_NOTICE =
-  "You can change the name, the look and the voice. The department job, workflow, tools, routines and learning standard stay fixed by GWG.";
+  "You can change the name, the look and the voice. The department job, workflow, tools, routines and learning standard stay fixed by Pyxis.";
 
 export const WORKER_NAME_RULES: readonly string[] = [
   "Use 2 to 32 characters: letters, numbers, spaces, a hyphen or an apostrophe.",
   "Do not use links, email addresses or @ handles.",
   "Do not write a name in all capitals.",
   "Do not use offensive, abusive or hateful words, including disguised spellings.",
-  "Do not use reserved names such as GWG, Admin, Agent or Tutor.",
+  "Do not use reserved names such as Pyxis, Admin, Agent or Tutor.",
 ];
 
 export const WORKER_CHARACTER_RULES: readonly string[] = [
-  "Pick one of the ten approved Wildwork characters.",
+  "Pick one of the ten approved Wild Workers.",
   "A character changes only the look. It never changes what the worker does.",
   "Uploaded pictures, photos and custom drawings are not allowed.",
 ];
@@ -230,6 +230,7 @@ export const WORKER_CHARACTER_RULES: readonly string[] = [
 /** Words that may not be used as a name, or as any word inside a name. */
 const RESERVED_WORDS: readonly string[] = [
   "gwg",
+  "pyxis",
   "dub",
   "tutor",
   "admin",
@@ -396,7 +397,7 @@ export type WorkerCharacterCheck =
   | { ok: true; value: PersonalWorkerCharacter }
   | { ok: false; code: "invalid_character"; message: string };
 
-/** Only the ten approved Wildwork looks are allowed. */
+/** Only the ten approved GWG Pyxis looks are allowed. */
 export function validateWorkerCharacter(raw: string): WorkerCharacterCheck {
   const value = raw.trim().toLowerCase();
   if ((PERSONAL_WORKER_CHARACTERS as readonly string[]).includes(value)) {
@@ -405,7 +406,7 @@ export function validateWorkerCharacter(raw: string): WorkerCharacterCheck {
   return {
     ok: false,
     code: "invalid_character",
-    message: "Pick one of the ten approved Wildwork characters. Uploaded pictures and custom characters are not allowed.",
+    message: "Pick one of the ten approved Wild Workers. Uploaded pictures and custom characters are not allowed.",
   };
 }
 

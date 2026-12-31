@@ -3,12 +3,12 @@ import { cn } from "../../lib/utils";
 import type { ProofCrewName } from "./proofCrew";
 
 /**
- * Wildwork realm scenes — one bespoke illustration for each of the ten GWG
+ * Pyxis realm scenes — one bespoke illustration for each of the ten Pyxis
  * foundation workers. Each scene shows the character at work inside its realm:
  * layered sky, terrain, light and a large character with its signature props.
  *
  * The scenes are hand-built SVG, so they stay sharp at every size, load with no
- * network request, and share the navy, gold and teal GWG palette.
+ * network request, and share the navy, gold and teal Pyxis palette.
  */
 
 const SCENE_META: Record<ProofCrewName, { title: string; description: string }> = {
@@ -792,7 +792,7 @@ const RENDERERS: Record<ProofCrewName, (props: { u: string }) => React.ReactNode
   scout: ScoutScene,
 };
 
-/** Rich scene for one Wildwork realm. Used on the landing page and demo tab. */
+/** Rich scene for one Pyxis realm. Used on the landing page and demo tab. */
 export function WildworkRealmScene({
   id,
   className,

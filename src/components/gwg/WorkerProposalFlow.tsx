@@ -129,8 +129,8 @@ export function WorkerProposalFlow() {
         <p className="fw-world__kicker">Step 03 · Anyone can propose a new role</p>
         <h3 id="fw-propose-title" className="fw-world__h3">Propose a worker with a brand-new job</h3>
         <p className="fw-world__cardcopy">
-          The ten realm workers are the GWG foundation. Want a worker for a brand-new role? Anyone can propose
-          one. Your company admin reviews and approves it. Your team then builds the worker on the GWG
+          The ten realm workers are the Pyxis foundation. Want a worker for a brand-new role? Anyone can propose
+          one. Your company admin reviews and approves it. Your team then builds the worker on the Pyxis
           foundation inside your security rules, or plugs in an agent or bot built in another app.
         </p>
         <div className="fw-world__formgrid">
@@ -281,7 +281,7 @@ export function WorkerProposalFlow() {
         <div className="fw-world__queue">
           <h4>Company build queue · approved by company admin ({approved.length})</h4>
           {approved.length === 0 ? (
-            <p className="fw-world__empty">Approved ideas appear here for your team to build on the GWG foundation or connect as an external bot.</p>
+            <p className="fw-world__empty">Approved ideas appear here for your team to build on the Pyxis foundation or connect as an external bot.</p>
           ) : (
             approved.map((proposal) => (
               <article key={proposal.id} className="fw-world__queue-row">

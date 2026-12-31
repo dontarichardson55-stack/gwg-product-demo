@@ -57,7 +57,7 @@ const navGroups: { label: string; items: NavItem[] }[] = [
     items: [
       { id: "studio", label: "Classroom Studio", count: "04" },
       { id: "process", label: "Work tools", count: "05" },
-      { id: "build", label: "Build on GWG", count: "05" },
+      { id: "build", label: "Build on Pyxis", count: "05" },
       { id: "bridges", label: "Open-source bridges", count: "05" },
       { id: "walkthrough", label: "Build walkthrough" },
       { id: "coach", label: "Learning coach" },
@@ -308,7 +308,7 @@ const studioPanels: Record<
     kicker: "Evidence / record view",
     title: "Dated proof,",
     accent: "not completion.",
-    copy: "The standard, the task and the person accountable. GWG measures against a fixed starting point; a named reviewer signs. Signed records are read-only; corrections create a new revision.",
+    copy: "The standard, the task and the person accountable. Pyxis measures against a fixed starting point; a named reviewer signs. Signed records are read-only; corrections create a new revision.",
     tag: "07 records",
     stats: [
       { label: "Signed", value: "06", note: "Read-only" },
@@ -418,8 +418,8 @@ const searchItems: { label: string; meta: string; target: StudioSection }[] = [
   { label: "Quality check standard", meta: "Document · v1.4", target: "documents" },
   { label: "Practice Studio", meta: "Build · practice design", target: "platform" },
   { label: "Work tools", meta: "Build · real work & approved automation", target: "process" },
-  { label: "Build on GWG", meta: "Build · AI helpers, records, your own network", target: "build" },
-  { label: "Wildwork", meta: "World of Workers · ten departments, fourteen suite guides and Wildwork workers", target: "workers" },
+  { label: "Build on Pyxis", meta: "Build · AI helpers, records, your own network", target: "build" },
+  { label: "Pyxis", meta: "World of Workers · ten departments, fourteen suite guides and Wild Workers", target: "workers" },
   { label: "Open-source bridges", meta: "Build · AutoGPT, n8n, Twenty, Huginn, email checks", target: "bridges" },
 ];
 
@@ -861,7 +861,7 @@ export function StudioStudy({ onScreen }: { onScreen: (next: "classroom" | "land
       : section === "process"
         ? "Work tools"
         : section === "build"
-          ? "Build on GWG"
+          ? "Build on Pyxis"
           : section === "walkthrough"
             ? "Build walkthrough"
             : section === "workers"
@@ -882,7 +882,7 @@ export function StudioStudy({ onScreen }: { onScreen: (next: "classroom" | "land
   return (
     <div className="fw-studio">
       <aside className="fw-studio__rail">
-        <Link to="/" aria-label="GWG home">
+        <Link to="/" aria-label="Pyxis home">
           <Brand size={27} />
         </Link>
         <div className="fw-studio__context">
@@ -914,7 +914,7 @@ export function StudioStudy({ onScreen }: { onScreen: (next: "classroom" | "land
 
       <main className="fw-studio__main" id="studio">
         <div className="fw-studio__mobile-head">
-          <Link to="/" aria-label="GWG home">
+          <Link to="/" aria-label="Pyxis home">
             <Brand size={22} />
           </Link>
           <span>Your company · workspace · demo data</span>

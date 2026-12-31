@@ -45,7 +45,7 @@ const DEMO_MAIL_RECORDS: MailRecordResolver = async (domain) => {
   return [`mx.${domain}`];
 };
 
-/** Company builders: build on the GWG foundation inside the rules, or plug in an external bot. */
+/** Company builders: build on the Pyxis foundation inside the rules, or plug in an external bot. */
 export function WorkerBuildPanel({ workers, setWorkers }: WorkerBuildPanelProps) {
   const [mode, setMode] = useState<BuilderMode>("foundation");
   const [error, setError] = useState<string | null>(null);
@@ -124,7 +124,7 @@ export function WorkerBuildPanel({ workers, setWorkers }: WorkerBuildPanelProps)
     setWorkers((rows) => [created, ...rows]);
     setConnectName("");
     setNotice(
-      `${name} accepted the connection check in this demo. In production, GWG checks identity, access and approval rules before any live company data moves.`,
+      `${name} accepted the connection check in this demo. In production, Pyxis checks identity, access and approval rules before any live company data moves.`,
     );
   };
 
@@ -231,7 +231,7 @@ export function WorkerBuildPanel({ workers, setWorkers }: WorkerBuildPanelProps)
           <p className="fw-world__kicker">Company builders · build here or plug in</p>
           <h3 id="fw-build-title" className="fw-world__h3">Build your own worker, or plug in one you built elsewhere.</h3>
           <p className="fw-world__cardcopy">
-            The ten realm workers are the GWG foundation. Your team can build agents, bots, curriculum or an LMS on our
+            The ten realm workers are the Pyxis foundation. Your team can build agents, bots, curriculum or an LMS on our
             foundation inside your security rules, or connect an agent or bot built in another app to the same workers,
             approvals and record.
           </p>
@@ -252,7 +252,7 @@ export function WorkerBuildPanel({ workers, setWorkers }: WorkerBuildPanelProps)
         >
           <Bot />
           <span>
-            <b>Build on the GWG foundation</b>
+            <b>Build on the Pyxis foundation</b>
             <small>Agents, bots, curriculum and your own LMS</small>
           </span>
         </button>
@@ -270,7 +270,7 @@ export function WorkerBuildPanel({ workers, setWorkers }: WorkerBuildPanelProps)
           <PlugZap />
           <span>
             <b>Plug in an external agent or bot</b>
-            <small>Built in another app, connected to GWG</small>
+            <small>Built in another app, connected to Pyxis</small>
           </span>
         </button>
         <button
@@ -338,7 +338,7 @@ export function WorkerBuildPanel({ workers, setWorkers }: WorkerBuildPanelProps)
                   <li key={step}><Check /> {step}</li>
                 ))}
               </ul>
-              <small><Lock /> Inherits company space, role access and named approval. Your team configures it; GWG does not build it for you.</small>
+              <small><Lock /> Inherits company space, role access and named approval. Your team configures it; Pyxis does not build it for you.</small>
             </div>
           </div>
           <div className="fw-build__actions">
@@ -505,7 +505,7 @@ export function WorkerBuildPanel({ workers, setWorkers }: WorkerBuildPanelProps)
                 <>
                   <b>{importInfo.label} · {importInfo.repo}</b>
                   <p>{importInfo.blurb}</p>
-                  <small><Lock /> {importInfo.license}. GWG imports the plan as data or reads only. It never runs third-party code.</small>
+                  <small><Lock /> {importInfo.license}. Pyxis imports the plan as data or reads only. It never runs third-party code.</small>
                 </>
               )}
             </div>
@@ -546,7 +546,7 @@ export function WorkerBuildPanel({ workers, setWorkers }: WorkerBuildPanelProps)
       ) : null}
 
       <p className="fw-world__note">
-        <Sparkles /> Demo only: company workers stay in this browser tab and join the team room. The import check reuses GWG&apos;s
+        <Sparkles /> Demo only: company workers stay in this browser tab and join the team room. The import check reuses Pyxis&apos;s
         open-source adapters and runs locally; it never runs n8n or third-party code. In the signed-in platform, approved new-role ideas
         join your company build queue, and your team configures the worker on the foundation or connects an external bot
         inside the platform security rules.

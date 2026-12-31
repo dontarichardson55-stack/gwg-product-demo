@@ -39,7 +39,7 @@ const CREW_WORK_COPY: Readonly<Record<ProofCrewName, { atWork: string }>> = {
   scout: { atWork: "Drafts campaigns, plans content and checks brand standards." },
 };
 
-/** The ten realm workers, each tied to a department and its fixed Wild Work Galaxy job. */
+/** The ten realm workers, each tied to a department and its fixed Pyxis job. */
 export const CREW_AT_WORK: readonly CrewAtWork[] = WORKER_FOUNDATIONS.map((foundation) => {
   const id = foundation.defaultCharacter;
   const realm = realmFor(id);
@@ -60,21 +60,21 @@ export const CREW_AT_WORK: readonly CrewAtWork[] = WORKER_FOUNDATIONS.map((found
 });
 
 /**
- * The three levels of Wild Work Galaxy, in the order a company adopts them:
+ * The three levels of Pyxis, in the order a company adopts them:
  * people and learning, tools and communication, then compliance.
  */
 export const CREW_LEVELS: readonly { n: string; level: string; title: string; body: string }[] = [
   {
     n: "01",
     level: "Level 1",
-    title: "Learn your people. Teach them.",
-    body: "We learn what each person knows and teach from your standards. Build agents, bots, curriculum and your own LMS on it.",
+    title: "Know your people. Build their path.",
+    body: "We start with what each person knows and build their path from your standards. Add agents, bots, curriculum and your own LMS on the same foundation.",
   },
   {
     n: "02",
     level: "Level 2",
-    title: "Learn your tools. Connect the work.",
-    body: "We learn your CRMs, tools, agents and workflows. Wildwork gives every department one shared thread for handoffs.",
+    title: "Work inside your tools. One thread for handoffs.",
+    body: "Wild Workers sit in the email, calendar, CRM and workflows your teams already use. Every department shares one thread for handoffs.",
   },
   {
     n: "03",
@@ -96,8 +96,8 @@ export const CREW_FOR: readonly {
 }[] = [
   {
     id: "you",
-    label: "Wild Work Galaxy for every employee",
-    title: "Name your Wildwork worker",
+    label: "Pyxis for every employee",
+    title: "Name your Wild Worker",
     body: "Choose a realm worker, then make its name, look and voice yours.",
     cta: "Open My Workers",
     href: "/my-workers",
@@ -105,7 +105,7 @@ export const CREW_FOR: readonly {
   },
   {
     id: "team",
-    label: "Wild Work Galaxy for teams",
+    label: "Pyxis for teams",
     title: "One team room",
     body: "See people and agents share requests and handoffs.",
     cta: "Open the Workforce Map",
@@ -114,7 +114,7 @@ export const CREW_FOR: readonly {
   },
   {
     id: "company",
-    label: "Wild Work Galaxy for the enterprise",
+    label: "Pyxis for the enterprise",
     title: "Build on the foundation",
     body: "Build agents, bots and LMS inside your rules, or plug in another app.",
     cta: "Explore build options",

@@ -20,7 +20,7 @@ import {
  * Suite specialists tab for the demo workspace.
  *
  * The ten realm workers stay the personalizable department foundations. This
- * tab introduces the fourteen GWG-owned suite specialists who carry the rest
+ * tab introduces the fourteen Pyxis-owned suite specialists who carry the rest
  * of the platform: Classroom Studio, ready flows, the Workforce Map, controls
  * and proof. Like the landing constellation, only the selected specialist's
  * stage is rendered, so the workspace stays small and quick.
@@ -64,18 +64,18 @@ export function WildworkSuiteDemo() {
     <div className="fw-world__stack fw-suite">
       <div className="fw-world__sectionhead">
         <div>
-          <p className="fw-world__kicker">Suite specialists · Fourteen GWG-owned guides</p>
+          <p className="fw-world__kicker">Suite specialists · Fourteen Pyxis-owned guides</p>
           <h2 className="fw-world__title">
             Fourteen suite specialists, <span>one record.</span>
           </h2>
           <p className="fw-world__lead">
             Your ten realm workers stay the personalizable department foundations. These fourteen
-            specialists are GWG-owned guides for the rest of Wild Work Galaxy: Classroom Studio,
+            specialists are Pyxis-owned guides for the rest of Pyxis: Classroom Studio,
             ready flows, the Workforce Map, security watch, connections and proof.
           </p>
         </div>
         <div className="fw-team__badges" aria-label="Suite specialist rules">
-          <span><Lock /> GWG-owned, not personalizable</span>
+          <span><Lock /> Pyxis-owned, not personalizable</span>
           <span><BadgeCheck /> Named sign-off stays human</span>
         </div>
       </div>
@@ -85,7 +85,7 @@ export function WildworkSuiteDemo() {
           <Sparkles /> Pick a specialist
         </p>
         <span className="fw-suite__count">
-          <b>14</b> suite specialists · <b>24</b> Wildworkers in all
+          <b>14</b> suite specialists · <b>24</b> Wild Workers in all
         </span>
       </div>
 
@@ -233,7 +233,7 @@ export function WildworkSuiteDemo() {
 
       <p className="fw-world__note">
         <Lock /> The ten realm workers remain the personalizable foundations. The fourteen suite
-        specialists are fixed GWG guides; they help teams learn, communicate, finish tasks and keep
+        specialists are fixed Pyxis guides; they help teams learn, communicate, finish tasks and keep
         the record.
       </p>
     </div>

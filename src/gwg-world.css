@@ -1,0 +1,512 @@
+/* ==========================================================================
+   Wild World banner + Sentinel watch panel
+   --------------------------------------------------------------------------
+   Owned by PyxisWorld.tsx and SecurityWatch.tsx, so the GWG Pyxis pages and
+   the public demo landing render the same scene and the same watch panel.
+   Values are literal so the sheet works with or without the .px theme tokens.
+   ========================================================================== */
+
+.px-world {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #fbf5e7;
+  user-select: none;
+}
+
+/* Public demo hero: the banner sits in the flow above the hero copy and sets
+   its own height, so it never depends on the .px theme or a fixed hero stage. */
+.gx2-hero__world {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 30px;
+}
+
+.gx2-hero__world .px-world {
+  height: auto;
+  aspect-ratio: 1600 / 860;
+}
+
+.px-world__art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.px-world.is-compact {
+  height: auto;
+  aspect-ratio: 1280 / 740;
+}
+
+.px-world__caps {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.px-world__cap {
+  position: absolute;
+  top: var(--cap-y);
+  left: var(--cap-x);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: none;
+  padding: 6px 12px 6px 10px;
+  border: 1px solid rgb(38 55 68 / 14%);
+  border-radius: 999px;
+  background: rgb(255 252 244 / 90%);
+  box-shadow: 0 12px 24px -18px rgb(31 46 51 / 50%);
+  color: #2b3b44;
+  font-size: clamp(9px, 0.8vw, 12px);
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  transform: translate(-50%, -100%);
+  backdrop-filter: blur(4px);
+}
+
+.px-world__cap i {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--px-gold, #efbf3e);
+  box-shadow: 0 0 0 3px rgb(239 191 62 / 28%);
+}
+
+.px-world.is-compact .px-world__caps {
+  display: none;
+}
+
+/* Story captions under the banner on tablets and phones. The compound
+   selector keeps the padding when a page reset styles bare lists (.gx2 ul). */
+.px-world + .px-world__legend {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 14px 20px 16px;
+  border-top: 1px solid rgb(31 46 51 / 8%);
+  background: #fbf5e7;
+  color: #2b3b44;
+  font-family: "Instrument Sans", "Archivo Variable", Archivo, "Helvetica Neue", Arial, sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  list-style: none;
+}
+
+.px-world__legend li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.px-world__legend i {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: var(--px-gold, #efbf3e);
+  box-shadow: 0 0 0 3px rgb(239 191 62 / 28%);
+}
+
+@media (max-width: 1100px) {
+  .px-world__fade {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .gx2-hero__world {
+    border-radius: 22px;
+  }
+}
+
+/* Sentinel watch panel ---------------------------------------------------- */
+
+.px-security {
+  padding-top: clamp(24px, 4vw, 44px);
+  padding-bottom: clamp(40px, 5vw, 68px);
+  background: var(--px-paper, #fbf7ee);
+}
+
+.px-security > .px-shell {
+  width: min(100% - 48px, 1180px);
+  margin-inline: auto;
+}
+
+/* The Sentinel copy carries the .px theme type on the GWG Pyxis pages. These
+   literal fallbacks keep the same look on the public demo page, which does
+   not load the .px theme sheet. */
+.px-security .px-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--px-teal-ink, #15655d);
+  font-family: var(--px-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.px-security .px-h2 {
+  color: var(--px-ink, #1f2e33);
+  font-family: var(--px-serif, "Fraunces", Georgia, "Times New Roman", serif);
+  font-size: clamp(30px, 3.6vw, 50px);
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.px-security .px-h2 span {
+  color: var(--px-teal, #15786f);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.px-security .px-lead {
+  max-width: 62ch;
+  color: var(--px-ink-2, #49584f);
+  font-size: clamp(15.5px, 1.3vw, 17.5px);
+  line-height: 1.6;
+}
+
+/* Two classes so the soft mint panel keeps its wash even when the legacy
+   field-guide sheet (.gx2-security__panel) loads after this file. */
+.px-security .px-security__panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  overflow: hidden;
+  padding: clamp(26px, 4vw, 56px);
+  border: 1px solid rgb(21 120 111 / 16%);
+  border-radius: var(--px-radius-lg, 34px);
+  background:
+    radial-gradient(460px 300px at 100% 0%, rgb(255 255 255 / 70%), transparent 70%),
+    #e7f1ec;
+  box-shadow: 0 1px 0 rgb(31 46 51 / 3%), 0 22px 46px -32px rgb(31 46 51 / 32%);
+}
+
+.px-security__copy .px-h2 {
+  margin: 10px 0 12px;
+}
+
+.px-security__copy .px-lead {
+  margin-bottom: 18px;
+}
+
+.px-security__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.px-security__chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border: 1px solid rgb(21 120 111 / 16%);
+  border-radius: 999px;
+  background: rgb(255 253 248 / 86%);
+  color: var(--px-ink, #1f2e33);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.px-security__chips svg {
+  color: var(--px-teal, #15786f);
+}
+
+.px-security__art {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 280px;
+}
+
+.px-security__glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 255 255 / 92%), rgb(255 255 255 / 0%) 70%);
+  transform: translate(-50%, -60%);
+}
+
+/* Sentinel stands on its own: no bubble or dashed ring around the art. */
+.px-security__ring {
+  display: none;
+}
+
+.px-security__portrait {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 216px;
+  height: 216px;
+  margin-top: -10px;
+  overflow: visible;
+  background: none;
+}
+
+.px-security__portrait svg {
+  width: 212px;
+  height: 212px;
+  overflow: visible;
+  filter: drop-shadow(0 18px 14px rgb(16 43 42 / 18%));
+}
+
+.px-security__notes {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.px-security__notes li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border: 1px solid rgb(21 120 111 / 16%);
+  border-radius: 999px;
+  background: rgb(255 253 248 / 92%);
+  color: var(--px-ink-2, #49584f);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.px-security__notes svg {
+  color: var(--px-teal, #15786f);
+}
+
+@media (max-width: 900px) {
+  .px-security .px-security__panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .px-security__art {
+    min-height: 250px;
+  }
+}
+
+/* ---------- Compliance story: Steward finishes a task, then the facts ----- */
+
+.px-comp {
+  display: grid;
+  gap: clamp(22px, 3.2vw, 38px);
+  color: #1f2e33;
+}
+
+.px-comp__stage {
+  margin: 0;
+  padding: clamp(8px, 1vw, 12px);
+  overflow: hidden;
+  border: 1px solid rgb(31 46 51 / 12%);
+  border-radius: 30px;
+  background: #fbf2df;
+  box-shadow: 0 34px 64px -50px rgb(31 46 51 / 55%);
+}
+
+.px-comp__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 22px;
+}
+
+.px-comp__cap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  padding: 13px 8px 4px;
+}
+
+.px-comp__capicon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #e3f0ec;
+  color: #15786f;
+}
+
+.px-comp__captext {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  flex: 1 1 220px;
+}
+
+.px-comp .px-comp__captext b {
+  color: #1f2e33;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 17.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.px-comp .px-comp__captext small {
+  color: #5a6a66;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.px-comp__count {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  padding: 6px 12px 6px 10px;
+  border-radius: 999px;
+  background: #15786f;
+  color: #fffdf8;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.px-comp__copy {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(18px, 3vw, 40px) clamp(22px, 3.6vw, 48px);
+  align-items: start;
+}
+
+.px-comp__intro {
+  min-width: 0;
+}
+
+.px-comp .px-comp__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 12px;
+  color: #15786f;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.px-comp .px-comp__title {
+  margin: 0;
+  color: #1f2e33;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(30px, 3.5vw, 46px);
+  font-weight: 600;
+  letter-spacing: -0.022em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.px-comp .px-comp__title span {
+  display: block;
+  color: #15786f;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.px-comp .px-comp__lead {
+  max-width: 50ch;
+  margin: 14px 0 0;
+  color: #46564f;
+  font-size: clamp(15.5px, 1.35vw, 17.5px);
+  line-height: 1.55;
+}
+
+.px-comp__points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.px-comp__point {
+  min-width: 0;
+  padding: 16px 18px 17px;
+  border: 1px solid rgb(31 46 51 / 10%);
+  border-radius: 20px;
+  background: #fffdf8;
+  box-shadow: 0 20px 36px -34px rgb(31 46 51 / 45%);
+}
+
+.px-comp__tag {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #e3f0ec;
+  color: #0f5c55;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.px-comp .px-comp__point h3 {
+  margin: 9px 0 5px;
+  color: #1f2e33;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  line-height: 1.16;
+}
+
+.px-comp .px-comp__point p {
+  margin: 0;
+  color: #5a6a66;
+  font-size: 13.5px;
+  line-height: 1.46;
+}
+
+.px-comp .px-comp__note {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid rgb(31 46 51 / 10%);
+  color: #6a7873;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+@media (max-width: 980px) {
+  .px-comp__copy {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .px-comp__points {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .px-comp__count {
+    margin-left: 0;
+  }
+}
+

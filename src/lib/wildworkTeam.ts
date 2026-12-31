@@ -1,5 +1,5 @@
 /**
- * Wildwork team room — pure, deterministic team-worker logic for the demo.
+ * Pyxis team room — pure, deterministic team-worker logic for the demo.
  *
  * Every department has one realm worker. A worker answers a request from an
  * employee, names the next owner when the work crosses a department, and
@@ -226,7 +226,7 @@ export function routeDepartmentMessage(
   };
 }
 
-/** Ask an external agent or bot plugged into GWG. It gets the same approval stops. */
+/** Ask an external agent or bot plugged into Pyxis. It gets the same approval stops. */
 export function routeExternalWorker(workerName: string, message: string): DepartmentRoute {
   const name = workerName.trim() || "Connected worker";
   const text = message.trim() || "Please give me a status update.";
@@ -273,14 +273,14 @@ export function routeImportedWorker(
     department: "Imported draft",
     realm: "Imported plan",
     kind: "approval",
-    reply: `${name}: I am imported from ${sourceLabel} as a GWG draft. I prepared the next step and stopped for a named reviewer. No third-party code runs. You asked: “${text.slice(0, 140)}${text.length > 140 ? "…" : ""}”`,
+    reply: `${name}: I am imported from ${sourceLabel} as a Pyxis draft. I prepared the next step and stopped for a named reviewer. No third-party code runs. You asked: “${text.slice(0, 140)}${text.length > 140 ? "…" : ""}”`,
     handoffTo: "Named reviewer",
     steps: [
-      "Read the imported plan as GWG blocks",
+      "Read the imported plan as Pyxis blocks",
       "Draft the next step for review",
       "Stop for a named reviewer before release",
     ],
-    compliance: "Imported plans run as GWG blocks only. A named reviewer approves before release.",
+    compliance: "Imported plans run as Pyxis blocks only. A named reviewer approves before release.",
   };
 }
 
@@ -320,7 +320,7 @@ export const TEAM_PROMPTS: readonly { label: string; workerId: ProofCrewName; te
   { label: "Ask Marketing for a campaign brief", workerId: "scout", text: "Draft next week's campaign brief and ask Sales for customer proof." },
 ];
 
-/** External apps a company can connect to a Wildwork worker. */
+/** External apps a company can connect to a Wild Worker. */
 export const EXTERNAL_CONNECTIONS: readonly { name: string; kind: string; note: string }[] = [
   { name: "Email and calendar", kind: "Channel", note: "Workers read an approved thread and draft a reply for a person to send." },
   { name: "CRM", kind: "Record", note: "Workers read the account and prepare updates for the account owner." },
@@ -331,7 +331,7 @@ export const EXTERNAL_CONNECTIONS: readonly { name: string; kind: string; note: 
 ];
 
 /* -------------------------------------------------------------------------- */
-/* Suite specialists — fourteen GWG-owned guides                              */
+/* Suite specialists — fourteen Pyxis-owned guides                              */
 /* -------------------------------------------------------------------------- */
 
 export type SuiteRoute = {
@@ -421,7 +421,7 @@ const SUITE_RULES: Readonly<
   },
 };
 
-/** Ask a GWG-owned suite specialist. Same stops: draft, hand off, stop for a named reviewer. */
+/** Ask a Pyxis-owned suite specialist. Same stops: draft, hand off, stop for a named reviewer. */
 export function routeSuiteMessage(
   workerId: SuiteCrewName,
   message: string,

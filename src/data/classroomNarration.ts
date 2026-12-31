@@ -2,7 +2,7 @@
  * Audio lessons for the virtual classroom.
  *
  * Each clip (a briefing, a problem question or a scenario) is voiced by the
- * GWG media worker's neural voice engine (Kokoro-82M) in three narrator
+ * Pyxis media worker's neural voice engine (Kokoro-82M) in three narrator
  * presets. The MP3 files are generated from these transcripts and stored under
  * public/audio/classroom. After you edit a transcript, regenerate the audio:
  *
@@ -54,8 +54,8 @@ export const CLASSROOM_NARRATION: {
 } = {
   kicker: "Audio lesson / Three narrator voices",
   title: "Hear the lesson.",
-  lead: "Three clips, three narrator voices from the GWG media worker. Choose a briefing, a problem question or a scenario, pick a voice, press play and check the quality.",
-  note: "Platform voice sample · neural narration generated locally by the GWG media worker. Illustrative narration; the transcript carries the same content.",
+  lead: "Three clips, three narrator voices from the Pyxis media worker. Choose a briefing, a problem question or a scenario, pick a voice, press play and check the quality.",
+  note: "Platform voice sample · neural narration generated locally by the Pyxis media worker. Illustrative narration; the transcript carries the same content.",
   voices: [
     {
       id: "clear",
@@ -86,7 +86,7 @@ export const CLASSROOM_NARRATION: {
       label: "Quality check",
       title: "Quality check briefing",
       transcript:
-        "Quality check briefing. The written standard sets three checks: the request detail, the supporting record and a named sign-off. Two conditions stop a check: a missing request detail, or a supporting record that does not match. Everything else is a correction, not a refusal. Listen for the stop conditions, then mark them in the request pack. This is an illustrative audio lesson from GWG Classroom Studio.",
+        "Quality check briefing. The written standard sets three checks: the request detail, the supporting record and a named sign-off. Two conditions stop a check: a missing request detail, or a supporting record that does not match. Everything else is a correction, not a refusal. Listen for the stop conditions, then mark them in the request pack. This is an illustrative audio lesson from Pyxis Classroom Studio.",
       files: {
         clear: classroomAudioFile("quality-check", "clear"),
         calm: classroomAudioFile("quality-check", "calm"),

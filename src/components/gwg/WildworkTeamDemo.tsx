@@ -132,9 +132,9 @@ export function WildworkTeamDemo({ companyWorkers = [] }: { companyWorkers?: Com
       ? suiteCrew.role
       : realm.department;
   const targetKicker = customWorker
-    ? `${customWorker.mode === "connect" ? "Built in another app" : customWorker.mode === "import" ? "Imported from another tool" : customWorker.mode === "bot" ? "World of Workers bot" : "Built on the GWG foundation"} · ${customWorker.status}`
+    ? `${customWorker.mode === "connect" ? "Built in another app" : customWorker.mode === "import" ? "Imported from another tool" : customWorker.mode === "bot" ? "World of Workers bot" : "Built on the Pyxis foundation"} · ${customWorker.status}`
     : suiteCrew
-      ? `${suiteCrew.groupLabel} · GWG-owned suite specialist`
+      ? `${suiteCrew.groupLabel} · Pyxis-owned suite specialist`
       : `${realm.realm} · ${foundation.focus}`;
   const targetBadge = customWorker
     ? customWorker.mode === "connect"
@@ -145,13 +145,13 @@ export function WildworkTeamDemo({ companyWorkers = [] }: { companyWorkers?: Com
           ? "Ready-made bot"
           : "Company build"
     : suiteCrew
-      ? "GWG-owned guide"
+      ? "Pyxis-owned guide"
       : foundation.label;
   const targetCopy = customWorker
     ? customWorker.mode === "connect"
-      ? "This agent or bot was built in another app and plugged into GWG. It reads only approved context and stops for a named reviewer."
+      ? "This agent or bot was built in another app and plugged into Pyxis. It reads only approved context and stops for a named reviewer."
       : customWorker.mode === "import"
-        ? "This worker comes from an imported workflow or plan. It runs as GWG blocks only, never runs third-party code, and stops for a named reviewer before release."
+        ? "This worker comes from an imported workflow or plan. It runs as Pyxis blocks only, never runs third-party code, and stops for a named reviewer before release."
         : customWorker.mode === "bot"
           ? `${foundation.function} This ready-made World of Workers bot uses our own character on the ${foundation.label} foundation. It drafts and routes, then stops for a named person.`
           : `${foundation.function} Built by your company on the ${foundation.label} foundation inside your security rules.`
@@ -241,7 +241,7 @@ export function WildworkTeamDemo({ companyWorkers = [] }: { companyWorkers?: Com
       </div>
 
       <div className="fw-team__layout">
-        <aside className="fw-team__roster" aria-label="Wildworkers and suite guides">
+        <aside className="fw-team__roster" aria-label="Wild Workers and suite guides">
           <p className="fw-team__roster-title">Choose a worker or guide</p>
           <p className="fw-team__roster-hint">Scroll this list to see the suite guides.</p>
           {CREW_AT_WORK.map((crew) => {
@@ -265,7 +265,7 @@ export function WildworkTeamDemo({ companyWorkers = [] }: { companyWorkers?: Com
               </button>
             );
           })}
-          <p className="fw-team__roster-title">Suite specialists · GWG-owned ({SUITE_CREW_AT_WORK.length})</p>
+          <p className="fw-team__roster-title">Suite specialists · Pyxis-owned ({SUITE_CREW_AT_WORK.length})</p>
           {SUITE_CREW_AT_WORK.map((crew) => {
             const active = target.kind === "suite" && crew.id === target.id;
             return (
@@ -284,7 +284,7 @@ export function WildworkTeamDemo({ companyWorkers = [] }: { companyWorkers?: Com
                 </span>
                 <span className="fw-team__worker-copy">
                   <b>{crew.name}</b>
-                  <small>{crew.useCase} · GWG-owned</small>
+                  <small>{crew.useCase} · Pyxis-owned</small>
                 </span>
                 <span className="fw-team__worker-dot" aria-hidden="true" />
               </button>
@@ -456,11 +456,11 @@ export function WildworkTeamDemo({ companyWorkers = [] }: { companyWorkers?: Com
                       : `Routines ${displayName} runs for ${departmentLabel}`}
                 </p>
                 <h3 id="fw-team-routines-title" className="fw-world__h3">
-                  {suiteCrew ? "A fixed GWG guide. One shared record." : "Teach the worker once. Run it on a schedule."}
+                  {suiteCrew ? "A fixed Pyxis guide. One shared record." : "Teach the worker once. Run it on a schedule."}
                 </h3>
               </div>
               <span className="fw-team__count">
-                {suiteCrew ? "GWG-owned guide" : `${routines.length} ${routines.length === 1 ? "routine" : "routines"}`}
+                {suiteCrew ? "Pyxis-owned guide" : `${routines.length} ${routines.length === 1 ? "routine" : "routines"}`}
               </span>
             </div>
             {suiteCrew ? (
@@ -472,7 +472,7 @@ export function WildworkTeamDemo({ companyWorkers = [] }: { companyWorkers?: Com
                   <li><b>Areas</b><span>{suiteCrew.chips.join(" · ")}</span></li>
                 </ul>
                 <p className="fw-world__note">
-                  <Lock /> Suite specialists are GWG-owned guides and cannot be personalized. Your ten department foundations and your own Wildwork workers stay the same.
+                  <Lock /> Suite specialists are Pyxis-owned guides and cannot be personalized. Your ten department foundations and your own Wild Workers stay the same.
                 </p>
               </>
             ) : routines.length === 0 ? (
