@@ -284,7 +284,7 @@ that still described only ten department workers.
    treehouse with a moss roof, brass telescope and glowing dimension door, with
    Tutor the owl on a branch. On the right, one tall tree holds a
    copper-roofed lantern lookout with an arched window, with Dispatch the
-   courier crossing a short rope bridge. One make-believe sun of curling flames,
+   courier crossing a short rope bridge. One make-believe sun of nested bright suns,
    one crescent moon, faint orbit arcs and a few stars sit in the sky. The world has no captions,
    pills, legend lists or separate banner card. Below 1100px the desktop side
    trees give way to one compact scene under the copy. Outside colored scene
@@ -307,8 +307,8 @@ that still described only ten department workers.
     shortened while keeping the four evidence points and the two visual cards.
 12. **Hero world and security watch.** `ForestGalaxyHero.tsx` draws the
     top-of-page world behind the centered intro copy on both landings: two
-    detailed treehouses, two Wild Workers, one make-believe sun of curling
-    flames, one crescent moon, sparse stars and ferns. It uses inline SVG only (no images, no
+    detailed treehouses, two Wild Workers, one make-believe sun of nested bright
+    suns, one crescent moon, sparse stars and ferns. It uses inline SVG only (no images, no
     captions) and carries a full `role="img"` label. `SecurityWatch.tsx` is a small
     section between compliance and the demo form: eyebrow `Security watch`
     (`/ 04`, demo becomes `/ 05`), heading `On task. Information protected.`,
@@ -330,7 +330,7 @@ that still described only ten department workers.
 | `src/components/gwg/WildworkSuite.tsx` | Suite constellation tablist and specialist dossier |
 | `src/components/gwg/ProofCrewLanding.tsx` | Section composition: head, three pillars, spotlight, suite constellation |
 | `src/components/gwg/WildworkHeroScene.tsx` | Header world wrapper: renders `PyxisWorld`, which hands Tutor and Dispatch to the hero scene |
-| `src/components/gwg/ForestGalaxyHero.tsx` | Sparse forest-galaxy hero world: two detailed treehouses, Tutor and Dispatch, one make-believe sun of curling flames, one crescent moon, stars and ferns, with a compact scene below 1100px |
+| `src/components/gwg/ForestGalaxyHero.tsx` | Sparse forest-galaxy hero world: two detailed treehouses, Tutor and Dispatch, one make-believe sun of nested bright suns, one crescent moon, stars and ferns, with a compact scene below 1100px |
 | `src/components/gwg/SecurityWatch.tsx` | Small Sentinel security section with copy, chips and a colored watch scene |
 | `src/data/landingGuides.ts` | Build, compliance, demo, guest, pillar, hero and footer guide ids, lines and palette/meta lookups |
 | `src/components/gwg/LandingGuides.tsx` | `WorkerPuck`, `BuildGuides`, `ComplianceGuides` and `SectionGuide` |
