@@ -10,8 +10,8 @@ import "../../gwg-world.css";
  * with Tutor the owl reading on a branch below. The right tree carries a
  * copper-roofed lantern lookout and a short rope bridge, with Dispatch the
  * courier running a parcel across it. Above them sit one make-believe sun of
- * bright suns within a sun, one crescent moon, faint orbit arcs and a few
- * stars. No labels, no badges and no crowd of extra props.
+ * three bright suns nested inside one another, one crescent moon, faint orbit
+ * arcs and a few stars. No labels, no badges and no crowd of extra props.
  */
 
 const INK = "#263744";
@@ -1053,123 +1053,122 @@ function StarwoodLookout({ dispatch }: { dispatch: ReactNode }) {
 }
 
 /* --------------------------------------------------------------------------
-   Make-believe sun: bright suns within a sun. Four warm orbs nest inside one
-   another, each shifted to leave a glowing crescent rim, with a small star
-   heart and four soft light wisps. There is no dark interior, no ring and no
-   straight ray, so the ivory sky stays bright and the sun reads as neither a
-   planet nor a regular sun.
+   Make-believe sun: three bright suns nested inside one another, wrapped in
+   curling solar flames. The outer sun is a gold disc with seven flame curls;
+   the middle and inner suns are glowing golden spheres, each with a hot
+   center, warm rim light and soft halo. They sit in a nested zigzag so they
+   do not read as bullseye rings. There are no full inner rings and no center
+   dot, so it reads as suns within suns, not a speaker. The ivory sky stays
+   bright.
    -------------------------------------------------------------------------- */
 
-const SUN_WISPS = [
-  {
-    id: "top-left",
-    fill: "M -56 -108 C -98 -112 -134 -88 -140 -54 C -144 -32 -134 -12 -112 -10 C -124 -22 -128 -40 -120 -58 C -110 -82 -86 -98 -56 -108 Z",
-    fillColor: "#F6C36A",
-    fillOpacity: 0.62,
-    shine: "M -62 -100 C -92 -96 -112 -80 -122 -58 C -128 -42 -126 -28 -118 -20",
-    shineColor: "#FFF6D8",
-    shineWidth: 3,
-    shineOpacity: 0.9,
-  },
-  {
-    id: "top-right",
-    fill: "M 46 -112 C 86 -122 122 -106 134 -76 C 142 -54 134 -34 116 -28 C 124 -42 124 -58 114 -74 C 100 -96 76 -106 46 -112 Z",
-    fillColor: "#F4B45C",
-    fillOpacity: 0.58,
-    shine: "M 58 -106 C 86 -106 108 -92 120 -72 C 128 -58 130 -46 126 -36",
-    shineColor: "#FFF4D2",
-    shineWidth: 3,
-    shineOpacity: 0.88,
-  },
-  {
-    id: "bottom-right",
-    fill: "M 72 108 C 106 116 138 98 146 68 C 150 48 140 30 120 30 C 130 40 132 56 124 72 C 114 92 96 104 72 108 Z",
-    fillColor: "#F6C36A",
-    fillOpacity: 0.58,
-    shine: "M 82 106 C 104 104 122 90 130 72 C 136 60 136 48 132 40",
-    shineColor: "#FFF5D4",
-    shineWidth: 2.8,
-    shineOpacity: 0.86,
-  },
-  {
-    id: "bottom-left",
-    fill: "M -78 102 C -112 106 -138 84 -140 54 C -141 34 -130 20 -110 22 C -120 32 -124 46 -116 62 C -108 82 -94 96 -78 102 Z",
-    fillColor: "#F1A45A",
-    fillOpacity: 0.55,
-    shine: "M -86 98 C -106 92 -120 78 -124 62 C -127 50 -124 38 -118 32",
-    shineColor: "#FFF2CE",
-    shineWidth: 2.8,
-    shineOpacity: 0.86,
-  },
-] as const;
+/** Arc on a circle, angles in degrees clockwise from the 3 o'clock position. */
+function arcAt(cx: number, cy: number, radius: number, startDeg: number, endDeg: number) {
+  const fmt = (n: number) => n.toFixed(1);
+  const start = (startDeg * Math.PI) / 180;
+  const end = (endDeg * Math.PI) / 180;
+  const from = [cx + radius * Math.cos(start), cy + radius * Math.sin(start)];
+  const to = [cx + radius * Math.cos(end), cy + radius * Math.sin(end)];
+  return `M ${fmt(from[0])} ${fmt(from[1])} A ${fmt(radius)} ${fmt(radius)} 0 0 1 ${fmt(to[0])} ${fmt(to[1])}`;
+}
 
-type SunSwirl = { d: string; stroke: string; width: number; opacity: number };
+/** Short shaded edge arc on the side of an orb away from its light. */
+function shadeEdge(cx: number, cy: number, r: number, ox: number, oy: number) {
+  const light = Math.atan2(oy, ox);
+  const offset = Math.hypot(ox, oy);
+  const alpha = Math.acos(offset / (2 * r));
+  const start = light + alpha;
+  const end = light + Math.PI * 2 - alpha;
+  return arcAt(cx, cy, r, (end * 180) / Math.PI, ((start + Math.PI * 2) * 180) / Math.PI);
+}
 
-type SunInnerOrb = {
+const SUN_OUTER_RADIUS = 86;
+
+type SunOrbSwirl = { d: string; stroke: string; width: number; opacity: number };
+
+type SunOrb = {
   key: string;
   cx: number;
   cy: number;
   r: number;
-  baseFill: string;
-  bodyFill: string;
-  bodyCx: number;
-  bodyCy: number;
-  bodyOpacity: number;
-  inkWidth: number;
-  shine: string;
-  shineWidth: number;
-  swirls: SunSwirl[];
+  haloR: number;
+  bodyGradient: "midBody" | "innerBody";
+  clipId: string;
+  coreR: number;
+  coreOpacity: number;
+  edge: string;
+  edgeStroke: string;
+  edgeWidth: number;
+  edgeOpacity: number;
+  rimLight: string;
+  rimGlowWidth: number;
+  rimWidth: number;
+  swirls: SunOrbSwirl[];
 };
 
-const SUN_INNER_ORBS: SunInnerOrb[] = [
+/** Two inner suns plus the outer shell make exactly three suns. */
+const SUN_ORBS: SunOrb[] = [
   {
     key: "mid",
-    cx: 11,
-    cy: 8,
-    r: 66,
-    baseFill: "#FFFDF2",
-    bodyFill: "midBody",
-    bodyCx: 24,
-    bodyCy: 17,
-    bodyOpacity: 0.94,
-    inkWidth: 2.4,
-    shine: "M -32 -36 C -40 -24 -43 -10 -42 4",
-    shineWidth: 3.2,
+    cx: 12,
+    cy: 5,
+    r: 56,
+    haloR: 66,
+    bodyGradient: "midBody",
+    clipId: "midClip",
+    coreR: 18,
+    coreOpacity: 0.2,
+    edge: shadeEdge(12, 5, 56, 15, 11),
+    edgeStroke: "#D88C48",
+    edgeWidth: 1.5,
+    edgeOpacity: 0.55,
+    rimLight: arcAt(12, 5, 51, 205, 275),
+    rimGlowWidth: 6.5,
+    rimWidth: 3.2,
     swirls: [
-      { d: "M 38 58 C 60 46 72 26 72 2", stroke: "#FFEFC8", width: 3.4, opacity: 0.6 },
-      { d: "M 22 66 C 42 62 58 52 68 38", stroke: "#E98F54", width: 2.6, opacity: 0.4 },
+      { d: "M 6 50 C 28 48 44 36 49 18", stroke: "#FFF3D2", width: 3.4, opacity: 0.46 },
+      { d: "M 46 38 C 53 32 57 25 58 17", stroke: "#FFF0C8", width: 2.4, opacity: 0.42 },
     ],
   },
   {
     key: "inner",
-    cx: 25,
-    cy: 18,
-    r: 45,
-    baseFill: "#FFFEF4",
-    bodyFill: "innerBody",
-    bodyCx: 36,
-    bodyCy: 26,
-    bodyOpacity: 0.96,
-    inkWidth: 2.2,
-    shine: "M -10 -6 C -15 2 -17 10 -16 18",
-    shineWidth: 2.8,
-    swirls: [{ d: "M 41 49 C 53 45 62 36 66 22", stroke: "#FFEFC8", width: 2.8, opacity: 0.6 }],
+    cx: 5,
+    cy: 17,
+    r: 34,
+    haloR: 42,
+    bodyGradient: "innerBody",
+    clipId: "innerClip",
+    coreR: 11,
+    coreOpacity: 0.24,
+    edge: shadeEdge(5, 17, 34, 10, 9),
+    edgeStroke: "#C47340",
+    edgeWidth: 1.4,
+    edgeOpacity: 0.55,
+    rimLight: arcAt(5, 17, 29.5, 195, 268),
+    rimGlowWidth: 5.5,
+    rimWidth: 2.8,
+    swirls: [
+      { d: "M 15 39 C 24 34 29 25 31 14", stroke: "#FFF3D2", width: 2.6, opacity: 0.48 },
+      { d: "M 22 33 C 27 28 30 21 31 14", stroke: "#DD8B48", width: 2.2, opacity: 0.34 },
+    ],
   },
-  {
-    key: "core",
-    cx: 40,
-    cy: 29,
-    r: 22,
-    baseFill: "core",
-    bodyFill: "#F5B766",
-    bodyCx: 45,
-    bodyCy: 33,
-    bodyOpacity: 0.42,
-    inkWidth: 2,
-    shine: "M 28 24 C 29 16 35 10 43 8",
-    shineWidth: 2.6,
-    swirls: [],
-  },
+];
+
+type SunFlame = {
+  angle: number;
+  scale: number;
+  flip: boolean;
+  grad: "flameA" | "flameB" | "flameC";
+};
+
+const SUN_FLAMES: SunFlame[] = [
+  { angle: -142, scale: 1.12, flip: false, grad: "flameA" },
+  { angle: -88, scale: 0.82, flip: true, grad: "flameB" },
+  { angle: -34, scale: 0.98, flip: false, grad: "flameA" },
+  { angle: 22, scale: 0.72, flip: true, grad: "flameC" },
+  { angle: 78, scale: 1.02, flip: false, grad: "flameB" },
+  { angle: 138, scale: 0.92, flip: true, grad: "flameA" },
+  { angle: 198, scale: 0.78, flip: false, grad: "flameC" },
 ];
 
 function MakeBelieveSun() {
@@ -1179,36 +1178,52 @@ function MakeBelieveSun() {
     <>
       <defs>
         <radialGradient id={id("glow")} cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" stopColor="#FFE7A0" stopOpacity="0.9" />
-          <stop offset="0.46" stopColor="#FBDC8C" stopOpacity="0.36" />
+          <stop offset="0" stopColor="#FFE7A0" stopOpacity="0.92" />
+          <stop offset="0.46" stopColor="#FBDC8C" stopOpacity="0.38" />
           <stop offset="1" stopColor="#FBDC8C" stopOpacity="0" />
         </radialGradient>
-        <radialGradient id={id("shell")} cx="0.34" cy="0.28" r="0.82">
-          <stop offset="0" stopColor="#FFFBE9" />
-          <stop offset="0.48" stopColor="#FCE7A6" />
-          <stop offset="0.82" stopColor="#F8CC74" />
-          <stop offset="1" stopColor="#F0AE58" />
+        <radialGradient id={id("shell")} cx="0.32" cy="0.26" r="0.84">
+          <stop offset="0" stopColor="#FFFCEB" />
+          <stop offset="0.46" stopColor="#FDE8A8" />
+          <stop offset="0.8" stopColor="#F8CD76" />
+          <stop offset="1" stopColor="#F0AD57" />
         </radialGradient>
-        <radialGradient id={id("core")} cx="0.36" cy="0.3" r="0.8">
-          <stop offset="0" stopColor="#FFFFFF" />
-          <stop offset="0.5" stopColor="#FFF1BD" />
-          <stop offset="1" stopColor="#F7C36A" />
+        <radialGradient id={id("midBody")} cx="0.5" cy="0.5" r="0.56">
+          <stop offset="0" stopColor="#FFFCF0" />
+          <stop offset="0.3" stopColor="#FFF0BC" />
+          <stop offset="0.64" stopColor="#F9CF82" />
+          <stop offset="0.88" stopColor="#F2B05C" />
+          <stop offset="1" stopColor="#EB9D50" />
         </radialGradient>
-        <linearGradient id={id("midBody")} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#FFDF9B" />
-          <stop offset="0.55" stopColor="#F9BF70" />
-          <stop offset="1" stopColor="#F2A45D" />
+        <radialGradient id={id("innerBody")} cx="0.5" cy="0.5" r="0.56">
+          <stop offset="0" stopColor="#FFFAE4" />
+          <stop offset="0.32" stopColor="#FFE8AA" />
+          <stop offset="0.66" stopColor="#F7BF6E" />
+          <stop offset="0.9" stopColor="#EC9C54" />
+          <stop offset="1" stopColor="#E48F4C" />
+        </radialGradient>
+        <radialGradient id={id("orbHalo")} cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor="#FFF7DA" stopOpacity="0.6" />
+          <stop offset="0.62" stopColor="#FFF2C8" stopOpacity="0.24" />
+          <stop offset="1" stopColor="#FFF2C8" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id={id("flameA")} x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stopColor="#F5BA60" />
+          <stop offset="1" stopColor="#F8CE77" />
         </linearGradient>
-        <linearGradient id={id("innerBody")} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#FFE6A6" />
-          <stop offset="0.55" stopColor="#FAB868" />
-          <stop offset="1" stopColor="#EF9B57" />
+        <linearGradient id={id("flameB")} x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stopColor="#F1A85B" />
+          <stop offset="1" stopColor="#F8C66E" />
+        </linearGradient>
+        <linearGradient id={id("flameC")} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#F7C26C" />
+          <stop offset="1" stopColor="#EE9C58" />
         </linearGradient>
         <clipPath id={id("shellClip")}>
-          <circle r="88" />
+          <circle r={SUN_OUTER_RADIUS - 1} />
         </clipPath>
-        {SUN_INNER_ORBS.map((orb) => (
-          <clipPath key={orb.key} id={id(`${orb.key}Clip`)}>
+        {SUN_ORBS.map((orb) => (
+          <clipPath key={orb.key} id={id(orb.clipId)}>
             <circle cx={orb.cx} cy={orb.cy} r={orb.r} />
           </clipPath>
         ))}
@@ -1217,79 +1232,87 @@ function MakeBelieveSun() {
       {/* soft glow */}
       <circle r="142" fill={`url(#${id("glow")})`} />
 
-      {/* soft curling light wisps, tucked close to the rim */}
-      <g transform="scale(0.9)" opacity="0.9">
-        {SUN_WISPS.map((wisp) => (
-          <g key={wisp.id}>
-            <path d={wisp.fill} fill={wisp.fillColor} opacity={wisp.fillOpacity} />
-            <path
-              d={wisp.shine}
-              fill="none"
-              stroke={wisp.shineColor}
-              strokeWidth={wisp.shineWidth}
-              strokeLinecap="round"
-              opacity={wisp.shineOpacity}
-            />
-          </g>
-        ))}
-      </g>
-
-      {/* outer sun */}
-      <circle r="88" fill={`url(#${id("shell")})`} stroke={INK} strokeWidth="2.6" />
-      <g clipPath={`url(#${id("shellClip")})`} fill="none" strokeLinecap="round">
-        <path d="M -76 12 C -74 -28 -48 -62 -8 -74" stroke="#FFF8DC" strokeWidth="6" opacity="0.78" />
-        <path d="M 28 76 C 56 64 74 40 80 10" stroke="#F2A45C" strokeWidth="4" opacity="0.52" />
-        <path d="M 58 -62 C 70 -48 78 -30 81 -10" stroke="#FFF3C8" strokeWidth="3" opacity="0.6" />
-      </g>
-
-      {/* nested suns: bright base + offset warm orb leaves a glowing crescent rim */}
-      {SUN_INNER_ORBS.map((orb) => (
-        <g key={orb.key}>
-          <circle
-            cx={orb.cx}
-            cy={orb.cy}
-            r={orb.r}
-            fill={orb.baseFill.startsWith("#") ? orb.baseFill : `url(#${id(orb.baseFill)})`}
-          />
-          <g clipPath={`url(#${id(`${orb.key}Clip`)})`}>
-            <circle
-              cx={orb.bodyCx}
-              cy={orb.bodyCy}
-              r={orb.r}
-              fill={orb.bodyFill.startsWith("#") ? orb.bodyFill : `url(#${id(orb.bodyFill)})`}
-              opacity={orb.bodyOpacity}
-            />
-            {orb.swirls.map((swirl, index) => (
-              <path
-                key={index}
-                d={swirl.d}
-                fill="none"
-                stroke={swirl.stroke}
-                strokeWidth={swirl.width}
-                strokeLinecap="round"
-                opacity={swirl.opacity}
-              />
-            ))}
-          </g>
-          <circle cx={orb.cx} cy={orb.cy} r={orb.r} fill="none" stroke={INK} strokeWidth={orb.inkWidth} />
+      {/* curling solar flames */}
+      {SUN_FLAMES.map((flame) => (
+        <g
+          key={flame.angle}
+          transform={`rotate(${flame.angle}) scale(${flame.flip ? -flame.scale : flame.scale} ${flame.scale})`}
+        >
           <path
-            d={orb.shine}
+            d="M -13 -80 C -27 -92 -31 -110 -24 -124 C -18 -136 -5 -141 11 -147 C 1 -134 -4 -120 -3 -107 C -2 -95 4 -86 13 -80 Z"
+            fill={`url(#${id(flame.grad)})`}
+            stroke={INK}
+            strokeWidth="2.2"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M -14 -88 C -21 -99 -23 -112 -18 -123 C -14 -131 -7 -136 0 -139"
             fill="none"
-            stroke="#FFFFFF"
-            strokeWidth={orb.shineWidth}
+            stroke="#FFF6D6"
+            strokeWidth="2.8"
             strokeLinecap="round"
-            opacity="0.92"
+            opacity="0.85"
           />
         </g>
       ))}
-      <Star4 x={40} y={29} r={7.5} fill="#F0A055" opacity={0.95} />
-      <Star4 x={40} y={29} r={3.4} fill="#FFF9E4" />
+
+      {/* outer sun */}
+      <circle r={SUN_OUTER_RADIUS} fill={`url(#${id("shell")})`} stroke={INK} strokeWidth="2.6" />
+      <g clipPath={`url(#${id("shellClip")})`} fill="none" strokeLinecap="round">
+        <path d="M -75 10 C -73 -28 -49 -60 -10 -72" stroke="#FFF9E2" strokeWidth="7" opacity="0.82" />
+        <path d="M 20 75 C 50 66 70 45 78 16" stroke="#EFA35E" strokeWidth="4" opacity="0.52" />
+        <path d="M 58 -56 C 69 -45 76 -30 80 -12" stroke="#FFF4CE" strokeWidth="3" opacity="0.6" />
+      </g>
+
+      {/* middle and inner suns: glowing golden spheres with warm rim light */}
+      {SUN_ORBS.map((orb) => (
+        <g key={orb.key}>
+          <circle cx={orb.cx} cy={orb.cy} r={orb.haloR} fill={`url(#${id("orbHalo")})`} />
+          <circle cx={orb.cx} cy={orb.cy} r={orb.r} fill={`url(#${id(orb.bodyGradient)})`} />
+          <g clipPath={`url(#${id(orb.clipId)})`} fill="none" strokeLinecap="round">
+            {orb.swirls.map((swirl) => (
+              <path
+                key={swirl.d}
+                d={swirl.d}
+                stroke={swirl.stroke}
+                strokeWidth={swirl.width}
+                opacity={swirl.opacity}
+              />
+            ))}
+            <circle cx={orb.cx} cy={orb.cy} r={orb.coreR} fill="#FFF9E2" stroke="none" opacity={orb.coreOpacity} />
+          </g>
+          <path
+            d={orb.edge}
+            fill="none"
+            stroke={orb.edgeStroke}
+            strokeWidth={orb.edgeWidth}
+            strokeLinecap="round"
+            opacity={orb.edgeOpacity}
+          />
+          <path
+            d={orb.rimLight}
+            fill="none"
+            stroke="#FFF7DE"
+            strokeWidth={orb.rimGlowWidth}
+            strokeLinecap="round"
+            opacity="0.43"
+          />
+          <path
+            d={orb.rimLight}
+            fill="none"
+            stroke="#FFFFFF"
+            strokeWidth={orb.rimWidth}
+            strokeLinecap="round"
+            opacity="0.9"
+          />
+        </g>
+      ))}
 
       {/* drifting sparks */}
-      <Star4 x={-104} y={-62} r={7} fill="#EFBF3E" />
-      <Star4 x={100} y={66} r={5} fill="#EFBF3E" opacity={0.95} />
-      <Star4 x={-74} y={86} r={4.4} fill="#F0A24A" opacity={0.9} />
-      <Star4 x={84} y={-104} r={4.6} fill="#F2B450" opacity={0.9} />
+      <Star4 x={-108} y={-64} r={7} fill="#EFBF3E" />
+      <Star4 x={112} y={58} r={5} fill="#EFBF3E" opacity={0.95} />
+      <Star4 x={-74} y={88} r={4.6} fill="#F0A24A" opacity={0.9} />
+      <Star4 x={88} y={-100} r={4.6} fill="#F2B450" opacity={0.9} />
     </>
   );
 }
@@ -1536,7 +1559,7 @@ export function ForestGalaxyHero({
     <div
       className={`px-forest px-forest--${variant}`}
       role="img"
-      aria-label="The Wild World: a quiet forest-galaxy clearing at dawn. On the left, a great old tree holds a timber archive treehouse with a moss roof, a brass telescope and a glowing dimension door between its roots, while Tutor the owl sits on a branch with a lesson scroll. On the right, a tall tree holds a copper-roofed lantern lookout with an arched window and hanging star lanterns, while Dispatch the courier runs a parcel across a short rope bridge toward the deck. Between the trees hangs a make-believe sun with bright suns nested inside it and a small star heart, a crescent moon, faint orbit lines and a few stars. Ferns and starflowers grow at the foot of the trees."
+      aria-label="The Wild World: a quiet forest-galaxy clearing at dawn. On the left, a great old tree holds a timber archive treehouse with a moss roof, a brass telescope and a glowing dimension door between its roots, while Tutor the owl sits on a branch with a lesson scroll. On the right, a tall tree holds a copper-roofed lantern lookout with an arched window and hanging star lanterns, while Dispatch the courier runs a parcel across a short rope bridge toward the deck. Between the trees hangs a make-believe sun with three bright suns nested inside one another and curling solar flames, a crescent moon, faint orbit lines and a few stars. Ferns and starflowers grow at the foot of the trees."
     >
       <StarwoodSky />
       <svg
