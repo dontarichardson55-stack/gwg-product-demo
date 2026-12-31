@@ -1058,8 +1058,22 @@ function StarwoodLookout({ dispatch }: { dispatch: ReactNode }) {
    sun.
    -------------------------------------------------------------------------- */
 
-const SUN_BACK_RAYS = [0, 36, 72, 108, 144, 180, 216, 252, 288, 324] as const;
 const SUN_FRONT_RAYS = [18, 54, 90, 126, 162, 198, 234, 270, 306, 342] as const;
+const SUN_BACK_RAYS = [0, 36, 72, 108, 144, 180, 216, 252, 288, 324] as const;
+
+/** Painted in order: short coral flames first, then the long golden crown. */
+const SUN_RAYS = [
+  ...SUN_FRONT_RAYS.map((angle, index) => ({
+    angle,
+    scale: index % 2 ? 0.66 : 0.74,
+    fill: index % 2 ? "#F4B452" : "#EE9458",
+  })),
+  ...SUN_BACK_RAYS.map((angle, index) => ({
+    angle,
+    scale: index % 2 ? 0.9 : 1,
+    fill: index % 2 ? "#F2AE48" : "#F7C556",
+  })),
+];
 
 function SunFlame({ scale, fill }: { scale: number; fill: string }) {
   return (
@@ -1083,37 +1097,32 @@ function SunFlame({ scale, fill }: { scale: number; fill: string }) {
   );
 }
 
-function MakeBelieveSun({ id }: { id: (name: string) => string }) {
+function MakeBelieveSun() {
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const id = (name: string) => `sun-${name}-${uid}`;
   return (
     <>
       <defs>
-        <radialGradient id={id("sunGlow")} cx="0.5" cy="0.5" r="0.5">
+        <radialGradient id={id("glow")} cx="0.5" cy="0.5" r="0.5">
           <stop offset="0" stopColor="#FFE7A0" stopOpacity="0.9" />
           <stop offset="0.46" stopColor="#FBDC8C" stopOpacity="0.34" />
           <stop offset="1" stopColor="#FBDC8C" stopOpacity="0" />
         </radialGradient>
-        <radialGradient id={id("sunCore")} cx="0.38" cy="0.3" r="0.78">
+        <radialGradient id={id("core")} cx="0.38" cy="0.3" r="0.78">
           <stop offset="0" stopColor="#FFFBE6" />
           <stop offset="0.5" stopColor="#FADC8A" />
           <stop offset="1" stopColor="#EFA84A" />
         </radialGradient>
       </defs>
       {/* soft glow */}
-      <circle r="140" fill={`url(#${id("sunGlow")})`} />
-      {/* short coral flames between the long gold ones */}
-      {SUN_FRONT_RAYS.map((angle, index) => (
-        <g key={`sun-front-${angle}`} transform={`rotate(${angle})`}>
-          <SunFlame scale={index % 2 ? 0.66 : 0.74} fill={index % 2 ? "#F4B452" : "#EE9458"} />
-        </g>
-      ))}
-      {/* long golden flames, the crown of the sun */}
-      {SUN_BACK_RAYS.map((angle, index) => (
-        <g key={`sun-back-${angle}`} transform={`rotate(${angle})`}>
-          <SunFlame scale={index % 2 ? 0.9 : 1} fill={index % 2 ? "#F2AE48" : "#F7C556"} />
+      <circle r="140" fill={`url(#${id("glow")})`} />
+      {SUN_RAYS.map((ray) => (
+        <g key={`sun-ray-${ray.angle}`} transform={`rotate(${ray.angle})`}>
+          <SunFlame scale={ray.scale} fill={ray.fill} />
         </g>
       ))}
       {/* star heart */}
-      <circle r="35" fill={`url(#${id("sunCore")})`} stroke={INK} strokeWidth="2.6" />
+      <circle r="35" fill={`url(#${id("core")})`} stroke={INK} strokeWidth="2.6" />
       <Star4 x={0} y={0} r={16} fill="#FFF9E4" />
       <Star4 x={0} y={0} r={7} fill="#E8835E" />
       <ellipse cx="-12" cy="-14" rx="10" ry="5.5" transform="rotate(-32 -12 -14)" fill="#FFFFFF" opacity="0.45" />
@@ -1229,7 +1238,7 @@ function StarwoodSky() {
 
       {/* make-believe sun */}
       <g transform="translate(1180 168)">
-        <MakeBelieveSun id={id} />
+        <MakeBelieveSun />
       </g>
 
       {/* crescent moon */}
@@ -1312,7 +1321,7 @@ function StarwoodCompact({ tutor, dispatch }: { tutor: ReactNode; dispatch: Reac
 
       {/* make-believe sun in the open sky between the two trees */}
       <g transform="translate(392 100) scale(0.68)">
-        <MakeBelieveSun id={id} />
+        <MakeBelieveSun />
       </g>
 
       {/* a small path of stars linking the two worlds */}
