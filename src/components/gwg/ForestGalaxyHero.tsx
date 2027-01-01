@@ -5,14 +5,13 @@ import "../../gwg-world.css";
  * The Starwood — the make-believe world that wraps the Pyxis intro.
  *
  * It follows one rule: few things, each one drawn with care. Two ancient trees
- * frame an open ivory sky. The left tree carries a timber archive treehouse, a
+ * frame an open bright horizon sky. The left tree carries a timber archive treehouse, a
  * moss roof, a brass telescope and a glowing dimension door between its roots,
  * with Tutor the owl reading on a branch below. The right tree carries a
  * copper-roofed lantern lookout and a short rope bridge, with Dispatch the
- * courier running a parcel across it. Above them sits one make-believe sun of
- * three bright suns nested inside one another, each with its own warm tone,
- * soft highlight and ink rim, one crescent moon, faint orbit arcs and a few
- * stars. No labels, no badges and no crowd of extra props.
+ * courier running a parcel across it. Above them, three distant blue planets
+ * fade into the bright horizon sky, beside one crescent moon, faint orbit arcs
+ * and a few stars. No labels, no badges and no crowd of extra props.
  */
 
 const INK = "#263744";
@@ -1054,146 +1053,325 @@ function StarwoodLookout({ dispatch }: { dispatch: ReactNode }) {
 }
 
 /* --------------------------------------------------------------------------
-   Make-believe sun: exactly three suns nested inside one another. The outer
-   sun is a pale gold disc. Inside it sit two complete smaller suns: an amber
-   middle sun and a bright cream-gold inner sun. Each has its own warm tone,
-   soft highlight and ink-fused rim, so every layer reads as its own sun.
-   There are no flames, full rings, spoked rays, petals and no center dot. The
-   ivory sky stays bright.
+   Distant planets: three far worlds that fade into the bright blue horizon.
+   A big cerulean cloud world rises behind the right treeline. A smaller
+   cratered periwinkle world and a tiny pale-blue far world sit higher in the
+   sky. Their lower edges melt into pale horizon haze, and their ivory cloud,
+   soft cerulean and ink-blue rim match the Starwood palette. The sky stays
+   bright, with no dark night, no sun and no planetary rings.
    -------------------------------------------------------------------------- */
 
-/** Arc on a circle, angles in degrees clockwise from the 3 o'clock position. */
-function arcAt(cx: number, cy: number, radius: number, startDeg: number, endDeg: number) {
-  const fmt = (n: number) => n.toFixed(1);
-  const start = (startDeg * Math.PI) / 180;
-  const end = (endDeg * Math.PI) / 180;
-  const from = [cx + radius * Math.cos(start), cy + radius * Math.sin(start)];
-  const to = [cx + radius * Math.cos(end), cy + radius * Math.sin(end)];
-  return `M ${fmt(from[0])} ${fmt(from[1])} A ${fmt(radius)} ${fmt(radius)} 0 0 1 ${fmt(to[0])} ${fmt(to[1])}`;
-}
+type PlanetKind = "cloud" | "cratered" | "far";
 
-const SUN_OUTER_RADIUS = 86;
-
-const MINI_HIGHLIGHT = arcAt(0, 0, 62, 200, 270);
-const MINI_HIGHLIGHT_SOFT = arcAt(0, 0, 54, 208, 252);
-
-type SunMiniLayer = {
-  key: "mid" | "inner";
-  cx: number;
-  cy: number;
+function DistantPlanet({
+  kind,
+  x,
+  y,
+  r,
+  rotate = 0,
+}: {
+  kind: PlanetKind;
+  x: number;
+  y: number;
   r: number;
-  /** Scales the highlight opacity so the inner disc, not a glare, leads. */
-  shine: number;
-  rimScale: number;
-};
-
-/** Two inner mini suns plus the outer disc make exactly three suns. */
-const SUN_MINI_LAYERS: SunMiniLayer[] = [
-  {
-    key: "mid",
-    cx: 4,
-    cy: 2,
-    r: 46,
-    shine: 1,
-    rimScale: 1.05,
-  },
-  {
-    key: "inner",
-    cx: 2,
-    cy: 6,
-    r: 20,
-    shine: 0.45,
-    rimScale: 1.14,
-  },
-];
-
-function MakeBelieveSun() {
+  rotate?: number;
+}) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
-  const id = (name: string) => `sun-${name}-${uid}`;
+  const id = (name: string) => `world-${kind}-${name}-${uid}`;
   return (
-    <>
+    <g
+      data-planet={kind}
+      transform={`translate(${x} ${y}) rotate(${rotate}) scale(${r / 100})`}
+    >
       <defs>
-        <radialGradient id={id("glow")} cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" stopColor="#FFE7A0" stopOpacity="0.92" />
-          <stop offset="0.46" stopColor="#FBDC8C" stopOpacity="0.38" />
-          <stop offset="1" stopColor="#FBDC8C" stopOpacity="0" />
-        </radialGradient>
-        <radialGradient id={id("shell")} cx="0.32" cy="0.26" r="0.84">
-          <stop offset="0" stopColor="#FFFCEB" />
-          <stop offset="0.46" stopColor="#FDE8A8" />
-          <stop offset="0.8" stopColor="#F8CD76" />
-          <stop offset="1" stopColor="#F0AD57" />
-        </radialGradient>
-        <radialGradient id={id("midFill")} cx="0.36" cy="0.3" r="0.86">
-          <stop offset="0" stopColor="#FFE4A0" />
-          <stop offset="0.3" stopColor="#F8B965" />
-          <stop offset="0.62" stopColor="#EC9B4E" />
-          <stop offset="0.85" stopColor="#DC8340" />
-          <stop offset="1" stopColor="#D07436" />
-        </radialGradient>
-        <radialGradient id={id("innerFill")} cx="0.34" cy="0.28" r="0.86">
-          <stop offset="0" stopColor="#FFFBE8" />
-          <stop offset="0.3" stopColor="#FFEBAD" />
-          <stop offset="0.62" stopColor="#FFD382" />
-          <stop offset="0.86" stopColor="#F5B061" />
-          <stop offset="1" stopColor="#EFA157" />
-        </radialGradient>
+        {kind !== "far" && (
+          <radialGradient id={id("halo")} cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0.45" stopColor="#B8DAEA" stopOpacity="0.34" />
+            <stop offset="1" stopColor="#B8DAEA" stopOpacity="0" />
+          </radialGradient>
+        )}
+        {kind === "cloud" && (
+          <>
+            <radialGradient id={id("body")} cx="0.34" cy="0.28" r="0.84">
+              <stop offset="0" stopColor="#F0F9FB" />
+              <stop offset="0.26" stopColor="#C7E2EE" />
+              <stop offset="0.54" stopColor="#95BFD8" />
+              <stop offset="0.78" stopColor="#709CBC" />
+              <stop offset="1" stopColor="#527B9C" />
+            </radialGradient>
+            <radialGradient id={id("depth")} cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0.5" stopColor="#3F6E98" stopOpacity="0" />
+              <stop offset="0.8" stopColor="#3F6E98" stopOpacity="0.18" />
+              <stop offset="1" stopColor="#315B85" stopOpacity="0.45" />
+            </radialGradient>
+            <linearGradient id={id("edge")} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#39627F" stopOpacity="0.52" />
+              <stop offset="0.62" stopColor="#4C7896" stopOpacity="0.3" />
+              <stop offset="1" stopColor="#6C9BB8" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id={id("fade")} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#FFFFFF" stopOpacity="1" />
+              <stop offset="0.42" stopColor="#FFFFFF" stopOpacity="1" />
+              <stop offset="0.62" stopColor="#FFFFFF" stopOpacity="0.86" />
+              <stop offset="0.8" stopColor="#FFFFFF" stopOpacity="0.52" />
+              <stop offset="0.93" stopColor="#FFFFFF" stopOpacity="0.16" />
+              <stop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
+            </linearGradient>
+            <mask
+              id={id("mask")}
+              maskUnits="userSpaceOnUse"
+              x="-110"
+              y="-110"
+              width="220"
+              height="220"
+            >
+              <rect
+                x="-110"
+                y="-110"
+                width="220"
+                height="220"
+                fill={`url(#${id("fade")})`}
+              />
+            </mask>
+            <clipPath id={id("clip")}>
+              <circle r="100" />
+            </clipPath>
+          </>
+        )}
+        {kind === "cratered" && (
+          <>
+            <radialGradient id={id("body")} cx="0.34" cy="0.28" r="0.84">
+              <stop offset="0" stopColor="#F4F6FD" />
+              <stop offset="0.28" stopColor="#D2DDF2" />
+              <stop offset="0.58" stopColor="#AEBFDE" />
+              <stop offset="0.82" stopColor="#92A6CD" />
+              <stop offset="1" stopColor="#8094BE" />
+            </radialGradient>
+            <radialGradient id={id("depth")} cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0.55" stopColor="#586C99" stopOpacity="0" />
+              <stop offset="0.86" stopColor="#586C99" stopOpacity="0.14" />
+              <stop offset="1" stopColor="#465B88" stopOpacity="0.3" />
+            </radialGradient>
+            <linearGradient id={id("edge")} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#465B88" stopOpacity="0.5" />
+              <stop offset="0.6" stopColor="#596F9B" stopOpacity="0.26" />
+              <stop offset="1" stopColor="#8498BF" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id={id("fade")} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#FFFFFF" stopOpacity="1" />
+              <stop offset="0.54" stopColor="#FFFFFF" stopOpacity="1" />
+              <stop offset="0.76" stopColor="#FFFFFF" stopOpacity="0.86" />
+              <stop offset="0.91" stopColor="#FFFFFF" stopOpacity="0.36" />
+              <stop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
+            </linearGradient>
+            <mask
+              id={id("mask")}
+              maskUnits="userSpaceOnUse"
+              x="-110"
+              y="-110"
+              width="220"
+              height="220"
+            >
+              <rect
+                x="-110"
+                y="-110"
+                width="220"
+                height="220"
+                fill={`url(#${id("fade")})`}
+              />
+            </mask>
+            <clipPath id={id("clip")}>
+              <circle r="100" />
+            </clipPath>
+          </>
+        )}
+        {kind === "far" && (
+          <>
+            <radialGradient id={id("body")} cx="0.34" cy="0.28" r="0.86">
+              <stop offset="0" stopColor="#F7FBFC" />
+              <stop offset="0.38" stopColor="#D2E7F0" />
+              <stop offset="0.7" stopColor="#A9CADD" />
+              <stop offset="1" stopColor="#88B1CB" />
+            </radialGradient>
+            <linearGradient id={id("fade")} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#FFFFFF" stopOpacity="1" />
+              <stop offset="0.42" stopColor="#FFFFFF" stopOpacity="0.92" />
+              <stop offset="0.68" stopColor="#FFFFFF" stopOpacity="0.58" />
+              <stop offset="0.87" stopColor="#FFFFFF" stopOpacity="0.16" />
+              <stop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
+            </linearGradient>
+            <mask
+              id={id("mask")}
+              maskUnits="userSpaceOnUse"
+              x="-110"
+              y="-110"
+              width="220"
+              height="220"
+            >
+              <rect
+                x="-110"
+                y="-110"
+                width="220"
+                height="220"
+                fill={`url(#${id("fade")})`}
+              />
+            </mask>
+          </>
+        )}
       </defs>
 
-      {/* soft glow */}
-      <circle r="142" fill={`url(#${id("glow")})`} />
-
-      {/* outer sun */}
-      <circle r={SUN_OUTER_RADIUS} fill={`url(#${id("shell")})`} stroke={INK} strokeWidth="2.6" />
-      <g fill="none" strokeLinecap="round">
-        <path d="M -75 10 C -73 -28 -49 -60 -10 -72" stroke="#FFF9E2" strokeWidth="7" opacity="0.82" />
-        <path d="M 20 75 C 50 66 70 45 78 16" stroke="#EFA35E" strokeWidth="4" opacity="0.52" />
-        <path d="M 58 -56 C 69 -45 76 -30 80 -12" stroke="#FFF4CE" strokeWidth="3" opacity="0.6" />
-      </g>
-
-      {/* middle and inner suns: complete mini circular suns nested in the outer sun */}
-      {SUN_MINI_LAYERS.map((layer) => (
-        <g key={layer.key} transform={`translate(${layer.cx} ${layer.cy})`}>
-          <circle r={layer.r * layer.rimScale} fill={INK} />
-          <circle r={layer.r} fill={`url(#${id(`${layer.key}Fill`)})`} />
-          <g
-            transform={`scale(${layer.r / SUN_OUTER_RADIUS})`}
-            fill="none"
-            strokeLinecap="round"
-          >
+      {kind === "cloud" && (
+        <>
+          <circle r="138" fill={`url(#${id("halo")})`} opacity="0.55" />
+          <g mask={`url(#${id("mask")})`}>
+            <circle r="100" fill={`url(#${id("body")})`} />
+            <g clipPath={`url(#${id("clip")})`}>
+              <path
+                d="M -66 -26 C -48 -52 -20 -58 2 -44 C 18 -34 26 -10 14 6 C 2 22 -20 24 -36 14 C -54 2 -70 -8 -66 -26 Z"
+                fill="#6E9FBE"
+                opacity="0.36"
+              />
+              <path
+                d="M 22 28 C 38 18 60 22 68 38 C 56 54 34 56 20 44 Z"
+                fill="#6B9CBC"
+                opacity="0.3"
+              />
+              <path
+                d="M -8 -66 C 12 -42 46 -38 78 -52"
+                fill="none"
+                stroke="#E8F5FA"
+                strokeWidth="10"
+                strokeLinecap="round"
+                opacity="0.34"
+              />
+              <path
+                d="M -92 -34 C -66 -68 -14 -82 40 -66 C 62 -59 82 -46 94 -28 C 66 -44 34 -52 2 -48 C -34 -44 -66 -26 -82 -6 Z"
+                fill="#F8FCFA"
+                opacity="0.46"
+              />
+              <path
+                d="M -96 18 C -72 42 -38 54 2 56 C 36 58 66 46 88 28 C 58 38 26 40 -4 34 C -42 28 -72 10 -96 18 Z"
+                fill="#E8F5F9"
+                opacity="0.4"
+              />
+              <path
+                d="M -54 2 C -34 -12 -8 -14 10 -6 C -10 -2 -34 4 -54 2 Z"
+                fill="#FFFFFF"
+                opacity="0.42"
+              />
+              <path
+                d="M 18 -26 C 34 -34 52 -32 64 -22 C 48 -24 32 -22 18 -26 Z"
+                fill="#FFFFFF"
+                opacity="0.36"
+              />
+              <path
+                d="M -86 42 C -60 58 -28 68 4 70"
+                fill="none"
+                stroke="#5B87AA"
+                strokeWidth="9"
+                strokeLinecap="round"
+                opacity="0.2"
+              />
+            </g>
+            <circle r="100" fill={`url(#${id("depth")})`} />
             <path
-              d={MINI_HIGHLIGHT}
-              stroke="#FFF7E0"
-              strokeWidth="12"
-              opacity={0.36 * layer.shine}
+              d="M -66 -46 C -48 -68 -20 -82 10 -84"
+              fill="none"
+              stroke="#FFFFFF"
+              strokeWidth="3.2"
+              strokeLinecap="round"
+              opacity="0.36"
             />
-            <path
-              d={MINI_HIGHLIGHT}
-              stroke="#FFF9E8"
-              strokeWidth="5.5"
-              opacity={0.82 * layer.shine}
-            />
-            <path
-              d={MINI_HIGHLIGHT_SOFT}
-              stroke="#FFF4D6"
-              strokeWidth="3"
-              opacity={0.55 * (0.5 + 0.5 * layer.shine)}
-            />
+            <circle r="100" fill="none" stroke={`url(#${id("edge")})`} strokeWidth="2.2" />
           </g>
-        </g>
-      ))}
+        </>
+      )}
 
-      {/* drifting sparks */}
-      <Star4 x={-108} y={-64} r={7} fill="#EFBF3E" />
-      <Star4 x={112} y={58} r={5} fill="#EFBF3E" opacity={0.95} />
-      <Star4 x={-74} y={88} r={4.6} fill="#F0A24A" opacity={0.9} />
-      <Star4 x={88} y={-100} r={4.6} fill="#F2B450" opacity={0.9} />
-    </>
+      {kind === "cratered" && (
+        <>
+          <circle r="140" fill={`url(#${id("halo")})`} opacity="0.55" />
+          <g mask={`url(#${id("mask")})`}>
+            <circle r="100" fill={`url(#${id("body")})`} />
+            <g clipPath={`url(#${id("clip")})`}>
+              <circle cx="-68" cy="-58" r="40" fill="#7E93BE" opacity="0.22" />
+              <path
+                d="M -92 -72 C -80 -90 -55 -92 -40 -80"
+                fill="none"
+                stroke="#F2F6FE"
+                strokeWidth="7.5"
+                strokeLinecap="round"
+                opacity="0.5"
+              />
+              <circle cx="60" cy="18" r="27.5" fill="#7E93BE" opacity="0.2" />
+              <path
+                d="M 40 7 C 50 -5 65 -5 78 2"
+                fill="none"
+                stroke="#F2F6FE"
+                strokeWidth="6"
+                strokeLinecap="round"
+                opacity="0.44"
+              />
+              <circle cx="115" cy="-85" r="17.5" fill="#7E93BE" opacity="0.18" />
+              <circle cx="-110" cy="58" r="22.5" fill="#7E93BE" opacity="0.2" />
+              <circle cx="10" cy="108" r="32.5" fill="#7E93BE" opacity="0.17" />
+              <path
+                d="M -190 -75 C -120 -150 -20 -172 90 -150"
+                fill="none"
+                stroke="#FAFCFF"
+                strokeWidth="22.5"
+                strokeLinecap="round"
+                opacity="0.28"
+              />
+            </g>
+            <circle r="100" fill={`url(#${id("depth")})`} />
+            <path
+              d="M -70 -48 C -50 -72 -18 -85 15 -85"
+              fill="none"
+              stroke="#FFFFFF"
+              strokeWidth="4.5"
+              strokeLinecap="round"
+              opacity="0.58"
+            />
+            <circle r="100" fill="none" stroke={`url(#${id("edge")})`} strokeWidth="3" />
+          </g>
+        </>
+      )}
+
+      {kind === "far" && (
+        <g mask={`url(#${id("mask")})`} opacity="0.8">
+          <circle r="100" fill={`url(#${id("body")})`} />
+          <path
+            d="M -80 -20 C -33 -53 33 -53 80 -20"
+            fill="none"
+            stroke="#FFFFFF"
+            strokeWidth="15"
+            strokeLinecap="round"
+            opacity="0.36"
+          />
+          <path
+            d="M -67 40 C -20 67 33 67 73 33"
+            fill="none"
+            stroke="#6F9EBB"
+            strokeWidth="13"
+            strokeLinecap="round"
+            opacity="0.24"
+          />
+          <path
+            d="M -60 -47 C -33 -73 0 -80 33 -73"
+            fill="none"
+            stroke="#FFFFFF"
+            strokeWidth="9"
+            strokeLinecap="round"
+            opacity="0.52"
+          />
+        </g>
+      )}
+    </g>
   );
 }
 
 /* --------------------------------------------------------------------------
-   Sky, sun, moon, orbits and stars
+   Sky, distant planets, moon, orbits and stars
    -------------------------------------------------------------------------- */
 
 function StarwoodSky() {
@@ -1208,9 +1386,10 @@ function StarwoodSky() {
       focusable="false"
     >
       <defs>
-        <linearGradient id={id("dawn")} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#E6F0E8" stopOpacity="0.92" />
-          <stop offset="0.48" stopColor="#FBF7EE" stopOpacity="0" />
+        <linearGradient id={id("dawn")} x1="0" y1="0" x2="0.2" y2="1">
+          <stop offset="0" stopColor="#D6E8F2" stopOpacity="0.92" />
+          <stop offset="0.38" stopColor="#EBF3F2" stopOpacity="0.55" />
+          <stop offset="0.64" stopColor="#FBF7EE" stopOpacity="0" />
         </linearGradient>
         <radialGradient id={id("halo")} cx="0.5" cy="0.5" r="0.5">
           <stop offset="0" stopColor={PAPER} stopOpacity="1" />
@@ -1221,14 +1400,25 @@ function StarwoodSky() {
           <stop offset="0" stopColor="#B9DFD2" stopOpacity="0.62" />
           <stop offset="1" stopColor="#B9DFD2" stopOpacity="0" />
         </radialGradient>
-        <radialGradient id={id("gold")} cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" stopColor="#FBE2A5" stopOpacity="0.6" />
-          <stop offset="1" stopColor="#FBE2A5" stopOpacity="0" />
+        <radialGradient id={id("distance")} cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor="#8FBFDA" stopOpacity="0.62" />
+          <stop offset="0.52" stopColor="#B6D7E8" stopOpacity="0.34" />
+          <stop offset="1" stopColor="#D9EAF1" stopOpacity="0" />
         </radialGradient>
+        <radialGradient id={id("distanceSoft")} cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor="#A6CCE1" stopOpacity="0.46" />
+          <stop offset="0.58" stopColor="#C9E2ED" stopOpacity="0.22" />
+          <stop offset="1" stopColor="#E7F1F3" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id={id("horizon")} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#B3D5E7" stopOpacity="0" />
+          <stop offset="0.58" stopColor="#B5D7E8" stopOpacity="0.3" />
+          <stop offset="1" stopColor="#FBF7EE" stopOpacity="0" />
+        </linearGradient>
         <linearGradient id={id("band")} x1="0" y1="0" x2="1" y2="0.2">
-          <stop offset="0" stopColor="#C7E5E0" stopOpacity="0" />
-          <stop offset="0.35" stopColor="#C7E5E0" stopOpacity="0.55" />
-          <stop offset="0.7" stopColor="#F4E2B8" stopOpacity="0.5" />
+          <stop offset="0" stopColor="#C7E4F0" stopOpacity="0" />
+          <stop offset="0.35" stopColor="#D7EAF0" stopOpacity="0.5" />
+          <stop offset="0.7" stopColor="#F4E7CE" stopOpacity="0.36" />
           <stop offset="1" stopColor="#F4E2B8" stopOpacity="0" />
         </linearGradient>
         <radialGradient id={id("moon")} cx="0.5" cy="0.5" r="0.5">
@@ -1238,9 +1428,11 @@ function StarwoodSky() {
       </defs>
 
       <rect width="1440" height="860" fill={`url(#${id("dawn")})`} />
-      <ellipse cx="214" cy="424" rx="330" ry="300" fill={`url(#${id("teal")})`} />
-      <ellipse cx="1248" cy="392" rx="330" ry="300" fill={`url(#${id("gold")})`} />
+      <ellipse cx="214" cy="424" rx="360" ry="300" fill={`url(#${id("teal")})`} />
+      <ellipse cx="1120" cy="280" rx="640" ry="340" fill={`url(#${id("distance")})`} />
+      <ellipse cx="200" cy="340" rx="430" ry="230" fill={`url(#${id("distanceSoft")})`} />
       <ellipse cx="1310" cy="646" rx="280" ry="230" fill={`url(#${id("teal")})`} opacity="0.8" />
+      <rect y="225" width="1440" height="365" fill={`url(#${id("horizon")})`} />
       <ellipse cx="720" cy="424" rx="520" ry="352" fill={`url(#${id("halo")})`} />
 
       {/* milky band across the top */}
@@ -1268,7 +1460,7 @@ function StarwoodSky() {
         <Star4 x={1360} y={616} r={6} fill="#EFBF3E" opacity={0.85} />
         <Star4 x={1318} y={712} r={5} fill="#15786F" opacity={0.7} />
         <Star4 x={360} y={198} r={4} fill="#17233D" opacity={0.35} />
-        <Star4 x={1116} y={196} r={4} fill="#EFBF3E" opacity={0.8} />
+        <Star4 x={966} y={190} r={4} fill="#EFBF3E" opacity={0.8} />
       </g>
       <g fill="#17233D" fillOpacity="0.3">
         <circle cx="248" cy="130" r="2.4" />
@@ -1293,9 +1485,33 @@ function StarwoodSky() {
         <circle cx="1012" cy="82" r="1.8" />
       </g>
 
-      {/* make-believe sun */}
-      <g transform="translate(1180 168)">
-        <MakeBelieveSun />
+      {/* distant planets fading into the blue horizon sky */}
+      <DistantPlanet kind="far" x={486} y={170} r={15} rotate={-12} />
+      <DistantPlanet kind="cratered" x={700} y={108} r={40} rotate={14} />
+      <DistantPlanet kind="cloud" x={1148} y={238} r={100} rotate={-8} />
+
+      {/* soft horizon cloud veils */}
+      <g>
+        <path
+          d="M 770 314 C 862 284 984 286 1082 300 C 1154 310 1224 312 1306 294 C 1254 324 1154 338 1058 328 C 958 318 866 334 770 314 Z"
+          fill="#F8FBF7"
+          opacity="0.5"
+        />
+        <path
+          d="M 936 344 C 1008 326 1090 330 1166 342 C 1216 350 1262 348 1310 336 C 1268 364 1186 372 1106 362 C 1040 354 992 360 936 344 Z"
+          fill="#D7EAF2"
+          opacity="0.45"
+        />
+        <path
+          d="M 60 304 C 148 280 242 284 324 298 C 264 318 176 320 100 330 C 82 326 68 320 60 304 Z"
+          fill="#F8FBF7"
+          opacity="0.42"
+        />
+        <path
+          d="M 480 212 C 552 198 628 200 704 210 C 646 222 566 226 500 224 C 490 220 484 216 480 212 Z"
+          fill="#FFFFFF"
+          opacity="0.25"
+        />
       </g>
 
       {/* crescent moon */}
@@ -1335,10 +1551,16 @@ function StarwoodCompact({ tutor, dispatch }: { tutor: ReactNode; dispatch: Reac
           <stop offset="0" stopColor="#B9DFD2" stopOpacity="0.65" />
           <stop offset="1" stopColor="#B9DFD2" stopOpacity="0" />
         </radialGradient>
-        <radialGradient id={id("gold")} cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" stopColor="#FBE2A5" stopOpacity="0.6" />
-          <stop offset="1" stopColor="#FBE2A5" stopOpacity="0" />
+        <radialGradient id={id("distance")} cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor="#8FBFDA" stopOpacity="0.6" />
+          <stop offset="0.52" stopColor="#B6D7E8" stopOpacity="0.32" />
+          <stop offset="1" stopColor="#D9EAF1" stopOpacity="0" />
         </radialGradient>
+        <linearGradient id={id("sky")} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#D9EAF2" stopOpacity="0.88" />
+          <stop offset="0.45" stopColor="#EEF4F2" stopOpacity="0.4" />
+          <stop offset="0.7" stopColor="#FBF7EE" stopOpacity="0" />
+        </linearGradient>
         <linearGradient id={id("ground")} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#9BCBB6" />
           <stop offset="1" stopColor="#78B29D" />
@@ -1346,9 +1568,10 @@ function StarwoodCompact({ tutor, dispatch }: { tutor: ReactNode; dispatch: Reac
       </defs>
 
       <rect width="760" height="560" fill="#FBF7EE" />
+      <rect width="760" height="560" fill={`url(#${id("sky")})`} />
       <ellipse cx="380" cy="286" rx="380" ry="280" fill={`url(#${id("halo")})`} />
       <ellipse cx="150" cy="290" rx="210" ry="190" fill={`url(#${id("teal")})`} />
-      <ellipse cx="626" cy="250" rx="220" ry="200" fill={`url(#${id("gold")})`} />
+      <ellipse cx="402" cy="170" rx="330" ry="190" fill={`url(#${id("distance")})`} />
 
       {/* distant ridge */}
       <path
@@ -1376,9 +1599,23 @@ function StarwoodCompact({ tutor, dispatch }: { tutor: ReactNode; dispatch: Reac
         <path d="M 8 -25 A 27 27 0 1 0 24 20 A 20 20 0 1 1 8 -25 Z" fill="#FFFDF6" stroke="#17233d" strokeOpacity="0.25" strokeWidth="1.5" />
       </g>
 
-      {/* make-believe sun in the open sky between the two trees */}
-      <g transform="translate(392 100) scale(0.68)">
-        <MakeBelieveSun />
+      {/* distant planets in the open sky between the two trees */}
+      <DistantPlanet kind="far" x={358} y={38} r={11} rotate={-12} />
+      <DistantPlanet kind="cratered" x={288} y={70} r={20} rotate={14} />
+      <DistantPlanet kind="cloud" x={404} y={110} r={48} rotate={-8} />
+
+      {/* soft horizon cloud veils */}
+      <g>
+        <path
+          d="M 220 178 C 270 162 334 164 384 174 C 430 182 470 180 506 170 C 462 192 396 198 342 190 C 296 184 256 188 220 178 Z"
+          fill="#F8FBF7"
+          opacity="0.44"
+        />
+        <path
+          d="M 318 198 C 362 186 408 188 448 196 C 484 202 510 200 532 192 C 502 212 446 218 400 210 C 362 206 340 208 318 198 Z"
+          fill="#D7EAF2"
+          opacity="0.36"
+        />
       </g>
 
       {/* a small path of stars linking the two worlds */}
@@ -1390,7 +1627,7 @@ function StarwoodCompact({ tutor, dispatch }: { tutor: ReactNode; dispatch: Reac
         <circle cx="402" cy="396" r="2" fill="#F0C356" />
       </g>
       <g>
-        <Star4 x={274} y={62} r={5.4} fill="#EFBF3E" />
+        <Star4 x={236} y={46} r={5.4} fill="#EFBF3E" />
         <Star4 x={528} y={52} r={5} fill="#15786F" opacity={0.75} />
         <Star4 x={674} y={106} r={6} fill="#EFBF3E" />
         <Star4 x={62} y={122} r={5} fill="#EFBF3E" opacity={0.85} />
@@ -1434,7 +1671,7 @@ export function ForestGalaxyHero({
     <div
       className={`px-forest px-forest--${variant}`}
       role="img"
-      aria-label="The Wild World: a quiet forest-galaxy clearing at dawn. On the left, a great old tree holds a timber archive treehouse with a moss roof, a brass telescope and a glowing dimension door between its roots, while Tutor the owl sits on a branch with a lesson scroll. On the right, a tall tree holds a copper-roofed lantern lookout with an arched window and hanging star lanterns, while Dispatch the courier runs a parcel across a short rope bridge toward the deck. Between the trees hangs a make-believe sun with three bright suns nested inside one another, each with its own warm tone and ink rim, a crescent moon, faint orbit lines and a few stars. Ferns and starflowers grow at the foot of the trees."
+      aria-label="The Wild World: a quiet forest-galaxy clearing at dawn. On the left, a great old tree holds a timber archive treehouse with a moss roof, a brass telescope and a glowing dimension door between its roots, while Tutor the owl sits on a branch with a lesson scroll. On the right, a tall tree holds a copper-roofed lantern lookout with an arched window and hanging star lanterns, while Dispatch the courier runs a parcel across a short rope bridge toward the deck. Between the trees, three distant blue planets fade into the bright horizon sky, with a crescent moon, faint orbit lines and a few stars. Ferns and starflowers grow at the foot of the trees."
     >
       <StarwoodSky />
       <svg
