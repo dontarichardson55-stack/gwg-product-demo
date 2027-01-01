@@ -567,7 +567,7 @@ export default function Landing() {
                 <span aria-hidden="true">✦</span> Pyxis · World of Workers
               </p>
               <h1 id="gx2-hero-title" className="gx2-hero__statement">
-                The competitive advantage now is how well your people and agents{" "}
+                Today's competitive advantage is how well your people and agents{" "}
                 <span className="gx2-hero__mark">work together</span>.
               </h1>
               <p className="gx2-hero__lead">

@@ -18,7 +18,7 @@ export const PYXIS = {
   /** Lockup subline under the wordmark. */
   sub: "World of Workers",
   /** Tagline used in titles and the footer. */
-  line: "The competitive advantage now is how well your people and agents work together.",
+  line: "Today's competitive advantage is how well your people and agents work together.",
 } as const;
 
 export type PyxisHero = {
@@ -34,7 +34,7 @@ export type PyxisHero = {
 export const PYXIS_HERO: Record<"landing" | "workers", PyxisHero> = {
   landing: {
     eyebrow: "Pyxis · World of Workers",
-    title: "The competitive advantage now is how well your people and agents work together.",
+    title: "Today's competitive advantage is how well your people and agents work together.",
     lead: "Pyxis helps your agents and employees communicate and complete tasks — with approval — so work keeps moving without stoppage. We take on the cost of human coordination and workforce development, and make your people and your whole company more productive.",
     primary: { label: "Request a demo", href: "#demo" },
     secondary: { label: "Meet the Wild Workers", href: "/wild-workers" },
