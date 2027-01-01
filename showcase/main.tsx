@@ -5,7 +5,7 @@
    on the public product demo. No internal consoles and no customer records.
    LOCKED: the landing view is the real Pyxis Landing page. Do not replace it
    unless the owner asks. */
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router";
@@ -55,6 +55,7 @@ import {
   TrendingUp,
   User,
   Users,
+  X,
 } from "lucide-react";
 import "../src/index.css";
 import "../src/gwg-starwood.css";
@@ -289,21 +290,70 @@ function Shell({
   guide?: StarwoodGuideContent;
 }) {
   const [navOpen, setNavOpen] = useState(false);
+  const [navBox, setNavBox] = useState({ top: 64, maxHeight: 600 });
+  const topbarRef = useRef<HTMLElement>(null);
+  const navButtonRef = useRef<HTMLButtonElement>(null);
+  const navPanelRef = useRef<HTMLDivElement>(null);
   const dashboard = viewName === "dashboard";
   const activePath = dashboard ? "dashboard" : pathname;
+
+  const measureNavBox = () => {
+    const bottom = topbarRef.current?.getBoundingClientRect().bottom ?? 56;
+    const top = Math.max(0, Math.round(bottom + 4));
+    return { top, maxHeight: Math.max(160, Math.round(window.innerHeight - top - 16)) };
+  };
+
+  useEffect(() => {
+    if (!navOpen) return;
+    const sync = () => {
+      const next = measureNavBox();
+      setNavBox((current) =>
+        current.top === next.top && current.maxHeight === next.maxHeight ? current : next,
+      );
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setNavOpen(false);
+      navButtonRef.current?.focus();
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target as Node | null;
+      if (!target) return;
+      if (navPanelRef.current?.contains(target) || navButtonRef.current?.contains(target)) return;
+      setNavOpen(false);
+    };
+    sync();
+    window.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    window.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      window.removeEventListener("scroll", sync);
+      window.removeEventListener("resize", sync);
+      window.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [navOpen]);
+
+  const toggleNav = () => {
+    if (!navOpen) setNavBox(measureNavBox());
+    setNavOpen((open) => !open);
+  };
   return (
     <div className="gwg-workspace-v2 min-h-screen bg-background" data-workspace-view={viewName}>
       <StarwoodSky tone="paper" variant="page" className="workspace-canopy" />
-      <header className="workspace-topbar sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
+      <header ref={topbarRef} className="workspace-topbar sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
         <div className="workspace-topbar__inner mx-auto flex h-14 w-full max-w-7xl items-center gap-3 px-4">
           <button
+            ref={navButtonRef}
             type="button"
-            onClick={() => setNavOpen((open) => !open)}
+            onClick={toggleNav}
             className="inline-flex size-9 items-center justify-center rounded-md lg:hidden"
             aria-label={navOpen ? "Close navigation" : "Open navigation"}
             aria-expanded={navOpen}
+            aria-controls="workspace-mobile-nav"
           >
-            <Menu className="size-5" />
+            {navOpen ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
           <a href="?view=landing" className="workspace-brand flex items-center gap-2" aria-label="Pyxis — World of Workers home">
             <BrandMark />
@@ -352,7 +402,12 @@ function Shell({
           </div>
         </aside>
         {navOpen && (
-          <div className="workspace-mobile-nav fixed inset-x-4 top-16 z-40 max-h-[calc(100vh-5rem)] overflow-y-auto rounded-2xl border border-border bg-card p-4 shadow-xl lg:hidden">
+          <div
+            ref={navPanelRef}
+            id="workspace-mobile-nav"
+            style={{ top: navBox.top, maxHeight: navBox.maxHeight }}
+            className="workspace-mobile-nav fixed inset-x-4 z-40 overflow-y-auto rounded-2xl border border-border bg-card p-4 shadow-xl lg:hidden"
+          >
             <NavLinks activePath={activePath} onNavigate={() => setNavOpen(false)} />
           </div>
         )}
@@ -821,7 +876,7 @@ function ClassroomView() {
                 type="button"
                 data-slot="button"
                 data-variant="default"
-                disabled={!selected}
+                disabled={!selected || submitted}
                 onClick={() => setSubmitted(true)}
                 className="inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm"
               >

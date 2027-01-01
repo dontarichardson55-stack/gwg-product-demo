@@ -9,6 +9,12 @@ import { ArrowRight, Check, Loader2 } from "lucide-react";
  * platform account is created. On a static preview without the Worker the form
  * shows the server's error instead of pretending the request was sent.
  */
+function friendlyRequestError(cause: unknown): string {
+  if (cause instanceof TypeError) return "The request could not be sent. Check your connection and try again.";
+  if (cause instanceof Error) return cause.message;
+  return "The request could not be sent.";
+}
+
 export default function LandingDemoForm() {
   const [orgLabel, setOrgLabel] = useState("");
   const [email, setEmail] = useState("");
@@ -44,7 +50,7 @@ export default function LandingDemoForm() {
       setDuplicate(Boolean(body?.duplicate));
       setDone(true);
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "The request could not be sent.");
+      setError(friendlyRequestError(cause));
     } finally {
       setBusy(false);
     }
