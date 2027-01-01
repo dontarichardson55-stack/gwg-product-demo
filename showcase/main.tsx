@@ -5,7 +5,8 @@
    on the public product demo. No internal consoles and no customer records.
    LOCKED: the landing view is the real Pyxis Landing page. Do not replace it
    unless the owner asks. */
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router";
 import {
@@ -403,6 +404,58 @@ function PageHead({
       </div>
       {action}
     </div>
+  );
+}
+
+function DemoActionButton({ label }: { label: string }) {
+  const [notice, setNotice] = useState(false);
+
+  useEffect(() => {
+    if (!notice) return;
+    const timer = window.setTimeout(() => setNotice(false), 6000);
+    return () => window.clearTimeout(timer);
+  }, [notice]);
+
+  return (
+    <>
+      <button
+        type="button"
+        data-slot="button"
+        data-variant="default"
+        className="rounded-md px-4 py-2 text-sm"
+        onClick={() => setNotice(true)}
+      >
+        {label}
+      </button>
+      {createPortal(
+        <div
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          className={
+            notice
+              ? "fixed bottom-4 left-1/2 z-50 flex w-[calc(100%-2rem)] max-w-md -translate-x-1/2 items-start gap-3 rounded-xl border border-[#efbf3e]/40 bg-[#0c2425] px-4 py-3 text-sm leading-5 text-[#f4efe2] shadow-xl sm:w-max sm:max-w-lg"
+              : "sr-only"
+          }
+        >
+          {notice ? (
+            <>
+              <span>
+                <strong className="font-semibold">{label}</strong> is not available in this public demo. Use the sample data on this page to explore the workflow.
+              </span>
+              <button
+                type="button"
+                onClick={() => setNotice(false)}
+                className="shrink-0 rounded-md px-2 py-0.5 text-xs text-white/70 hover:bg-white/10 hover:text-white"
+              >
+                Close
+              </button>
+            </>
+          ) : null}
+        </div>,
+        document.body,
+      )}
+    </>
   );
 }
 
@@ -1026,11 +1079,7 @@ function ProgramsView({ label, blurb, action }: { label: string; blurb: string; 
           overline="Workspace / Programs"
           title={label}
           blurb={blurb}
-          action={
-            <button type="button" data-slot="button" data-variant="default" className="rounded-md px-4 py-2 text-sm">
-              {action}
-            </button>
-          }
+          action={<DemoActionButton label={action} />}
         />
         <div className="grid gap-3 sm:grid-cols-3">
           <Metric label="Active programs" value="3" detail="in this sample workspace" Icon={Target} />
@@ -1411,11 +1460,7 @@ function GenericWorkspacePage({
           overline={`Workspace / ${label}`}
           title={label}
           blurb={blurb}
-          action={
-            <button type="button" data-slot="button" data-variant="default" className="rounded-md px-4 py-2 text-sm">
-              {action}
-            </button>
-          }
+          action={<DemoActionButton label={action} />}
         />
 
         <div className="grid gap-3 sm:grid-cols-3">
@@ -1515,6 +1560,194 @@ function PublicHeader() {
   );
 }
 
+const SAMPLE_VERIFY_CODES: Readonly<Record<string, string>> = {
+  "SC-DEMO-014": "SC-DEMO-014",
+  "SC-DEMO-011": "SC-DEMO-011",
+  "SC-DEMO-009": "SC-DEMO-009",
+  "PX-DEMO-0142": "SC-DEMO-014",
+};
+const SEALED_SAMPLE_CODES = Object.entries(SAMPLE_VERIFY_CODES)
+  .filter(([, recordId]) => SCORECARDS.some((item) => item.id === recordId && item.status === "Sealed"))
+  .map(([code]) => code);
+const SAMPLE_VERIFY_HELP =
+  SEALED_SAMPLE_CODES.length > 1
+    ? `${SEALED_SAMPLE_CODES.slice(0, -1).join(", ")} or ${SEALED_SAMPLE_CODES[SEALED_SAMPLE_CODES.length - 1]}`
+    : (SEALED_SAMPLE_CODES[0] ?? "");
+
+type VerifyOutcome =
+  | { kind: "empty" }
+  | { kind: "missing"; code: string }
+  | { kind: "pending"; card: (typeof SCORECARDS)[number] }
+  | { kind: "match"; card: (typeof SCORECARDS)[number]; code: string };
+
+function DemoSignInForm() {
+  const [email, setEmail] = useState("");
+  const [sent, setSent] = useState(false);
+  return (
+    <form
+      className="mt-6 space-y-4"
+      onSubmit={(event) => {
+        event.preventDefault();
+        setSent(true);
+      }}
+    >
+      <div>
+        <label htmlFor="demo-email" className="text-xs font-medium">
+          Work email
+        </label>
+        <input
+          id="demo-email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          required
+          maxLength={200}
+          value={email}
+          onChange={(event) => {
+            setEmail(event.target.value);
+            setSent(false);
+          }}
+          placeholder="you@company.com"
+          className="mt-2 h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+        />
+      </div>
+      <button type="submit" data-slot="button" data-variant="default" className="h-10 w-full rounded-md text-sm font-medium">
+        Send sign-in code
+      </button>
+      <p
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        className={
+          sent
+            ? "rounded-lg border border-primary/30 bg-primary/5 px-3 py-2 text-xs leading-5 text-foreground"
+            : "sr-only"
+        }
+      >
+        {sent ? "This is a read-only demo. Open the guest sample workspace to look around." : ""}
+      </p>
+      <a
+        href="?view=public&page=guest"
+        className="block text-center text-xs text-primary underline-offset-2 hover:underline"
+      >
+        Open the guest sample workspace
+      </a>
+    </form>
+  );
+}
+
+function DemoVerifyForm() {
+  const [code, setCode] = useState("");
+  const [outcome, setOutcome] = useState<VerifyOutcome | null>(null);
+  const errorId = outcome?.kind === "empty" || outcome?.kind === "missing" ? "verify-demo-error" : undefined;
+
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const normalized = code.trim().toUpperCase();
+    if (!normalized) {
+      setOutcome({ kind: "empty" });
+      return;
+    }
+    const recordId = SAMPLE_VERIFY_CODES[normalized];
+    const card = SCORECARDS.find((item) => item.id === recordId);
+    if (!card) {
+      setOutcome({ kind: "missing", code: normalized });
+      return;
+    }
+    setOutcome(card.status === "Sealed" ? { kind: "match", card, code: normalized } : { kind: "pending", card });
+  }
+
+  return (
+    <>
+      <form className="mt-6 flex flex-col gap-2 sm:flex-row" onSubmit={handleSubmit}>
+        <input
+          aria-label="Scorecard code"
+          aria-invalid={errorId ? true : undefined}
+          aria-describedby={errorId ? `verify-demo-help ${errorId}` : "verify-demo-help"}
+          placeholder="e.g. SC-DEMO-014"
+          autoComplete="off"
+          spellCheck={false}
+          value={code}
+          onChange={(event) => {
+            setCode(event.target.value);
+            if (outcome) setOutcome(null);
+          }}
+          className="h-11 min-w-0 flex-1 rounded-md border border-input bg-background px-3 font-mono text-sm tracking-[0.12em]"
+        />
+        <button type="submit" data-slot="button" data-variant="default" className="h-11 rounded-md px-4 text-sm font-medium">
+          Verify
+        </button>
+      </form>
+      <p id="verify-demo-help" className="mt-2 text-[11px] leading-5 text-muted-foreground">
+        Demo sample codes: {SAMPLE_VERIFY_HELP}.
+      </p>
+      {outcome?.kind === "empty" || outcome?.kind === "missing" ? (
+        <p
+          id="verify-demo-error"
+          role="alert"
+          className="mt-4 rounded-lg border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive"
+        >
+          {outcome.kind === "empty"
+            ? "Enter a scorecard code."
+            : `No sealed sample scorecard matches ${outcome.code}. Try ${SAMPLE_VERIFY_HELP}.`}
+        </p>
+      ) : null}
+      <div
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        className={outcome?.kind === "match" || outcome?.kind === "pending" ? "mt-4" : "sr-only"}
+      >
+        {outcome?.kind === "pending" ? (
+          <p className="rounded-lg border border-border bg-muted/50 px-3 py-2 text-xs leading-5 text-muted-foreground">
+            {outcome.card.id} is awaiting review and is not sealed yet. This demo verifies sealed sample records only.
+          </p>
+        ) : null}
+        {outcome?.kind === "match" ? (
+          <div className="rounded-xl border border-primary/30 bg-primary/5 p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-primary">
+                Sample sealed record
+              </span>
+              <span className="rounded-md border border-primary/30 bg-primary/10 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.1em] text-primary">
+                Verified · sample
+              </span>
+            </div>
+            <h2 className="mt-2 font-display text-lg font-semibold">
+              {outcome.card.id} · {outcome.card.name}
+            </h2>
+            {outcome.code !== outcome.card.id ? (
+              <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+                Matched from {outcome.code}
+              </p>
+            ) : null}
+            <p className="mt-1 text-xs text-muted-foreground">
+              {outcome.card.date} · {outcome.card.note}
+            </p>
+            <dl className="mt-3 grid grid-cols-3 gap-2 text-xs">
+              <div>
+                <dt className="font-mono text-[9px] uppercase tracking-wider text-muted-foreground">Baseline</dt>
+                <dd className="mt-1 font-mono font-semibold tabular-nums">{outcome.card.baseline}</dd>
+              </div>
+              <div>
+                <dt className="font-mono text-[9px] uppercase tracking-wider text-muted-foreground">Measured</dt>
+                <dd className="mt-1 font-mono font-semibold tabular-nums">{outcome.card.measured}</dd>
+              </div>
+              <div>
+                <dt className="font-mono text-[9px] uppercase tracking-wider text-muted-foreground">Change</dt>
+                <dd className="mt-1 font-mono font-semibold tabular-nums text-primary">{outcome.card.change}</dd>
+              </div>
+            </dl>
+            <p className="mt-3 border-t border-border/50 pt-3 text-[11px] leading-5 text-muted-foreground">
+              Illustrative sample record only. This public demo does not connect to a live workspace.
+            </p>
+          </div>
+        ) : null}
+      </div>
+    </>
+  );
+}
+
 function PublicPageMock() {
   const page = (publicPages.find(([key]) => key === query().get("page"))?.[0] ?? "auth") as PublicPageKey;
 
@@ -1561,28 +1794,7 @@ function PublicPageMock() {
                 <p className="mt-2 text-sm leading-6 text-muted-foreground">
                   Use the email code from your company admin, or join a guest sample workspace.
                 </p>
-                <div className="mt-6 space-y-4">
-                  <div>
-                    <label htmlFor="demo-email" className="text-xs font-medium">
-                      Work email
-                    </label>
-                    <input
-                      id="demo-email"
-                      type="email"
-                      placeholder="you@company.com"
-                      className="mt-2 h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
-                    />
-                  </div>
-                  <button data-slot="button" data-variant="default" className="h-10 w-full rounded-md text-sm font-medium">
-                    Send sign-in code
-                  </button>
-                  <a
-                    href="?view=public&page=guest"
-                    className="block text-center text-xs text-primary underline-offset-2 hover:underline"
-                  >
-                    Open the guest sample workspace
-                  </a>
-                </div>
+                <DemoSignInForm />
                 <p className="mt-6 border-t border-border/50 pt-4 text-[11px] leading-5 text-muted-foreground">
                   No default or shared password. This demo form does not send a code.
                 </p>
@@ -1612,19 +1824,10 @@ function PublicPageMock() {
             </div>
             <h1 className="mt-3 font-display text-2xl font-bold tracking-tight sm:text-3xl">Verify a scorecard</h1>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Enter the code printed on a Pyxis scorecard, with its letters, dashes and digits. We re-check the
-              integrity digest against the sealed record.
+              Enter a sample scorecard code. This public demo matches sample codes only and does not connect to a
+              live workspace.
             </p>
-            <div className="mt-6 flex flex-col gap-2 sm:flex-row">
-              <input
-                aria-label="Scorecard code"
-                placeholder="Scorecard code"
-                className="h-11 flex-1 rounded-md border border-input bg-background px-3 font-mono text-sm tracking-[0.12em]"
-              />
-              <button data-slot="button" data-variant="default" className="h-11 rounded-md px-4 text-sm font-medium">
-                Verify
-              </button>
-            </div>
+            <DemoVerifyForm />
             <p className="mt-6 border-t border-border/50 pt-4 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
               Share only the Verification ID, never learner details.
             </p>
