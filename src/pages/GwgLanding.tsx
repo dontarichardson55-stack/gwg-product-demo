@@ -677,6 +677,7 @@ export default function Landing() {
               <a href="#governance" onClick={jump}>Compliance</a>
               <Link to="/my-workers">My Workers</Link>
               <Link to="/workforce-map">Workforce Map</Link>
+              <Link to="/walkthrough?view=build">Build walkthrough</Link>
               <Link to={demoHref}>Sample workspace</Link>
               <Link to={startHref} onClick={() => jumpTo("demo")}>{startLabel}</Link>
             </div>

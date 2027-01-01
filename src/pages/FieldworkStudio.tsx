@@ -803,12 +803,22 @@ function StudioPanelView({
 }
 
 export function StudioStudy({ onScreen }: { onScreen: (next: "classroom" | "landing") => void }) {
-  const [searchParams] = useSearchParams();
-  const [section, setSection] = useState<StudioSection>(() => {
-    const requested = searchParams.get("section") ?? searchParams.get("view");
-    const known = navGroups.some((group) => group.items.some((item) => item.id === requested));
-    return known ? (requested as StudioSection) : "overview";
-  });
+  // The URL query is the single source of truth for the active section, so
+  // links, refresh, back/forward and nav clicks all agree without two effects
+  // writing each other.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const requestedSection = searchParams.get("section") ?? searchParams.get("view");
+  const section: StudioSection = navGroups.some((group) =>
+    group.items.some((item) => item.id === requestedSection),
+  )
+    ? (requestedSection as StudioSection)
+    : "overview";
+  const setSection = (next: StudioSection) => {
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.set("view", next);
+    nextParams.delete("section");
+    setSearchParams(nextParams, { replace: true });
+  };
   const [tab, setTab] = useState<"run" | "build">("run");
   const [activePlan, setActivePlan] = useState(0);
   const [mode, setMode] = useState<"socratic" | "direct">("socratic");
