@@ -10,8 +10,9 @@ import "../../gwg-world.css";
  * with Tutor the owl reading on a branch below. The right tree carries a
  * copper-roofed lantern lookout and a short rope bridge, with Dispatch the
  * courier running a parcel across it. Above them sit one make-believe sun of
- * three bright suns nested inside one another, one crescent moon, faint orbit
- * arcs and a few stars. No labels, no badges and no crowd of extra props.
+ * three bright suns nested inside one another, each with its own curling flame
+ * crown, one crescent moon, faint orbit arcs and a few stars. No labels, no
+ * badges and no crowd of extra props.
  */
 
 const INK = "#263744";
@@ -1053,12 +1054,12 @@ function StarwoodLookout({ dispatch }: { dispatch: ReactNode }) {
 }
 
 /* --------------------------------------------------------------------------
-   Make-believe sun: three bright suns nested inside one another, wrapped in
-   curling solar flames. The outer sun is a gold disc with seven flame curls;
-   the middle and inner suns are glowing golden spheres, each with a hot
-   center, warm rim light and soft halo. They sit in a nested zigzag so they
-   do not read as bullseye rings. There are no full inner rings and no center
-   dot, so it reads as suns within suns, not a speaker. The ivory sky stays
+   Make-believe sun: exactly three suns nested inside one another. The outer
+   sun is a pale gold disc with seven long curling flames. Inside it sit two
+   complete smaller flame-suns: an amber middle sun and a bright cream-gold
+   inner sun. Each has its own curled flame crown, hot centre, soft highlight
+   and ink-fused rim, so every layer reads as its own sun. There are no full
+   rings, no spoked rays, no petals and no center dot. The ivory sky stays
    bright.
    -------------------------------------------------------------------------- */
 
@@ -1072,96 +1073,81 @@ function arcAt(cx: number, cy: number, radius: number, startDeg: number, endDeg:
   return `M ${fmt(from[0])} ${fmt(from[1])} A ${fmt(radius)} ${fmt(radius)} 0 0 1 ${fmt(to[0])} ${fmt(to[1])}`;
 }
 
-/** Short shaded edge arc on the side of an orb away from its light. */
-function shadeEdge(cx: number, cy: number, r: number, ox: number, oy: number) {
-  const light = Math.atan2(oy, ox);
-  const offset = Math.hypot(ox, oy);
-  const alpha = Math.acos(offset / (2 * r));
-  const start = light + alpha;
-  const end = light + Math.PI * 2 - alpha;
-  return arcAt(cx, cy, r, (end * 180) / Math.PI, ((start + Math.PI * 2) * 180) / Math.PI);
-}
-
 const SUN_OUTER_RADIUS = 86;
+const SUN_FLAME_PATH =
+  "M -13 -80 C -27 -92 -31 -110 -24 -124 C -18 -136 -5 -141 11 -147 C 1 -134 -4 -120 -3 -107 C -2 -95 4 -86 13 -80 Z";
+const SUN_FLAME_SHINE = "M -14 -88 C -21 -99 -23 -112 -18 -123 C -14 -131 -7 -136 0 -139";
 
-type SunOrbSwirl = { d: string; stroke: string; width: number; opacity: number };
-
-type SunOrb = {
-  key: string;
-  cx: number;
-  cy: number;
-  r: number;
-  haloR: number;
-  bodyGradient: "midBody" | "innerBody";
-  clipId: string;
-  coreR: number;
-  coreOpacity: number;
-  edge: string;
-  edgeStroke: string;
-  edgeWidth: number;
-  edgeOpacity: number;
-  rimLight: string;
-  rimGlowWidth: number;
-  rimWidth: number;
-  swirls: SunOrbSwirl[];
-};
-
-/** Two inner suns plus the outer shell make exactly three suns. */
-const SUN_ORBS: SunOrb[] = [
-  {
-    key: "mid",
-    cx: 12,
-    cy: 5,
-    r: 56,
-    haloR: 66,
-    bodyGradient: "midBody",
-    clipId: "midClip",
-    coreR: 18,
-    coreOpacity: 0.2,
-    edge: shadeEdge(12, 5, 56, 15, 11),
-    edgeStroke: "#D88C48",
-    edgeWidth: 1.5,
-    edgeOpacity: 0.55,
-    rimLight: arcAt(12, 5, 51, 205, 275),
-    rimGlowWidth: 6.5,
-    rimWidth: 3.2,
-    swirls: [
-      { d: "M 6 50 C 28 48 44 36 49 18", stroke: "#FFF3D2", width: 3.4, opacity: 0.46 },
-      { d: "M 46 38 C 53 32 57 25 58 17", stroke: "#FFF0C8", width: 2.4, opacity: 0.42 },
-    ],
-  },
-  {
-    key: "inner",
-    cx: 5,
-    cy: 17,
-    r: 34,
-    haloR: 42,
-    bodyGradient: "innerBody",
-    clipId: "innerClip",
-    coreR: 11,
-    coreOpacity: 0.24,
-    edge: shadeEdge(5, 17, 34, 10, 9),
-    edgeStroke: "#C47340",
-    edgeWidth: 1.4,
-    edgeOpacity: 0.55,
-    rimLight: arcAt(5, 17, 29.5, 195, 268),
-    rimGlowWidth: 5.5,
-    rimWidth: 2.8,
-    swirls: [
-      { d: "M 15 39 C 24 34 29 25 31 14", stroke: "#FFF3D2", width: 2.6, opacity: 0.48 },
-      { d: "M 22 33 C 27 28 30 21 31 14", stroke: "#DD8B48", width: 2.2, opacity: 0.34 },
-    ],
-  },
-];
+const MINI_HIGHLIGHT = arcAt(0, 0, 62, 200, 270);
+const MINI_HIGHLIGHT_SOFT = arcAt(0, 0, 54, 208, 252);
 
 type SunFlame = {
   angle: number;
-  scale: number;
   flip: boolean;
+  scale: number;
+};
+
+/** Seven amber flames for the middle sun. */
+const SUN_MID_FLAMES: SunFlame[] = [
+  { angle: -142, flip: false, scale: 0.94 },
+  { angle: -88, flip: true, scale: 0.74 },
+  { angle: -34, flip: false, scale: 0.88 },
+  { angle: 22, flip: true, scale: 0.68 },
+  { angle: 78, flip: false, scale: 0.88 },
+  { angle: 138, flip: true, scale: 0.8 },
+  { angle: 198, flip: false, scale: 0.7 },
+];
+
+/** Five bolder flames for the inner sun so they stay readable at hero size. */
+const SUN_INNER_FLAMES: SunFlame[] = [
+  { angle: -140, flip: false, scale: 1.05 },
+  { angle: -82, flip: true, scale: 0.92 },
+  { angle: -8, flip: false, scale: 0.86 },
+  { angle: 66, flip: true, scale: 0.95 },
+  { angle: 142, flip: false, scale: 1.0 },
+];
+
+type SunMiniLayer = {
+  key: "mid" | "inner";
+  cx: number;
+  cy: number;
+  r: number;
+  rotation: number;
+  flames: SunFlame[];
+  /** Scales the highlight opacity so the inner crown, not a glare, leads. */
+  shine: number;
+  rimScale: number;
+};
+
+/** Two inner mini flame-suns plus the outer shell make exactly three suns. */
+const SUN_MINI_LAYERS: SunMiniLayer[] = [
+  {
+    key: "mid",
+    cx: 4,
+    cy: 2,
+    r: 46,
+    rotation: -18,
+    flames: SUN_MID_FLAMES,
+    shine: 1,
+    rimScale: 1.05,
+  },
+  {
+    key: "inner",
+    cx: 2,
+    cy: 6,
+    r: 20,
+    rotation: 60,
+    flames: SUN_INNER_FLAMES,
+    shine: 0.45,
+    rimScale: 1.14,
+  },
+];
+
+type OuterSunFlame = SunFlame & {
   grad: "flameA" | "flameB" | "flameC";
 };
 
-const SUN_FLAMES: SunFlame[] = [
+const SUN_FLAMES: OuterSunFlame[] = [
   { angle: -142, scale: 1.12, flip: false, grad: "flameA" },
   { angle: -88, scale: 0.82, flip: true, grad: "flameB" },
   { angle: -34, scale: 0.98, flip: false, grad: "flameA" },
@@ -1170,6 +1156,31 @@ const SUN_FLAMES: SunFlame[] = [
   { angle: 138, scale: 0.92, flip: true, grad: "flameA" },
   { angle: 198, scale: 0.78, flip: false, grad: "flameC" },
 ];
+
+/** One seamless flame-sun silhouette in the shared local sun coordinates. */
+function SunSilhouette({
+  fill,
+  flames,
+  scale = 1,
+}: {
+  fill: string;
+  flames: readonly SunFlame[];
+  scale?: number;
+}) {
+  return (
+    <g transform={scale === 1 ? undefined : `scale(${scale})`} fill={fill}>
+      {flames.map((flame) => (
+        <g
+          key={flame.angle}
+          transform={`rotate(${flame.angle}) scale(${flame.flip ? -flame.scale : flame.scale} ${flame.scale})`}
+        >
+          <path d={SUN_FLAME_PATH} />
+        </g>
+      ))}
+      <circle r={SUN_OUTER_RADIUS} />
+    </g>
+  );
+}
 
 function MakeBelieveSun() {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
@@ -1188,24 +1199,19 @@ function MakeBelieveSun() {
           <stop offset="0.8" stopColor="#F8CD76" />
           <stop offset="1" stopColor="#F0AD57" />
         </radialGradient>
-        <radialGradient id={id("midBody")} cx="0.5" cy="0.5" r="0.56">
-          <stop offset="0" stopColor="#FFFCF0" />
-          <stop offset="0.3" stopColor="#FFF0BC" />
-          <stop offset="0.64" stopColor="#F9CF82" />
-          <stop offset="0.88" stopColor="#F2B05C" />
-          <stop offset="1" stopColor="#EB9D50" />
+        <radialGradient id={id("midFill")} gradientUnits="userSpaceOnUse" cx="-16" cy="-18" r="168">
+          <stop offset="0" stopColor="#FFE8A6" />
+          <stop offset="0.28" stopColor="#FBC16D" />
+          <stop offset="0.58" stopColor="#F1A153" />
+          <stop offset="0.84" stopColor="#E48D45" />
+          <stop offset="1" stopColor="#DA813D" />
         </radialGradient>
-        <radialGradient id={id("innerBody")} cx="0.5" cy="0.5" r="0.56">
-          <stop offset="0" stopColor="#FFFAE4" />
-          <stop offset="0.32" stopColor="#FFE8AA" />
-          <stop offset="0.66" stopColor="#F7BF6E" />
-          <stop offset="0.9" stopColor="#EC9C54" />
-          <stop offset="1" stopColor="#E48F4C" />
-        </radialGradient>
-        <radialGradient id={id("orbHalo")} cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" stopColor="#FFF7DA" stopOpacity="0.6" />
-          <stop offset="0.62" stopColor="#FFF2C8" stopOpacity="0.24" />
-          <stop offset="1" stopColor="#FFF2C8" stopOpacity="0" />
+        <radialGradient id={id("innerFill")} gradientUnits="userSpaceOnUse" cx="-12" cy="-14" r="128">
+          <stop offset="0" stopColor="#FFFBE8" />
+          <stop offset="0.3" stopColor="#FFEBAD" />
+          <stop offset="0.62" stopColor="#FFD382" />
+          <stop offset="0.86" stopColor="#F5B061" />
+          <stop offset="1" stopColor="#EFA157" />
         </radialGradient>
         <linearGradient id={id("flameA")} x1="0" y1="1" x2="1" y2="0">
           <stop offset="0" stopColor="#F5BA60" />
@@ -1219,14 +1225,6 @@ function MakeBelieveSun() {
           <stop offset="0" stopColor="#F7C26C" />
           <stop offset="1" stopColor="#EE9C58" />
         </linearGradient>
-        <clipPath id={id("shellClip")}>
-          <circle r={SUN_OUTER_RADIUS - 1} />
-        </clipPath>
-        {SUN_ORBS.map((orb) => (
-          <clipPath key={orb.key} id={id(orb.clipId)}>
-            <circle cx={orb.cx} cy={orb.cy} r={orb.r} />
-          </clipPath>
-        ))}
       </defs>
 
       {/* soft glow */}
@@ -1239,14 +1237,14 @@ function MakeBelieveSun() {
           transform={`rotate(${flame.angle}) scale(${flame.flip ? -flame.scale : flame.scale} ${flame.scale})`}
         >
           <path
-            d="M -13 -80 C -27 -92 -31 -110 -24 -124 C -18 -136 -5 -141 11 -147 C 1 -134 -4 -120 -3 -107 C -2 -95 4 -86 13 -80 Z"
+            d={SUN_FLAME_PATH}
             fill={`url(#${id(flame.grad)})`}
             stroke={INK}
             strokeWidth="2.2"
             strokeLinejoin="round"
           />
           <path
-            d="M -14 -88 C -21 -99 -23 -112 -18 -123 C -14 -131 -7 -136 0 -139"
+            d={SUN_FLAME_SHINE}
             fill="none"
             stroke="#FFF6D6"
             strokeWidth="2.8"
@@ -1258,53 +1256,40 @@ function MakeBelieveSun() {
 
       {/* outer sun */}
       <circle r={SUN_OUTER_RADIUS} fill={`url(#${id("shell")})`} stroke={INK} strokeWidth="2.6" />
-      <g clipPath={`url(#${id("shellClip")})`} fill="none" strokeLinecap="round">
+      <g fill="none" strokeLinecap="round">
         <path d="M -75 10 C -73 -28 -49 -60 -10 -72" stroke="#FFF9E2" strokeWidth="7" opacity="0.82" />
         <path d="M 20 75 C 50 66 70 45 78 16" stroke="#EFA35E" strokeWidth="4" opacity="0.52" />
         <path d="M 58 -56 C 69 -45 76 -30 80 -12" stroke="#FFF4CE" strokeWidth="3" opacity="0.6" />
       </g>
 
-      {/* middle and inner suns: glowing golden spheres with warm rim light */}
-      {SUN_ORBS.map((orb) => (
-        <g key={orb.key}>
-          <circle cx={orb.cx} cy={orb.cy} r={orb.haloR} fill={`url(#${id("orbHalo")})`} />
-          <circle cx={orb.cx} cy={orb.cy} r={orb.r} fill={`url(#${id(orb.bodyGradient)})`} />
-          <g clipPath={`url(#${id(orb.clipId)})`} fill="none" strokeLinecap="round">
-            {orb.swirls.map((swirl) => (
-              <path
-                key={swirl.d}
-                d={swirl.d}
-                stroke={swirl.stroke}
-                strokeWidth={swirl.width}
-                opacity={swirl.opacity}
-              />
-            ))}
-            <circle cx={orb.cx} cy={orb.cy} r={orb.coreR} fill="#FFF9E2" stroke="none" opacity={orb.coreOpacity} />
+      {/* middle and inner suns: complete mini flame-suns nested in the outer sun */}
+      {SUN_MINI_LAYERS.map((layer) => (
+        <g
+          key={layer.key}
+          transform={`translate(${layer.cx} ${layer.cy}) rotate(${layer.rotation}) scale(${layer.r / SUN_OUTER_RADIUS})`}
+        >
+          <SunSilhouette fill={INK} flames={layer.flames} scale={layer.rimScale} />
+          <SunSilhouette fill={`url(#${id(`${layer.key}Fill`)})`} flames={layer.flames} />
+          <g fill="none" strokeLinecap="round">
+            <path
+              d={MINI_HIGHLIGHT}
+              stroke="#FFF7E0"
+              strokeWidth="12"
+              opacity={0.36 * layer.shine}
+            />
+            <path
+              d={MINI_HIGHLIGHT}
+              stroke="#FFF9E8"
+              strokeWidth="5.5"
+              opacity={0.82 * layer.shine}
+            />
+            <path
+              d={MINI_HIGHLIGHT_SOFT}
+              stroke="#FFF4D6"
+              strokeWidth="3"
+              opacity={0.55 * (0.5 + 0.5 * layer.shine)}
+            />
           </g>
-          <path
-            d={orb.edge}
-            fill="none"
-            stroke={orb.edgeStroke}
-            strokeWidth={orb.edgeWidth}
-            strokeLinecap="round"
-            opacity={orb.edgeOpacity}
-          />
-          <path
-            d={orb.rimLight}
-            fill="none"
-            stroke="#FFF7DE"
-            strokeWidth={orb.rimGlowWidth}
-            strokeLinecap="round"
-            opacity="0.43"
-          />
-          <path
-            d={orb.rimLight}
-            fill="none"
-            stroke="#FFFFFF"
-            strokeWidth={orb.rimWidth}
-            strokeLinecap="round"
-            opacity="0.9"
-          />
         </g>
       ))}
 
@@ -1559,7 +1544,7 @@ export function ForestGalaxyHero({
     <div
       className={`px-forest px-forest--${variant}`}
       role="img"
-      aria-label="The Wild World: a quiet forest-galaxy clearing at dawn. On the left, a great old tree holds a timber archive treehouse with a moss roof, a brass telescope and a glowing dimension door between its roots, while Tutor the owl sits on a branch with a lesson scroll. On the right, a tall tree holds a copper-roofed lantern lookout with an arched window and hanging star lanterns, while Dispatch the courier runs a parcel across a short rope bridge toward the deck. Between the trees hangs a make-believe sun with three bright suns nested inside one another and curling solar flames, a crescent moon, faint orbit lines and a few stars. Ferns and starflowers grow at the foot of the trees."
+      aria-label="The Wild World: a quiet forest-galaxy clearing at dawn. On the left, a great old tree holds a timber archive treehouse with a moss roof, a brass telescope and a glowing dimension door between its roots, while Tutor the owl sits on a branch with a lesson scroll. On the right, a tall tree holds a copper-roofed lantern lookout with an arched window and hanging star lanterns, while Dispatch the courier runs a parcel across a short rope bridge toward the deck. Between the trees hangs a make-believe sun with three bright suns nested inside one another, each with its own curling flame crown, a crescent moon, faint orbit lines and a few stars. Ferns and starflowers grow at the foot of the trees."
     >
       <StarwoodSky />
       <svg
